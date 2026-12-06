@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="390" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827">Causal-Barrier Delta-State CRDT Compactor &amp; Epoch-Watermarked Anti-Entropy</text>
+
+  <!-- Dotted AWOR-Map Store -->
+  <rect x="20" y="55" width="195" height="145" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="117" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Dotted AWOR-Map Store</text>
+  <text x="117" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Live Dots: entries[k][(id,seq)]</text>
+  <text x="117" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">CausalContext: vv + cloud</text>
+  <text x="117" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Auto-fold contiguous dots</text>
+  <text x="117" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">TombstoneRecord per delete</text>
+  <text x="117" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Bounded delta_log buffer</text>
+  <text x="117" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Add-wins join semilattice</text>
+
+  <!-- Epoch Anti-Entropy Guard -->
+  <rect x="255" y="55" width="205" height="125" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="357" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Epoch Anti-Entropy Guard</text>
+  <text x="357" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Checks incoming DeltaPayload:</text>
+  <text x="357" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">1. sender in evicted_members?</text>
+  <text x="357" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">2. sender_epoch &lt; local epoch</text>
+  <text x="357" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">   with pre-barrier dots?</text>
+  <text x="357" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Rejects zombie -&gt; RESYNC_REQUIRED</text>
+
+  <!-- Causal Watermark Compactor -->
+  <rect x="255" y="210" width="205" height="125" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="357" y="233" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Stability Barrier Compactor</text>
+  <text x="357" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">W[s] = min_{active} peer_vv[p][s]</text>
+  <text x="357" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Grace timeout -&gt; evict stalled peer</text>
+  <text x="357" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Advance barrier_vv &amp; epoch += 1</text>
+  <text x="357" y="301" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Purge stable tombstones &amp; log</text>
+  <text x="357" y="319" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Bounds heap footprint under churn</text>
+
+  <!-- Snapshot Resync Rejoin -->
+  <rect x="505" y="55" width="180" height="125" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="595" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Snapshot Resync Path</text>
+  <text x="595" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">export_snapshot() + install()</text>
+  <text x="595" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Drops pre-barrier dead dots</text>
+  <text x="595" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Keeps post-barrier local writes</text>
+  <text x="595" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Emits resync-certified delta</text>
+  <text x="595" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Zero deleted-key resurrection</text>
+
+  <!-- Converged Cluster View -->
+  <rect x="720" y="115" width="140" height="150" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="790" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Converged State</text>
+  <text x="790" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Deterministic View</text>
+  <text x="790" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Max (seq, actor_id)</text>
+  <text x="790" y="202" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Bit-Identical</text>
+  <text x="790" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">state_sha256()</text>
+  <text x="790" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">Strong Eventual</text>
+  <text x="790" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">Consistency</text>
+
+  <!-- Arrows -->
+  <line x1="215" y1="108" x2="253" y2="108" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="234" y="99" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">delta</text>
+  <line x1="215" y1="175" x2="253" y2="250" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="460" y1="108" x2="503" y2="108" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="481" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">resync</text>
+  <line x1="357" y1="210" x2="357" y2="182" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="392" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">barrier_vv</text>
+  <line x1="460" y1="265" x2="718" y2="210" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="685" y1="130" x2="718" y2="165" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="440" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Bounded tombstone garbage collection via causal stability watermarks and epoch-guarded resync (CC0-1.0).</text>
+</svg>

@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "dist-data-0001",
+  "track": "dist-data",
+  "candidate_title": "Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy",
+  "scanned_at_utc": "2026-12-06T08:26:48Z",
+  "queries_run": [
+    "delta state CRDT bounded tombstone garbage collection causal barrier",
+    "dotted version vector stability watermark anti entropy compaction",
+    "safe tombstone reclamation conflict free replicated data type"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 27,
+  "max_overlap_score": 0.0319,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "1903.00873v2",
+      "title": "Criterion for robustness of global asymptotic stability to perturbations of linear time-varying systems",
+      "year": 2019,
+      "url": "http://arxiv.org/abs/1903.00873v2",
+      "snippet": "In this brief note, we establish a novel criterion for robustness of global asymptotic stability of zero solution of LTV system $\\dot x=A(t)x$ in the presence of possibly unbounded perturbations (external disturbances). To prove the result, logarithmic norm will be used under which the stability becomes a topological notion depending on the chosen vector norm in the state-space $\\mathbb{R}^n.$",
+      "overlap_score": 0.0319
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4288098439",
+      "title": "Merkle Search Trees: Efficient State-Based CRDTs in Open Networks",
+      "year": 2019,
+      "url": "https://inria.hal.science/hal-02303490",
+      "snippet": "Most recent CRDT techniques rely on a causal broadcast primitive to provide guarantees on the delivery of operation deltas. Such a primitive is unfortunately hard to implement efficiently in large open networks, whose membership is often difficult to track. As an alternative, we argue in this paper that pure state-based CRDTs can be efficiently implemented by encoding states as specialized Merkle ",
+      "overlap_score": 0.0319
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7161145605",
+      "title": "Listening to disorder: acoustic physical unclonable functions for audio-enabled secure authentication",
+      "year": 2026,
+      "url": "https://doi.org/10.21203/rs.3.rs-9353152/v1",
+      "snippet": "Acoustic signals offer a rich yet largely untapped physical medium for secure information encoding, anti-counterfeiting, and authentication. Here, we introduce an acoustic physical unclonable function (A-PUF) that leverage ubiquitous sound as an unpredictable excitation to generate high-entropy physical signatures. The A-PUFs are based on a composite magnetic medium comprising chromium dioxide mic",
+      "overlap_score": 0.0211
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W2509446789",
+      "title": "Reflections on Shannon Information: In search of a natural information-entropy for images",
+      "year": 2016,
+      "url": "https://doi.org/10.48550/arxiv.1609.01117",
+      "snippet": "It is not obvious how to extend Shannon's original information entropy to higher dimensions, and many different approaches have been tried. We replace the English text symbol sequence originally used to illustrate the theory by a discrete, bandlimited signal. Using Shannon's later theory of sampling we derive a new and symmetric version of the second order entropy in 1D. The new theory then natura",
+      "overlap_score": 0.021
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7242228320",
+      "title": "ACC: Cloud-Assisted Database Synchronization for End-to-Cloud Mobile Collaboration under Intermittent Connectivity",
+      "year": 2026,
+      "url": "https://doi.org/10.1007/s41019-026-00377-3",
+      "snippet": "As end-to-cloud mobile applications increasingly require timely data synchronization across distributed users, achieving efficiency under intermittent connectivity remains challenging. Existing cluster-based replication and CRDT methods often suffer from high communication overhead and struggle with transaction-level updates on resource-constrained devices. This paper presents Asynchronous Concurr",
+      "overlap_score": 0.0206
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

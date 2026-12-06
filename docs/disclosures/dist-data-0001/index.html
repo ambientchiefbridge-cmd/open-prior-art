@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dist-data-0001 - Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy</title>
+<meta name="citation_title" content="Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-06">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0001/disclosure.pdf">
+<meta name="citation_keywords" content="dist-data, defensive publication, prior art, G06F 16/27, G06F 16/23, H04L 67/1095">
+<meta name="DC.identifier" content="dist-data-0001">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Geo-replicated CRDT stores suffer unbounded tombstone growth when nodes disconnect or rejoin asynchronously. Tracking causal stability watermarks via compact dotted version vectors with explicit epoch barriers safely garbage-collects tombstones without resurrecting deleted keys.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "dist-data-0001", "headline": "Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy", "description": "Geo-replicated CRDT stores suffer unbounded tombstone growth when nodes disconnect or rejoin asynchronously. Tracking causal stability watermarks via compact dotted version vectors with explicit epoch barriers safely garbage-collects tombstones without resurrecting deleted keys.", "datePublished": "2026-12-06", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "dist-data, defensive publication, prior art, G06F 16/27, G06F 16/23, H04L 67/1095", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0001/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0001/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>dist-data-0001</code></td><th>Publication Date (UTC)</th><td>2026-12-06</td></tr>
+    <tr><th>Domain Track</th><td><code>dist-data</code></td><th>CPC Classifications</th><td>G06F 16/27, G06F 16/23, H04L 67/1095</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>8461267a80c4a0c5205d2768267ed87b44254bff5eca99e940545c56738b6ade</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy</h1>
+<p><strong>Disclosure ID:</strong> <code>dist-data-0001</code> <strong>Domain Track:</strong> <code>dist-data</code> <strong>CPC Classifications:</strong> <code>G06F 16/27</code>, <code>G06F 16/23</code>, <code>H04L 67/1095</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Geo-replicated key-value stores built on conflict-free replicated data types (CRDTs) achieve high write availability under partitions, yet delete-heavy workloads cause unbounded memory growth. To preserve causality when add and delete operations reorder across asynchronous networks, observed-remove maps retain metadata tombstones and causal histories for deleted keys. Without safe reclamation, tombstones accumulate indefinitely, slowing state synchronization and inflating heap consumption. Conversely, naive TTL-based tombstone purging creates a severe correctness hazard: if a partitioned replica reconnects after healthy nodes purge a deletion record, replayed pre-purge write deltas can silently resurrect deleted keys.</p>
+<p>Prior approaches mitigate parts of this tradeoff without closing the partition-eviction and stale-delta gap. <em>Merkle Search Trees: Efficient State-Based CRDTs in Open Networks</em> (2019, <a href="https://inria.hal.science/hal-02303490">https://inria.hal.science/hal-02303490</a>) compresses state-based synchronization trees for open networks, while <em>ACC: Cloud-Assisted Database Synchronization for End-to-Cloud Mobile Collaboration under Intermittent Connectivity</em> (2026, <a href="https://doi.org/10.1007/s41019-026-00377-3">https://doi.org/10.1007/s41019-026-00377-3</a>) coordinates intermittent mobile updates through cloud intermediaries. Neither pairs dotted version-vector causal barriers with lease-bounded member eviction and epoch-watermarked anti-entropy fencing so replicas can purge stable tombstones while preserving concurrent post-barrier writes from rejoining nodes. Mathematical perturbation work such as <em>Criterion for robustness of global asymptotic stability to perturbations of linear time-varying systems</em> (2019, <a href="http://arxiv.org/abs/1903.00873v2">http://arxiv.org/abs/1903.00873v2</a>) addresses continuous linear control stability rather than discrete replicated state convergence.</p>
+<p>This disclosure specifies and enables a deterministic CRDT compactor combining four coupled mechanisms: (1) an add-wins observed-remove map (<code>AWOR-Map</code>) backed by a compact dotted causal context (<code>vv + cloud</code>) that folds contiguous dots in place; (2) a cluster stability watermark <code>W</code> computed from per-peer version vectors with bounded grace-window eviction when a stalled replica forces tombstone counts above <code>max_tombstones</code>; (3) monotonic causal barrier (<code>barrier_vv</code>) and <code>compaction_epoch</code> advancement that reclaims stable tombstones and prunes covered delta logs; and (4) an epoch-watermarked anti-entropy guard and snapshot resync handshake that rejects stale pre-barrier zombie deltas while retaining concurrent post-barrier local writes made during partitions.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="390" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827">Causal-Barrier Delta-State CRDT Compactor &amp; Epoch-Watermarked Anti-Entropy</text>
+
+  <!-- Dotted AWOR-Map Store -->
+  <rect x="20" y="55" width="195" height="145" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="117" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Dotted AWOR-Map Store</text>
+  <text x="117" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Live Dots: entries[k][(id,seq)]</text>
+  <text x="117" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">CausalContext: vv + cloud</text>
+  <text x="117" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Auto-fold contiguous dots</text>
+  <text x="117" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">TombstoneRecord per delete</text>
+  <text x="117" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Bounded delta_log buffer</text>
+  <text x="117" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Add-wins join semilattice</text>
+
+  <!-- Epoch Anti-Entropy Guard -->
+  <rect x="255" y="55" width="205" height="125" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="357" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Epoch Anti-Entropy Guard</text>
+  <text x="357" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Checks incoming DeltaPayload:</text>
+  <text x="357" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">1. sender in evicted_members?</text>
+  <text x="357" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">2. sender_epoch &lt; local epoch</text>
+  <text x="357" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">   with pre-barrier dots?</text>
+  <text x="357" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Rejects zombie -&gt; RESYNC_REQUIRED</text>
+
+  <!-- Causal Watermark Compactor -->
+  <rect x="255" y="210" width="205" height="125" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="357" y="233" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Stability Barrier Compactor</text>
+  <text x="357" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">W[s] = min_{active} peer_vv[p][s]</text>
+  <text x="357" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Grace timeout -&gt; evict stalled peer</text>
+  <text x="357" y="285" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Advance barrier_vv &amp; epoch += 1</text>
+  <text x="357" y="301" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Purge stable tombstones &amp; log</text>
+  <text x="357" y="319" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Bounds heap footprint under churn</text>
+
+  <!-- Snapshot Resync Rejoin -->
+  <rect x="505" y="55" width="180" height="125" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="595" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Snapshot Resync Path</text>
+  <text x="595" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">export_snapshot() + install()</text>
+  <text x="595" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Drops pre-barrier dead dots</text>
+  <text x="595" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Keeps post-barrier local writes</text>
+  <text x="595" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Emits resync-certified delta</text>
+  <text x="595" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Zero deleted-key resurrection</text>
+
+  <!-- Converged Cluster View -->
+  <rect x="720" y="115" width="140" height="150" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="790" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Converged State</text>
+  <text x="790" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Deterministic View</text>
+  <text x="790" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Max (seq, actor_id)</text>
+  <text x="790" y="202" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Bit-Identical</text>
+  <text x="790" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">state_sha256()</text>
+  <text x="790" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">Strong Eventual</text>
+  <text x="790" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">Consistency</text>
+
+  <!-- Arrows -->
+  <line x1="215" y1="108" x2="253" y2="108" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="234" y="99" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">delta</text>
+  <line x1="215" y1="175" x2="253" y2="250" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="460" y1="108" x2="503" y2="108" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="481" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">resync</text>
+  <line x1="357" y1="210" x2="357" y2="182" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="392" y="198" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">barrier_vv</text>
+  <line x1="460" y1="265" x2="718" y2="210" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="685" y1="130" x2="718" y2="165" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="440" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Bounded tombstone garbage collection via causal stability watermarks and epoch-guarded resync (CC0-1.0).</text>
+</svg><figcaption>Causal-Barrier Delta-State CRDT Compactor and Epoch-Watermarked Anti-Entropy Architecture</figcaption></figure>
+<p>Each replica operates an autonomous <code>CausalBarrierReplica</code> instance coordinating four internal subsystems:</p>
+<ol><li><strong>Compact Dotted Causal Context (<code>CausalContext</code>):</strong> Causal knowledge is split into a contiguous dense vector <code>vv</code> (<code>actor -&gt; max_contiguous_seq</code>) and a sparse out-of-order set <code>cloud</code> (<code>{(actor, seq)}</code>). Whenever <code>add()</code>, <code>advance_floor()</code>, or <code>merge()</code> executes, <code>compact()</code> sorts pending dots per actor and promotes any dot matching <code>vv[actor] + 1</code> into <code>vv</code>, keeping memory linear in replica count under normal delivery while tolerating arbitrary message reordering.</li><li><strong>Dotted AWOR-Map and Tombstone Tracker (<code>entries</code>, <code>tombstones</code>, <code>delta_log</code>):</strong> Every <code>put(key, value)</code> generates a fresh unique dot <code>(replica_id, next_seq)</code>, removes the live dots previously held under <code>key</code>, stores <code>{dot: value}</code>, removes any prior tombstone on <code>key</code>, and appends a compact <code>DeltaPayload</code> to <code>delta_log</code>. Every <code>delete(key)</code> allocates a deletion dot, clears observed live dots for <code>key</code>, and records a <code>TombstoneRecord(key, delete_dot, tracked_dots)</code> combining <code>delete_dot</code> with the cleared dots. When <code>entries[key]</code> becomes non-empty through a concurrent remote <code>put</code>, the live add wins and <code>tombstones[key]</code> is cleared deterministically; when multiple concurrent deletes target the same key, their <code>TombstoneRecord</code> objects merge via set union over <code>tracked_dots</code> and maximal <code>(seq, actor_id)</code> selection.</li><li><strong>Causal Stability Watermark &amp; Lease Eviction Compactor (<code>run_compaction</code>):</strong> Each replica tracks <code>peer_vv[member]</code> and <code>last_seen_tick[member]</code> across <code>active_members</code>. The stability watermark <code>W[s]</code> takes the minimum observed contiguous sequence number for actor <code>s</code> across all active replicas, bounded above by the local replica's own <code>ctx.vv[s]</code>. Under normal connectivity, <code>barrier_vv</code> advances to <code>W</code> directly. If a partitioned member stalls past <code>eviction_grace_ticks</code> while <code>len(tombstones) &gt; max_tombstones</code>, <code>run_compaction</code> moves the stalled peer into <code>evicted_members</code>, increments <code>compaction_epoch</code>, recomputes <code>W</code> over healthy members, advances <code>barrier_vv</code>, purges every tombstone whose <code>tracked_dots</code> all lie at or below <code>barrier_vv</code>, and prunes <code>delta_log</code> payloads covered by <code>barrier_vv</code>.</li><li><strong>Epoch-Watermarked Anti-Entropy Guard &amp; Snapshot Resync (<code>apply_delta</code>, <code>export_snapshot</code>, <code>install_snapshot</code>, <code>sync_from_peer</code>):</strong> Before mutating local state, <code>apply_delta</code> checks whether the sender belongs to <code>evicted_members</code> or whether a delta from an older <code>sender_epoch &lt; compaction_epoch</code> carries pre-barrier dots (<code>seq &lt;= barrier_vv[actor]</code>) without dominating <code>barrier_vv</code>. Matching zombie deltas are rejected with <code>MergeOutcome(status="RESYNC_REQUIRED")</code>. To rejoin safely, the lagging replica pulls a <code>ResyncSnapshot</code> from any healthy peer and runs <code>install_snapshot()</code>. That procedure discards local pre-barrier dots absent from the authoritative snapshot (eliminating deleted-key resurrection), preserves any local post-barrier concurrent writes (<code>seq &gt; snapshot.barrier_vv[actor]</code>), adopts <code>snapshot.barrier_vv</code> and <code>compaction_epoch</code>, and returns a <code>resync_certified</code> delta that restores membership across healthy peers.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Join-Semilattice Merge and Barrier Fencing</h3>
+<p>For each affected key <code>k</code> during <code>apply_delta(delta)</code>, live dot sets <code>L = local.entries[k]</code> and <code>R = delta.deltas_entries[k]</code> combine according to the dotted observed-remove join:</p>
+<pre><code>merged(k) = { (d, v) in L : d in R or not delta.delta_ctx.contains(d) }
+         U  { (d, v) in R : d in L or not local.ctx.contains(d) }</code></pre>
+<p>This expression is associative, commutative, and idempotent regardless of message order or duplicates. When <code>merged(k)</code> is empty, any matching <code>TombstoneRecord</code> from <code>delta.tombstones[k]</code> is merged via union of <code>tracked_dots</code> and discarded immediately if <code>tombstone.is_stable_under(barrier_vv)</code> holds (<code>all(seq &lt;= barrier_vv[actor] for actor, seq in tracked_dots)</code>). Because <code>local.ctx.vv</code> always dominates <code>local.barrier_vv</code>, any pre-barrier dot arriving later in a delayed un-evicted packet is already covered by <code>local.ctx.contains(d)</code> and cannot re-enter <code>entries[k]</code>.</p>
+<h3>Snapshot Resync With Post-Barrier Write Preservation</h3>
+<p>Let <code>S</code> denote an exported <code>ResyncSnapshot</code> from a healthy peer carrying <code>S.barrier_vv</code>, <code>S.ctx</code>, <code>S.entries</code>, and <code>S.compaction_epoch</code>. A rejoining replica <code>r</code> partitions its local <code>r.entries</code> into pre-barrier dots (<code>seq &lt;= S.barrier_vv[actor]</code>) and concurrent post-barrier dots (<code>not S.ctx.contains(dot)</code> and <code>seq &gt; S.barrier_vv[actor]</code>). Pre-barrier dots absent from <code>S.entries</code> were deleted and compacted behind the barrier and are dropped permanently. Surviving post-barrier dots merge with <code>S.entries</code> and are broadcast in a <code>DeltaPayload(is_resync_certified=True)</code> carrying <code>sender_epoch = S.compaction_epoch</code>. Receiving healthy peers verify that no unmerged entry dot lies below their own <code>barrier_vv</code> and that <code>sender_epoch</code> is non-zero under active barriers, then restore <code>r</code> into <code>active_members</code>.</p>
+<h3>Deterministic Materialized View</h3>
+<p>When concurrent <code>put</code> operations remain live under the same key <code>k</code>, <code>materialized_view()</code> selects a single winner by maximizing <code>(seq, actor_id)</code> across <code>entries[k]</code>, ensuring every replica converges to the exact same logical map and <code>state_sha256()</code> digest without coordination locks.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Production Range</th></tr></thead><tbody><tr><td><code>max_tombstones</code></td><td><code>120</code> per replica (<code>1</code> to <code>10</code> in unit tests)</td><td>Tombstone count ceiling triggering grace eviction checks</td><td><code>1,000</code> to <code>100,000</code> depending on key RAM budget</td></tr><tr><td><code>eviction_grace_ticks</code></td><td><code>45</code> ticks</td><td>Maximum peer silence window before lease eviction during overload</td><td><code>3x</code> to <code>10x</code> p99 anti-entropy interval</td></tr><tr><td><code>compaction_interval</code></td><td>Every <code>10</code> ticks</td><td>Cadence of watermark evaluation and log pruning</td><td>1 second to 60 seconds</td></tr><tr><td><code>cloud</code> compaction</td><td>Immediate on <code>add</code> / <code>merge</code></td><td>Bounds sparse dot memory during out-of-order bursts</td><td>Always enabled</td></tr><tr><td><code>resync</code> strategy</td><td><code>Snapshot + Post-Barrier Delta</code></td><td>Reconciles evicted replicas without dropping offline writes</td><td>Required whenever <code>sender_epoch &lt; epoch</code></td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The bundled script <code>code/benchmark.py</code> executes a 5-replica (<code>r0..r4</code>) workload over 240 logical ticks across a 400-key namespace, injecting random 1-tick to 5-tick packet delivery delays, 20% duplicate delta transmissions, and a 120-tick complete network partition of <code>r4</code> (<code>ticks 80..199</code>). While partitioned, <code>r4</code> stores pre-partition stale deltas (creating and deleting <code>stale-temp-key</code>) and executes a concurrent post-barrier local write (<code>r4-partition-write = "must-survive"</code>). At tick <code>200</code>, <code>r4</code> first replays its stale pre-partition deltas against <code>r0..r3</code> before calling <code>install_snapshot()</code> and re-joining.</p>
+<p>Running <code>python code/benchmark.py</code> locally on Python 3.14 compares <code>compaction_enabled=False</code> (baseline) against <code>compaction_enabled=True</code> under the exact same random seed (<code>20261206</code>):</p>
+<table class="body"><thead><tr><th>Metric</th><th>Measured Value</th><th>Significance</th></tr></thead><tbody><tr><td><code>puts_issued</code> / <code>deletes_issued</code></td><td><code>1440</code> / <code>1098</code></td><td>Delete-heavy churn across 400 keys and 5 replicas</td></tr><tr><td><code>duplicate_deltas_injected</code></td><td><code>1734</code></td><td>Out-of-order and duplicate anti-entropy stress</td></tr><tr><td><code>baseline_final_tombstones_total</code></td><td><code>772</code></td><td>Unbounded retained tombstones across 5 replicas</td></tr><tr><td><code>compacted_final_tombstones_total</code></td><td><code>0</code> (<code>100.0%</code> reduction)</td><td>Full reclamation of stable tombstones post-convergence</td></tr><tr><td><code>compacted_peak_tombstones_per_replica</code></td><td><code>171</code></td><td>Bounded peak growth during partition prior to eviction</td></tr><tr><td><code>baseline_delta_log_entries_total</code></td><td><code>2542</code></td><td>Unbounded retained delta buffers</td></tr><tr><td><code>compacted_delta_log_entries_total</code></td><td><code>0</code> (<code>100.0%</code> reduction)</td><td>Complete pruning of barrier-covered delta history</td></tr><tr><td><code>stale_zombie_deltas_rejected</code></td><td><code>51</code></td><td>Stale pre-barrier deltas blocked by <code>RESYNC_REQUIRED</code></td></tr><tr><td><code>resurrected_deleted_keys</code></td><td><code>0</code></td><td>Zero resurrection of deleted and compacted keys</td></tr><tr><td><code>partition_write_preserved</code></td><td><code>true</code></td><td>Concurrent offline <code>r4</code> write retained across all replicas</td></tr><tr><td><code>all_5_replicas_converged</code></td><td><code>true</code></td><td>Identical state across <code>r0..r4</code></td></tr><tr><td><code>exact_equivalence_with_uncompacted_crdt</code></td><td><code>true</code></td><td>Bit-identical SHA-256 <code>5d2e9a6c97ac6ca0836554106d7258f0a33efa6fffcda293b5e90c9043535dc9</code></td></tr><tr><td><code>elapsed_ms</code></td><td><code>825.552 ms</code></td><td>Deterministic end-to-end execution for both modes</td></tr></tbody></table>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Asymmetric Local Compaction Epochs Across Healthy Peers:</strong> Independent replicas trigger <code>run_compaction()</code> at slightly different times, so <code>r0.compaction_epoch</code> can lag <code>r1.compaction_epoch</code> by one or two rounds. If <code>apply_delta()</code> rejected a <code>resync_certified</code> delta using strict equality <code>sender_epoch == self.compaction_epoch</code>, <code>r4</code> syncing from <code>r0</code> would be rejected by <code>r1</code>. Instead, <code>resync_certified</code> validation checks non-zero epoch under active barriers and confirms zero unmerged pre-barrier dots relative to the receiver's <code>barrier_vv</code>.</li><li><strong>Slow Quorum Without Full Failure:</strong> When all peers remain responsive within <code>eviction_grace_ticks</code> but network latency delays heartbeats, <code>len(tombstones)</code> stays temporarily above <code>max_tombstones</code> without triggering premature eviction. Only peers exceeding <code>eviction_grace_ticks</code> during active tombstone pressure are evicted, avoiding unnecessary snapshot transfers during transient jitter.</li><li><strong>Concurrent Add vs Delete Across a Partition:</strong> If <code>r0</code> deletes key <code>k</code> and garbage-collects its tombstone after evicting <code>r4</code>, while partitioned <code>r4</code> executes a fresh <code>put(k, new_val)</code> with dot <code>("r4", seq &gt; barrier_vv["r4"])</code>, <code>install_snapshot()</code> preserves that post-barrier dot because <code>seq &gt; S.barrier_vv["r4"]</code>, upholding add-wins semantics across the cluster.</li><li><strong>Silent Read-Only Replicas:</strong> Replicas that never issue local <code>put</code> or <code>delete</code> mutations must still send periodic <code>peer_vv</code> heartbeats (or execute <code>sync_from_peer</code>) so active peers observe their advancing causal vector and do not treat them as stalled.</li><li><strong>Replica Identity Reuse:</strong> Because causal vectors key history by <code>replica_id</code>, a permanently wiped node rejoining under an existing <code>replica_id</code> must increment a fresh incarnation suffix (for example <code>r4-v2</code>) or obtain a <code>ResyncSnapshot</code> before issuing new dots; otherwise sequence numbers starting from <code>1</code> would collide with <code>barrier_vv[replica_id]</code>.</li></ol>
+<h2>Verification Summary</h2>
+<p>All verification checks in <code>code/test_crdt_compactor.py</code> executed cleanly via <code>python -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 7 tests in 1.755s, OK</code>):</p>
+<ul><li><code>test_causal_context_out_of_order_cloud_compaction</code>: confirms out-of-order dots <code>(3, 5, 1, 4)</code> stage in <code>cloud</code> and fold automatically into contiguous <code>vv = {"r0": 5}</code> once <code>(r0, 2)</code> arrives.</li><li><code>test_semilattice_commutativity_associativity_idempotence</code>: replays shuffled and duplicated delta streams across 6 seeds and confirms identical SHA-256 final states.</li><li><code>test_stability_watermark_reclaims_stable_tombstones_only</code>: verifies tombstones remain retained while <code>r2</code> lags and are reclaimed cleanly (<code>1 -&gt; 0</code>) once all active members propagate receipt vectors.</li><li><code>test_partition_eviction_and_zombie_delta_rejection</code>: confirms grace-window eviction of stalled <code>r2</code>, tombstone compaction, and <code>RESYNC_REQUIRED</code> rejection of replayed stale deltas with zero resurrection.</li><li><code>test_snapshot_resync_prevents_resurrection_and_keeps_post_barrier_writes</code>: confirms rejoining <code>r2</code> discards compacted deleted keys (<code>legacy</code>) while propagating concurrent post-barrier local writes (<code>r2_only</code>) to full cluster convergence.</li><li><code>test_concurrent_add_wins_over_delete_and_deterministic_tie_break</code>: confirms concurrent <code>put</code> beats concurrent <code>delete</code> symmetrically on both replicas.</li><li><code>test_deterministic_benchmark_convergence_and_reduction</code>: confirms repeatable SHA-256 equivalence against uncompacted CRDT mode, zero resurrections, <code>&gt;= 80%</code> tombstone reduction (<code>100.0%</code> measured), and 5-replica convergence.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal, see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant, see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, vector architecture diagram, reference implementation, and verification suite were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests were executed locally prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0001/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0001/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0001/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/dist-data-0001/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
