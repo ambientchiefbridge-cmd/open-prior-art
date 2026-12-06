@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **2** | Open seed topics in backlog: **34**
+Published machine-verified defensive disclosures: **3** | Open seed topics in backlog: **33**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `dist-data-0001` | `dist-data` | `G06F 16/27, G06F 16/23, H04L 67/1095` | 2026-12-06 | Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0001/) / [PDF](disclosures/dist-data-0001/disclosure.pdf) |
 | `crypto-verif-0001` | `crypto-verif` | `H04L 9/32, G06F 21/64` | 2026-12-06 | Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0001/) / [PDF](disclosures/crypto-verif-0001/disclosure.pdf) |
 | `ai-infra-0001` | `ai-infra` | `G06N 20/00, G06F 9/50, G06F 16/245` | 2026-12-06 | Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0001/) / [PDF](disclosures/ai-infra-0001/disclosure.pdf) |
 
@@ -13,7 +14,6 @@ Published machine-verified defensive disclosures: **2** | Open seed topics in ba
 
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
-| `dist-data-0001` | `dist-data` | 95 | `G06F 16/27, G06F 16/23, H04L 67/1095` | Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy |
 | `energy-ctrl-0001` | `energy-ctrl` | 95 | `H02J 3/32, G05B 13/04, Y02E 60/10` | Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty |
 | `ai-infra-0002` | `ai-infra` | 94 | `G06N 3/045, G06F 12/08` | Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors |
 | `edge-hw-0001` | `edge-hw` | 94 | `G01C 21/16, B25J 9/16, G05D 1/00` | Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer |
