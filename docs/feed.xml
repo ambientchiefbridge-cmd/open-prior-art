@@ -2,8 +2,14 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-06T01:59:37Z</updated>
+  <updated>2026-12-06T02:04:46Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
-
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0001/</id>
+    <title>ai-infra-0001: Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0001/"/>
+    <updated>2026-12-06T02:03:48Z</updated>
+    <summary>Multi-tool LLM agent runtimes suffer from repeated redundant read-only tool calls, unverified policy drift across retries, and non-reproducible audit logs. A deterministic capability-hash router that separates pure read prefetching from side-effecting commits while binding every tool invocation into an incremental Merkle receipt chain stops unverified replay and bounds tail latency.</summary>
+  </entry>
 </feed>

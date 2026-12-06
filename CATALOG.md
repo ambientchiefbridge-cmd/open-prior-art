@@ -1,16 +1,17 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **0** | Open seed topics in backlog: **36**
+Published machine-verified defensive disclosures: **1** | Open seed topics in backlog: **35**
 
 ## Published Disclosures
 
-_No published disclosures yet._
+| ID | Track | CPC | Published (UTC) | Title | Links |
+| --- | --- | --- | --- | --- | --- |
+| `ai-infra-0001` | `ai-infra` | `G06N 20/00, G06F 9/50, G06F 16/245` | 2026-12-06 | Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0001/) / [PDF](disclosures/ai-infra-0001/disclosure.pdf) |
 
 ## Open Seed Backlog
 
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
-| `ai-infra-0001` | `ai-infra` | 96 | `G06N 20/00, G06F 9/50, G06F 16/245` | Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts |
 | `crypto-verif-0001` | `crypto-verif` | 95 | `H04L 9/32, G06F 21/64` | Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints |
 | `dist-data-0001` | `dist-data` | 95 | `G06F 16/27, G06F 16/23, H04L 67/1095` | Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy |
 | `energy-ctrl-0001` | `energy-ctrl` | 95 | `H02J 3/32, G05B 13/04, Y02E 60/10` | Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty |
