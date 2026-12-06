@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "crypto-verif-0001",
+  "track": "crypto-verif",
+  "candidate_title": "Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints",
+  "scanned_at_utc": "2026-12-06T08:20:41Z",
+  "queries_run": [
+    "Merkle mountain range RFC 3161 transparency log consistency proof",
+    "append only audit log split view detection cryptographic checkpoint",
+    "detached timestamp authority checkpoint Merkle inclusion proof"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 25,
+  "max_overlap_score": 0.0407,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7118485600",
+      "title": "Hallucination-Aware Audit Gate (HAAG): Observable-Only Action Gating for AI Agents",
+      "year": 2026,
+      "url": "https://doi.org/10.5281/zenodo.18153169",
+      "snippet": "Hallucination-Aware Audit Gate (HAAG) is an observable-only protocol for audit-ready action gating in AI agents. It mediates protected actions (tool execution, publication, spending, escalation, actuation) using verifiable logs and cryptographic checks, without assuming semantic truth or model introspection. The design is post-hoc attachable: existing agents and safety modules can be integrated as",
+      "overlap_score": 0.0407
+    },
+    {
+      "source": "arxiv",
+      "id": "2609.28581v1",
+      "title": "Auditability Is Not One Property: Rule Overlap, Behavioural Agreement, and Composition in Reinforcement Learning",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2609.28581v1",
+      "snippet": "Reinforcement-learning (RL) policies are often distributed as opaque neural checkpoints, while training logs show that a run occurred without explaining what the policy learned. We study whether independently trained policies can be represented and composed through auditable discrete behavioral rules. We define auditability as six separately testable predicates: trace integrity, lossless coding, r",
+      "overlap_score": 0.0384
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7131088262",
+      "title": "Cryptographically auditable quantum entropy for cloud HSMs and KMS",
+      "year": 2026,
+      "url": "https://doi.org/10.1007/s10791-026-09994-y",
+      "snippet": "We propose federated quantum randomness with client-side sanity (FQR-CSS), a federated architecture that supplies continuously verifiable quantum entropy to cloud hardware security modules (HSMs) and key management services (KMS). In FQR-CSS, each quantum random number generator (QRNG) node emits a randomness contribution along with a post-quantum zero-knowledge proof (ZKP) attesting to device-lev",
+      "overlap_score": 0.0335
+    },
+    {
+      "source": "arxiv",
+      "id": "2605.21997v1",
+      "title": "The Log is the Agent: Event-Sourced Reactive Graphs for Auditable, Forkable Agentic Systems",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2605.21997v1",
+      "snippet": "Most agent frameworks are built around the language model: a conversation loop comes first, then tools, then rules, and finally a logging layer bolted on for observability, with state persisted as retrievable \"memory.\" We describe ActiveGraph, a runtime that inverts this arrangement. The append-only event log is the source of truth; the working graph is a deterministic projection of that log; and ",
+      "overlap_score": 0.0328
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7237357954",
+      "title": "Bridge Contract for Agent Session Governance",
+      "year": 2026,
+      "url": "https://doi.org/10.5281/zenodo.24409592",
+      "snippet": "Existing agent protocols --- the Agent Transfer Protocol (AGTP), the Governance Audit Record (GAR) and the Protocol for Agent Communication Exchange (PACE) --- define transport, audit and resumption semantics for agent sessions, but, in the versions read, none defines what an intermediate bridge MUST do when the client is detached and the agent keeps executing, or when the human in the loop is una",
+      "overlap_score": 0.0309
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

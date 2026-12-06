@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="390" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827">Dual-Anchor Append-Only MMR Transparency Log &amp; Split-View Monitor</text>
+
+  <!-- Append-Only MMR -->
+  <rect x="20" y="55" width="200" height="145" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="120" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Append-Only MMR Engine</text>
+  <text x="120" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Leaf = H(0x00 || idx || data)</text>
+  <text x="120" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Node = H(0x01 || h || L || R)</text>
+  <text x="120" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Post-Order: 2N - popcount(N)</text>
+  <text x="120" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Peak Bag: H(0x02 || p || acc)</text>
+  <text x="120" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Root = H(0x03 || N || bag)</text>
+  <text x="120" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Historical roots for any size &lt;= N</text>
+
+  <!-- Operator Checkpoint -->
+  <rect x="265" y="55" width="185" height="115" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="357" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Operator Checkpoint</text>
+  <text x="357" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">log_id, epoch, tree_size</text>
+  <text x="357" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">mmr_root_hex, issued_at</text>
+  <text x="357" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Anchor 1: Operator MAC/Sig</text>
+  <text x="357" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Digest = H(OPA_CKPT_TSA_V1 || body)</text>
+
+  <!-- RFC 3161 TSA -->
+  <rect x="495" y="55" width="175" height="115" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="582" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Detached RFC 3161 TSA</text>
+  <text x="582" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">ASN.1 DER TimeStampReq</text>
+  <text x="582" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">SHA-256 MessageImprint</text>
+  <text x="582" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Nonce + Serial + genTime</text>
+  <text x="582" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Anchor 2: Independent .tsr</text>
+
+  <!-- Proof Verifiers -->
+  <rect x="265" y="210" width="405" height="115" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="467" y="233" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Deterministic Client &amp; Consistency Verifiers</text>
+  <text x="467" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Inclusion: O(log N) siblings + left/right peaks from (idx, tree_size)</text>
+  <text x="467" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Consistency: popcount(old) peaks + greedy dyadic [old, new) stack merge</text>
+  <text x="467" y="287" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Strict DER Parser: checks PKIStatus, SHA-256 OID, imprint, nonce, TSA sig</text>
+  <text x="467" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">Zero trust in caller-supplied node heights or branch direction bits</text>
+
+  <!-- Split-View Monitor -->
+  <rect x="705" y="100" width="155" height="190" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="782" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Split-View Monitor</text>
+  <text x="782" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Detects &amp; Emits Proofs:</text>
+  <text x="782" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">1. SAME_SIZE_FORK</text>
+  <text x="782" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">2. INCONSISTENT_</text>
+  <text x="782" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">   EXTENSION</text>
+  <text x="782" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">3. MONOTONICITY_</text>
+  <text x="782" y="231" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">   VIOLATION</text>
+  <text x="782" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">4. INVALID_TSA_</text>
+  <text x="782" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">   ANCHOR</text>
+
+  <!-- Arrows -->
+  <line x1="220" y1="112" x2="263" y2="112" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="241" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">root</text>
+  <line x1="450" y1="112" x2="493" y2="112" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="471" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">digest</text>
+  <line x1="670" y1="112" x2="703" y2="145" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="220" y1="172" x2="263" y2="245" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="234" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">proofs</text>
+  <line x1="670" y1="255" x2="703" y2="230" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="582" y1="170" x2="582" y2="208" stroke="#047857" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <text x="440" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Dual-anchor transparency log pairing post-order MMR proofs with detached RFC 3161 TSA checkpoints (CC0-1.0).</text>
+</svg>

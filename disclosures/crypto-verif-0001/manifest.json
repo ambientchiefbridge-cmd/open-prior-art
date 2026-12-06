@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "crypto-verif-0001",
+  "track": "crypto-verif",
+  "cpc": [
+    "H04L 9/32",
+    "G06F 21/64"
+  ],
+  "title": "Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints",
+  "abstract": "Single-operator audit logs can be silently rewritten if signing keys leak, while blockchain anchoring adds operational friction and latency. Combining a Merkle Mountain Range with periodic detached RFC 3161 TSA checkpoints enables lightweight client-side inclusion and split-view detection.",
+  "topic_score": 95,
+  "published_at_utc": "2026-12-06T08:24:15Z",
+  "published_at_ct": "2026-12-06T02:24:15-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "0cdd13770c32aff2c04b3bef218d1892d40a834b9c09989c6cfac148c0f040d2",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-06T08:24:14Z",
+  "files": [
+    {
+      "path": "disclosures/crypto-verif-0001/code/benchmark.py",
+      "bytes": 9453,
+      "sha256": "b5a1b68dfc5977e1c82be970d6048af16a175ac3505c91f8dd249b98cca6be6c"
+    },
+    {
+      "path": "disclosures/crypto-verif-0001/code/mmr_log.py",
+      "bytes": 31771,
+      "sha256": "e3c4c37cca84af61af23c4dec4c69353d2bc326c60a5e5221c0e9c933980bede"
+    },
+    {
+      "path": "disclosures/crypto-verif-0001/code/test_mmr_log.py",
+      "bytes": 9357,
+      "sha256": "2ce87ef34071eca0fa118fefbf4a37cf00dba1fef0be60118cde494369636d7e"
+    },
+    {
+      "path": "disclosures/crypto-verif-0001/diagrams/architecture.svg",
+      "bytes": 7099,
+      "sha256": "cb929549df1d3f39f91a17cb175a64853d1949ead38e0494712ddcfcf8c266da"
+    },
+    {
+      "path": "disclosures/crypto-verif-0001/disclosure.md",
+      "bytes": 17048,
+      "sha256": "c52f7068eb9fc102931fc21f36e1659d61a7a34690093bee74aea29ca5a14378"
+    },
+    {
+      "path": "disclosures/crypto-verif-0001/disclosure.pdf",
+      "bytes": 334233,
+      "sha256": "9e2c2f24c2c6f7fe9461e736561c5464d50cfcb46c177b85d1e500f74d0623be"
+    },
+    {
+      "path": "disclosures/crypto-verif-0001/prior_art_report.json",
+      "bytes": 4598,
+      "sha256": "5c2916a392d3533ce5259b2d8eeadad64cae0263b6fb60aed646ec59b12615ce"
+    },
+    {
+      "path": "disclosures/crypto-verif-0001/timestamp.tsr",
+      "bytes": 4643,
+      "sha256": "f0a00c8cdfebd64c980370f53e502a1bff60b71e5e429b5fd1b53dacc9bc5a94"
+    },
+    {
+      "path": "disclosures/crypto-verif-0001/timestamp_proof.json",
+      "bytes": 1229,
+      "sha256": "4af707ca5ac6ef3ed90e5a4f104870983e90e530bf563cdbb22cf3997b2f859d"
+    },
+    {
+      "path": "docs/disclosures/crypto-verif-0001/index.html",
+      "bytes": 34221,
+      "sha256": "70eeae4d60a6aef7af69fd7242693b20854f81199710c6154a1d52b502632ce1"
+    }
+  ]
+}

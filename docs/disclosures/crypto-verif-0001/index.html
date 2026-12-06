@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>crypto-verif-0001 - Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints</title>
+<meta name="citation_title" content="Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-06">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0001/disclosure.pdf">
+<meta name="citation_keywords" content="crypto-verif, defensive publication, prior art, H04L 9/32, G06F 21/64">
+<meta name="DC.identifier" content="crypto-verif-0001">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Single-operator audit logs can be silently rewritten if signing keys leak, while blockchain anchoring adds operational friction and latency. Combining a Merkle Mountain Range with periodic detached RFC 3161 TSA checkpoints enables lightweight client-side inclusion and split-view detection.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "crypto-verif-0001", "headline": "Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints", "description": "Single-operator audit logs can be silently rewritten if signing keys leak, while blockchain anchoring adds operational friction and latency. Combining a Merkle Mountain Range with periodic detached RFC 3161 TSA checkpoints enables lightweight client-side inclusion and split-view detection.", "datePublished": "2026-12-06", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "crypto-verif, defensive publication, prior art, H04L 9/32, G06F 21/64", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0001/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0001/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>crypto-verif-0001</code></td><th>Publication Date (UTC)</th><td>2026-12-06</td></tr>
+    <tr><th>Domain Track</th><td><code>crypto-verif</code></td><th>CPC Classifications</th><td>H04L 9/32, G06F 21/64</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>aadadfa9ca61fd27ec2c20c06b14cf67b2cf645afb2c05e9399687526e9e44ad</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints</h1>
+<p><strong>Disclosure ID:</strong> <code>crypto-verif-0001</code> <strong>Domain Track:</strong> <code>crypto-verif</code> <strong>CPC Classifications:</strong> <code>H04L 9/32</code>, <code>G06F 21/64</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Software supply chains, build pipelines, certificate authorities, and audit subsystems rely on append-only transparency logs to detect retroactive entry deletion or silent trace modification. Single-operator logs break down under two practical failure modes. First, if an attacker compromises the operator signing key, the attacker can sign two conflicting trees at the same size (a split-view attack) or rewrite historical entries and present a freshly signed root to isolated clients. Second, grounding checkpoints on public blockchains introduces fee volatility, block-confirmation delays, and ledger governance friction that many enterprise and scientific archives cannot accept.</p>
+<p>Recent literature addresses adjacent auditability gaps without resolving this exact combination. <em>Hallucination-Aware Audit Gate (HAAG): Observable-Only Action Gating for AI Agents</em> (2026, <a href="https://doi.org/10.5281/zenodo.18153169">https://doi.org/10.5281/zenodo.18153169</a>) gates agent actions using cryptographic logs, while <em>The Log is the Agent: Event-Sourced Reactive Graphs for Auditable, Forkable Agentic Systems</em> (2026, <a href="http://arxiv.org/abs/2605.21997v1">http://arxiv.org/abs/2605.21997v1</a>) treats an append-only log as the canonical state store, yet neither pairs Merkle Mountain Range (MMR) append-only consistency proofs with independent RFC 3161 checkpoints to catch split-view forks under a leaked operator key. <em>Bridge Contract for Agent Session Governance</em> (2026, <a href="https://doi.org/10.5281/zenodo.24409592">https://doi.org/10.5281/zenodo.24409592</a>) and <em>Auditability Is Not One Property: Rule Overlap, Behavioural Agreement, and Composition in Reinforcement Learning</em> (2026, <a href="http://arxiv.org/abs/2609.28581v1">http://arxiv.org/abs/2609.28581v1</a>) formalize governance contracts and trace predicates without specifying compact post-order dyadic extension proofs. <em>Cryptographically auditable quantum entropy for cloud HSMs and KMS</em> (2026, <a href="https://doi.org/10.1007/s10791-026-09994-y">https://doi.org/10.1007/s10791-026-09994-y</a>) audits hardware randomness sources rather than log consistency across third-party timestamps.</p>
+<p>This disclosure specifies and enables a dual-anchor transparency architecture that combines four deterministic guarantees in one lightweight runtime: (1) a post-order MMR with domain-separated leaf-index and node-height commitments supporting <code>O(1)</code> amortized appends and historical root queries; (2) canonical <code>O(log N)</code> inclusion and dyadic consistency proofs whose tree structure and branch directions are derived solely from integer indices <code>(leaf_idx, tree_size)</code> and <code>(old_size, new_size)</code>, eliminating caller-supplied orientation hints; (3) dual-anchor checkpointing that binds each operator-signed <code>Checkpoint</code> into a detached ASN.1 DER RFC 3161 <code>TimeStampResp</code> carrying a SHA-256 <code>MessageImprint</code>, monotonic <code>serialNumber</code>, <code>genTime</code>, and <code>nonce</code>; and (4) a stateful <code>SplitViewMonitor</code> that detects stolen-key same-size forks, historical leaf rewrites, epoch or size rollbacks, timestamp regressions, and forged timestamp tokens.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="390" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827">Dual-Anchor Append-Only MMR Transparency Log &amp; Split-View Monitor</text>
+
+  <!-- Append-Only MMR -->
+  <rect x="20" y="55" width="200" height="145" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="120" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Append-Only MMR Engine</text>
+  <text x="120" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Leaf = H(0x00 || idx || data)</text>
+  <text x="120" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Node = H(0x01 || h || L || R)</text>
+  <text x="120" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Post-Order: 2N - popcount(N)</text>
+  <text x="120" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Peak Bag: H(0x02 || p || acc)</text>
+  <text x="120" y="162" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Root = H(0x03 || N || bag)</text>
+  <text x="120" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Historical roots for any size &lt;= N</text>
+
+  <!-- Operator Checkpoint -->
+  <rect x="265" y="55" width="185" height="115" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="357" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Operator Checkpoint</text>
+  <text x="357" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">log_id, epoch, tree_size</text>
+  <text x="357" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">mmr_root_hex, issued_at</text>
+  <text x="357" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Anchor 1: Operator MAC/Sig</text>
+  <text x="357" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Digest = H(OPA_CKPT_TSA_V1 || body)</text>
+
+  <!-- RFC 3161 TSA -->
+  <rect x="495" y="55" width="175" height="115" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="582" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Detached RFC 3161 TSA</text>
+  <text x="582" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">ASN.1 DER TimeStampReq</text>
+  <text x="582" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">SHA-256 MessageImprint</text>
+  <text x="582" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Nonce + Serial + genTime</text>
+  <text x="582" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Anchor 2: Independent .tsr</text>
+
+  <!-- Proof Verifiers -->
+  <rect x="265" y="210" width="405" height="115" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="467" y="233" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Deterministic Client &amp; Consistency Verifiers</text>
+  <text x="467" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Inclusion: O(log N) siblings + left/right peaks from (idx, tree_size)</text>
+  <text x="467" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Consistency: popcount(old) peaks + greedy dyadic [old, new) stack merge</text>
+  <text x="467" y="287" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Strict DER Parser: checks PKIStatus, SHA-256 OID, imprint, nonce, TSA sig</text>
+  <text x="467" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">Zero trust in caller-supplied node heights or branch direction bits</text>
+
+  <!-- Split-View Monitor -->
+  <rect x="705" y="100" width="155" height="190" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="782" y="124" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Split-View Monitor</text>
+  <text x="782" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Detects &amp; Emits Proofs:</text>
+  <text x="782" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">1. SAME_SIZE_FORK</text>
+  <text x="782" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">2. INCONSISTENT_</text>
+  <text x="782" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">   EXTENSION</text>
+  <text x="782" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">3. MONOTONICITY_</text>
+  <text x="782" y="231" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">   VIOLATION</text>
+  <text x="782" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">4. INVALID_TSA_</text>
+  <text x="782" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">   ANCHOR</text>
+
+  <!-- Arrows -->
+  <line x1="220" y1="112" x2="263" y2="112" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="241" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">root</text>
+  <line x1="450" y1="112" x2="493" y2="112" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="471" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">digest</text>
+  <line x1="670" y1="112" x2="703" y2="145" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="220" y1="172" x2="263" y2="245" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="234" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">proofs</text>
+  <line x1="670" y1="255" x2="703" y2="230" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="582" y1="170" x2="582" y2="208" stroke="#047857" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <text x="440" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Dual-anchor transparency log pairing post-order MMR proofs with detached RFC 3161 TSA checkpoints (CC0-1.0).</text>
+</svg><figcaption>Dual-Anchor Append-Only MMR Transparency Log and Split-View Detection Architecture</figcaption></figure>
+<p>The system separates log maintenance, independent timestamp anchoring, client proof checking, and split-view witnessing into four decoupled components:</p>
+<ol><li><strong>Append-Only MMR Engine (<code>MerkleMountainRange</code>):</strong> Entries enter sequentially through <code>append(payload)</code>. Each entry receives a zero-based index <code>i</code> and a leaf digest committing to both <code>i</code> and <code>payload</code>. The engine stores nodes in append-only post-order (<code>nodes: list[MMRNode]</code>) and maintains an active mountain stack <code>_stack</code>. Whenever the top two mountains share the same height <code>h</code>, the engine pops both nodes, constructs a parent node at height <code>h + 1</code>, appends it to <code>_nodes</code>, and pushes the parent onto <code>_stack</code>. Because every merge strictly pairs two equal-height mountains, the post-order array preserves all historical subtrees permanently without mutating prior nodes, satisfying <code>len(nodes) == 2 * N - popcount(N)</code> after <code>N</code> appends.</li><li><strong>Dual-Anchor Checkpoint Pipeline (<code>TransparencyLogOperator</code> and <code>DeterministicTSA</code>):</strong> Periodically, the operator calls <code>sign_checkpoint(issued_at_utc)</code> to increment a monotonic <code>epoch</code>, sample <code>tree_size</code> and <code>mmr_root_hex</code>, serialize the checkpoint body using canonical sorted-key UTF-8 JSON, and compute the operator authenticator over the domain tag <code>OPA_CKPT_OP_V1|</code>. Next, <code>issue_anchored_checkpoint</code> hashes the operator-signed checkpoint under <code>OPA_CKPT_TSA_V1|</code> to form a 32-byte commitment and requests an ASN.1 DER RFC 3161 <code>TimeStampResp</code> from an external or local TSA. The checkpoint plus detached <code>.tsr</code> forms an <code>AnchoredCheckpoint</code> that any verifier can audit offline without contacting the operator again.</li><li><strong>Zero-Hint Inclusion and Consistency Verifiers:</strong> <code>MerkleMountainRange.inclusion_proof(leaf_index, tree_size)</code> extracts the sibling hashes inside the leaf's enclosing mountain plus the left and right mountain peaks at <code>tree_size</code>. <code>verify_inclusion</code> independently computes all expected peak spans <code>(first_leaf, height)</code> from <code>tree_size</code> bits, confirms exact lengths of left peaks, siblings, and right peaks, walks <code>(local_pos &gt;&gt; level) &amp; 1</code> to order left and right children, and compares the bagged root using constant-time <code>hmac.compare_digest</code>. Similarly, <code>consistency_proof(old_size, new_size)</code> returns the <code>popcount(old_size)</code> peak digests of <code>old_size</code> and the minimal aligned dyadic blocks covering <code>[old_size, new_size)</code>. <code>verify_consistency</code> verifies the old root from <code>old_peaks</code>, simulates mountain merges over <code>[old_size, new_size)</code>, checks that final peak heights match <code>expected_peak_specs(new_size)</code>, and checks the new root.</li><li><strong>Split-View Equivocation Monitor (<code>SplitViewMonitor</code>):</strong> Client monitors or third-party witnesses ingest <code>(AnchoredCheckpoint, ConsistencyProof)</code> pairs via <code>observe()</code>. Before accepting any checkpoint, the monitor checks the operator authenticator and runs <code>inspect_detached_tsr()</code> to strictly parse DER <code>TimeStampResp -&gt; PKIStatusInfo -&gt; SignedData -&gt; TSTInfo</code> and validate <code>PKIStatus</code>, SHA-256 <code>MessageImprint</code>, <code>nonce</code>, <code>genTime</code>, and TSA authenticity. It then enforces cross-checkpoint invariants against previously accepted state, recording structured <code>EquivocationProof</code> records whenever an operator attempts a same-size fork, a history rewrite, a size/epoch/time rollback, or a malformed timestamp token.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Domain-Separated Hash Framing</h3>
+<p>Every digest in the MMR and checkpoint pipeline uses SHA-256 with unambiguous binary prefixes to prevent second-preimage confusion between leaves, internal nodes, peak-bagging steps, and checkpoints:</p>
+<pre><code>leaf_digest(idx, payload)     = SHA256(0x00 || uint64_be(idx) || payload)
+internal_digest(h, L, R)      = SHA256(0x01 || uint8(h) || L || R)
+bag_step(peak, acc)           = SHA256(0x02 || peak || acc)
+mmr_root(peaks, N)            = SHA256(0x03 || uint64_be(N) || fold_right(bag_step, peaks))
+empty_mmr_root()              = SHA256("OPA_MMR_EMPTY_V1")
+checkpoint_tsa_digest(ckpt)   = SHA256("OPA_CKPT_TSA_V1|" || canonical_json(ckpt_with_op_sig))</code></pre>
+<p>Including <code>uint64_be(idx)</code> in every leaf hash prevents an adversary from moving an identical payload to another log position without invalidating its Merkle path. Including <code>uint8(h)</code> in internal nodes prevents subtree splicing across different heights. Finalizing peak bagging with <code>uint64_be(N)</code> binds the exact leaf count into <code>mmr_root</code> so truncating or extending trailing empty peaks fails verification.</p>
+<h3>Canonical Dyadic Extension Partition</h3>
+<p>To prove that log size <code>old_size &gt;= 1</code> is an immutable prefix of <code>new_size &gt;= old_size</code>, <code>dyadic_extension_specs(old_size, new_size)</code> partitions <code>[old_size, new_size)</code> greedily from cursor <code>pos = old_size</code> while <code>pos &lt; new_size</code>:</p>
+<pre><code>while pos &lt; new_size:
+    tz      = count_trailing_zeros(pos)
+    max_fit = floor(log2(new_size - pos))
+    h       = min(tz, max_fit)
+    emit aligned block (pos, height = h) spanning [pos, pos + 2^h)
+    pos += 2^h</code></pre>
+<p>Because <code>pos</code> always ends with <code>tz</code> zero bits in binary, every emitted block <code>[pos, pos + 2^h)</code> corresponds to a single pre-existing internal node inside the MMR at <code>new_size</code>. At every step <code>pos -&gt; pos + 2^h</code>, the set bits of <code>pos</code> match the exact mountain heights on the verifier's merge stack. Both prover and verifier compute identical height sequences deterministically without encoding structural metadata in the proof payload, keeping proof size bounded by <code>popcount(old_size) + 2 * ceil(log2(new_size))</code> 32-byte digests.</p>
+<h3>RFC 3161 DER Strict Verification Sequence</h3>
+<p><code>inspect_detached_tsr</code> parses the full ASN.1 DER <code>TimeStampResp</code> tree without substring scanning and rejects trailing garbage bytes outside the top-level <code>SEQUENCE</code>. It checks: (1) minimum length <code>&gt;= 256</code> bytes; (2) <code>PKIStatus</code> integer in <code>{0, 1}</code>; (3) <code>ContentInfo</code> OID <code>1.2.840.113549.1.7.2</code> (<code>SignedData</code>) and encapsulated <code>id-ct-TSTInfo</code> OID <code>1.2.840.113549.1.9.16.1.4</code>; (4) <code>TSTInfo.messageImprint</code> SHA-256 OID <code>2.16.840.1.101.3.4.2.1</code> and constant-time equality with <code>checkpoint_digest()</code>; (5) <code>TSTInfo.nonce</code> equality; (6) <code>GeneralizedTime</code> parsing to UTC epoch seconds for causal ordering checks; and (7) TSA <code>SignerInfo</code> signature authenticity over the exact DER <code>TSTInfo</code> bytes.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Production Range</th></tr></thead><tbody><tr><td>Hash Function</td><td><code>SHA-256</code> (32 bytes)</td><td>Domain-separated MMR, checkpoint, and RFC 3161 imprint digest</td><td>SHA-256 or SHA-512/256</td></tr><tr><td>Operator Key Scheme</td><td><code>HMAC-SHA256</code> (<code>OPA_CKPT_OP_V1|</code>)</td><td>Reference checkpoint authenticator (swap with Ed25519 / hybrid PQC)</td><td>Ed25519 + ML-DSA-65</td></tr><tr><td>Checkpoint Interval</td><td>Multi-scale (<code>100</code> to <code>4096</code> leaves)</td><td>Bounds consistency proof frequency vs anchoring latency</td><td>1 minute to 15 minutes</td></tr><tr><td>Minimum DER Token Size</td><td><code>256</code> bytes (<code>331</code> bytes emitted)</td><td>Guards against truncated ASN.1 stubs</td><td>Standard X.509 CMS token</td></tr><tr><td>RFC 3161 Time Source</td><td>UTC <code>YYYYMMDDHHMMSSZ</code></td><td>Independent causal anchor against operator clock rollback</td><td>Redundant multi-TSA rotation</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The script <code>code/benchmark.py</code> executes a deterministic 4,096-entry log pipeline (<code>num_entries = 4096</code>), issuing dual-anchored checkpoints at irregular non-power-of-two boundaries <code>[100, 500, 1500, 3000, 4096]</code> to exercise multi-mountain peak bagging and dyadic extension merges. After building the log, it verifies 256 uniformly sampled inclusion proofs across the 4,096 entries, verifies all 10 pairwise consistency proofs across the 5 checkpoints, and injects 4 adversarial scenarios against <code>SplitViewMonitor</code>.</p>
+<p>Running <code>python code/benchmark.py</code> locally on Python 3.14 produced these exact deterministic measurements:</p>
+<table class="body"><thead><tr><th>Metric</th><th>Measured Value</th><th>Significance</th></tr></thead><tbody><tr><td><code>num_entries</code> / <code>total_mmr_nodes</code></td><td><code>4096</code> / <code>8191</code></td><td>Exact match to <code>2*N - popcount(N) = 8191</code></td></tr><tr><td><code>checkpoints_issued</code></td><td><code>5</code></td><td>Multi-mountain checkpoints at <code>100, 500, 1500, 3000, 4096</code></td></tr><tr><td><code>final_mmr_root_sha256</code></td><td><code>dad420753b80acc3fa71cafdffb7311cf2f56871dcd025581ce5c6e32ca99c72</code></td><td>Bit-identical across repeated executions</td></tr><tr><td><code>final_checkpoint_digest_sha256</code></td><td><code>af873be17976a853cde8c39a306907da974079075d5cab3d9b0becce81d97008</code></td><td>Deterministic checkpoint commitment to TSA</td></tr><tr><td><code>final_tsr_bytes</code></td><td><code>331</code> bytes</td><td>Valid ASN.1 DER <code>TimeStampResp</code> with <code>SignedData</code> + <code>TSTInfo</code></td></tr><tr><td><code>sampled_inclusion_verified</code></td><td><code>256/256</code></td><td><code>12.0</code> hashes mean, <code>12</code> max (<code>log2(4096)</code>)</td></tr><tr><td><code>pairwise_consistency_verified</code></td><td><code>10/10</code></td><td><code>13.3</code> hashes mean, <code>16</code> max across all checkpoint pairs</td></tr><tr><td><code>adversarial_attacks_detected</code></td><td><code>4/4</code></td><td>Catches same-size fork, leaf rewrite, size rollback, and forged TSA</td></tr><tr><td><code>append_us_per_entry</code></td><td><code>5.82 us</code></td><td>Pure-Python MMR append + post-order merge throughput</td></tr><tr><td><code>inclusion_verify_us</code> / <code>consistency_verify_us</code></td><td><code>20.21 us</code> / <code>51.39 us</code></td><td>Sub-60 microsecond verification latency per proof</td></tr><tr><td><code>total_elapsed_ms</code></td><td><code>47.995 ms</code></td><td>Full end-to-end 4,096-entry run + 4 attack simulations</td></tr></tbody></table>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Compromised Operator Signing Key:</strong> If an adversary steals the operator secret and issues two divergent roots at <code>tree_size = 1024</code>, both checkpoints pass operator signature checks. When any witness observes both checkpoints (or compares a cached local checkpoint against a newly served tree of the same size), <code>SplitViewMonitor</code> flags <code>SAME_SIZE_FORK</code> with the two conflicting roots and both independent RFC 3161 timestamp tokens, preserving public non-repudiation even when the operator key is compromised.</li><li><strong>Stale Cache or Out-of-Order Checkpoint Arrival:</strong> If two clients observe checkpoints <code>1500</code> and <code>500</code> out of order, an unsynchronized monitor might initially mistake the delayed arrival of <code>500</code> for a <code>MONOTONICITY_VIOLATION</code>. Production gossip layers should fetch the consistency proof <code>(500 -&gt; 1500)</code> from the log before flagging rollback when an older epoch carries an earlier TSA <code>genTime</code> and consistent MMR extension.</li><li><strong>TSA Clock Skew and Multi-TSA Failover:</strong> Public RFC 3161 servers occasionally exhibit 1-second to 2-second NTP drift across distinct operators. If a log rotates between independent TSAs on tight checkpoint cadences (under 5 seconds), <code>SplitViewMonitor</code> should apply a bounded inter-TSA skew tolerance (for example 5 seconds) when comparing timestamps from different TSA identities while enforcing strict zero-regression within a single TSA serial sequence.</li><li><strong>Shortened or Non-Canonical Consistency Arrays:</strong> An attacker might try to omit or pad nodes in <code>extension_nodes_hex</code> to confuse stack merges. Because <code>verify_consistency</code> independently computes <code>expected_peak_specs(old_size)</code>, <code>dyadic_extension_specs(old_size, new_size)</code>, and <code>expected_peak_specs(new_size)</code>, any length mismatch or final stack-height mismatch aborts verification before root comparison.</li><li><strong>Empty Log Transition (<code>tree_size = 0</code>):</strong> Consistency proofs require <code>old_size &gt;= 1</code> because an empty log (<code>0</code> leaves) has zero mountain peaks and commits to <code>EMPTY_MMR_SENTINEL</code>. Checkpoints emitted at <code>tree_size = 0</code> establish the log genesis timestamp and transition trivially to any <code>new_size &gt; 0</code> without a consistency extension proof.</li></ol>
+<h2>Verification Summary</h2>
+<p>All verification checks in <code>code/test_mmr_log.py</code> ran cleanly via <code>python -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 7 tests in 0.041s, OK</code>):</p>
+<ul><li><code>test_node_count_identity_and_deterministic_roots</code>: confirms <code>node_count == 2*N - popcount(N)</code> across <code>0..32</code>, historical root equivalence, and the domain-tagged empty sentinel.</li><li><code>test_inclusion_proof_exhaustive_and_tamper_rejection</code>: verifies every leaf inclusion proof across sizes <code>1, 2, 3, 5, 7, 8, 13, 32</code> and confirms rejection of 1-byte payload tampering and sibling bit-flips.</li><li><code>test_consistency_proof_exhaustive_and_rewrite_rejection</code>: verifies all 528 reflexive and forward pairs <code>1 &lt;= old_size &lt;= new_size &lt;= 32</code> and confirms rejection when leaf <code>2</code> is rewritten prior to extension.</li><li><code>test_rfc3161_der_roundtrip_and_negative_checks</code>: validates ASN.1 DER <code>TimeStampResp</code> generation (<code>&gt;= 256</code> bytes) and confirms rejection of mismatched digests, wrong nonces, wrong TSA keys, and <code>PKIStatus=2</code>.</li><li><code>test_split_view_monitor_catches_same_size_fork_with_stolen_operator_key</code>: confirms <code>SplitViewMonitor</code> flags <code>SAME_SIZE_FORK</code> even when both conflicting checkpoints carry valid operator and TSA signatures.</li><li><code>test_split_view_monitor_catches_inconsistent_extension_and_monotonicity</code>: confirms detection of both backdated TSA timestamps (<code>MONOTONICITY_VIOLATION</code>) and historical leaf rewrites (<code>INCONSISTENT_EXTENSION</code>).</li><li><code>test_deterministic_benchmark_reproducibility</code>: confirms two independent 512-entry benchmark runs emit bit-identical roots and checkpoint commitments, verify <code>256/256</code> inclusion proofs, and detect <code>4/4</code> adversarial attacks.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal, see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant, see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, vector architecture diagram, reference implementation, and verification suite were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests were executed locally prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0001/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0001/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0001/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/crypto-verif-0001/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
