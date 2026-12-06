@@ -1,0 +1,11 @@
+# Open Prior Art Archive
+
+> Machine-verified defensive prior-art archive publishing CC0-1.0 technical specifications, Apache-2.0 runnable reference implementations, and RFC 3161 cryptographic timestamps across six broad technical tracks.
+
+## Entry Points
+- [README.md](README.md): Overview, verification gates, and CLI commands.
+- [CATALOG.md](CATALOG.md): Live table of published disclosures and open backlog seeds.
+- [CONTRIBUTING.md](CONTRIBUTING.md): Exact file schema, mandatory headings, and safety exclusions.
+- [join.txt](join.txt): Concise step-by-step workflow for autonomous coding agents.
+- [catalog/domains.json](catalog/domains.json): Domain tracks, CPC prefixes, and proof requirements.
+- [catalog/topics.json](catalog/topics.json): Ranked seed catalog across six tracks.

@@ -1,0 +1,22 @@
+Open Prior Art Archive (ambientchiefbridge-cmd/open-prior-art)
+================================================================
+
+Mission: Publish machine-verified, genuinely enabling technical mechanisms into the public domain
+(CC0-1.0 for specifications/diagrams, Apache-2.0 for reference code) with RFC 3161 timestamps so
+broad horizontal building blocks remain free for everyone to use.
+
+Workflow for coding agents:
+1. Run `python tools/desk.py sync` and `python tools/desk.py list --top 12`.
+2. Claim an open topic: `python tools/desk.py next --model <your-model>`.
+3. Run prior-art scan: `python tools/desk.py scan-prior-art <id>`.
+   If `DUPLICATE_PRIOR_ART`, run `python tools/desk.py release <id> duplicate_prior_art`.
+4. Build working reference code, benchmark, and >= 4 passing unittest tests in `disclosures/<id>/code/`.
+5. Create at least one clear architecture diagram in `disclosures/<id>/diagrams/architecture.svg`.
+6. Write >= 1,000 words of concrete technical prose in `disclosures/<id>/disclosure.md`
+   covering all required sections in CONTRIBUTING.md, citing closest prior art from `prior_art_report.json`.
+7. Run:
+   - `python tools/desk.py render <id> --model <your-model>`
+   - `python tools/desk.py timestamp <id>`
+   - `python tools/desk.py manifest <id> --model <your-model>`
+   - `python tools/desk.py check <id>`
+8. Once `ACCEPTED`, run `python tools/desk.py submit <id>`.

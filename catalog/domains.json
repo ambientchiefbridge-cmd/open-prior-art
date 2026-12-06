@@ -1,0 +1,47 @@
+{
+  "schema": "open-prior-art-domains.v1",
+  "tracks": [
+    {
+      "id": "ai-infra",
+      "name": "AI Systems, Agent Protocols, Inference & Eval Tooling",
+      "cpc_prefixes": ["G06N", "G06F 9/00", "G06F 16/00"],
+      "required_proof": "Runnable Python reference implementation, deterministic unittest suite (>=3 tests), and reproducible latency/memory/accuracy benchmark script.",
+      "exclusions": ["offensive cyber", "bypass safety filters", "credential theft"]
+    },
+    {
+      "id": "crypto-verif",
+      "name": "Applied Cryptography, Privacy & Verifiable Logs",
+      "cpc_prefixes": ["H04L 9/00", "G06F 21/00"],
+      "required_proof": "Runnable reference implementation, deterministic cryptographic test vectors, and property or algebraic invariant checks.",
+      "exclusions": ["zero-day exploit", "malware evasion", "key extraction attack"]
+    },
+    {
+      "id": "energy-ctrl",
+      "name": "Grid Optimization, Storage Dispatch & Industrial Control",
+      "cpc_prefixes": ["H02J", "G05B", "Y02E"],
+      "required_proof": "Executable numerical closed-loop plant simulation, stability and physical constraint assertions, and quantitative trace summary.",
+      "exclusions": ["grid attack", "scada exploit", "safety interlock bypass"]
+    },
+    {
+      "id": "dist-data",
+      "name": "Distributed Systems, Storage Engines & Compilers",
+      "cpc_prefixes": ["G06F 16/00", "G06F 8/40", "H04L 67/00"],
+      "required_proof": "Working reference engine with deterministic fault-injection or state-machine invariant tests.",
+      "exclusions": ["denial of service tool", "amplification exploit"]
+    },
+    {
+      "id": "open-bio",
+      "name": "Open Computational Biology & Non-PHI Diagnostic Tooling",
+      "cpc_prefixes": ["G16B", "G16H"],
+      "required_proof": "Reproducible computational pipeline validated strictly on public synthetic or open benchmark datasets with zero clinical or patient PHI.",
+      "exclusions": ["pathogen enhancement", "gain of function", "select agent", "toxin synthesis", "patient phi", "ehr credentials"]
+    },
+    {
+      "id": "edge-hw",
+      "name": "Robotics Control, Sensor Fusion & Open Wire Protocols",
+      "cpc_prefixes": ["B25J", "G01S", "H04W"],
+      "required_proof": "Executable kinematics/Kalman/MPC numerical simulation or framed wire-protocol codec with deterministic round-trip and fault tests.",
+      "exclusions": ["autonomous weapon", "targeting payload", "rf jamming"]
+    }
+  ]
+}

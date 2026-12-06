@@ -1,0 +1,97 @@
+name: Auto-Merge Verified Disclosure
+
+on:
+  workflow_run:
+    workflows: ["Verify Disclosure PR"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  merge-and-publish:
+    if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF check dependency
+        run: python3 -m pip install --upgrade pip pypdf
+
+      - name: Verify base-branch bundle metadata and auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, shutil, subprocess, sys, urllib.request
+          from pathlib import Path
+
+          repo = os.environ["REPO"]
+          run_id = os.environ["RUN_ID"]
+
+          run_json = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/actions/runs/{run_id}"], text=True))
+          prs = run_json.get("pull_requests") or []
+          if not prs:
+              print("No PR attached to workflow_run; exiting.")
+              sys.exit(0)
+
+          pr_num = prs[0]["number"]
+          pr = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}"], text=True))
+          if pr.get("state") != "open":
+              print(f"PR #{pr_num} already {pr.get('state')}; skipping.")
+              sys.exit(0)
+
+          files = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/pulls/{pr_num}/files?per_page=100"], text=True))
+          paths = [f["filename"] for f in files]
+          ids = set()
+          for p in paths:
+              m1 = re.match(r"^disclosures/([a-z0-9-]+)/", p)
+              m2 = re.match(r"^docs/disclosures/([a-z0-9-]+)/index\.html$", p)
+              if m1:
+                  ids.add(m1.group(1))
+              elif m2:
+                  ids.add(m2.group(1))
+              else:
+                  subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: disallowed path `{p}`"], check=False)
+                  sys.exit(1)
+
+          if len(ids) != 1:
+              subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"REJECTED: multiple IDs {sorted(ids)}"], check=False)
+              sys.exit(1)
+
+          did = next(iter(ids))
+          for f in files:
+              dest = Path(f["filename"])
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              req = urllib.request.Request(f["raw_url"], headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"})
+              dest.write_bytes(urllib.request.urlopen(req, timeout=30).read())
+
+          proc = subprocess.run(["python3", "tools/verify_disclosure.py", did, "--ci", "--skip-tests"], text=True, capture_output=True)
+          verdict = (proc.stdout + proc.stderr).strip()
+          subprocess.run(["gh", "pr", "comment", str(pr_num), "--repo", repo, "--body", f"```\n{verdict}\n```"], check=False)
+          if proc.returncode != 0:
+              sys.exit(1)
+
+          subprocess.run(["gh", "pr", "merge", str(pr_num), "--repo", repo, "--squash", "--delete-branch"], check=True)
+          shutil.rmtree(Path("disclosures") / did, ignore_errors=True)
+          shutil.rmtree(Path("docs") / "disclosures" / did, ignore_errors=True)
+          subprocess.run(["git", "pull", "--ff-only", "origin", "main"], check=True)
+          subprocess.run(["python3", "tools/render_site.py"], check=True)
+          diff = subprocess.check_output(["git", "status", "--porcelain", "CATALOG.md", "docs/"], text=True).strip()
+          if diff:
+              subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "add", "CATALOG.md", "docs/index.html", "docs/sitemap.xml", "docs/feed.xml", "docs/.nojekyll"], check=True)
+              subprocess.run(["git", "commit", "-m", f"Rebuild catalog and Pages index for {did} [skip ci]"], check=True)
+              subprocess.run(["git", "push", "origin", "main"], check=True)
+          PY

@@ -1,0 +1,64 @@
+name: Verify Disclosure PR
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "disclosures/**"
+      - "docs/disclosures/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verification packages
+        run: python3 -m pip install --upgrade pip pypdf numpy scipy
+
+      - name: Enforce single-disclosure path scope and run 3-stage verification gate
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", f"{os.environ['BASE_SHA']}...{os.environ['HEAD_SHA']}"],
+              text=True,
+          ).splitlines()
+          changed = [c.strip() for c in changed if c.strip()]
+          if not changed:
+              print("REJECTED: empty diff")
+              sys.exit(1)
+
+          ids = set()
+          for path in changed:
+              m1 = re.match(r"^disclosures/([a-z0-9-]+)/", path)
+              m2 = re.match(r"^docs/disclosures/([a-z0-9-]+)/index\.html$", path)
+              if m1:
+                  ids.add(m1.group(1))
+              elif m2:
+                  ids.add(m2.group(1))
+              else:
+                  print(f"REJECTED: disallowed path in disclosure PR: {path}")
+                  sys.exit(1)
+
+          if len(ids) != 1:
+              print(f"REJECTED: PR must touch exactly one disclosure ID, got {sorted(ids)}")
+              sys.exit(1)
+
+          did = next(iter(ids))
+          rc = subprocess.call(["python3", "tools/verify_disclosure.py", did, "--ci"])
+          sys.exit(rc)
+          PY

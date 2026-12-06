@@ -1,0 +1,509 @@
+{
+  "schema": "open-prior-art-topics.v1",
+  "topics": [
+    {
+      "id": "ai-infra-0001",
+      "track": "ai-infra",
+      "cpc": ["G06N 20/00", "G06F 9/50", "G06F 16/245"],
+      "title": "Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts",
+      "problem_summary": "Multi-tool LLM agent runtimes suffer from repeated redundant read-only tool calls, unverified policy drift across retries, and non-reproducible audit logs. A deterministic capability-hash router that separates pure read prefetching from side-effecting commits while binding every tool invocation into an incremental Merkle receipt chain stops unverified replay and bounds tail latency.",
+      "required_proof": "Python reference router implementing capability scoping, speculative read memoization with TTL/invalidation epochs, strict side-effect barriers, and tamper-evident Merkle receipt verification with unittest suite and synthetic latency benchmark.",
+      "search_queries": [
+        "deterministic LLM agent tool call router speculative prefetch",
+        "Merkle tree execution receipt audit log autonomous agent",
+        "capability based access control tool execution language model"
+      ],
+      "score": 96
+    },
+    {
+      "id": "ai-infra-0002",
+      "track": "ai-infra",
+      "cpc": ["G06N 3/045", "G06F 12/08"],
+      "title": "Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors",
+      "problem_summary": "Long-context inference engines degrade sharply when naive LRU or raw attention-sink eviction drops schema brackets, tool definitions, or entity cross-references. Stratifying cache pages by structural anchor class and cumulative decayed attention mass preserves exact JSON/code syntax under tight memory budgets.",
+      "required_proof": "Reference KV-page manager with anchor-pinning bitmasks, decayed attention scoring, deterministic eviction tests, and synthetic multi-turn recall/memory benchmark.",
+      "search_queries": [
+        "KV cache eviction structural anchor pinning transformer inference",
+        "paged attention memory budget salience stratified eviction",
+        "long context cache compression lossless delimiter retention"
+      ],
+      "score": 94
+    },
+    {
+      "id": "ai-infra-0003",
+      "track": "ai-infra",
+      "cpc": ["G06N 5/04", "G06F 16/33"],
+      "title": "Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration",
+      "problem_summary": "Retrieval-augmented systems routinely emit plausible citations that contradict or misquote retrieved passages. Decomposing draft outputs into atomic claims bound to cryptographic byte-range span hashes with calibrated entailment/contradiction abstention prevents silent fabrication.",
+      "required_proof": "Reference claim-span verifier with exact byte-offset hashing, contradiction/support scoring, abstention calibration benchmark, and adversarial hallucination unittest suite.",
+      "search_queries": [
+        "claim decomposition retrieval verification span hash abstention",
+        "hallucination detection exact byte offset citation verification",
+        "calibrated abstention retrieval augmented generation"
+      ],
+      "score": 92
+    },
+    {
+      "id": "ai-infra-0004",
+      "track": "ai-infra",
+      "cpc": ["G06N 3/08", "G06F 9/48"],
+      "title": "Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals",
+      "problem_summary": "Routing queries across small and large inference models relies on fragile fixed heuristics that violate latency or quality SLAs under distribution shift. An online conformal risk controller adjusts escalation thresholds dynamically from prefix entropy and verification feedback.",
+      "required_proof": "Python cascade scheduler implementing online conformal quantile updates, simulated distribution shift benchmarks, and statistical risk-bound verification tests.",
+      "search_queries": [
+        "multi model cascade routing conformal risk control inference",
+        "dynamic LLM escalation threshold prefix entropy scheduling",
+        "cost aware model routing distribution shift SLA"
+      ],
+      "score": 91
+    },
+    {
+      "id": "ai-infra-0005",
+      "track": "ai-infra",
+      "cpc": ["G06F 9/455", "G06F 21/53"],
+      "title": "Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification",
+      "problem_summary": "Running untrusted or agent-generated patches sequentially wastes startup time while shared workspaces leak filesystem mutations. A content-addressed overlay manifest with deterministic digest-keyed warm snapshots isolates runs and detects undeclared file side effects.",
+      "required_proof": "Reference snapshot manifest manager, diff/side-effect detector, deterministic replay verification tests, and throughput benchmark.",
+      "search_queries": [
+        "content addressed copy on write sandbox agent code verification",
+        "deterministic filesystem snapshot diff side effect detection",
+        "reproducible isolated workspace overlay digest caching"
+      ],
+      "score": 89
+    },
+    {
+      "id": "ai-infra-0006",
+      "track": "ai-infra",
+      "cpc": ["G06N 3/04", "G06F 40/20"],
+      "title": "Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding",
+      "problem_summary": "Recomputing finite-state token masks per decoding step for large JSON Schemas adds substantial CPU latency. Compiling schema transitions into a prefix-compressed bitset trie with memoized state-transition diffs cuts per-token masking overhead.",
+      "required_proof": "Reference DFA/trie token-mask compiler, incremental bitset cache, exact schema conformance tests, and microsecond latency benchmark.",
+      "search_queries": [
+        "grammar constrained decoding prefix trie bitset cache LLM",
+        "JSON schema finite state machine token mask optimization",
+        "incremental structured output decoding bitmask compression"
+      ],
+      "score": 88
+    },
+    {
+      "id": "crypto-verif-0001",
+      "track": "crypto-verif",
+      "cpc": ["H04L 9/32", "G06F 21/64"],
+      "title": "Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints",
+      "problem_summary": "Single-operator audit logs can be silently rewritten if signing keys leak, while blockchain anchoring adds operational friction and latency. Combining a Merkle Mountain Range with periodic detached RFC 3161 TSA checkpoints enables lightweight client-side inclusion and split-view detection.",
+      "required_proof": "Reference MMR implementation, inclusion and consistency proof generator/verifier, split-view equivocation detector, and deterministic test vectors.",
+      "search_queries": [
+        "Merkle mountain range RFC 3161 transparency log consistency proof",
+        "append only audit log split view detection cryptographic checkpoint",
+        "detached timestamp authority checkpoint Merkle inclusion proof"
+      ],
+      "score": 95
+    },
+    {
+      "id": "crypto-verif-0002",
+      "track": "crypto-verif",
+      "cpc": ["H04L 9/08", "G06F 21/62"],
+      "title": "Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback",
+      "problem_summary": "Concurrent analytics queries on shared datasets can overspend epsilon-delta privacy budgets through race conditions or crashed query retries. A hierarchical Renyi-DP odometer using two-phase budget leases prevents concurrent overspend without leaking aborted query parameters.",
+      "required_proof": "Reference Renyi-DP privacy accountant with atomic lease reservation, concurrent overspend unit tests, and exact composition bound verification.",
+      "search_queries": [
+        "Renyi differential privacy budget ledger atomic lease concurrency",
+        "privacy odometer two phase reservation rollback analytics",
+        "hierarchical epsilon delta budget accounting concurrent queries"
+      ],
+      "score": 93
+    },
+    {
+      "id": "crypto-verif-0003",
+      "track": "crypto-verif",
+      "cpc": ["H04L 9/30", "H04L 9/32"],
+      "title": "Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding",
+      "problem_summary": "Migrating signed artifacts from classical signatures to post-quantum schemes risks downgrade attacks where an attacker strips the newer signature block. Binding the required algorithm policy bitmask and both public keys into a canonical domain-separated transcript prevents silent algorithm stripping.",
+      "required_proof": "Reference canonical envelope encoder/verifier with domain-separated transcript binding, downgrade-attack negative tests, and deterministic test vectors.",
+      "search_queries": [
+        "hybrid classical post quantum signature envelope downgrade proof",
+        "transcript binding algorithm policy bitmask cryptographic migration",
+        "domain separated dual signature verification format"
+      ],
+      "score": 91
+    },
+    {
+      "id": "crypto-verif-0004",
+      "track": "crypto-verif",
+      "cpc": ["G06F 21/60", "H04L 9/32"],
+      "title": "Selective-Disclosure Redactable JSON Document Commitments Using Canonical Path-Keyed Salted Merkle Leaves",
+      "problem_summary": "Verifying a subset of fields in a signed JSON payload normally forces either full document disclosure or custom per-schema circuits. Canonical RFC-style path-keyed salted leaf commitments allow any verifier to validate arbitrary unredacted paths while proving schema-stable structural integrity.",
+      "required_proof": "Reference salted JSON Merkle commitment builder, selective-disclosure proof generator/verifier, structural tampering tests, and size/speed benchmark.",
+      "search_queries": [
+        "selective disclosure redactable JSON salted Merkle leaf path",
+        "canonical JSON path commitment partial verification proof",
+        "privacy preserving structured document Merkle redaction"
+      ],
+      "score": 90
+    },
+    {
+      "id": "crypto-verif-0005",
+      "track": "crypto-verif",
+      "cpc": ["H04L 9/32", "G06F 21/31"],
+      "title": "Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace",
+      "problem_summary": "Short-lived bearer tokens force frequent auth-server round trips while long-lived tokens create revocation gaps. Combining MAC-chained epoch capability tokens with compact delta Bloom revocation filters and explicit clock-skew windows bounds revocation latency without central lookup per request.",
+      "required_proof": "Reference capability token issuer/verifier, delta Bloom revocation filter, clock-skew and false-positive bound tests, and throughput benchmark.",
+      "search_queries": [
+        "stateless capability token epoch rotation Bloom filter revocation",
+        "compact delta revocation filter bounded clock skew authentication",
+        "offline verifiable bearer token fast revocation"
+      ],
+      "score": 88
+    },
+    {
+      "id": "crypto-verif-0006",
+      "track": "crypto-verif",
+      "cpc": ["G06F 21/64", "H04L 9/06"],
+      "title": "Streaming Verifiable Chunked Archive Format with Incremental Root-Hash Resumption and Bit-Rot Localization",
+      "problem_summary": "Large dataset and model archives force full-file hashing before any byte is trusted and cannot localize single-block corruption during resumed transfers. A fixed-chunk binary Merkle stream header enables O(log N) per-chunk verification on arrival and exact faulty-block isolation.",
+      "required_proof": "Reference streaming chunked verifier, corruption localization tests, resumed-transfer verification tests, and overhead benchmark.",
+      "search_queries": [
+        "streaming verifiable chunked archive Merkle bit rot localization",
+        "incremental hash tree chunk verification resumable download",
+        "out of order block authentication binary archive"
+      ],
+      "score": 86
+    },
+    {
+      "id": "energy-ctrl-0001",
+      "track": "energy-ctrl",
+      "cpc": ["H02J 3/32", "G05B 13/04", "Y02E 60/10"],
+      "title": "Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty",
+      "problem_summary": "Standard tariff-arbitrage battery controllers ignore nonlinear depth-of-discharge degradation, destroying pack lifespan during volatile intraday pricing. Embedding a piecewise-linear incremental rainflow cycle-aging penalty inside a receding-horizon dispatch optimizer balances revenue against state-of-health preservation.",
+      "required_proof": "Executable numpy/scipy closed-loop microgrid dispatch simulation over 7-day tariff/solar profiles proving zero SoC/power constraint violations and reduced cycle-aging cost vs greedy baseline.",
+      "search_queries": [
+        "receding horizon microgrid battery dispatch rainflow degradation penalty",
+        "piecewise linear depth of discharge aging cost MPC storage",
+        "state of health aware battery arbitrage model predictive control"
+      ],
+      "score": 95
+    },
+    {
+      "id": "energy-ctrl-0002",
+      "track": "energy-ctrl",
+      "cpc": ["H02J 3/38", "G05B 19/042", "Y02E 10/56"],
+      "title": "Phase-Locked Adaptive Droop Inverter Controller with Virtual Inertia Damping and Fast Anti-Islanding Fault Ride-Through",
+      "problem_summary": "High inverter penetration lowers grid rotational inertia, causing frequency excursions and nuisance trips during transient voltage sags. An adaptive virtual-inertia droop law with bounded ROCOF clamping and smooth current-limit saturation stabilizes frequency without losing synchronization.",
+      "required_proof": "Executable discrete-time ODE inverter/grid transient simulation verifying frequency nadir reduction, bounded inverter current under sag faults, and stability margins.",
+      "search_queries": [
+        "adaptive droop virtual inertia inverter fault ride through ROCOF",
+        "grid forming inverter current limit saturation frequency damping",
+        "microgrid low inertia transient stability virtual synchronous control"
+      ],
+      "score": 92
+    },
+    {
+      "id": "energy-ctrl-0003",
+      "track": "energy-ctrl",
+      "cpc": ["F24F 11/64", "G05B 13/02", "Y02B 30/00"],
+      "title": "Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions",
+      "problem_summary": "Demand-response HVAC controllers frequently overshoot comfort limits or trigger compressor short-cycling during utility peak events. Coupling a two-node RC building thermal model with discrete control barrier functions and minimum-run-time hysteresis shifts peak load safely.",
+      "required_proof": "Executable 2-node thermal plant simulation with time-of-use tariffs verifying zero comfort-band violations, zero short-cycling violations, and measurable peak-kW reduction.",
+      "search_queries": [
+        "building thermal mass pre cooling heat pump control barrier function",
+        "HVAC load shifting minimum run time hysteresis MPC",
+        "two node RC building thermal model demand response optimization"
+      ],
+      "score": 91
+    },
+    {
+      "id": "energy-ctrl-0004",
+      "track": "energy-ctrl",
+      "cpc": ["H02J 13/00", "G05B 23/02", "Y02E 60/00"],
+      "title": "Decentralized Consensus Feeder Voltage Regulator Using Local Reactive-Power Sensitivity Estimation and Privacy-Preserving Neighbor Gossip",
+      "problem_summary": "Distributed solar rooftops cause mid-feeder overvoltage where centralized SCADA telemetry is unavailable or slow. A gossip-based reactive-power dispatch loop using recursive local voltage-sensitivity estimates mitigates overvoltage with bounded communication.",
+      "required_proof": "Executable multi-bus radial feeder power-flow simulation verifying convergence within ANSI voltage bounds under cloud-transient PV ramps and dropped gossip packets.",
+      "search_queries": [
+        "decentralized feeder voltage regulation reactive power sensitivity gossip",
+        "radial distribution network distributed volt var control solar PV",
+        "consensus reactive power dispatch overvoltage mitigation"
+      ],
+      "score": 89
+    },
+    {
+      "id": "energy-ctrl-0005",
+      "track": "energy-ctrl",
+      "cpc": ["H02J 7/00", "B60L 53/63", "Y02T 10/70"],
+      "title": "Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation",
+      "problem_summary": "Unsynchronized workplace and depot EV charging overheats distribution transformers while naive round-robin throttling misses early-departure deadlines. Coupling an IEEE-style top-oil thermal ceiling model with deadline-laxity proportional current allocation protects transformers while maximizing on-time charge completion.",
+      "required_proof": "Executable depot EV fleet and transformer thermal simulation verifying hot-spot temperature stays below ceiling and higher deadline-completion rate than round-robin.",
+      "search_queries": [
+        "EV fleet charging scheduler transformer thermal ceiling deadline laxity",
+        "top oil temperature constrained electric vehicle charging allocation",
+        "least laxity proportional charging depot transformer protection"
+      ],
+      "score": 88
+    },
+    {
+      "id": "energy-ctrl-0006",
+      "track": "energy-ctrl",
+      "cpc": ["H02J 3/14", "G05B 15/02", "Y02E 60/00"],
+      "title": "Event-Triggered Industrial Compressed-Air and Chiller Sequencing Controller with Wear-Equalized Start-Cost Hysteresis",
+      "problem_summary": "Multi-unit industrial chillers and compressors waste energy at part-load and wear unevenly under fixed lead-lag schedules. An event-triggered efficiency-curve sequencer weighted by cumulative runtime and start-cost hysteresis reduces kWh/unit while equalizing equipment hours.",
+      "required_proof": "Executable multi-unit efficiency-curve plant simulation with variable load profiles verifying reduced energy draw, wear balance, and zero chattering.",
+      "search_queries": [
+        "multi chiller sequencing wear equalized start cost hysteresis",
+        "event triggered compressor staging part load efficiency optimization",
+        "industrial lead lag equipment scheduling runtime balancing"
+      ],
+      "score": 85
+    },
+    {
+      "id": "dist-data-0001",
+      "track": "dist-data",
+      "cpc": ["G06F 16/27", "G06F 16/23", "H04L 67/1095"],
+      "title": "Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy",
+      "problem_summary": "Geo-replicated CRDT stores suffer unbounded tombstone growth when nodes disconnect or rejoin asynchronously. Tracking causal stability watermarks via compact dotted version vectors with explicit epoch barriers safely garbage-collects tombstones without resurrecting deleted keys.",
+      "required_proof": "Reference delta-CRDT store with dotted version vectors, partition/reorder/duplicate fault-injection tests, strong eventual consistency assertions, and tombstone memory reduction benchmark.",
+      "search_queries": [
+        "delta state CRDT bounded tombstone garbage collection causal barrier",
+        "dotted version vector stability watermark anti entropy compaction",
+        "safe tombstone reclamation conflict free replicated data type"
+      ],
+      "score": 95
+    },
+    {
+      "id": "dist-data-0002",
+      "track": "dist-data",
+      "cpc": ["G06F 16/22", "G06F 16/2455"],
+      "title": "Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring",
+      "problem_summary": "Streaming ingestion into columnar table formats fragments files and degrades scan pruning, while eager full rewrites explode write amplification. A budget-constrained compaction planner guided by recent query filter heatmaps and multi-dimensional bounding-box overlap targets only high-leverage file groups.",
+      "required_proof": "Reference partition metadata index and compaction planner, synthetic query-pruning and write-amplification benchmark, and exact data-preservation unit tests.",
+      "search_queries": [
+        "lakehouse compaction planner query predicate heatmap bounding box overlap",
+        "write amplification bounded columnar micro partition clustering",
+        "data skipping file compaction optimization Apache Iceberg Parquet"
+      ],
+      "score": 93
+    },
+    {
+      "id": "dist-data-0003",
+      "track": "dist-data",
+      "cpc": ["G06F 9/48", "G06F 11/14"],
+      "title": "Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation",
+      "problem_summary": "Long-running distributed workflows experience split-brain zombie workers that execute duplicate external side effects after transient GC pauses or network partitions. Binding every journal append and outbox commit to a monotonically increasing fencing epoch validated at the storage boundary eliminates duplicate side effects.",
+      "required_proof": "Reference workflow journal + outbox engine with simulated zombie-worker stall and partition injection tests proving exactly-once committed side effects.",
+      "search_queries": [
+        "fencing token deterministic workflow journal idempotent outbox",
+        "monotonic lease epoch zombie worker split brain prevention",
+        "durable execution transactional outbox storage boundary validation"
+      ],
+      "score": 92
+    },
+    {
+      "id": "dist-data-0004",
+      "track": "dist-data",
+      "cpc": ["G06F 16/2453", "G06F 16/2458"],
+      "title": "Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets",
+      "problem_summary": "Out-of-order event streams cause hash-based window joins to exhaust RAM or drop late records silently. Dynamically adjusting watermark slack from observed empirical lateness quantiles while spilling cold key-range buckets in sorted runs bounds peak memory with quantifiable late-drop rates.",
+      "required_proof": "Reference streaming temporal join engine, out-of-order and burst-skew stress tests, exact equivalence against batch join reference, and peak-memory benchmark.",
+      "search_queries": [
+        "memory bounded streaming temporal window join adaptive watermark slack",
+        "out of order stream join spill sorted key range buckets",
+        "dynamic lateness quantile watermark streaming join"
+      ],
+      "score": 90
+    },
+    {
+      "id": "dist-data-0005",
+      "track": "dist-data",
+      "cpc": ["G06F 8/44", "G06F 9/30"],
+      "title": "Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion",
+      "problem_summary": "Equality saturation via e-graphs hits exponential blowup on deep operator DAGs unless guided by cost and structural limits. A budgeted extraction scheduler prioritizing rewrite rules by observed operator-fusion gain produces deterministic fused plans within strict compile-time caps.",
+      "required_proof": "Reference lightweight e-graph rewriter for arithmetic/array IR, cost-model extraction tests, algebraic equivalence tests, and compile-time vs fused-cost benchmark.",
+      "search_queries": [
+        "e-graph rewrite budget scheduler tensor kernel fusion deterministic",
+        "equality saturation compile time cap operator fusion cost model",
+        "bounded e-graph extraction algebraic IR optimization"
+      ],
+      "score": 88
+    },
+    {
+      "id": "dist-data-0006",
+      "track": "dist-data",
+      "cpc": ["G06F 16/22", "H04L 67/568"],
+      "title": "Adaptive TinyLFU-Clock Hybrid Cache with Scan-Resistant Admission Sketch and Zero-Lock Sharded Promotion",
+      "problem_summary": "Full table scans and batch jobs evict hot working sets from in-memory caches while strict LRU lists suffer lock contention. Pairing a 4-bit count-min admission sketch with sharded clock-hand eviction blocks one-hit scan pollution at low CPU overhead.",
+      "required_proof": "Reference cache engine, Zipfian plus scan-burst workload benchmark showing higher hit rate than LRU/Clock, and deterministic eviction/capacity unit tests.",
+      "search_queries": [
+        "TinyLFU clock hybrid cache scan resistant admission sketch",
+        "count min sketch admission sharded clock eviction cache",
+        "scan resistant in memory cache low contention"
+      ],
+      "score": 86
+    },
+    {
+      "id": "open-bio-0001",
+      "track": "open-bio",
+      "cpc": ["G16B 30/10", "G16B 50/30"],
+      "title": "Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors",
+      "problem_summary": "Standard k-mer hash tables consume tens of gigabytes of RAM while fixed-window minimizers exhibit mutation-sensitivity blind spots. Open-syncmer sampling combined with compact quotient-filter storage reduces index memory and maintains deterministic seed-hit sensitivity under substitution errors.",
+      "required_proof": "Reference Python open-syncmer indexer and read classifier tested on synthetic mutated DNA sequences (zero PHI), measuring memory footprint and recall vs fixed k-mer/minimizer baselines.",
+      "search_queries": [
+        "open syncmer streaming genomic read classifier quotient filter",
+        "syncmer minimizer substitution error bound sequence indexing",
+        "compact bitvector k-mer index metagenomic classification"
+      ],
+      "score": 94
+    },
+    {
+      "id": "open-bio-0002",
+      "track": "open-bio",
+      "cpc": ["G16H 40/60", "A61B 5/00", "G06F 17/14"],
+      "title": "Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation",
+      "problem_summary": "Wearable optical pulse sensors lose accuracy during rhythmic motion when accelerometer harmonics overlap cardiac frequencies. Combining normalized LMS accelerometer harmonic subtraction with dual-band spectral coherence gating recovers pulse rate cleanly on low-power processors.",
+      "required_proof": "Executable numpy/scipy synthetic PPG + triaxial motion-artifact benchmark (purely synthetic waveforms, zero PHI) verifying BPM RMSE reduction and real-time per-window runtime.",
+      "search_queries": [
+        "photoplethysmography motion artifact removal adaptive NLMS wavelet",
+        "PPG accelerometer harmonic cancellation spectral coherence pulse rate",
+        "real time wearable optical heart rate denoising open algorithm"
+      ],
+      "score": 93
+    },
+    {
+      "id": "open-bio-0003",
+      "track": "open-bio",
+      "cpc": ["G16B 20/20", "G16B 40/20"],
+      "title": "Interval-Tree Structural Variant Breakpoint Reconciler Using Fuzzy Homology-Shift Clustering and Strand-Consistent Evidence Scoring",
+      "problem_summary": "Short- and long-read variant callers report identical deletions, duplications, and inversions at shifted coordinates across microhomology repeats, breaking cross-caller benchmarking and open population catalogs. A homology-aware interval clustering reconciler unifies duplicate calls deterministically.",
+      "required_proof": "Reference variant breakpoint reconciler tested on synthetic VCF-like interval sets with microhomology shifts, verifying order-invariance and exact precision/recall metrics.",
+      "search_queries": [
+        "structural variant breakpoint merging microhomology shift interval clustering",
+        "cross caller SV reconciliation strand consistent fuzzy matching",
+        "deterministic structural variant deduplication algorithm"
+      ],
+      "score": 90
+    },
+    {
+      "id": "open-bio-0004",
+      "track": "open-bio",
+      "cpc": ["G16C 20/40", "G16C 20/70"],
+      "title": "Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks",
+      "problem_summary": "Random splits in open molecular property modeling leak congeneric analogs across train and test sets, producing inflated benchmark scores. A deterministic graph-scaffold and Tanimoto-neighborhood splitter audits and bounds maximum train-test similarity explicitly.",
+      "required_proof": "Reference pure-Python molecular graph fingerprint/scaffold splitter tested on public synthetic SMILES-like graph sets verifying zero scaffold overlap and bounded nearest-neighbor Tanimoto leakage.",
+      "search_queries": [
+        "scaffold aware stratified cross validation Tanimoto leakage audit",
+        "molecular property benchmark similarity bounded train test split",
+        "deterministic congeneric series leak free QSAR splitting"
+      ],
+      "score": 89
+    },
+    {
+      "id": "open-bio-0005",
+      "track": "open-bio",
+      "cpc": ["G16B 45/00", "B01L 3/02", "G05B 19/418"],
+      "title": "Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints",
+      "problem_summary": "Open-source benchtop pipetting robots waste plastic tips and expensive reagents when aspiration/dispense transfers are executed in naive row order. Modeling reagent compatibility as a directed contamination graph and solving tip-batching with dead-volume pooling cuts reagent waste safely.",
+      "required_proof": "Reference liquid-handling plate transfer scheduler with contamination-graph invariant verifier (zero cross-contamination violations) and tip/dead-volume reduction benchmark.",
+      "search_queries": [
+        "liquid handling plate scheduler tip reuse contamination graph",
+        "pipetting robot dead volume minimization transfer optimization",
+        "open lab automation microplate dispense scheduling"
+      ],
+      "score": 88
+    },
+    {
+      "id": "open-bio-0006",
+      "track": "open-bio",
+      "cpc": ["G16B 30/00", "G16B 50/50"],
+      "title": "Lossless Quality-Score Context-Adaptive Arithmetic Codec for Open Sequencing Archive Compression with Random-Access Block Indexing",
+      "problem_summary": "Per-base quality scores dominate raw sequencing archive sizes while general-purpose compressors break random access to genomic slices. Context-adaptive positional delta coding over fixed read blocks cuts archive size while preserving O(1) block seek.",
+      "required_proof": "Reference lossless quality-score block codec tested on synthetic Phred-33 read blocks proving exact bit-for-bit round-trip reconstruction, random block seek, and compression ratio vs zlib.",
+      "search_queries": [
+        "lossless FASTQ quality score context adaptive block compression",
+        "random access genomic quality score positional delta coding",
+        "open sequencing archive compression Phred score codec"
+      ],
+      "score": 86
+    },
+    {
+      "id": "edge-hw-0001",
+      "track": "edge-hw",
+      "cpc": ["G01C 21/16", "B25J 9/16", "G05D 1/00"],
+      "title": "Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer",
+      "problem_summary": "Low-cost mobile robots and drones combine high-rate IMUs with delayed, occasionally glitched vision or UWB range updates. Naive Kalman updates diverge under multipath spikes or out-of-order timestamps. An error-state filter with a fixed-length state ring buffer and Huber-weighted innovation gating stays bounded and drift-resistant.",
+      "required_proof": "Executable numpy 2D/3D inertial + delayed noisy beacon simulation verifying bounded position RMSE under injected 20-sigma multipath outliers and delayed packets.",
+      "search_queries": [
+        "error state extended Kalman filter Huber Mahalanobis gating delayed measurement",
+        "asynchronous sensor fusion ring buffer outlier rejection IMU UWB",
+        "robust delayed update state estimation low cost robotics"
+      ],
+      "score": 94
+    },
+    {
+      "id": "edge-hw-0002",
+      "track": "edge-hw",
+      "cpc": ["H04L 69/22", "H04L 1/00", "H04W 28/06"],
+      "title": "Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window",
+      "problem_summary": "Embedded serial, RS-485, and sub-GHz telemetry links frequently corrupt frame boundaries, suffer silent bit flips, or stall on dynamic heap parsing. Combining Consistent Overhead Byte Stuffing (COBS) with separate header/payload CRC32C checks and a sliding bitmap replay window provides deterministic fixed-RAM framing.",
+      "required_proof": "Reference encoder/decoder and replay-window state machine tested against random byte corruption, dropped/duplicated/reordered frames, and zero-slip resynchronization tests.",
+      "search_queries": [
+        "COBS framed embedded telemetry protocol CRC32C replay window",
+        "zero allocation serial wire protocol frame resynchronization",
+        "sliding bitmap replay protection deterministic microcontroller framing"
+      ],
+      "score": 92
+    },
+    {
+      "id": "edge-hw-0003",
+      "track": "edge-hw",
+      "cpc": ["B25J 9/16", "G05B 19/401"],
+      "title": "Closed-Loop Kinematic Self-Calibration for Low-Cost Articulated Arms Using Planar-Touch Constraints and Levenberg-Marquardt DH Parameter Identification",
+      "problem_summary": "3D-printed and low-cost robotic manipulators suffer millimeter-level end-effector error from joint zero-offset and link-length tolerances without access to expensive laser trackers. Touching a single flat reference surface across diverse joint poses provides sufficient geometric constraints to identify Denavit-Hartenberg offsets via damped least squares.",
+      "required_proof": "Executable forward-kinematics + damped Gauss-Newton/LM calibration simulation proving recovery of injected link/offset errors and >85% reduction in end-effector pose RMSE.",
+      "search_queries": [
+        "robotic arm kinematic self calibration planar constraint Levenberg Marquardt",
+        "low cost manipulator Denavit Hartenberg offset calibration flat surface",
+        "closed loop geometric calibration without external tracker"
+      ],
+      "score": 90
+    },
+    {
+      "id": "edge-hw-0004",
+      "track": "edge-hw",
+      "cpc": ["H02J 7/34", "H04W 52/02", "G06F 1/32"],
+      "title": "Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing",
+      "problem_summary": "Battery-free ambient energy-harvesting IoT nodes repeatedly brown out mid-transmission when solar or vibration intake drops unexpectedly. Scheduling radio and sensing bursts against a rolling harvest-floor estimate and dynamic checkpoint energy reserve prevents brownout thrashing.",
+      "required_proof": "Executable capacitor charge-balance and intermittent-harvesting simulation verifying zero uncheckpointed brownouts and higher completed packet yield than fixed duty cycling.",
+      "search_queries": [
+        "energy harvesting supercapacitor duty cycle scheduler checkpoint sizing",
+        "intermittent computing battery free IoT predictive energy budget",
+        "brownout prevention non volatile checkpoint energy neutral scheduling"
+      ],
+      "score": 89
+    },
+    {
+      "id": "edge-hw-0005",
+      "track": "edge-hw",
+      "cpc": ["H02P 21/18", "H02P 6/18", "B25J 9/16"],
+      "title": "Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery",
+      "problem_summary": "Low-cost brushless actuators omit optical encoders to cut BOM cost, yet conventional sliding-mode observers chatter at low speed and lose lock during sudden load stalls. Replacing the hard signum switching law with an adaptive-gain sigmoid boundary layer and current-ripple stall detector stabilizes rotor tracking.",
+      "required_proof": "Executable discrete-time alpha-beta PMSM/BLDC simulation testing load-step and stall recovery with verified rotor-angle tracking error bounds and chattering attenuation.",
+      "search_queries": [
+        "sensorless PMSM sliding mode observer sigmoid chattering suppression",
+        "BLDC back EMF rotor angle estimation low speed stall recovery",
+        "adaptive boundary layer sliding mode observer brushless motor"
+      ],
+      "score": 87
+    },
+    {
+      "id": "edge-hw-0006",
+      "track": "edge-hw",
+      "cpc": ["G01S 13/86", "G01S 15/86", "B25J 19/02"],
+      "title": "Occupancy-Grid Log-Odds Raycaster with Dynamic-Obstacle Velocity Hysteresis for Low-Power Ultrasonic and Time-of-Flight Arrays",
+      "problem_summary": "Budget ultrasonic and multi-zone ToF depth arrays leave ghost trails in static occupancy maps when people or carts pass through. Maintaining split static/transient log-odds layers with decay hysteresis eliminates ghost obstacles without needing LiDAR-class compute.",
+      "required_proof": "Executable 2D multi-zone ToF raycasting occupancy-grid simulation with moving obstacles verifying ghost-cell clearing latency and low static false-negative rate.",
+      "search_queries": [
+        "occupancy grid log odds split static dynamic hysteresis ToF sensor",
+        "ghost obstacle removal low power ultrasonic time of flight mapping",
+        "transient dynamic layer occupancy grid low compute robotics"
+      ],
+      "score": 86
+    }
+  ]
+}
