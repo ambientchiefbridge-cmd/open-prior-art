@@ -1,18 +1,18 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **1** | Open seed topics in backlog: **35**
+Published machine-verified defensive disclosures: **2** | Open seed topics in backlog: **34**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `crypto-verif-0001` | `crypto-verif` | `H04L 9/32, G06F 21/64` | 2026-12-06 | Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0001/) / [PDF](disclosures/crypto-verif-0001/disclosure.pdf) |
 | `ai-infra-0001` | `ai-infra` | `G06N 20/00, G06F 9/50, G06F 16/245` | 2026-12-06 | Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0001/) / [PDF](disclosures/ai-infra-0001/disclosure.pdf) |
 
 ## Open Seed Backlog
 
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
-| `crypto-verif-0001` | `crypto-verif` | 95 | `H04L 9/32, G06F 21/64` | Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints |
 | `dist-data-0001` | `dist-data` | 95 | `G06F 16/27, G06F 16/23, H04L 67/1095` | Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy |
 | `energy-ctrl-0001` | `energy-ctrl` | 95 | `H02J 3/32, G05B 13/04, Y02E 60/10` | Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty |
 | `ai-infra-0002` | `ai-infra` | 94 | `G06N 3/045, G06F 12/08` | Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors |

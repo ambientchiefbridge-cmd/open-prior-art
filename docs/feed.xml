@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-06T02:04:50Z</updated>
+  <updated>2026-12-06T08:25:06Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0001/</id>
+    <title>crypto-verif-0001: Dual-Anchor Append-Only Transparency Log Combining Consistency-Proof Merkle Mountain Ranges with Detached RFC 3161 Checkpoints</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0001/"/>
+    <updated>2026-12-06T08:24:15Z</updated>
+    <summary>Single-operator audit logs can be silently rewritten if signing keys leak, while blockchain anchoring adds operational friction and latency. Combining a Merkle Mountain Range with periodic detached RFC 3161 TSA checkpoints enables lightweight client-side inclusion and split-view detection.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0001/</id>
     <title>ai-infra-0001: Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts</title>
