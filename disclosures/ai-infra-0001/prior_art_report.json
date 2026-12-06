@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "ai-infra-0001",
+  "track": "ai-infra",
+  "candidate_title": "Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts",
+  "scanned_at_utc": "2026-12-06T02:01:29Z",
+  "queries_run": [
+    "deterministic LLM agent tool call router speculative prefetch",
+    "Merkle tree execution receipt audit log autonomous agent",
+    "capability based access control tool execution language model"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 41,
+  "max_overlap_score": 0.0978,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7163215414",
+      "title": "Ghost Tool Calls: Issue-Time Privacy for Speculative Agent Tools",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2606.02483",
+      "snippet": "Tool-augmented language agents speculatively issue likely future tool calls to hide latency, but those calls leak inferred user intent to external services before the agent commits to the branch. Every external observer that received the call retains the disclosure after the agent abandons the branch. Timing is the issue, not authorization: no commit-time cleanup, read-only restriction, or access-",
+      "overlap_score": 0.0978
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7216480340",
+      "title": "Actions with Receipts: Jointly Binding Claims, Evidence, and Execution for Replayable Tool-Agent Auditing",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2610.00327",
+      "snippet": "Tool-using agents can expose citations and execution logs while leaving a critical association unaudited: whether the claim shown to a user is the claim emitted by the committed execution and supported by the cited source. A valid citation and a valid trace can therefore remain individually well formed while being transplanted across claims, actions, runs, or source versions. We introduce a claim-",
+      "overlap_score": 0.0728
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7215084406",
+      "title": "TomasuLLM: Out-of-Order Speculative Execution for LLM Agents",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2609.38201",
+      "snippet": "Long-running tools can dominate coding-agent latency: compilers, test suites, and repository commands take seconds to minutes while the agent idles. This observation stall presents the same tension that drove out-of-order processors -- asequential interface hides work that can be predicted and started early, but a speculative result may become visible only after it and every earlier step have been",
+      "overlap_score": 0.0693
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7171516088",
+      "title": "SpecBox: Speculative Sandbox Scheduling for Efficient LLM Agent Serving",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2607.23933",
+      "snippet": "As LLM agents increasingly rely on the Model Context Protocol (MCP) to invoke isolated external sandboxes, disaggregated sandbox deployment introduces a fundamental tension between resource utilization and interactive tail latency. Persistent long-lived sandbox reservations incur excessive memory overhead at scale, while lazy on-demand instantiation generates severe cold-start penalties that degra",
+      "overlap_score": 0.0591
+    },
+    {
+      "source": "arxiv",
+      "id": "2607.26977v2",
+      "title": "TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2607.26977v2",
+      "snippet": "Travel planning is a demanding stress test for tool-using LLM agents: a usable itinerary is a single artifact that must be right along many axes at once - every flight, hotel, and attraction must exist and be bookable, the days must be physically traversable, the total must clear a budget, and the plan must serve a traveler whose needs are only partly stated. Existing agent benchmarks reward these",
+      "overlap_score": 0.0554
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

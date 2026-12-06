@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "ai-infra-0001",
+  "track": "ai-infra",
+  "cpc": [
+    "G06N 20/00",
+    "G06F 9/50",
+    "G06F 16/245"
+  ],
+  "title": "Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts",
+  "abstract": "Multi-tool LLM agent runtimes suffer from repeated redundant read-only tool calls, unverified policy drift across retries, and non-reproducible audit logs. A deterministic capability-hash router that separates pure read prefetching from side-effecting commits while binding every tool invocation into an incremental Merkle receipt chain stops unverified replay and bounds tail latency.",
+  "topic_score": 96,
+  "published_at_utc": "2026-12-06T02:03:48Z",
+  "published_at_ct": "2026-12-05T20:03:48-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "acbf29070da2fb44c3eeb85a6836d874c0b48a12b5a0ae605a19d8bf7d3a76a7",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-06T02:03:48Z",
+  "files": [
+    {
+      "path": "disclosures/ai-infra-0001/code/benchmark.py",
+      "bytes": 3589,
+      "sha256": "496217075144e916975f750b3bb74f39d78e28c24705633bd18b8deee2dac028"
+    },
+    {
+      "path": "disclosures/ai-infra-0001/code/router.py",
+      "bytes": 12497,
+      "sha256": "484110e0e5b708448ab469e954f6119b263f9f9ad47bb319f1040d4b53e25e48"
+    },
+    {
+      "path": "disclosures/ai-infra-0001/code/test_router.py",
+      "bytes": 5626,
+      "sha256": "06dea90bee0b36bbb046e27223863c46a45fdd9b1d16bb8dc6e1120dd3a867fc"
+    },
+    {
+      "path": "disclosures/ai-infra-0001/diagrams/architecture.svg",
+      "bytes": 5838,
+      "sha256": "76b43b9077aa963e1594129731d15d2cdf01c3b43851d0dcf0b74881f2868606"
+    },
+    {
+      "path": "disclosures/ai-infra-0001/disclosure.md",
+      "bytes": 14382,
+      "sha256": "aacffc415596f73ab175622f443407f707f2925cd6a237e525c082af163c6957"
+    },
+    {
+      "path": "disclosures/ai-infra-0001/disclosure.pdf",
+      "bytes": 304613,
+      "sha256": "fd3d6eabf184588a321bf9fe0bb9f4809920c1431aa21a9eb8077e172daa9298"
+    },
+    {
+      "path": "disclosures/ai-infra-0001/prior_art_report.json",
+      "bytes": 4564,
+      "sha256": "4b1465e0bb2b68e031d7075718f01c6450e7f6ef47e3164cff1da3814f8c1ff3"
+    },
+    {
+      "path": "disclosures/ai-infra-0001/timestamp.tsr",
+      "bytes": 4643,
+      "sha256": "2b6e6526b99c72bd9d2e072554ab7c7453d35949d00dc9604827298513e4741d"
+    },
+    {
+      "path": "disclosures/ai-infra-0001/timestamp_proof.json",
+      "bytes": 1227,
+      "sha256": "afbfba4bf7877c4ff05b0c44f7dcb54c9c51df948b02e842785697a6bbe52312"
+    },
+    {
+      "path": "docs/disclosures/ai-infra-0001/index.html",
+      "bytes": 29899,
+      "sha256": "19fd133818f944308c087c0808d5603660a9808aaad977837bec689f5bfa9ef8"
+    }
+  ]
+}

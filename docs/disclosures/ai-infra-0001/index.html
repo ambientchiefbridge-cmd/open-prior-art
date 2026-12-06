@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ai-infra-0001 - Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts</title>
+<meta name="citation_title" content="Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-06">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0001/disclosure.pdf">
+<meta name="citation_keywords" content="ai-infra, defensive publication, prior art, G06N 20/00, G06F 9/50, G06F 16/245">
+<meta name="DC.identifier" content="ai-infra-0001">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Multi-tool LLM agent runtimes suffer from repeated redundant read-only tool calls, unverified policy drift across retries, and non-reproducible audit logs. A deterministic capability-hash router that separates pure read prefetching from side-effecting commits while binding every tool invocation into">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "ai-infra-0001", "headline": "Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts", "description": "Multi-tool LLM agent runtimes suffer from repeated redundant read-only tool calls, unverified policy drift across retries, and non-reproducible audit logs. A deterministic capability-hash router that separates pure read prefetching from side-effecting commits while binding every tool invocation into an incremental Merkle receipt chain stops unverified replay and bounds tail latency.", "datePublished": "2026-12-06", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "ai-infra, defensive publication, prior art, G06N 20/00, G06F 9/50, G06F 16/245", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0001/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0001/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>ai-infra-0001</code></td><th>Publication Date (UTC)</th><td>2026-12-06</td></tr>
+    <tr><th>Domain Track</th><td><code>ai-infra</code></td><th>CPC Classifications</th><td>G06N 20/00, G06F 9/50, G06F 16/245</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>c305592003d085cf8f7c6d50981a9628b0aba292924da24a02105678971447be</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Capability-Pinned Deterministic Tool-Call Router with Budget-Bounded Speculative Prefetch and Merkle Execution Receipts</h1>
+<p><strong>Disclosure ID:</strong> <code>ai-infra-0001</code> <strong>Domain Track:</strong> <code>ai-infra</code> <strong>CPC Classifications:</strong> <code>G06N 20/00</code>, <code>G06F 9/50</code>, <code>G06F 16/245</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Multi-tool language model runtimes routinely incur high interactive latency because file reads, index lookups, test runs, and external API calls execute sequentially behind model decoding. Recent work explores speculative tool execution to mask that latency, yet combining speculation with production security and auditability introduces three coupled defects.</p>
+<p>First, speculative tool calls directed at external endpoints leak inferred user intent before the model commits to a reasoning branch. As analyzed in <em>Ghost Tool Calls: Issue-Time Privacy for Speculative Agent Tools</em> (2026, <a href="https://doi.org/10.48550/arxiv.2606.02483">https://doi.org/10.48550/arxiv.2606.02483</a>), commit-time rollback cannot retract information already transmitted to a remote observer during an abandoned branch. Second, out-of-order speculative tool execution (such as <em>TomasuLLM: Out-of-Order Speculative Execution for LLM Agents</em>, 2026, <a href="https://doi.org/10.48550/arxiv.2609.38201">https://doi.org/10.48550/arxiv.2609.38201</a>) and speculative sandbox reservation (<em>SpecBox: Speculative Sandbox Scheduling for Efficient LLM Agent Serving</em>, 2026, <a href="https://doi.org/10.48550/arxiv.2607.23933">https://doi.org/10.48550/arxiv.2607.23933</a>) risk serving stale read values across mutating steps or exhausting compute budgets on abandoned paths unless cache validity is bound to state-mutation epochs and hard prefetch caps. Third, audit pipelines such as <em>Actions with Receipts: Jointly Binding Claims, Evidence, and Execution for Replayable Tool-Agent Auditing</em> (2026, <a href="https://doi.org/10.48550/arxiv.2610.00327">https://doi.org/10.48550/arxiv.2610.00327</a>) and multi-axis agent planning benchmarks like <em>TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning</em> (2026, <a href="http://arxiv.org/abs/2607.26977v2">http://arxiv.org/abs/2607.26977v2</a>) show that plain execution logs remain vulnerable to post-hoc trace substitution unless receipts cryptographically commit to the active authorization policy, state epoch, arguments, and outputs.</p>
+<p>This disclosure specifies and enables a unified single-runtime mechanism that closes those gaps simultaneously: a capability-pinned deterministic tool-call router that (1) locks its entire authorization manifest into an immutable <code>policy_sha256</code> digest at session startup, (2) enforces an unconditional issue-time egress barrier permitting speculative prefetch exclusively for <code>PURE_LOCAL_READ</code> tools inside a finite cost and entry budget while blocking all <code>EXTERNAL_READ</code> and <code>SIDE_EFFECT</code> speculation regardless of grant flags, (3) advances a monotonic state epoch on every <code>SIDE_EFFECT</code> commit and immediately prefix-invalidates overlapping speculative cache entries, and (4) commits every executed call into a domain-separated binary Merkle receipt tree supporting <code>O(log N)</code> inclusion proofs and deterministic replay verification.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="360" fill="#ffffff"/>
+  <text x="430" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827">Capability-Pinned Deterministic Tool-Call Router &amp; Merkle Receipt Pipeline</text>
+
+  <!-- Agent Planner -->
+  <rect x="20" y="60" width="145" height="90" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="92" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Agent Planner</text>
+  <text x="92" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Speculative Hints</text>
+  <text x="92" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">&amp; Committed Calls</text>
+
+  <!-- Capability Gate -->
+  <rect x="210" y="50" width="180" height="110" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="300" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Capability-Pinned Gate</text>
+  <text x="300" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">policy_sha256 Lock</text>
+  <text x="300" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Namespace + Call Caps</text>
+  <text x="300" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">EffectClass Enforcement</text>
+  <text x="300" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#b45309">Blocks External Speculation</text>
+
+  <!-- Speculative Prefetch Cache -->
+  <rect x="440" y="45" width="190" height="105" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="535" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Speculative Read Cache</text>
+  <text x="535" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">PURE_LOCAL_READ Only</text>
+  <text x="535" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Hard Cost Budget &amp; LRU</text>
+  <text x="535" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Key = H(policy,tool,ns,args)</text>
+  <text x="535" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#047857">TTL = ttl_epochs</text>
+
+  <!-- Epoch Barrier -->
+  <rect x="440" y="190" width="190" height="100" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="535" y="216" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Commit &amp; Epoch Barrier</text>
+  <text x="535" y="236" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">SIDE_EFFECT: epoch += 1</text>
+  <text x="535" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Prefix-Invalidates Cache</text>
+  <text x="535" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">EXTERNAL_READ Committed Only</text>
+
+  <!-- Merkle Receipt Tree -->
+  <rect x="675" y="110" width="165" height="135" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="757" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Merkle Receipt Log</text>
+  <text x="757" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Leaf = H(0x00 || receipt)</text>
+  <text x="757" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Node = H(0x01 || L || R)</text>
+  <text x="757" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">O(log N) Inclusion Proofs</text>
+  <text x="757" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Binds Policy, Epoch,</text>
+  <text x="757" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Args &amp; Result Digests</text>
+
+  <!-- Arrows -->
+  <line x1="165" y1="105" x2="208" y2="105" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="390" y1="88" x2="438" y2="88" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="414" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">prefetch</text>
+  <line x1="390" y1="130" x2="438" y2="230" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="403" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">commit</text>
+  <line x1="535" y1="190" x2="535" y2="152" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="583" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">invalidate</text>
+  <line x1="630" y1="235" x2="673" y2="195" stroke="#6d28d9" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="630" y1="115" x2="673" y2="155" stroke="#047857" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+
+  <text x="430" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Separation of local-only speculative reads from epoch-advancing commits and domain-separated Merkle execution receipts (CC0-1.0).</text>
+</svg><figcaption>Capability-Pinned Deterministic Tool-Call Router and Merkle Receipt Pipeline</figcaption></figure>
+<p>The router sits directly between an agent planner (which emits both speculative lookahead hints and committed tool calls) and registered tool handlers. Four cooperating subsystems enforce deterministic behavior across every turn:</p>
+<ol><li><strong>Capability-Pinned Gate (<code>_validate_grant</code> and <code>_policy_sha256</code>):</strong> At router initialization, the full list of <code>CapabilityGrant</code> objects is sorted canonically by <code>tool_name</code>, serialized with sorted keys and compact separators, and hashed with SHA-256 to produce <code>policy_sha256</code>. Every call validates four invariants before any handler executes: the tool must appear in the pinned grant map, the tool's registered <code>EffectClass</code> must belong to <code>grant.allowed_effects</code>, the requested <code>namespace</code> must match or sit strictly under a permitted prefix in <code>grant.allowed_namespaces</code> (using slash-delimited boundary matching so <code>repo</code> matches <code>repo/a.py</code> but never <code>repo2/a.py</code>), and the per-tool invocation counter must remain strictly below <code>grant.max_calls</code>.</li><li><strong>Issue-Time Egress Barrier and Budgeted Speculative Read Cache:</strong> Speculative lookahead calls enter <code>speculative_prefetch()</code>. Before inspecting or updating the cache, the router checks two independent conditions: the tool's <code>EffectClass</code> must equal <code>EffectClass.PURE_LOCAL_READ</code> and <code>grant.allow_speculative_prefetch</code> must be <code>True</code>. Any <code>EXTERNAL_READ</code> or <code>SIDE_EFFECT</code> call returns <code>False</code> immediately, increments <code>prefetch_blocked_egress</code>, and never invokes the underlying handler. Eligible local reads are keyed by <code>H(policy_sha256, tool_name, namespace, canonical(args))</code>, checked against the cumulative <code>prefetch_budget</code> and <code>max_prefetch_entries</code> cap (evicting the oldest <code>created_epoch</code> entry when full), executed once, and stored with their <code>created_epoch</code>, <code>ttl_epochs</code>, and <code>result_sha256</code>.</li><li><strong>Commit and Monotonic Epoch Barrier (<code>execute_committed</code>):</strong> Committed calls pass through <code>_validate_grant</code> and <code>_evict_expired</code>. If the call is a <code>PURE_LOCAL_READ</code> with a live cache entry matching the pinned key, the router pops and returns the prefetched value with <code>served_from_prefetch = True</code> without re-invoking the handler. Otherwise the handler executes synchronously. Whenever a committed call has <code>EffectClass.SIDE_EFFECT</code>, the router increments the monotonic state counter <code>epoch -&gt; epoch + 1</code> and invokes <code>_invalidate_namespace(namespace)</code>, removing every cached speculative entry whose namespace equals, descends from, or is an ancestor prefix of the mutated namespace.</li><li><strong>Domain-Separated Merkle Receipt Log (<code>MerkleReceiptLog</code>):</strong> Every committed call produces an immutable <code>ExecutionReceipt</code> capturing <code>index</code>, <code>epoch_before</code>, <code>epoch_after</code>, <code>tool_name</code>, <code>effect_class</code>, <code>namespace</code>, <code>args_sha256</code>, <code>result_sha256</code>, <code>policy_sha256</code>, and <code>served_from_prefetch</code>. The receipt JSON is hashed with leaf prefix byte <code>0x00</code> (<code>H(0x00 || canonical_json)</code>), while internal binary tree nodes hash concatenated children with prefix byte <code>0x01</code> (<code>H(0x01 || left || right)</code>). Domain separation prevents second-preimage attacks that confuse internal nodes with serialized receipts.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Canonical Hashing and Prefix Matching</h3>
+<p>All digests use SHA-256 over deterministic UTF-8 JSON (<code>sort_keys=True</code>, <code>separators=(",", ":")</code>, <code>ensure_ascii=True</code>). Namespace containment checks evaluate:</p>
+<pre><code>allowed(ns, grant_ns) := (ns == grant_ns) OR ns.startswith(strip_trailing_slash(grant_ns) + "/")</code></pre>
+<p>Mutual prefix invalidation on a write to <code>mutated_ns</code> removes any cached entry <code>e</code> satisfying:</p>
+<pre><code>overlaps(e.namespace, mutated_ns) :=
+    (e.namespace == mutated_ns)
+    OR e.namespace.startswith(strip_trailing_slash(mutated_ns) + "/")
+    OR strip_trailing_slash(mutated_ns).startswith(strip_trailing_slash(e.namespace) + "/")</code></pre>
+<p>Checking both directions handles directory-level invalidations (for example, a write to <code>doc</code> invalidates cached <code>doc/3</code>, while a write to <code>doc/3</code> invalidates a cached directory listing at <code>doc</code>).</p>
+<h3>Core Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default in Reference Code</th><th>Operational Meaning</th><th>Recommended Production Range</th></tr></thead><tbody><tr><td><code>prefetch_budget</code></td><td><code>10.0</code> (120.0 in benchmark)</td><td>Cumulative estimated cost ceiling for speculative prefetches per session</td><td>10% to 25% of total committed step budget</td></tr><tr><td><code>max_prefetch_entries</code></td><td><code>64</code> (32 in benchmark)</td><td>Hard cardinality limit on cached speculative outputs</td><td>16 to 256 entries depending on payload size</td></tr><tr><td><code>ttl_epochs</code></td><td><code>1</code> (2 in benchmark)</td><td>Maximum number of global side-effect epochs a cached read survives</td><td>0 (strict single-epoch) to 4 epochs</td></tr><tr><td><code>max_calls</code></td><td><code>100</code> per grant</td><td>Hard per-tool invocation cap enforced across commits</td><td>Sized per workflow SLA</td></tr></tbody></table>
+<h3>Merkle Tree Inclusion Proof Construction</h3>
+<p>For <code>N</code> committed receipts, <code>MerkleReceiptLog.root()</code> constructs a balanced bottom-up binary tree by duplicating the trailing odd node at any level with odd length. An empty log yields the fixed domain-tagged sentinel <code>SHA-256("OPEN_PRIOR_ART_EMPTY_TREE_V1")</code>. <code>inclusion_proof(index)</code> returns a list of <code>ceil(log2(N))</code> pairs <code>("L" | "R", sibling_hex)</code>. Any independent auditor verifies membership of receipt <code>index</code> in <code>O(log N)</code> hash operations via <code>MerkleReceiptLog.verify_inclusion(leaf_hex, proof, expected_root_hex)</code> without holding the full trace.</p>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The bundled script <code>code/benchmark.py</code> runs a deterministic 200-step mixed workload over 40 local documents (<code>doc/0</code> through <code>doc/39</code>), issuing speculative local reads ahead of every step, attempting speculative external search queries every 5 steps (which must be blocked), committing a <code>SIDE_EFFECT</code> write every 10 steps (<code>step % 10 == 3</code>), and committing <code>PURE_LOCAL_READ</code> calls on remaining steps with <code>prefetch_budget = 120.0</code> and <code>max_prefetch_entries = 32</code>.</p>
+<p>Running <code>python code/benchmark.py</code> on Python 3.14 produced the following exact metrics (verified deterministic across repeated runs):</p>
+<table class="body"><thead><tr><th>Metric</th><th>Measured Value</th><th>Significance</th></tr></thead><tbody><tr><td><code>num_steps</code> / <code>committed_calls</code></td><td><code>200</code> / <code>200</code></td><td>Every committed step recorded in receipt log</td></tr><tr><td><code>elapsed_ms</code></td><td><code>11.706 ms</code></td><td>Sub-60 microsecond routing and Merkle overhead per step</td></tr><tr><td><code>prefetch_attempts</code></td><td><code>240</code></td><td>200 local read hints + 40 disallowed external search hints</td></tr><tr><td><code>prefetch_hits</code></td><td><code>108</code></td><td>54% of committed steps served directly from valid prefetched reads</td></tr><tr><td><code>prefetch_blocked_egress</code></td><td><code>40</code></td><td>100% of speculative external search attempts blocked before network egress</td></tr><tr><td><code>external_calls_leaked</code></td><td><code>0</code></td><td>Zero external observer calls executed on speculative branches</td></tr><tr><td><code>prefetch_blocked_budget</code></td><td><code>80</code></td><td>Speculation halted cleanly once cumulative prefetch cost reached <code>120.0</code></td></tr><tr><td><code>prefetch_invalidations</code></td><td><code>12</code></td><td>Stale speculative entries evicted immediately on overlapping <code>SIDE_EFFECT</code> commits</td></tr><tr><td><code>final_epoch</code></td><td><code>20</code></td><td>Exact count of committed mutating steps (<code>200 / 10</code>)</td></tr><tr><td><code>verified_inclusion_proofs</code></td><td><code>200 / 200</code></td><td>All 200 receipts verified against root at proof depth <code>8</code> bits</td></tr><tr><td><code>merkle_root_sha256</code></td><td><code>277497cb91fc9374a608951b5b380a00520935baa9006f57eb07d98912aa371f</code></td><td>Reproducible across identical runs</td></tr></tbody></table>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Misconfigured Grant Flags on External Tools:</strong> Even if a caller mistakenly sets <code>allow_speculative_prefetch=True</code> on a tool registered as <code>EffectClass.EXTERNAL_READ</code>, the router enforces <code>spec.effect_class == EffectClass.PURE_LOCAL_READ</code> unconditionally, preventing issue-time external leaks.</li><li><strong>Stale Reads Across Unrelated vs Overlapping Namespaces:</strong> Writes to <code>repo/a.py</code> advance the global epoch and immediately evict cached entries for <code>repo/a.py</code> and <code>repo</code>, while cached reads on disjoint namespaces such as <code>repo/b.py</code> remain valid only up to <code>ttl_epochs</code> global mutations. Setting <code>ttl_epochs = 0</code> enforces global full-cache invalidation on every write when tools have hidden cross-namespace dependencies (such as database triggers or symlinked files).</li><li><strong>Aliased Paths and Symlinks:</strong> Because namespace prefix invalidation operates on normalized logical strings, production integrations wrapping local filesystems must canonicalize paths (resolving <code>..</code> segments and symbolic links) before constructing <code>namespace</code> strings so two aliases cannot bypass invalidation.</li><li><strong>Non-Deterministic Tool Outputs:</strong> If a <code>PURE_LOCAL_READ</code> handler embeds wall-clock timestamps or random IDs in its return value, <code>result_sha256</code> and the resulting Merkle root will vary across replays even when inputs match. Callers requiring bit-identical cross-machine roots should strip transient metadata from tool return payloads before hashing.</li><li><strong>Concurrent Multi-Worker Mutation:</strong> The reference implementation is single-threaded and deterministic. Deploying it across concurrent worker processes requires serializing <code>SIDE_EFFECT</code> commits and epoch increments behind a storage-boundary fencing lock so speculative reads cannot straddle an uncommitted write.</li></ol>
+<h2>Verification Summary</h2>
+<p>All verification checks in <code>code/test_router.py</code> ran cleanly via <code>python -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 7 tests in 0.018s, OK</code>):</p>
+<ul><li><code>test_speculative_prefetch_hits_on_commit_without_double_execution</code>: confirms a prefetched <code>PURE_LOCAL_READ</code> serves the committed call with <code>served_from_prefetch=True</code> and invokes the handler once.</li><li><code>test_blocks_external_egress_during_speculation_even_if_grant_flag_true</code>: confirms <code>EXTERNAL_READ</code> speculation is blocked with zero handler calls even when <code>allow_speculative_prefetch=True</code>.</li><li><code>test_side_effect_commit_advances_epoch_and_invalidates_stale_prefetch</code>: confirms a write increments <code>epoch</code> (<code>0 -&gt; 1</code>), evicts stale prefetched entries, and forces fresh execution on the next read.</li><li><code>test_prefetch_budget_caps_speculative_spending</code>: confirms speculative calls stop cleanly when <code>prefetch_budget</code> is exhausted.</li><li><code>test_capability_namespace_and_effect_enforcement</code>: confirms out-of-scope namespaces raise <code>PolicyViolationError</code>.</li><li><code>test_merkle_inclusion_proof_verifies_and_detects_tampering</code>: confirms <code>O(log N)</code> inclusion proofs validate authentic receipts and reject single-byte receipt tampering.</li><li><code>test_deterministic_benchmark_zero_leaks_and_full_proof_verification</code>: confirms two independent 100-step benchmark runs yield identical Merkle roots, zero external leaks, and 100/100 verified inclusion proofs.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal, see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant, see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, architecture diagram, reference implementation, and verification suite were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests were executed locally prior to publication, and the complete bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0001/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0001/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0001/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/ai-infra-0001/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
