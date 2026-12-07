@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-06T08:32:15Z</updated>
+  <updated>2026-12-07T08:30:11Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0001/</id>
+    <title>energy-ctrl-0001: Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0001/"/>
+    <updated>2026-12-07T08:27:03Z</updated>
+    <summary>Standard tariff-arbitrage battery controllers ignore nonlinear depth-of-discharge degradation, destroying pack lifespan during volatile intraday pricing. Embedding a piecewise-linear incremental rainflow cycle-aging penalty inside a receding-horizon dispatch optimizer balances revenue against state-of-health preservation.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0001/</id>
     <title>dist-data-0001: Causal-Barrier Delta-State CRDT Compactor with Bounded Tombstone Garbage Collection and Epoch-Watermarked Anti-Entropy</title>
