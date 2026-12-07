@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-07T08:30:11Z</updated>
+  <updated>2026-12-07T08:35:50Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0001/</id>
+    <title>edge-hw-0001: Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0001/"/>
+    <updated>2026-12-07T08:34:41Z</updated>
+    <summary>Low-cost mobile robots and drones combine high-rate IMUs with delayed, occasionally glitched vision or UWB range updates. Naive Kalman updates diverge under multipath spikes or out-of-order timestamps. An error-state filter with a fixed-length state ring buffer and Huber-weighted innovation gating stays bounded and drift-resistant.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0001/</id>
     <title>energy-ctrl-0001: Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty</title>
