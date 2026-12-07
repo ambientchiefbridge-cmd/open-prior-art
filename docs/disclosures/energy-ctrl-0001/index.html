@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>energy-ctrl-0001 - Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty</title>
+<meta name="citation_title" content="Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-07">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0001/disclosure.pdf">
+<meta name="citation_keywords" content="energy-ctrl, defensive publication, prior art, H02J 3/32, G05B 13/04, Y02E 60/10">
+<meta name="DC.identifier" content="energy-ctrl-0001">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Standard tariff-arbitrage battery controllers ignore nonlinear depth-of-discharge degradation, destroying pack lifespan during volatile intraday pricing. Embedding a piecewise-linear incremental rainflow cycle-aging penalty inside a receding-horizon dispatch optimizer balances revenue against state-">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "energy-ctrl-0001", "headline": "Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty", "description": "Standard tariff-arbitrage battery controllers ignore nonlinear depth-of-discharge degradation, destroying pack lifespan during volatile intraday pricing. Embedding a piecewise-linear incremental rainflow cycle-aging penalty inside a receding-horizon dispatch optimizer balances revenue against state-of-health preservation.", "datePublished": "2026-12-07", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "energy-ctrl, defensive publication, prior art, H02J 3/32, G05B 13/04, Y02E 60/10", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0001/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0001/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>energy-ctrl-0001</code></td><th>Publication Date (UTC)</th><td>2026-12-07</td></tr>
+    <tr><th>Domain Track</th><td><code>energy-ctrl</code></td><th>CPC Classifications</th><td>H02J 3/32, G05B 13/04, Y02E 60/10</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>3f4671cca38ecb74429a7fd940fc5ce3c66de810e12699138efd68519b3ca1eb</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty</h1>
+<p><strong>Disclosure ID:</strong> <code>energy-ctrl-0001</code> <strong>Domain Track:</strong> <code>energy-ctrl</code> <strong>CPC Classifications:</strong> <code>H02J 3/32</code>, <code>G05B 13/04</code>, <code>Y02E 60/10</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Grid-connected battery energy storage systems (BESS) operating under time-of-use (TOU) and volatile wholesale or microgrid tariffs face a fundamental economic tradeoff between intraday arbitrage revenue and electrochemical cycle aging. A lithium-ion cell undergoes nonlinear fatigue as cycle depth increases: following a power-law depth-of-discharge (DoD) stress curve $\Phi(\delta) = k_{\text{cyc}} \delta^{\beta}$ with exponent $\beta \approx 1.85$, one full 80% DoD cycle inflicts more than three times the state-of-health (SoH) degradation of two 40% DoD cycles moving the exact same aggregate energy. Conventional tariff-arbitrage controllers that either follow greedy price thresholds or optimize linear Model Predictive Control (MPC) objectives without DoD sensitivity aggressively cycle the pack across small midday price spreads, inflating lifetime replacement cost faster than bill savings accrue. Conversely, controllers that impose a single high flat degradation penalty across all throughput avoid small unprofitable spreads but miss genuinely profitable shallow arbitrage opportunities, under-utilizing installed inverter capacity.</p>
+<p>Existing academic and industrial formulations address portions of this dispatch problem while leaving an operational gap between mixed-integer complexity, heuristic aging proxies, and closed-loop rainflow consistency. <em>Ageing and Efficiency Aware Battery Dispatch for Arbitrage Markets Using Mixed Integer Linear Programming</em> (2019, <a href="https://doi.org/10.3390/en12060999">https://doi.org/10.3390/en12060999</a>) and <em>Mixed-Integer Linear Programming Model to Assess Lithium-Ion Battery Degradation Cost</em> (2022, <a href="https://doi.org/10.3390/en15093060">https://doi.org/10.3390/en15093060</a>) rely on mixed-integer linear programming (MILP) formulations with binary charging or segment-selection variables, increasing solver latency and branch-and-bound variance on constrained edge controllers. <em>Predictive energy management strategy for battery energy storage considering battery degradation cost</em> (2022, <a href="https://doi.org/10.1049/rpg2.12669">https://doi.org/10.1049/rpg2.12669</a>) incorporates linearized calendar and cycle aging terms in predictive scheduling without a strictly convex multi-stratum DoD cost curve coupled to online turning-point feedback. <em>DRO-MPC-based data-driven approach to real-time economic dispatch for islanded microgrids</em> (2020, <a href="https://doi.org/10.1049/iet-gtd.2020.0849">https://doi.org/10.1049/iet-gtd.2020.0849</a>) optimizes islanded dispatch using an online auction degradation surrogate rather than ASTM rainflow cycle accounting across grid-tied arbitrage windows. Meanwhile, data-driven reinforcement learning approaches such as <em>Lifelong reinforcement learning for health-aware fast charging of lithium-ion batteries</em> (2025, <a href="http://arxiv.org/abs/2505.11061v2">http://arxiv.org/abs/2505.11061v2</a>) target cell-level fast charging rather than deterministic microgrid dispatch under hard tie-line, ramp-rate, and energy-balance constraints.</p>
+<p>This disclosure specifies and enables an integer-free, sparse linear programming (LP) receding-horizon controller (<code>RainflowRecedingHorizonController</code>) that embeds an 8-segment convex piecewise-linear (PWL) DoD cost curve directly into the dispatch horizon while calibrating segment weights online against an exact ASTM E1049-85 three-point rainflow tracker (<code>OnlineRainflowTracker</code>). By ordering marginal slopes strictly upward from shallowest to deepest stratum and persisting virtual segment states synchronized to physical battery energy across control steps, the controller achieves shallowest-first cycle selection without binary variables, zero physical constraint violations, and deterministic millisecond-scale LP solves.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="410" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Cycle-Degradation-Aware Receding-Horizon Microgrid Dispatch with PWL Rainflow Penalty</text>
+
+  <!-- Forecast Inputs -->
+  <rect x="20" y="54" width="180" height="130" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="110" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Microgrid Forecast (H=48)</text>
+  <text x="110" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Load Demand P_load[k]</text>
+  <text x="110" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Solar Generation P_pv[k]</text>
+  <text x="110" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Import / Export Tariffs</text>
+  <text x="110" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Terminal Value v_term (q25)</text>
+  <text x="110" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">24-hour horizon, dt = 0.5 h</text>
+
+  <!-- Sparse LP Optimizer -->
+  <rect x="245" y="54" width="235" height="145" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="362" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Sparse Receding-Horizon LP</text>
+  <text x="362" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Integer-Free HiGHS Solver</text>
+  <text x="362" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Min Grid Bill + 0.5*kappa*c_m*(p_ch+p_dis)</text>
+  <text x="362" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Nodal Power Balance + PV Curtail Slack</text>
+  <text x="362" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Inverter Power &amp; Ramp-Rate Limits</text>
+  <text x="362" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Tie-Line Cap &amp; Segment Conservation</text>
+  <text x="362" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Executes step k=0, shifts horizon</text>
+
+  <!-- PWL DoD Strata -->
+  <rect x="245" y="235" width="235" height="128" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="362" y="257" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">8-Segment PWL DoD Strata</text>
+  <text x="362" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Slopes c_1 &lt; c_2 &lt; ... &lt; c_8 ($/kWh)</text>
+  <text x="362" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Derived from Phi(dod) = k_cyc * dod^1.85</text>
+  <text x="362" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Persistent State e_m in [0, e_bar]</text>
+  <text x="362" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Shallowest-first cycling without MILP</text>
+  <text x="362" y="347" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Synchronized to plant E_t each step</text>
+
+  <!-- Physical BESS & Grid Tie -->
+  <rect x="525" y="54" width="165" height="130" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="607" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">BESS &amp; Microgrid</text>
+  <text x="607" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Charge p_ch / Dis p_dis</text>
+  <text x="607" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Grid p_imp / p_exp</text>
+  <text x="607" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">E_{t+1} = E_t + eta*p_ch - p_dis/eta</text>
+  <text x="607" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">SoC_t in [0.10, 0.90]</text>
+  <text x="607" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">Zero physical violations</text>
+
+  <!-- Online ASTM Rainflow Tracker -->
+  <rect x="525" y="235" width="335" height="128" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="692" y="257" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Online ASTM E1049-85 Rainflow Calibration</text>
+  <text x="692" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">1. Turning-point 3-point stack over realized SoC trace</text>
+  <text x="692" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">2. True aging cost C_true = C_rep * Sum(full + 0.5*half Phi)</text>
+  <text x="692" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">3. Compare C_true vs cumulative LP surrogate cost C_lp</text>
+  <text x="692" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">4. Bounded EWMA gain kappa_t in [0.75, 1.50] (alpha=0.15)</text>
+  <text x="692" y="347" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Closes non-Markovian cycle discrepancy into next LP</text>
+
+  <!-- Output Telemetry -->
+  <rect x="720" y="54" width="140" height="130" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="790" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Dispatch Audit</text>
+  <text x="790" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Net Economic Value</text>
+  <text x="790" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">SoH Fade (%) &amp; Cycles</text>
+  <text x="790" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Bill Savings ($)</text>
+  <text x="790" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Solve Latency (ms)</text>
+  <text x="790" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">Deterministic trace</text>
+
+  <!-- Arrows -->
+  <line x1="200" y1="119" x2="243" y2="119" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="480" y1="119" x2="523" y2="119" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <text x="501" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">p_0</text>
+  <line x1="690" y1="119" x2="718" y2="119" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Bidirectional LP <-> PWL strata -->
+  <line x1="340" y1="199" x2="340" y2="233" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="385" y1="235" x2="385" y2="201" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <text x="435" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">c_m, e_{t,m}</text>
+
+  <!-- Plant SoC -> Rainflow Tracker & Sync -->
+  <line x1="607" y1="184" x2="607" y2="233" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="642" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#374151">SoC_{t+1}</text>
+  <path d="M 525 162 L 502 162 L 502 288 L 482 288" fill="none" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="501" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">E_t</text>
+
+  <!-- Rainflow kappa feedback -> LP -->
+  <path d="M 525 328 L 495 328 L 495 380 L 222 380 L 222 158 L 243 158" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="358" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">kappa_t calibration multiplier</text>
+
+  <text x="440" y="399" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Integer-free receding-horizon microgrid BESS dispatch with 8-segment PWL DoD penalties and online rainflow feedback (CC0-1.0).</text>
+</svg><figcaption>Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Architecture</figcaption></figure>
+<p>The controller executes a four-stage closed-loop cycle at each discrete dispatch interval <code>dt = 0.5 h</code> over a rolling 24-hour prediction window (<code>H = 48</code> steps):</p>
+<ol><li><strong>Microgrid Forecast and Terminal Valuation Module:</strong> At step <code>t</code>, the controller ingests forecast vectors for site load <code>load_kw</code>, solar photovoltaic generation <code>pv_kw</code>, grid import price <code>import_price</code>, and export feed-in price <code>export_price</code> across <code>[t, t + H - 1]</code>. Rather than pricing terminal stored energy at the final horizon price (which triggers artificial end-of-horizon draining whenever step <code>t + H - 1</code> happens to sit on an evening peak) or at zero (which causes chronic under-charging), the controller computes a conservative terminal salvage price <code>v_term = quantile_0.25(import_price[&gt;0]) * eta_dis</code>. This keeps residual inventory valuation steady as the horizon rolls forward.</li><li><strong>Eight-Segment Piecewise-Linear DoD Bank (<code>PiecewiseDoDSegments</code>):</strong> Usable battery energy <code>[E_min, E_max]</code> is partitioned into <code>M = 8</code> equal strata of capacity <code>seg_cap_kwh = (E_max - E_min) / M</code>. Each stratum <code>m in 0..M-1</code> maintains an independent decision variable trajectory for charging power <code>p_ch[k, m]</code>, discharging power <code>p_dis[k, m]</code>, and end-of-step stored energy <code>e_next[k, m]</code>. Marginal segment costs <code>c_m</code> increase strictly with <code>m</code>, causing any minimizing LP solver to charge and discharge the cheapest available shallow segments first without binary exclusivity constraints.</li><li><strong>Sparse Receding-Horizon LP Optimizer (<code>plan_and_step</code>):</strong> Using <code>scipy.sparse.csc_matrix</code> constraint assembly and the HiGHS simplex/interior-point LP solver (<code>scipy.optimize.linprog(..., method="highs")</code>), the optimizer minimizes total grid import expenditure minus export revenue plus half-cycle PWL degradation cost across all <code>H</code> steps, subject to nodal power balance (including bounded PV curtailment slack <code>p_curt</code>), per-segment state transitions, aggregate inverter power ceilings, bidirectional inverter ramp-rate bounds, and grid tie-line capacity limits. Only the step-zero action <code>(p_ch[0], p_dis[0], p_imp[0], p_exp[0], p_curt[0])</code> is dispatched to the physical BESS inverter.</li><li><strong>Online ASTM E1049-85 Rainflow Tracker &amp; Feedback Gain (<code>OnlineRainflowTracker</code>):</strong> After the physical plant updates <code>SoC_{t+1}</code>, an exact three-point rainflow turning-point stack evaluates cumulative realized full cycles and residual half-cycles on <code>[SoC_0, ..., SoC_{t+1}]</code>, yielding exact ground-truth aging cost <code>C_true</code>. Whenever cumulative LP-predicted surrogate aging cost <code>C_lp</code> exceeds <code>$1.00</code>, an exponentially weighted moving average (<code>alpha = 0.15</code>) updates a bounded calibration multiplier <code>kappa_t in [0.75, 1.50]</code> tracking <code>C_true / C_lp</code>. The updated <code>kappa_t</code> scales the PWL segment slopes in the next horizon solve, closing the gap between separable convex LP strata and non-Markovian multi-day rainflow cycle closure.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Piecewise-Linear Depth-of-Discharge Slope Derivation</h3>
+<p>Given nominal pack energy <code>E_cap</code>, operating window <code>[soc_min, soc_max]</code>, usable span <code>U = (soc_max - soc_min) * E_cap</code>, replacement capital cost <code>C_rep</code>, and power-law stress function <code>Phi(dod) = k_cyc * dod^beta</code>, the segment width is <code>e_bar = U / M</code> and normalized per-segment DoD increment is <code>delta_seg = e_bar / E_cap</code>. For stratum <code>m in {0, ..., M-1}</code>, the incremental marginal aging slope in USD per kWh of stored energy swing is:</p>
+<pre><code>c_m = (C_rep / e_bar) * (Phi((m + 1) * delta_seg) - Phi(m * delta_seg))</code></pre>
+<p>Because <code>Phi(dod)</code> is strictly convex for <code>beta = 1.85 &gt; 1</code>, <code>c_0 &lt; c_1 &lt; ... &lt; c_{M-1}</code> holds strictly, and telescoping across strata <code>0..K-1</code> yields <code>sum_{m=0}^{K-1} c_m * e_bar = C_rep * Phi(K * delta_seg)</code> exactly. At initialization, usable initial energy <code>E_0 - E_min</code> is distributed proportionally across all <code>M</code> segments (<code>e_state[m] = (E_0 - E_min) / U * e_bar</code>) so shallow strata retain symmetric headroom for both immediate charging and immediate discharging excursions around <code>soc_init</code>. Prior to each horizon solve, <code>synchronize_segment_state</code> reconciles any residual mismatch between <code>sum(e_state)</code> and measured plant usable energy <code>E_t - E_min</code> monotonically from shallowest stratum <code>m = 0</code> upward without violating <code>[0, e_bar]</code> box bounds.</p>
+<h3>Sparse Receding-Horizon LP Formulation</h3>
+<p>Over horizon <code>k = 0..H-1</code>, let <code>stride = 3*M + 3</code> variables per step encode <code>p_ch[k,m]</code>, <code>p_dis[k,m]</code>, <code>e_next[k,m]</code>, <code>p_imp[k]</code>, <code>p_exp[k]</code>, and <code>p_curt[k]</code>. The objective function and equality/inequality constraints are:</p>
+<pre><code>minimize  sum_{k=0}^{H-1} dt * [
+              p_imp[k] * import_price[k] - p_exp[k] * export_price[k] + 1e-4 * p_curt[k]
+              + sum_{m=0}^{M-1} (0.5 * kappa_t * c_m * (eta_ch * p_ch[k,m] + p_dis[k,m] / eta_dis)
+                                 + 1e-6 * (p_ch[k,m] + p_dis[k,m]))
+          ] - v_term * sum_{m=0}^{M-1} e_next[H-1, m]
+
+subject to (for each k = 0..H-1):
+  p_imp[k] - p_exp[k] + sum_m p_dis[k,m] - sum_m p_ch[k,m] - p_curt[k] = load_kw[k] - pv_kw[k]
+  e_next[k,m] - e_next[k-1,m] - eta_ch*dt*p_ch[k,m] + (dt/eta_dis)*p_dis[k,m] = 0   (e_{-1,m} = seg_state[m])
+  0 &lt;= sum_m p_ch[k,m] &lt;= p_ch_max_kw,   0 &lt;= sum_m p_dis[k,m] &lt;= p_dis_max_kw
+  | (sum_m p_dis[k,m] - sum_m p_ch[k,m]) - (sum_m p_dis[k-1,m] - sum_m p_ch[k-1,m]) | &lt;= ramp_max
+  0 &lt;= e_next[k,m] &lt;= e_bar,  0 &lt;= p_imp[k] &lt;= grid_limit_kw,  0 &lt;= p_exp[k] &lt;= grid_limit_kw</code></pre>
+<p>Adding a <code>1e-6 * dt</code> throughput tie-breaker and choosing export tariffs strictly below import tariffs (<code>export_price &lt; import_price</code>) suppresses simultaneous charge/discharge and grid import/export circulation. Each closed-loop step also filters solver floating-point tolerances by netting <code>p_dis - p_ch</code> before commanding the inverter.</p>
+<h3>Online ASTM E1049-85 Rainflow Feedback Law</h3>
+<p>At each plant update <code>SoC_{t+1}</code>, <code>RainflowAgingModel.extract_cycles</code> reduces the SoC trace to alternating local extrema (turning points) and applies the three-point rainflow stack condition <code>|S[-1] - S[-2]| &gt;= |S[-2] - S[-3]|</code> to extract closed full cycles (weight <code>1.0</code>) and unclosed residual half-cycles (weight <code>0.5</code>). True cumulative cost <code>C_true</code> and cumulative LP step cost <code>C_lp</code> update <code>kappa_t</code> via:</p>
+<pre><code>kappa_t = clip((1 - alpha) * kappa_{t-1} + alpha * clip(C_true / C_lp, 0.75, 1.50), 0.75, 1.50)</code></pre>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Deployment Range</th></tr></thead><tbody><tr><td><code>e_cap_kwh</code> / <code>[soc_min, soc_max]</code></td><td><code>200.0 kWh</code> / <code>[0.10, 0.90]</code></td><td>Nominal capacity and safe SoC envelope (<code>160 kWh</code> usable)</td><td>Sized to inverter and warranty window</td></tr><tr><td><code>p_ch_max_kw</code> / <code>p_dis_max_kw</code></td><td><code>80.0 kW</code> / <code>80.0 kW</code></td><td>Bidirectional inverter C-rate limits (<code>0.4 C</code>)</td><td><code>0.25 C</code> to <code>2.0 C</code></td></tr><tr><td><code>eta_ch</code> / <code>eta_dis</code></td><td><code>0.95</code> / <code>0.95</code></td><td>Charge and discharge conversion efficiencies (<code>90.25%</code> RTE)</td><td><code>0.88</code> to <code>0.97</code></td></tr><tr><td><code>ramp_max_kw_per_step</code></td><td><code>50.0 kW</code> per 30-min step</td><td>Inverter net power ramp-rate ceiling</td><td><code>10%</code> to <code>100%</code> rated kW per step</td></tr><tr><td><code>replacement_cost_usd</code></td><td><code>$60,000</code> (<code>$300/kWh</code>)</td><td>Cell pack replacement capital basis</td><td><code>$120/kWh</code> to <code>$450/kWh</code></td></tr><tr><td><code>cycle_k</code> / <code>cycle_beta</code></td><td><code>1/3000</code> / <code>1.85</code></td><td>LFP/NMC Woehler power-law fatigue curve</td><td><code>beta</code> in <code>[1.4, 2.2]</code></td></tr><tr><td><code>n_segments</code> (<code>M</code>)</td><td><code>8</code> strata (<code>20 kWh</code> each)</td><td>PWL approximation resolution of convex DoD cost</td><td><code>6</code> to <code>16</code> strata</td></tr><tr><td><code>horizon_steps</code> (<code>H</code>) / <code>dt_hours</code></td><td><code>48</code> steps / <code>0.5 h</code></td><td>24-hour lookahead optimization window</td><td><code>24</code> to <code>96</code> steps</td></tr><tr><td><code>feedback_gain</code> (<code>alpha</code>) / <code>kappa</code> bounds</td><td><code>0.15</code> / <code>[0.75, 1.50]</code></td><td>EWMA smoothing and stability guard for rainflow calibration</td><td><code>alpha</code> in <code>[0.05, 0.25]</code></td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The script <code>code/benchmark.py</code> executes a reproducible 7-day (<code>336</code> half-hour steps, seed <code>20261207</code>) commercial microgrid dispatch simulation comparing four controllers on identical load, variable-cloudiness solar PV, and volatile intraday tariff series:</p>
+<ol><li><code>greedy</code>: A ramp-safe rule-based tariff-arbitrage controller (<code>low_thr = $0.165/kWh</code>, <code>high_thr = $0.195/kWh</code>) equipped with multi-step SoC braking limits so it satisfies physical bounds without degradation awareness.</li><li><code>blind_mpc</code>: The exact same 48-step sparse LP controller with zero degradation penalty (<code>aging_mode="blind"</code>).</li><li><code>flat_mpc</code>: The 48-step LP controller using a single constant marginal degradation penalty equal to the full-window average slope (<code>$0.08272/kWh</code>, <code>aging_mode="flat_linear"</code>).</li><li><code>rainflow_pwl_mpc</code>: The proposed 8-segment convex PWL DoD controller (<code>slopes = [0.01413, 0.03680, 0.05689, 0.07576, 0.09382, 0.11128, 0.12826, 0.14485]</code> USD/kWh) with online ASTM E1049-85 <code>kappa_t</code> feedback.</li></ol>
+<p>With no battery installed, the 7-day site energy bill is <code>$1,334.7223</code>. Running <code>python benchmark.py</code> locally on Python 3.14.3 (<code>numpy 2.5.2</code>, <code>scipy 1.18.1</code>) produces the following exact closed-loop measurements (total wall-clock runtime <code>16,880.48 ms</code> across all four 7-day traces):</p>
+<table class="body"><thead><tr><th>Controller</th><th>Net Economic Value ($)</th><th>Gross Bill Savings ($)</th><th>Terminal Adj ($)</th><th>True Rainflow Aging Cost ($)</th><th>SoH Loss (%)</th><th>Eq. Full Cycles</th><th>Mean / p95 Solve (ms)</th><th>Max Violations</th></tr></thead><tbody><tr><td><code>greedy</code></td><td><code>21.1788</code></td><td><code>187.1496</code></td><td><code>-3.0149</code></td><td><code>162.9559</code></td><td><code>0.271593</code></td><td><code>11.4129</code></td><td><code>0.020 / 0.026</code></td><td><code>0.0</code></td></tr><tr><td><code>blind_mpc</code></td><td><code>279.6299</code></td><td><code>446.9639</code></td><td><code>-8.5989</code></td><td><code>158.7351</code></td><td><code>0.264559</code></td><td><code>11.9390</code></td><td><code>16.997 / 18.513</code></td><td><code>4.26e-14</code></td></tr><tr><td><code>flat_mpc</code></td><td><code>298.1162</code></td><td><code>414.7037</code></td><td><code>-13.4058</code></td><td><code>103.1817</code></td><td><code>0.171970</code></td><td><code>7.5719</code></td><td><code>15.865 / 17.467</code></td><td><code>2.84e-14</code></td></tr><tr><td><code>rainflow_pwl_mpc</code></td><td><code>311.9785</code></td><td><code>433.3838</code></td><td><code>-10.0544</code></td><td><code>111.3509</code></td><td><code>0.185585</code></td><td><code>9.8839</code></td><td><code>16.870 / 18.711</code></td><td><code>1.42e-14</code></td></tr></tbody></table>
+<p>Under identical operating conditions, <code>rainflow_pwl_mpc</code> captures <code>$311.9785</code> in net economic value (<code>gross_bill_savings + terminal_inventory_adj - true_rainflow_aging_cost</code>), beating <code>greedy</code> by <code>+$290.7997</code>, <code>blind_mpc</code> by <code>+$32.3486</code> (<code>+11.57%</code>), and <code>flat_mpc</code> by <code>+$13.8623</code> (<code>+4.65%</code>). Simultaneously, <code>rainflow_pwl_mpc</code> reduces true ASTM E1049-85 cycle-aging cost by <code>31.67%</code> relative to <code>greedy</code> (<code>$111.3509</code> vs <code>$162.9559</code>) and by <code>29.85%</code> relative to <code>blind_mpc</code> (<code>$111.3509</code> vs <code>$158.7351</code>). Unlike <code>flat_mpc</code>, which penalizes shallow <code>10%</code> cycles at <code>$0.08272/kWh</code> and forfeits <code>$18.68</code> in intraday arbitrage margin, the convex strata price shallow swings at <code>$0.01413</code> to <code>$0.05689/kWh</code> while pricing deep full-swing arbitrage at <code>$0.11128</code> to <code>$0.14485/kWh</code>. Across the 336 closed-loop steps, the online rainflow multiplier <code>kappa_t</code> remained within <code>[0.8528, 1.0195]</code> and converged to <code>0.9970</code>.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>PV Oversupply Exceeding Combined Battery Charge and Grid Export Limits:</strong> During midday solar peaks when local load is low and the battery approaches <code>soc_max</code>, hard equality balance without slack becomes infeasible. Including bounded curtailment variable <code>0 &lt;= p_curt[k] &lt;= pv_kw[k]</code> with minimal penalty <code>1e-4 * dt</code> preserves recursive LP feasibility while guaranteeing curtailment executes only when both storage headroom and tie-line export capacity are saturated.</li><li><strong>Simultaneous Charge and Discharge Under Negative or Near-Zero Tariffs:</strong> Without strictly positive cycle penalties or efficiency asymmetry, an LP subjected to negative import prices could attempt simultaneous <code>p_ch &gt; 0</code> and <code>p_dis &gt; 0</code> to dissipate energy. The strictly positive marginal penalties <code>0.5 * c_m</code>, round-trip loss <code>eta_ch * eta_dis = 0.9025 &lt; 1</code>, and <code>1e-6 * dt</code> throughput tie-breaker make simultaneous cycling strictly suboptimal, and post-solve netting eliminates numerical solver residuals (<code>max_simultaneous_ch_dis = 1.42e-14</code>).</li><li><strong>End-of-Horizon Drain Bias:</strong> Assigning zero salvage value to terminal stored energy <code>e_next[H-1, m]</code> causes any receding-horizon optimizer to liquidate stored energy whenever price spreads shrink near <code>H-1</code>. Computing <code>v_term</code> from the 25th percentile of positive forecast import prices multiplied by <code>eta_dis</code> prevents artificial depletion while avoiding speculative overcharging.</li><li><strong>Virtual Segment State Drift Relative to Physical Battery Telemetry:</strong> Real-world Coulomb counting, BMS cell balancing, and inverter efficiency deviations cause physical measured energy <code>E_t</code> to diverge slightly from planned <code>sum(e_state)</code>. Calling <code>synchronize_segment_state</code> before each LP assembly reconciles <code>sum(seg_state)</code> to exact <code>E_t - E_min</code> within <code>1e-9 kWh</code> while preserving <code>[0, e_bar]</code> box invariants.</li><li><strong>Cold-Start Discrepancy Spikes in Online Rainflow Feedback:</strong> During the first few dispatch steps when <code>lp_aging_cost_cum_usd</code> is near zero, unclosed initial half-cycles can produce noisy <code>C_true / C_lp</code> ratios. Gating feedback updates on <code>lp_aging_cost_cum_usd &gt; $1.00</code>, smoothing updates with <code>alpha = 0.15</code>, and clamping <code>kappa_t in [0.75, 1.50]</code> eliminates early-step gain chattering.</li></ol>
+<h2>Verification Summary</h2>
+<p>The unit test suite <code>code/test_rainflow_mpc.py</code> executed cleanly locally via <code>python -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 38.757s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_rainflow_astm_known_cycles_and_convexity</code>: verifies exact ASTM E1049-85 closed inner cycle (<code>0.2</code> DoD) and outer range extraction plus strict convexity (<code>Phi(0.8) &gt; 2 * Phi(0.4)</code>).</li><li><code>test_piecewise_segment_monotonic_slopes_and_exact_cycle_sum</code>: verifies <code>c_0 &lt; c_1 &lt; ... &lt; c_7</code> and exact cumulative sum agreement against <code>C_rep * Phi(k * delta_seg)</code> within <code>1e-9</code>.</li><li><code>test_zero_physical_and_ramp_constraint_violations</code>: verifies closed-loop SoC, power, ramp-rate, tie-line, and charge/discharge exclusivity bounds (<code>&lt;= 1e-7</code>) across a 2-day run.</li><li><code>test_recursive_feasibility_under_extreme_pv_and_load_spikes</code>: injects a <code>310 kW</code> PV spike and <code>175 kW</code> load surge, confirming feasible LP recovery via bounded curtailment (<code>&gt; 100 kWh</code> curtailed) with zero physical violations.</li><li><code>test_online_rainflow_calibration_and_segment_sync</code>: verifies <code>kappa_t in [0.75, 1.50]</code>, exact step-by-step equivalence between <code>OnlineRainflowTracker</code> and batch <code>RainflowAgingModel</code>, and segment energy conservation within <code>1e-6 kWh</code>.</li><li><code>test_7day_benchmark_dominance_and_reproducibility</code>: confirms bit-identical repeatability across independent runs, <code>&gt; 20%</code> true aging reduction versus both <code>greedy</code> and <code>blind_mpc</code> (<code>31.67%</code> and <code>29.85%</code> measured), and strict net economic value dominance over <code>greedy</code>, <code>blind_mpc</code>, and <code>flat_mpc</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, Python reference implementation, benchmark script, and unit test suite were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests executed locally prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0001/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0001/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0001/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/energy-ctrl-0001/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

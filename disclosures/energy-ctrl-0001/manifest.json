@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "energy-ctrl-0001",
+  "track": "energy-ctrl",
+  "cpc": [
+    "H02J 3/32",
+    "G05B 13/04",
+    "Y02E 60/10"
+  ],
+  "title": "Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty",
+  "abstract": "Standard tariff-arbitrage battery controllers ignore nonlinear depth-of-discharge degradation, destroying pack lifespan during volatile intraday pricing. Embedding a piecewise-linear incremental rainflow cycle-aging penalty inside a receding-horizon dispatch optimizer balances revenue against state-of-health preservation.",
+  "topic_score": 95,
+  "published_at_utc": "2026-12-07T08:27:03Z",
+  "published_at_ct": "2026-12-07T02:27:03-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "ca8911d63b15c3c2369379ef91dfb5a12771f468f89c067eafb1bf57cc886613",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-07T08:26:23Z",
+  "files": [
+    {
+      "path": "disclosures/energy-ctrl-0001/code/benchmark.py",
+      "bytes": 2693,
+      "sha256": "22b1fecc8ece82e73a4fe33878f0776e7133087adb3f8fac7c906cf71406d481"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0001/code/rainflow_mpc.py",
+      "bytes": 28681,
+      "sha256": "31ba0b65d5b76510000222eae168eab4dcb890358298bf1157a7bb07f06ba387"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0001/code/test_rainflow_mpc.py",
+      "bytes": 6407,
+      "sha256": "84ee4ef883de24f4cf3ab611e407758bf29d1a58efe7182b65eb6d3a505de918"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0001/diagrams/architecture.svg",
+      "bytes": 9539,
+      "sha256": "9b7452c4457d50e4b4d48c8cdf8a3ec1d73a1dc0cdf4fcf0f136421c12f771d0"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0001/disclosure.md",
+      "bytes": 19346,
+      "sha256": "660506b7a905358d9540dc1960296724f0589ad236f58352a230768d5697e22a"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0001/disclosure.pdf",
+      "bytes": 381159,
+      "sha256": "1cfc2026fcb75ff3af2d63e7c0343e2d1bfd41501f6f6645ee94d36e99633c83"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0001/prior_art_report.json",
+      "bytes": 4665,
+      "sha256": "d07a15b50498dad904780515b835719a18594753c2e577dcfd66ae7516dae536"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0001/timestamp.tsr",
+      "bytes": 6007,
+      "sha256": "766340888cbc40133b0b6b0a8022478e792d089d2e219870d1b9623d58f53e2a"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0001/timestamp_proof.json",
+      "bytes": 1245,
+      "sha256": "33d1148f156a276aaa9cf9a75187ae1061e2fca1df316be0c63afe4ee903c801"
+    },
+    {
+      "path": "docs/disclosures/energy-ctrl-0001/index.html",
+      "bytes": 40128,
+      "sha256": "78ca378c15cbf8bfc0a7817e5a84e4eb5b63e0b5d8201a13506ea77a402ec7d4"
+    }
+  ]
+}

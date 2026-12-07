@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="410" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Cycle-Degradation-Aware Receding-Horizon Microgrid Dispatch with PWL Rainflow Penalty</text>
+
+  <!-- Forecast Inputs -->
+  <rect x="20" y="54" width="180" height="130" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="110" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Microgrid Forecast (H=48)</text>
+  <text x="110" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Load Demand P_load[k]</text>
+  <text x="110" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Solar Generation P_pv[k]</text>
+  <text x="110" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Import / Export Tariffs</text>
+  <text x="110" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Terminal Value v_term (q25)</text>
+  <text x="110" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">24-hour horizon, dt = 0.5 h</text>
+
+  <!-- Sparse LP Optimizer -->
+  <rect x="245" y="54" width="235" height="145" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="362" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Sparse Receding-Horizon LP</text>
+  <text x="362" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Integer-Free HiGHS Solver</text>
+  <text x="362" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Min Grid Bill + 0.5*kappa*c_m*(p_ch+p_dis)</text>
+  <text x="362" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Nodal Power Balance + PV Curtail Slack</text>
+  <text x="362" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Inverter Power &amp; Ramp-Rate Limits</text>
+  <text x="362" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Tie-Line Cap &amp; Segment Conservation</text>
+  <text x="362" y="183" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Executes step k=0, shifts horizon</text>
+
+  <!-- PWL DoD Strata -->
+  <rect x="245" y="235" width="235" height="128" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="362" y="257" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">8-Segment PWL DoD Strata</text>
+  <text x="362" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Slopes c_1 &lt; c_2 &lt; ... &lt; c_8 ($/kWh)</text>
+  <text x="362" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Derived from Phi(dod) = k_cyc * dod^1.85</text>
+  <text x="362" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Persistent State e_m in [0, e_bar]</text>
+  <text x="362" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Shallowest-first cycling without MILP</text>
+  <text x="362" y="347" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Synchronized to plant E_t each step</text>
+
+  <!-- Physical BESS & Grid Tie -->
+  <rect x="525" y="54" width="165" height="130" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="607" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">BESS &amp; Microgrid</text>
+  <text x="607" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Charge p_ch / Dis p_dis</text>
+  <text x="607" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Grid p_imp / p_exp</text>
+  <text x="607" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">E_{t+1} = E_t + eta*p_ch - p_dis/eta</text>
+  <text x="607" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">SoC_t in [0.10, 0.90]</text>
+  <text x="607" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">Zero physical violations</text>
+
+  <!-- Online ASTM Rainflow Tracker -->
+  <rect x="525" y="235" width="335" height="128" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="692" y="257" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Online ASTM E1049-85 Rainflow Calibration</text>
+  <text x="692" y="277" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">1. Turning-point 3-point stack over realized SoC trace</text>
+  <text x="692" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">2. True aging cost C_true = C_rep * Sum(full + 0.5*half Phi)</text>
+  <text x="692" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">3. Compare C_true vs cumulative LP surrogate cost C_lp</text>
+  <text x="692" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">4. Bounded EWMA gain kappa_t in [0.75, 1.50] (alpha=0.15)</text>
+  <text x="692" y="347" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Closes non-Markovian cycle discrepancy into next LP</text>
+
+  <!-- Output Telemetry -->
+  <rect x="720" y="54" width="140" height="130" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="790" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Dispatch Audit</text>
+  <text x="790" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Net Economic Value</text>
+  <text x="790" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">SoH Fade (%) &amp; Cycles</text>
+  <text x="790" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Bill Savings ($)</text>
+  <text x="790" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Solve Latency (ms)</text>
+  <text x="790" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">Deterministic trace</text>
+
+  <!-- Arrows -->
+  <line x1="200" y1="119" x2="243" y2="119" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="480" y1="119" x2="523" y2="119" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <text x="501" y="109" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">p_0</text>
+  <line x1="690" y1="119" x2="718" y2="119" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Bidirectional LP <-> PWL strata -->
+  <line x1="340" y1="199" x2="340" y2="233" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="385" y1="235" x2="385" y2="201" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <text x="435" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">c_m, e_{t,m}</text>
+
+  <!-- Plant SoC -> Rainflow Tracker & Sync -->
+  <line x1="607" y1="184" x2="607" y2="233" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="642" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#374151">SoC_{t+1}</text>
+  <path d="M 525 162 L 502 162 L 502 288 L 482 288" fill="none" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="501" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">E_t</text>
+
+  <!-- Rainflow kappa feedback -> LP -->
+  <path d="M 525 328 L 495 328 L 495 380 L 222 380 L 222 158 L 243 158" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="358" y="375" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">kappa_t calibration multiplier</text>
+
+  <text x="440" y="399" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Integer-free receding-horizon microgrid BESS dispatch with 8-segment PWL DoD penalties and online rainflow feedback (CC0-1.0).</text>
+</svg>

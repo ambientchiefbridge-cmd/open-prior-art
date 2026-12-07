@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "energy-ctrl-0001",
+  "track": "energy-ctrl",
+  "candidate_title": "Cycle-Degradation-Aware Receding-Horizon Microgrid Battery Dispatch Controller with Piecewise-Linear Rainflow Cost Penalty",
+  "scanned_at_utc": "2026-12-07T08:22:04Z",
+  "queries_run": [
+    "receding horizon microgrid battery dispatch rainflow degradation penalty",
+    "piecewise linear depth of discharge aging cost MPC storage",
+    "state of health aware battery arbitrage model predictive control"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 34,
+  "max_overlap_score": 0.0924,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W2921926625",
+      "title": "Ageing and Efficiency Aware Battery Dispatch for Arbitrage Markets Using Mixed Integer Linear Programming †",
+      "year": 2019,
+      "url": "https://doi.org/10.3390/en12060999",
+      "snippet": "To achieve maximum profit by dispatching a battery storage system in an arbitrage operation, multiple factors must be considered. While revenue from the application is determined by the time variability of the electricity cost, the profit will be lowered by costs resulting from energy efficiency losses, as well as by battery degradation. In this paper, an optimal dispatch strategy is proposed for ",
+      "overlap_score": 0.0924
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4312082217",
+      "title": "Predictive energy management strategy for battery energy storage considering battery degradation cost",
+      "year": 2022,
+      "url": "https://doi.org/10.1049/rpg2.12669",
+      "snippet": "This study proposes a novel predictive energy management strategy to integrate the battery energy storage (BES) degradation cost into the BES scheduling problem and address the uncertainty in the energy management problem. As the first step, the factors affecting the BES calendar aging and cycle aging are linearly modelled. Furthermore, a linear algorithm is provided to calculate the BES cycle agi",
+      "overlap_score": 0.0742
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3097926563",
+      "title": "DRO‐MPC‐based data‐driven approach to real‐time economic dispatch for islanded microgrids",
+      "year": 2020,
+      "url": "https://doi.org/10.1049/iet-gtd.2020.0849",
+      "snippet": "Rechargeable battery banks have been widely utilised in islanded microgrids as energy storage systems to complement the instant power imbalance in real‐time. However, the cycle degradation becomes an unavoidable concern of the battery energy storage systems (BESSs) in achieving microgrid economic dispatch (ED). In this study, a novel degradation cost model based on an online auction algorithm is p",
+      "overlap_score": 0.0703
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4224943004",
+      "title": "Mixed-Integer Linear Programming Model to Assess Lithium-Ion Battery Degradation Cost",
+      "year": 2022,
+      "url": "https://doi.org/10.3390/en15093060",
+      "snippet": "This work proposes a mixed-integer linear programming model for the operational cost function of lithium-ion batteries that should be applied in a microgrid centralized controller. Such a controller aims to supply loads while optimizing the leveled cost of energy, and for that, the cost function of the battery must compete with the cost functions of other energy resources, such as distribution net",
+      "overlap_score": 0.068
+    },
+    {
+      "source": "arxiv",
+      "id": "2505.11061v2",
+      "title": "Lifelong reinforcement learning for health-aware fast charging of lithium-ion batteries",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2505.11061v2",
+      "snippet": "Fast charging of lithium-ion batteries remains a critical bottleneck for widespread adoption of electric vehicles and stationary energy storage systems, as improperly designed fast charging can accelerate battery degradation and shorten lifespan. In this work, we address this challenge by proposing a health-aware fast charging strategy that explicitly balances charging speed and battery longevity ",
+      "overlap_score": 0.0675
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
