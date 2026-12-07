@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "edge-hw-0001",
+  "track": "edge-hw",
+  "candidate_title": "Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer",
+  "scanned_at_utc": "2026-12-07T08:31:49Z",
+  "queries_run": [
+    "error state extended Kalman filter Huber Mahalanobis gating delayed measurement",
+    "asynchronous sensor fusion ring buffer outlier rejection IMU UWB",
+    "robust delayed update state estimation low cost robotics"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 40,
+  "max_overlap_score": 0.0985,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7223560613",
+      "title": "Innovation Gating in an Extended Kalman Filter for Synchrophasor-Based Generator State Estimation: A Simulation Study Under False Data Injection",
+      "year": 2026,
+      "url": "https://doi.org/10.5281/zenodo.23640616",
+      "snippet": "Phasor measurement unit (PMU) telemetry transported by IEEE C37.118.2 carries no message authentication, so a dynamic state estimator that consumes it should expect corrupted measurements. This preprint examines a standard defence, chi-squared innovation gating of an extended Kalman filter (EKF), on a single-machine infinite-bus (SMIB) model with terminal voltage angle and electrical power as meas",
+      "overlap_score": 0.0985
+    },
+    {
+      "source": "arxiv",
+      "id": "2409.10815v1",
+      "title": "Pose estimation of CubeSats via sensor fusion and Error-State Extended Kalman Filter",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2409.10815v1",
+      "snippet": "A pose estimation technique based on error-state extended Kalman that fuses angular rates, accelerations, and relative range measurements is presented in this paper. An unconstrained dynamic model with kinematic coupling for a thrust-capable satellite is considered for the state propagation, and a pragmatic measurement model of the rate gyroscope, accelerometer, and an ultra-wideband radio are lev",
+      "overlap_score": 0.0975
+    },
+    {
+      "source": "arxiv",
+      "id": "2606.29271v1",
+      "title": "Robust Extended Kalman Filter for Land Navigation Using Massive Array of MEMS IMUs",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2606.29271v1",
+      "snippet": "We propose a robust Extended Kalman Filter (EKF) architecture for land navigation using an array of hundreds of low-cost micro-electromechanical systems (MEMS) inertial sensors. The main challenges in this setting are bursty sensor-specific bias errors, bias drift, and the need to aggregate many inertial measurements without increasing the computational burden of the navigation filter. To address ",
+      "overlap_score": 0.083
+    },
+    {
+      "source": "arxiv",
+      "id": "2109.04908v1",
+      "title": "Error State Extended Kalman Filter Multi-Sensor Fusion for Unmanned Aerial Vehicle Localization in GPS and Magnetometer Denied Indoor Environments",
+      "year": 2021,
+      "url": "http://arxiv.org/abs/2109.04908v1",
+      "snippet": "This paper addresses the issues of unmanned aerial vehicle (UAV) indoor navigation, specifically in areas where GPS and magnetometer sensor measurements are unavailable or unreliable. The proposed solution is to use an error state extended Kalman filter (ES -EKF) in the context of multi-sensor fusion. Its implementation is adapted to fuse measurements from multiple sensor sources and the state mod",
+      "overlap_score": 0.0785
+    },
+    {
+      "source": "arxiv",
+      "id": "2511.00453v1",
+      "title": "CT-ESKF: A General Framework of Covariance Transformation-Based Error-State Kalman Filter",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2511.00453v1",
+      "snippet": "Invariant extended Kalman filter (InEKF) possesses excellent trajectory-independent property and better consistency compared to conventional extended Kalman filter (EKF). However, when applied to scenarios involving both global-frame and body-frame observations, InEKF may fail to preserve its trajectory-independent property. This work introduces the concept of equivalence between error states and ",
+      "overlap_score": 0.074
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

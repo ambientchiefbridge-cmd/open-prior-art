@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "edge-hw-0001",
+  "track": "edge-hw",
+  "cpc": [
+    "G01C 21/16",
+    "B25J 9/16",
+    "G05D 1/00"
+  ],
+  "title": "Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer",
+  "abstract": "Low-cost mobile robots and drones combine high-rate IMUs with delayed, occasionally glitched vision or UWB range updates. Naive Kalman updates diverge under multipath spikes or out-of-order timestamps. An error-state filter with a fixed-length state ring buffer and Huber-weighted innovation gating stays bounded and drift-resistant.",
+  "topic_score": 94,
+  "published_at_utc": "2026-12-07T08:34:41Z",
+  "published_at_ct": "2026-12-07T02:34:41-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "f1f8fdcc9d65dbf35db776ef8081ba475dfde0747891de9b9e41910e2ddf9072",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-07T08:34:36Z",
+  "files": [
+    {
+      "path": "disclosures/edge-hw-0001/code/benchmark.py",
+      "bytes": 11786,
+      "sha256": "2542b9ec6e2615cdd062718f914346e3b841b383fd5e03e9a73e60dc20bdaa1a"
+    },
+    {
+      "path": "disclosures/edge-hw-0001/code/es_ekf.py",
+      "bytes": 24643,
+      "sha256": "f1db0afe6987847e62ffc530ed22f03324bb998482ac71459adc06be78280f17"
+    },
+    {
+      "path": "disclosures/edge-hw-0001/code/test_es_ekf.py",
+      "bytes": 9384,
+      "sha256": "873d4a4abe942d4193f72a6dc7bd08bbb1ce373ef9ec7d4f3f9ed63b3cc8f311"
+    },
+    {
+      "path": "disclosures/edge-hw-0001/diagrams/architecture.svg",
+      "bytes": 9207,
+      "sha256": "82e777f5cd4dc46475349c238de20bc9a4f55a235ad09fe5581f1975e169c410"
+    },
+    {
+      "path": "disclosures/edge-hw-0001/disclosure.md",
+      "bytes": 17730,
+      "sha256": "b0b9949cfcd9cbe5e1096061d85122275dae8007041476ae35314d9abb80f47e"
+    },
+    {
+      "path": "disclosures/edge-hw-0001/disclosure.pdf",
+      "bytes": 379885,
+      "sha256": "2735a87a0c309f0d65424c122d2a47e2d7b1f9d3e54d1dce650b23e8fdcabbb0"
+    },
+    {
+      "path": "disclosures/edge-hw-0001/prior_art_report.json",
+      "bytes": 4678,
+      "sha256": "3fc8b62f038e86cbe1ef2cca240ed1b2ace2e95f11f0d7f281070922dd39a550"
+    },
+    {
+      "path": "disclosures/edge-hw-0001/timestamp.tsr",
+      "bytes": 6007,
+      "sha256": "11f892bcfdf4f6892ad05032364eeb29e921fb4ca5159767125432a4a8bd8317"
+    },
+    {
+      "path": "disclosures/edge-hw-0001/timestamp_proof.json",
+      "bytes": 1233,
+      "sha256": "925e42141125558c7a3c2c2a19822578bddfea2d3f85c131b7634e5b23b935c8"
+    },
+    {
+      "path": "docs/disclosures/edge-hw-0001/index.html",
+      "bytes": 38243,
+      "sha256": "53f963dccdf43b323212f1e762ee94d3088dae22f69c3d8a836f95aea3d61f87"
+    }
+  ]
+}

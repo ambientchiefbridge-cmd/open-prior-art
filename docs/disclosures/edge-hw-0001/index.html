@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>edge-hw-0001 - Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer</title>
+<meta name="citation_title" content="Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-07">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0001/disclosure.pdf">
+<meta name="citation_keywords" content="edge-hw, defensive publication, prior art, G01C 21/16, B25J 9/16, G05D 1/00">
+<meta name="DC.identifier" content="edge-hw-0001">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Low-cost mobile robots and drones combine high-rate IMUs with delayed, occasionally glitched vision or UWB range updates. Naive Kalman updates diverge under multipath spikes or out-of-order timestamps. An error-state filter with a fixed-length state ring buffer and Huber-weighted innovation gating s">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "edge-hw-0001", "headline": "Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer", "description": "Low-cost mobile robots and drones combine high-rate IMUs with delayed, occasionally glitched vision or UWB range updates. Naive Kalman updates diverge under multipath spikes or out-of-order timestamps. An error-state filter with a fixed-length state ring buffer and Huber-weighted innovation gating stays bounded and drift-resistant.", "datePublished": "2026-12-07", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "edge-hw, defensive publication, prior art, G01C 21/16, B25J 9/16, G05D 1/00", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0001/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0001/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>edge-hw-0001</code></td><th>Publication Date (UTC)</th><td>2026-12-07</td></tr>
+    <tr><th>Domain Track</th><td><code>edge-hw</code></td><th>CPC Classifications</th><td>G01C 21/16, B25J 9/16, G05D 1/00</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>d3d702dd0da2e7703c668aded4d61dfabacbf125634d80dc8bfa8e8dad9f60aa</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer</h1>
+<p><strong>Disclosure ID:</strong> <code>edge-hw-0001</code> <strong>Domain Track:</strong> <code>edge-hw</code> <strong>CPC Classifications:</strong> <code>G01C 21/16</code>, <code>B25J 9/16</code>, <code>G05D 1/00</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Resource-constrained mobile robots, quadrotors, and indoor autonomous vehicles routinely fuse high-rate (100 Hz) micro-electromechanical systems (MEMS) inertial measurement units (IMUs) with asynchronous, lower-rate aiding measurements such as ultra-wideband (UWB) time-of-flight ranges and monocular or fiducial visual odometry poses. Unlike co-located inertial sensors, radio ranging and camera pipelines incur variable transport, queuing, and compute delays (<code>60 ms</code> to <code>260 ms</code>) that cause packets to arrive out of chronological order relative to the current IMU integration step. Fusing a delayed measurement directly against the latest filter state introduces systematic spatial lag that biases velocity and attitude estimates during agile maneuvers. Conversely, blindly rewinding unbounded state histories exhausts microcontroller RAM, while naive unfiltered Kalman updates diverge catastrophically when non-line-of-sight UWB multipath reflections or visual tracking glitches inject <code>20-sigma</code> to <code>30-sigma</code> outliers.</p>
+<p>Published state estimators address subsets of these failure modes without unifying bounded-memory chronological replay, smooth continuous outlier down-weighting, hard rejection, and anti-lockout recovery in a single deterministic 15-DOF filter. <em>Innovation Gating in an Extended Kalman Filter for Synchrophasor-Based Generator State Estimation: A Simulation Study Under False Data Injection</em> (2026, <a href="https://doi.org/10.5281/zenodo.23640616">https://doi.org/10.5281/zenodo.23640616</a>) examines binary chi-squared gating on a stationary single-machine power-grid estimator rather than a 3D SE(3) inertial navigation loop with out-of-order sensor arrivals or Huber soft transitions. <em>Pose estimation of CubeSats via sensor fusion and Error-State Extended Kalman Filter</em> (2024, <a href="http://arxiv.org/abs/2409.10815v1">http://arxiv.org/abs/2409.10815v1</a>) and <em>Error State Extended Kalman Filter Multi-Sensor Fusion for Unmanned Aerial Vehicle Localization in GPS and Magnetometer Denied Indoor Environments</em> (2021, <a href="http://arxiv.org/abs/2109.04908v1">http://arxiv.org/abs/2109.04908v1</a>) fuse IMU and relative UWB or indoor observations via ES-EKF formulations assuming immediate synchronous measurement application without a fixed-capacity out-of-order replay ring buffer or consecutive-rejection covariance recovery. <em>Robust Extended Kalman Filter for Land Navigation Using Massive Array of MEMS IMUs</em> (2026, <a href="http://arxiv.org/abs/2606.29271v1">http://arxiv.org/abs/2606.29271v1</a>) aggregates redundant inertial sensor arrays against bursty MEMS bias jumps rather than asynchronously delayed ranging and vision packets. <em>CT-ESKF: A General Framework of Covariance Transformation-Based Error-State Kalman Filter</em> (2025, <a href="http://arxiv.org/abs/2511.00453v1">http://arxiv.org/abs/2511.00453v1</a>) enforces geometric consistency across global and body frames through covariance transformations without ring-buffered delayed replay or two-tier Huber-Mahalanobis outlier suppression.</p>
+<p>This disclosure specifies and enables a deterministic 15-DOF <code>RobustDelayedESEKF</code> architecture pairing: (1) a fixed-capacity (<code>64</code>-slot) circular <code>StateRingBuffer</code> with a sliding tail anchor that supports exact out-of-order rewind-and-replay in constant <code>O(1)</code> memory; (2) a two-tier <code>RobustInnovationGate</code> combining continuous Huber covariance inflation for moderate residuals (<code>2.0 &lt; d_M &lt;= 6.0</code>) with zero-mutation hard rejection above <code>6.0</code>; (3) an anti-lockout watchdog that detects persistent consecutive rejections caused by genuine unmodeled physical shocks and recovers lock via bounded covariance inflation; and (4) Joseph-form covariance updates with right-multiplicative <code>SO(3)</code> tangent-space reset.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 410" width="880" height="410">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="410" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Outlier-Rejecting 15-DOF ES-EKF with Huber-Mahalanobis Gating &amp; Ring-Buffer Replay</text>
+
+  <!-- 100 Hz IMU Input -->
+  <rect x="20" y="54" width="165" height="125" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">100 Hz IMU Stream</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Specific Force a_m</text>
+  <text x="102" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Angular Rate w_m</text>
+  <text x="102" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">SE(3) Midpoint Step</text>
+  <text x="102" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">F_x P F_x^T + Q_i</text>
+  <text x="102" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">15-DOF: dp, dv, dtheta, dba, dbg</text>
+
+  <!-- Circular Ring Buffer -->
+  <rect x="220" y="54" width="215" height="145" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="327" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">64-Slot State Ring Buffer</text>
+  <text x="327" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Fixed Capacity = 64 (630 ms window)</text>
+  <text x="327" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Slot[i]: t_i, imu_from_prev, (x, P)</text>
+  <text x="327" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Chronological Attached Measurements</text>
+  <text x="327" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Tail Anchor for Slot-0 Rewinds</text>
+  <text x="327" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Rejects t_m &lt; t_oldest (dropped_too_old)</text>
+  <text x="327" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Constant O(1) memory footprint</text>
+
+  <!-- Delayed Out-of-Order Sensors -->
+  <rect x="20" y="232" width="165" height="132" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="102" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Delayed Sensors</text>
+  <text x="102" y="274" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">10 Hz UWB Range z_r</text>
+  <text x="102" y="291" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">4 Hz 3D Vision Pose z_p</text>
+  <text x="102" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Variable Delay: 60-260 ms</text>
+  <text x="102" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Out-of-Order Arrival</text>
+  <text x="102" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">20-sigma+ Multipath Outliers</text>
+
+  <!-- Two-Tier Huber-Mahalanobis Gate -->
+  <rect x="475" y="54" width="225" height="145" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="587" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Two-Tier Mahalanobis Gate</text>
+  <text x="587" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">d_M = sqrt(y^T S^-1 y / dim)</text>
+  <text x="587" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#047857">Tier 1 (d_M &lt;= 2.0): w = 1.0 (Nominal)</text>
+  <text x="587" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#b45309">Tier 2 (2.0 &lt; d_M &lt;= 6.0): R_eff = R / w</text>
+  <text x="587" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Tier 3 (d_M &gt; 6.0): Hard Reject (w = 0)</text>
+  <text x="587" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#7f1d1d">Watchdog: N_rej &gt;= 8 -&gt; Inflate P</text>
+  <text x="587" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Zero state corruption on 20-sigma spikes</text>
+
+  <!-- Joseph Update + Forward Replay -->
+  <rect x="475" y="232" width="225" height="132" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="587" y="254" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Joseph Update &amp; Replay</text>
+  <text x="587" y="274" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">K = P H^T (H P H^T + R_eff)^-1</text>
+  <text x="587" y="291" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">P = (I-KH)P(I-KH)^T + K R_eff K^T</text>
+  <text x="587" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Inject dx + Tangent Reset G P G^T</text>
+  <text x="587" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Replay slots[idx+1 .. head] in order</text>
+  <text x="587" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Out-of-order invariant + PSD guaranteed</text>
+
+  <!-- Bounded Pose Output -->
+  <rect x="735" y="140" width="125" height="135" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="797" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Pose Output</text>
+  <text x="797" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Position p(t)</text>
+  <text x="797" y="203" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Velocity v(t)</text>
+  <text x="797" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Attitude q(t)</text>
+  <text x="797" y="237" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Biases b_a, b_g</text>
+  <text x="797" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">1.02 ms mean update</text>
+
+  <!-- Arrows -->
+  <line x1="185" y1="116" x2="218" y2="116" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M 185 288 L 285 288 L 285 201" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="235" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#374151">lookup idx(t_m)</text>
+
+  <line x1="435" y1="126" x2="473" y2="126" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <text x="454" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">x, P</text>
+
+  <line x1="587" y1="199" x2="587" y2="230" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <text x="625" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">accepted w, R_eff</text>
+
+  <!-- Replay feedback to ring buffer -->
+  <path d="M 475 300 L 365 300 L 365 201" fill="none" stroke="#047857" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-green)"/>
+  <text x="420" y="315" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">update slots[idx..head]</text>
+
+  <line x1="700" y1="285" x2="733" y2="235" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="700" y1="135" x2="733" y2="175" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <text x="440" y="396" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Asynchronous delayed-measurement ring buffer with two-tier Huber-Mahalanobis gating and Joseph-form ES-EKF replay (CC0-1.0).</text>
+</svg><figcaption>Outlier-Rejecting ES-EKF with Huber-Mahalanobis Gating and Ring-Buffer Replay</figcaption></figure>
+<p>The estimator maintains a 16-scalar nominal state <code>NominalState(p, v, q, b_a, b_g)</code> (3D position, 3D velocity, unit Hamilton quaternion <code>q = [w, x, y, z]</code>, accelerometer bias, and gyroscope bias) alongside a symmetric positive-definite <code>15 x 15</code> error-state covariance matrix <code>P</code> covering <code>[dp, dv, dtheta, dba, dbg]</code>. Operation proceeds across four tightly coupled modules:</p>
+<ol><li><strong>High-Rate IMU Midpoint Propagator (<code>propagate_imu</code>):</strong> At each <code>100 Hz</code> (<code>dt = 0.01 s</code>) inertial sample, unbiased body angular rate <code>w_b = gyro_meas - b_g</code> advances <code>q</code> via the quaternion exponential map <code>Exp(w_b * dt)</code>. World-frame specific force is averaged between pre-step and post-step rotation matrices <code>0.5 * (R(q_k) + R(q_{k+1})) * (accel_meas - b_a) + g_w</code> to integrate <code>p</code> and <code>v</code>. Error covariance propagates via <code>P_{k+1} = F_x P_k F_x^T + Q_i</code> using exact <code>SO(3)</code> Rodrigues terms, followed by explicit symmetrization <code>0.5 * (P + P^T)</code>.</li><li><strong>Fixed-Capacity Circular State Ring Buffer (<code>StateRingBuffer</code>):</strong> Every IMU step appends a <code>RingSlot(timestamp_s, imu_from_prev, post_state, post_cov, measurements)</code> to a <code>deque</code> capped at <code>capacity = 64</code> (<code>630 ms</code> buffered history at <code>100 Hz</code>). Whenever the <code>65th</code> slot arrives, slot <code>0</code> evicts into <code>(tail_anchor_state, tail_anchor_cov)</code>, preserving exact pre-entry boundary conditions even when an incoming packet targets the oldest remaining slot <code>idx = 0</code>. Incoming packets older than <code>oldest_timestamp - 0.02 s</code> return <code>dropped_too_old</code> immediately in <code>O(1)</code> time without corrupting active state.</li><li><strong>Two-Tier Huber-Mahalanobis Gate &amp; Watchdog (<code>RobustInnovationGate</code>):</strong> When a measurement targets slot <code>idx</code> (either directly at the head or after rewinding to <code>idx</code>), the filter evaluates residual <code>y = z - h(x_hat)</code>, innovation covariance <code>S = H P H^T + R</code>, and normalized Mahalanobis distance <code>d_M = sqrt(y^T S^{-1} y / dim)</code>. Packets inside <code>d_M &lt;= 2.0</code> enter nominally (<code>w = 1.0</code>). Moderate anomalies in <code>2.0 &lt; d_M &lt;= 6.0</code> enter with Huber weight <code>w = 2.0 / d_M</code>, inflating effective measurement noise <code>R_eff = R / w</code>. Gross outliers (<code>d_M &gt; 6.0</code>) are rejected outright (<code>w = 0.0</code>), leaving nominal trajectory and covariance bit-identical. An anti-lockout counter tracks consecutive fresh hard rejections; hitting <code>lockout_limit = 8</code> scales <code>P</code> by <code>lockout_inflate_factor</code> (clamped by <code>max_cov_diag = 25.0</code>) so real unmodeled collisions never trap the filter permanently.</li><li><strong>Joseph-Form Error Injection &amp; Forward Replay (<code>_fuse_measurement</code>):</strong> Accepted delayed measurements insert chronologically into <code>slot[idx].measurements</code>, update <code>(x, P)</code> via the numerically stable Joseph form <code>P = (I - K H) P (I - K H)^T + K R_eff K^T</code>, inject <code>dx</code> into <code>NominalState</code>, apply the attitude tangent-reset Jacobian <code>G = diag(I_3, I_3, I_3 - 0.5*[dtheta]_x, I_6)</code>, and replay stored IMU samples and already-accepted later measurements across <code>slots[idx+1 .. head]</code> sequentially.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Chronological Rewind-and-Replay Invariance</h3>
+<p>When an asynchronous packet with sensor timestamp <code>t_m</code> arrives after the head state has already reached <code>t_head &gt; t_m</code>, <code>find_target_index</code> locates slot <code>idx</code> minimizing <code>|slots[idx].timestamp_s - t_m|</code> within tolerance <code>max_gap_s = 0.02 s</code>. Rewind initializes <code>(cur_state, cur_cov)</code> from <code>slots[idx - 1].post_state</code> (or <code>tail_anchor</code> when <code>idx == 0</code>), steps forward across <code>slots[idx].imu_from_prev</code>, replays any pre-existing accepted measurements on slot <code>idx</code> ordered before <code>(t_m, kind)</code>, gates the new packet against the exact time-aligned state <code>x_hat(t_m)</code>, and—only if accepted or watchdog-triggered—stores the packet in <code>slot[idx].measurements</code> and replays all subsequent slots <code>idx + 1 .. N - 1</code> up to the current head. Because accepted measurements at every slot remain sorted by <code>(timestamp_s, kind, order_seq)</code> and re-evaluated in chronological sequence, any permutation of delayed arrival times inside the <code>630 ms</code> ring horizon yields state and covariance outputs identical to strict chronological arrival within <code>1e-10</code>.</p>
+<h3>Two-Tier Huber-Mahalanobis &amp; Joseph Covariance Equations</h3>
+<p>For scalar UWB range against anchor <code>b_i</code> (<code>dim = 1</code>), <code>h(x) = ||p - b_i||</code> and <code>H = [ (p - b_i)^T / ||p - b_i||, 0_{1x12} ]</code>. For 3D visual/fiducial pose (<code>dim = 3</code>), <code>h(x) = p</code> and <code>H = [ I_3, 0_{3x12} ]</code>. The gating and update equations executed at <code>t_m</code> are:</p>
+<pre><code>y     = z - h(x_hat)
+S     = H P H^T + R
+d_M   = sqrt((y^T S^{-1} y) / dim)
+
+weight(d_M) = 1.0                       if d_M &lt;= delta_huber
+            = delta_huber / d_M         if delta_huber &lt; d_M &lt;= gamma_hard
+            = 0.0 (hard reject)         if d_M &gt; gamma_hard
+
+R_eff = R / weight
+K     = P H^T (H P H^T + R_eff)^{-1}
+dx    = K y
+P_upd = (I - K H) P (I - K H)^T + K R_eff K^T
+P_upd = 0.5 * (G P_upd G^T + (G P_upd G^T)^T)</code></pre>
+<p>Using <code>R_eff = R / w</code> inside the Joseph form guarantees symmetric positive-definiteness (<code>min_eig(P) &gt; 0</code>) for all <code>w in (0, 1]</code>, eliminating the covariance underflow or asymmetry risks of naive <code>P - K H P</code> subtraction on single-precision or long-duration embedded runs.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Deployment Range</th></tr></thead><tbody><tr><td><code>ring_capacity</code></td><td><code>64</code> slots (<code>630 ms</code> @ <code>100 Hz</code>)</td><td>Fixed-RAM historical window for delayed sensor replay</td><td><code>32</code> to <code>256</code> slots depending on max transport delay</td></tr><tr><td><code>sigma_accel_noise</code> / <code>sigma_gyro_noise</code></td><td><code>0.08 m/s^2</code> / <code>0.008 rad/s</code></td><td>IMU white noise spectral terms in <code>Q_i</code></td><td>Matched to MEMS datasheet noise density</td></tr><tr><td><code>sigma_accel_walk</code> / <code>sigma_gyro_walk</code></td><td><code>0.004</code> / <code>0.0005</code></td><td>Continuous-time bias random-walk spectral densities</td><td>Calibrated via Allan variance</td></tr><tr><td><code>huber_delta</code></td><td><code>2.0</code> (normalized <code>d_M</code>)</td><td>Threshold transitioning from nominal update to Huber inflation</td><td><code>1.5</code> to <code>3.0</code></td></tr><tr><td><code>hard_gate_gamma</code></td><td><code>6.0</code> (normalized <code>d_M</code>)</td><td>Hard Mahalanobis rejection ceiling (<code>w = 0</code> above threshold)</td><td><code>4.5</code> to <code>8.0</code></td></tr><tr><td><code>lockout_limit</code> / <code>lockout_inflate_factor</code></td><td><code>8</code> consecutive rejections / <code>1.50</code></td><td>Anti-lockout watchdog trigger count and <code>P</code> inflation gain</td><td><code>5</code> to <code>15</code> rejections; <code>1.25</code> to <code>2.50</code> gain</td></tr><tr><td><code>max_cov_diag</code></td><td><code>25.0</code></td><td>Upper clamp preventing unbounded covariance blowup</td><td><code>10.0</code> to <code>100.0</code></td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The bundled script <code>code/benchmark.py</code> runs a deterministic <code>40.0</code>-second 3D figure-8 and vertical oscillation trajectory (<code>4,000</code> IMU steps at <code>100 Hz</code>, seed <code>20261207</code>) with realistic accelerometer bias (<code>[0.04, -0.03, 0.025] m/s^2</code>), gyroscope bias (<code>[-0.002, 0.0018, -0.0015] rad/s</code>), four 3D UWB anchors sampled at <code>10 Hz</code> (<code>sigma = 0.12 m</code>), and delayed visual pose updates at <code>4 Hz</code> (<code>sigma = 0.10 m</code>). Across <code>560</code> asynchronous packets, transport delays span <code>60 ms</code> to <code>260 ms</code> out of order, <code>58</code> non-stale packets carry <code>22-sigma</code> to <code>28-sigma</code> multipath/vision glitches, and <code>2</code> packets are deliberately delayed <code>780 ms</code> past the <code>630 ms</code> ring horizon to exercise stale-drop protection.</p>
+<p>Running <code>python benchmark.py</code> locally on Python 3.14.3 (<code>numpy 2.5.2</code>) completes all four estimator modes in <code>1,871.37 ms</code> total with the following measured accuracy, robustness, and latency profile:</p>
+<table class="body"><thead><tr><th>Estimator Mode</th><th>3D Pos RMSE (m)</th><th>Max Pos Error (m)</th><th>Vel RMSE (m/s)</th><th>Att RMSE (deg)</th><th>Outliers Rejected</th><th>Huber / Nominal</th><th>Dropped Stale</th><th>Rewinds (Max Slots)</th><th>Mean / p95 Update (ms)</th></tr></thead><tbody><tr><td><code>imu_dead_reckoning</code></td><td><code>108.3384</code></td><td><code>282.2196</code></td><td><code>9.3374</code></td><td><code>3.8846</code></td><td><code>0 / 0</code></td><td><code>0 / 0</code></td><td><code>0</code></td><td><code>0 (1)</code></td><td><code>0.0000 / 0.0000</code></td></tr><tr><td><code>naive_es_ekf</code></td><td><code>0.6657</code></td><td><code>1.6304</code></td><td><code>0.6534</code></td><td><code>11.6622</code></td><td><code>0 / 58</code> (<code>0.0%</code>)</td><td><code>0 / 0</code></td><td><code>0</code></td><td><code>0 (1)</code></td><td><code>0.0668 / 0.0710</code></td></tr><tr><td><code>hard_gate_no_rewind</code></td><td><code>0.4376</code></td><td><code>0.8055</code></td><td><code>0.4104</code></td><td><code>5.4375</code></td><td><code>58 / 58</code> (<code>100.0%</code>)</td><td><code>0 / 501</code></td><td><code>0</code></td><td><code>0 (1)</code></td><td><code>0.0468 / 0.0657</code></td></tr><tr><td><code>proposed_huber_ring_es_ekf</code></td><td><code>0.1146</code></td><td><code>0.5507</code></td><td><code>0.1974</code></td><td><code>3.0497</code></td><td><code>58 / 58</code> (<code>100.0%</code>)</td><td><code>12 / 488</code></td><td><code>2</code></td><td><code>500 (64)</code></td><td><code>1.0245 / 1.8864</code></td></tr></tbody></table>
+<p>Without gating or rewind, <code>naive_es_ekf</code> absorbs all <code>58</code> outliers, driving 3D position RMSE to <code>0.6657 m</code> and degrading attitude RMSE to <code>11.6622 deg</code>. Adding hard gating without time-aligned ring replay (<code>hard_gate_no_rewind</code>) stops the <code>20-sigma+</code> spikes (<code>100.0%</code> rejected), yet fusing delayed measurements at head time still leaves <code>0.4376 m</code> position RMSE and <code>5.4375 deg</code> attitude error. Enabling the <code>64</code>-slot ring buffer alongside two-tier Huber-Mahalanobis gating (<code>proposed_huber_ring_es_ekf</code>) cuts 3D position RMSE to <code>0.1146 m</code> (<code>82.79%</code> below <code>naive_es_ekf</code> and <code>73.81%</code> below <code>hard_gate_no_rewind</code>), trims attitude RMSE to <code>3.0497 deg</code>, smoothly down-weights <code>12</code> moderate tail residuals via Huber scaling, drops the <code>2</code> over-stale <code>780 ms</code> packets cleanly, keeps covariance strictly positive definite (<code>min_cov_eig = 3.892e-7</code>), and executes updates in <code>1.0245 ms</code> mean (<code>1.8864 ms</code> p95).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Ring-Buffer Horizon Overflow (Over-Stale Packets):</strong> When network congestion delays a packet beyond <code>630 ms</code> (<code>64</code> IMU intervals at <code>100 Hz</code>), its state snapshot has already evicted from the ring. <code>find_target_index</code> detects <code>meas_timestamp_s &lt; oldest_timestamp - 0.02 s</code> and returns <code>dropped_too_old</code> immediately rather than applying a stale observation to the wrong pose or allocating unbounded RAM.</li><li><strong>Burst Out-of-Order Measurement Reordering:</strong> Multiple UWB anchors and vision keyframes delayed by different amounts can arrive in reverse chronological order within a single control cycle. Storing accepted measurements inside <code>slot[idx].measurements</code> sorted by <code>(timestamp_s, kind, order_seq)</code> and replaying <code>slots[idx..head]</code> ensures final head pose and covariance remain invariant to arrival order.</li><li><strong>Unmodeled Physical Collisions or Step Displacements (Anti-Lockout):</strong> If an external impact or wheel slip shifts the robot physically by several meters without IMU observation, a tight covariance matrix could cause every subsequent valid measurement to exceed <code>d_M &gt; 6.0</code>, locking the filter permanently onto drifted dead-reckoning. Counting consecutive hard rejections across fresh measurements (<code>lockout_limit = 8</code>) triggers bounded covariance inflation (<code>P *= lockout_inflate_factor</code>), expanding the Mahalanobis gate smoothly until valid observations re-lock.</li><li><strong>Tail-Slot Rewind Boundary (<code>idx == 0</code>):</strong> If a delayed packet arrives matching the oldest surviving slot <code>slots[0]</code> after prior slots have already rotated out of the <code>64</code>-slot deque, <code>slots[-1]</code> no longer precedes <code>slots[0]</code>. Retaining <code>(tail_anchor_state, tail_anchor_cov)</code> upon eviction provides an exact pre-step state anchor for <code>idx == 0</code> replays without increasing ring capacity.</li><li><strong>Covariance Asymmetry and Singularity Under Repeated Updates:</strong> Subtracting <code>K H P</code> in standard EKF form accumulates floating-point asymmetry and can produce negative eigenvalues during collinear beacon geometries. Evaluating the Joseph stabilized form <code>(I - K H) P (I - K H)^T + K R_eff K^T</code> with <code>0.5 * (P + P^T)</code> symmetrization preserves <code>P == P^T</code> and <code>min_eig(P) &gt; 0</code> across thousands of updates.</li></ol>
+<h2>Verification Summary</h2>
+<p>All seven deterministic unit tests in <code>code/test_es_ekf.py</code> passed locally via <code>python -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 7 tests in 3.972s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_ring_buffer_fixed_capacity_and_stale_drop</code>: pushes 300 IMU steps into a 64-slot ring, confirms <code>max_occupancy == 64</code>, and verifies <code>dropped_too_old</code> rejection for a <code>1.0 s</code> stale measurement.</li><li><code>test_out_of_order_delayed_fusion_matches_chronological</code>: confirms reverse-order arrival of delayed <code>0.30 s</code> vision, <code>0.20 s</code> UWB, and <code>0.15 s</code> UWB packets matches exact chronological state and covariance within <code>1e-10</code>.</li><li><code>test_20sigma_outlier_rejected_with_zero_state_corruption</code>: injects a <code>&gt;20-sigma</code> UWB spike and verifies <code>rejected_hard</code> status with bit-identical state and covariance arrays.</li><li><code>test_huber_soft_band_bounds_influence_monotonically</code>: verifies moderate <code>~3.5-sigma</code> innovations trigger <code>accepted_huber</code> (<code>0 &lt; weight &lt; 1</code>) and strictly smaller pose updates than unweighted fusion.</li><li><code>test_covariance_symmetry_and_positive_definiteness</code>: confirms <code>P == P.T</code> (<code>atol=1e-13</code>) and <code>min_eig(P) &gt; 0</code> across 250 noisy IMU + delayed multi-sensor updates.</li><li><code>test_anti_lockout_watchdog_recovers_after_unmodeled_jump</code>: injects an unmodeled <code>5.0 m</code> step shock after covariance convergence and confirms watchdog inflation re-locks within <code>&lt; 0.35 m</code>.</li><li><code>test_40s_benchmark_bounded_rmse_under_outliers_and_delays</code>: verifies repeatability across runs, <code>&lt; 0.25 m</code> 3D RMSE (<code>0.1146 m</code> measured), <code>&gt;= 98%</code> outlier rejection (<code>100.0%</code> measured), <code>&lt;= 64</code> ring occupancy, and <code>&gt; 50%</code> RMSE improvement over both <code>naive_es_ekf</code> and <code>hard_gate_no_rewind</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, NumPy reference implementation, 40-second trajectory benchmark, and unit test suite were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests executed locally prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0001/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0001/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0001/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/edge-hw-0001/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
