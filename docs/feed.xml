@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-08T08:23:14Z</updated>
+  <updated>2026-12-08T08:28:41Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0002/</id>
+    <title>dist-data-0002: Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0002/"/>
+    <updated>2026-12-08T08:27:28Z</updated>
+    <summary>Streaming ingestion into columnar table formats fragments files and degrades scan pruning, while eager full rewrites explode write amplification. A budget-constrained compaction planner guided by recent query filter heatmaps and multi-dimensional bounding-box overlap targets only high-leverage file groups.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0002/</id>
     <title>crypto-verif-0002: Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback</title>
