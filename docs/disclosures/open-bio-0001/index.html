@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>open-bio-0001 - Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors</title>
+<meta name="citation_title" content="Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-08">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0001/disclosure.pdf">
+<meta name="citation_keywords" content="open-bio, defensive publication, prior art, G16B 30/10, G16B 50/30">
+<meta name="DC.identifier" content="open-bio-0001">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Standard k-mer hash tables consume tens of gigabytes of RAM while fixed-window minimizers exhibit mutation-sensitivity blind spots. Open-syncmer sampling combined with compact quotient-filter storage reduces index memory and maintains deterministic seed-hit sensitivity under substitution errors.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "open-bio-0001", "headline": "Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors", "description": "Standard k-mer hash tables consume tens of gigabytes of RAM while fixed-window minimizers exhibit mutation-sensitivity blind spots. Open-syncmer sampling combined with compact quotient-filter storage reduces index memory and maintains deterministic seed-hit sensitivity under substitution errors.", "datePublished": "2026-12-08", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "open-bio, defensive publication, prior art, G16B 30/10, G16B 50/30", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0001/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0001/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>open-bio-0001</code></td><th>Publication Date (UTC)</th><td>2026-12-08</td></tr>
+    <tr><th>Domain Track</th><td><code>open-bio</code></td><th>CPC Classifications</th><td>G16B 30/10, G16B 50/30</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>64f2fe9f94cb485a6273dad6ad646d8e94ad7dd8188a79cfd703482fa64f3b3f</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors</h1>
+<p><strong>Disclosure ID:</strong> <code>open-bio-0001</code> <strong>Domain Track:</strong> <code>open-bio</code> <strong>CPC Classifications:</strong> <code>G16B 30/10</code>, <code>G16B 50/30</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>High-throughput taxonomic classification and metagenomic read binning routinely map short and noisy sequencing reads (<code>100</code> to <code>300 bp</code>) against multi-genome reference catalogs using exact <code>k</code>-mer or subsampled seed dictionaries. Storing every canonical <code>k</code>-mer across large reference collections inflates hash-table RAM into tens of gigabytes, while dropping subsampling density via standard <code>(w, k)</code>-minimizers creates a well-known vulnerability under base substitutions: because a minimizer depends on the minimum hash across <code>w</code> overlapping <code>k</code>-mers, a single base substitution outside a selected <code>k</code>-mer can still overwrite the local minimum of its enclosing window and invalidate an otherwise untouched <code>k</code>-mer. Pure open syncmers avoid that context-window coupling by selecting each <code>k</code>-mer solely from its internal <code>s</code>-mer order, yielding higher conservation under point mutations. However, pure open syncmers impose no upper bound on spacing between consecutive seeds, producing drought spans exceeding <code>35</code> to <code>60</code> consecutive positions where short mutated reads lose every seed hit. Conversely, pairing sparse subsampling with conventional in-memory hash tables fails to constrain disk-to-RAM working set footprints on edge laptops or streaming containers.</p>
+<p>Published indexing and sketching schemes solve individual pieces of this pipeline while leaving a specific architectural gap around worst-case gap-bounded open syncmers coupled directly to memory-mapped quotient-filter bitvectors with lowest-common-ancestor (LCA) collision merging. <em>Syncmers are more sensitive than minimizers for selecting conserved k-mers in biological sequences</em> (2021, <a href="https://doi.org/10.7717/peerj.10805">https://doi.org/10.7717/peerj.10805</a>) introduced open and closed syncmers as context-free alternatives to minimizers and empirically demonstrated superior mutation conservation, without bounding worst-case drought gaps via a conditional sliding-window rescue pass or embedding seeds inside a quotient filter. <em>Parameterized syncmer schemes improve long-read mapping</em> (2022, <a href="https://doi.org/10.1371/journal.pcbi.1010638">https://doi.org/10.1371/journal.pcbi.1010638</a>) generalized syncmer offset subsets (<code>p</code>-syncmers) for noisy long reads without pairing them with a Pigeonhole-bounded <code>w_guard</code> fallback and read-only <code>mmap</code> quotient-filter rank bitvectors. <em>Movi Color: fast and accurate long-read classification with the move structure</em> (2025, <a href="https://doi.org/10.1101/2025.05.22.655637">https://doi.org/10.1101/2025.05.22.655637</a>) builds compressed BWT move-structure full-text indexes for variable-length exact matching rather than subsampled syncmer quotient tables with explicit worst-case gap rescue. <em>Super Bloom: Fast and Precise Filter for Streaming k-Mer Queries</em> (2026, <a href="https://doi.org/10.1177/15578666261493564">https://doi.org/10.1177/15578666261493564</a>) accelerates approximate set-membership Bloom queries for streaming <code>k</code>-mers without storing deterministic taxonomic LCA values inside quotient runs. <em>Batch, Prefetch, Skip, Orient, Squeeze: Faster, Smaller k-mer dictionaries via the Spectral Burrows-Wheeler transform</em> (2026, <a href="https://doi.org/10.64898/2026.11.09.765318">https://doi.org/10.64898/2026.11.09.765318</a>) optimizes SBWT dictionary lookups for dense <code>k</code>-mer sets rather than coupling gap-bounded open syncmers to a self-contained binary quotient-filter layout.</p>
+<p>This disclosure specifies and enables a deterministic <strong>Window-Rescue Open-Syncmer and Memory-Mapped Quotient Index (<code>WROS-OSQF</code>)</strong> combining four mechanisms: (1) a symmetric centered Tier-1 open-syncmer rule (<code>k = 19, s = 9, t = 5</code>) guaranteeing minimum spacing <code>d_min &gt;= 6 bp</code> and zero context-window fragility; (2) a strand-invariant Tier-2 sliding-window rescue guard (<code>w_guard = 22</code>) that fires only inside syncmer droughts to bound maximum inter-seed spacing strictly to <code>&lt;= w_guard</code> and prove exact Pigeonhole hit survival for up to <code>e = 2</code> arbitrary substitutions on <code>150 bp</code> reads; (3) a packed <code>MmapQuotientIndex</code> using three <code>CompactBitvector</code> metadata arrays (<code>is_occupied</code>, <code>is_continuation</code>, <code>is_shifted</code>) with <code>256</code>-bit superblock <code>rank1</code> directories, <code>16</code>-bit remainders, inline taxonomy LCA merging, and CRC32 header verification over zero-copy read-only <code>mmap</code>; and (4) an <code>O(read_len)</code>-RAM <code>StreamingSyncmerClassifier</code> using root-to-taxon path scoring and branch-margin LCA fallback.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Window-Rescue Open-Syncmer Extractor &amp; Memory-Mapped Quotient Filter Architecture</text>
+
+  <!-- Synthetic DNA Stream -->
+  <rect x="20" y="54" width="165" height="128" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">2-Bit DNA Stream</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">ACGT -&gt; {00, 01, 10, 11}</text>
+  <text x="102" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Split at Ambiguity Bases</text>
+  <text x="102" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Canonical k-mer (k = 19)</text>
+  <text x="102" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Canonical s-mer (s = 9)</text>
+  <text x="102" y="169" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">SplitMix64 Strand-Invariant Hash</text>
+
+  <!-- Tier-1 Open Syncmer -->
+  <rect x="220" y="54" width="225" height="128" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="332" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Tier-1 Centered Open Syncmer</text>
+  <text x="332" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Window L = k - s + 1 = 11 s-mers</text>
+  <text x="332" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Symmetric Center Offset t = 5</text>
+  <text x="332" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Select iff Strict Min s-mer at t = 5</text>
+  <text x="332" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Exact Min Spacing d_min &gt;= 6 bp</text>
+  <text x="332" y="169" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Density ~9.09% | 0.99+ conserved at 5% err</text>
+
+  <!-- Tier-2 Window-Rescue Guard -->
+  <rect x="220" y="220" width="225" height="140" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="332" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Tier-2 Window-Rescue Guard</text>
+  <text x="332" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Sliding W_guard = 22 k-mer Window</text>
+  <text x="332" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Trigger iff Tier-1 Count == 0</text>
+  <text x="332" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Emit Canonical Min-Hash k-mer</text>
+  <text x="332" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Caps Max Gap &lt;= 22 bp Everywhere</text>
+  <text x="332" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Pigeonhole: 100% Hit for e &lt;= 2 on 150 bp</text>
+  <text x="332" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Symmetric Tie-Break Preserves RC Invariance</text>
+
+  <!-- Memory-Mapped Quotient Filter -->
+  <rect x="485" y="54" width="215" height="202" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="592" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">MmapQuotientIndex (OSQF)</text>
+  <text x="592" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">64-bit Hash -&gt; (q-bit Quot, 16-bit Rem)</text>
+  <text x="592" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">3 Packed CompactBitvectors:</text>
+  <text x="592" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">is_occupied | is_continuation | is_shifted</text>
+  <text x="592" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">256-bit Superblock O(1) rank1</text>
+  <text x="592" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">uint16 Remainder + uint16 Taxon ID</text>
+  <text x="592" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Duplicate Seed -&gt; Tree LCA Merge</text>
+  <text x="592" y="202" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">28-Byte Header + CRC32 Verification</text>
+  <text x="592" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Zero-Copy Read-Only mmap Lookup</text>
+  <text x="592" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">286.7 KB vs 3.11 MB Dense (10.86x smaller)</text>
+
+  <!-- Streaming LCA Classifier -->
+  <rect x="485" y="278" width="215" height="82" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="592" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Streaming LCA Classifier</text>
+  <text x="592" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Root-to-Node Path Hit Accumulation</text>
+  <text x="592" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Branch-Margin LCA Step-Up &amp; Abstain</text>
+  <text x="592" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">O(read_len) RAM | 4,404 reads/s</text>
+
+  <!-- Classification Output -->
+  <rect x="735" y="140" width="125" height="145" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="797" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Taxon Call</text>
+  <text x="797" y="187" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Leaf Taxon ID</text>
+  <text x="797" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">or Clade LCA</text>
+  <text x="797" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">or Abstain (0)</text>
+  <text x="797" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">93.75% Recall @ 5% err</text>
+  <text x="797" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">0.0% Decoy False Pos</text>
+
+  <!-- Arrows -->
+  <line x1="185" y1="118" x2="218" y2="118" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="332" y1="182" x2="332" y2="218" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <text x="378" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">zero-syncmer check</text>
+
+  <line x1="445" y1="118" x2="483" y2="118" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <path d="M 445 270 L 465 270 L 465 182 L 483 182" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="466" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">seeds</text>
+
+  <line x1="592" y1="256" x2="592" y2="276" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <path d="M 700 318 L 797 318 L 797 287" fill="none" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arrow-purple)"/>
+  <path d="M 700 160 L 733 195" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Window-Rescue Open-Syncmer extraction with memory-mapped quotient-filter LCA indexing (CC0-1.0).</text>
+</svg><figcaption>Window-Rescue Open-Syncmer Extractor and Memory-Mapped Quotient Filter Architecture</figcaption></figure>
+<p>Processing proceeds across four deterministic stages shared identically between reference index construction and streaming read classification:</p>
+<ol><li><strong>Canonical 2-Bit Rolling Encoder (<code>_encode_seq_bytes</code> and <code>SplitMix64</code>):</strong> Input ASCII nucleotide sequences are mapped through a 256-entry lookup table (<code>A=0, C=1, G=2, T=3</code>, ambiguity characters <code>&lt; 0</code>) and partitioned into contiguous valid <code>ACGT</code> runs. Along each run, two rolling integer registers track the <code>2*k</code>-bit forward <code>k</code>-mer and its bit-reversed <code>2*k</code>-bit complement simultaneously, alongside rolling forward and reverse <code>2*s</code>-bit registers. Every canonical <code>s</code>-mer (<code>min(fwd_s, rc_s)</code>) and canonical <code>k</code>-mer (<code>min(fwd_k, rc_k)</code>) is hashed via deterministic 64-bit <code>splitmix64</code> bijections (<code>0xA5...</code> domain salt for <code>s</code>-mers, <code>0x5A...</code> domain salt for <code>k</code>-mers), guaranteeing identical canonical hashes regardless of strand orientation.</li><li><strong>Two-Tier Window-Rescue Open-Syncmer Extractor (<code>OpenSyncmerExtractor</code>):</strong> Each <code>k</code>-mer at offset <code>i</code> inspects the <code>L = k - s + 1 = 11</code> constituent <code>s</code>-mer hashes in <code>[i, i + L - 1]</code>. Because <code>t = 5</code> sits at the exact symmetric center <code>(L - 1) / 2</code>, Tier-1 selects position <code>i</code> if and only if the <code>s</code>-mer at offset <code>i + t</code> is strictly smaller than all <code>10</code> neighboring <code>s</code>-mers in that window. Tier-2 then scans a sliding window of <code>w_guard = 22</code> consecutive <code>k</code>-mer positions using an incremental Tier-1 counter. Whenever a window <code>[start, start + w_guard - 1]</code> contains zero Tier-1 open syncmers, Tier-2 selects the minimum-hash canonical <code>k</code>-mer in that window (applying a palindromic frame tie-break over canonical codes if equal hashes repeat inside low-complexity spans).</li><li><strong>Packed Bitvector Quotient Filter (<code>CompactBitvector</code> &amp; <code>MmapQuotientIndex</code>):</strong> Each extracted 64-bit seed hash <code>h</code> splits into a <code>16</code>-bit remainder <code>rem = h &amp; 0xFFFF</code> and a <code>q</code>-bit quotient <code>quot = (h &gt;&gt; 16) &amp; ((1 &lt;&lt; q) - 1)</code>, with power-of-two capacity <code>2^q</code> sized so load factor stays <code>&lt;= 0.65</code>. Slot metadata lives in three packed bitvectors (<code>is_occupied</code>, <code>is_continuation</code>, <code>is_shifted</code>) augmented with cumulative <code>256</code>-bit superblock popcount directories enabling <code>O(1)</code> <code>rank1(pos)</code> queries. Remainders within each canonical run stay sorted ascending, while duplicate <code>(quot, rem)</code> insertions from distinct synthetic leaves merge their stored <code>uint16</code> payload via <code>compute_lca(existing_tid, new_tid, taxonomy_parent)</code>. Calling <code>save()</code> writes a 28-byte <code>OSQF0001</code> header containing parameters, item count, and a <code>CRC32</code> over header and payload; <code>open_mmap()</code> verifies <code>CRC32</code> and maps read-only views directly over the file.</li><li><strong>Streaming LCA Read Classifier (<code>StreamingSyncmerClassifier</code>):</strong> Each incoming read extracts canonical seed hashes in <code>O(read_len)</code> memory and queries <code>mm_idx.lookup_hash(h)</code> without allocating reference hash tables in Python heap memory. Matched taxon IDs tally counts by node; reads below <code>min_hits = 2</code> abstain (<code>taxon_id = 0</code>). Remaining reads evaluate root-to-node path scores (<code>sum</code> of hits along the ancestor path to <code>tid</code>), compare exclusive descendant support below the LCA against the strongest non-ancestor competitor, and emit either the winning leaf taxon or step up cleanly to their LCA when exclusive support falls below <code>min_margin_ratio = 0.55</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Minimum Spacing, Maximum Drought Bound, and Pigeonhole Survival Proof</h3>
+<p>Let <code>k = 19</code>, <code>s = 9</code>, <code>L = k - s + 1 = 11</code>, and <code>t = 5</code>. Consider two distinct Tier-1 open syncmers starting at positions <code>i &lt; j</code> with <code>delta = j - i</code>. If <code>1 &lt;= delta &lt;= min(t, L - 1 - t) = 5</code>, then both <code>s</code>-mer center <code>i + t</code> and <code>s</code>-mer center <code>j + t</code> lie inside the intersection <code>[j, i + L - 1]</code> of both <code>k</code>-mers' <code>s</code>-mer windows. Strict uniqueness at offset <code>t</code> then requires <code>rank(i + t) &lt; rank(j + t)</code> (from <code>i</code>) and <code>rank(j + t) &lt; rank(i + t)</code> (from <code>j</code>), a contradiction. Hence every adjacent pair of Tier-1 open syncmers obeys <code>d_min &gt;= min(t, L - 1 - t) + 1 = 6 bp</code>.</p>
+<p>Tier-2 enforces the complementary upper bound and exact substitution survival theorem:</p>
+<pre><code>Tier-1 rule:   select k-mer[i]  iff  rank(s-mer[i + t]) &lt; rank(s-mer[i + u]) for all u != t in 0..L-1
+Tier-2 guard:  for every window [start, start + w_guard - 1] with count(Tier-1) == 0:
+                   emit argmin_{p in [start, start + w_guard - 1]} hash64(canon(k-mer[p]))
+
+Max inter-seed gap:   gap_max &lt;= w_guard   (every w_guard consecutive k-mers contain &gt;= 1 seed)
+
+Pigeonhole survival on read length R with e arbitrary single-base substitutions:
+  M = R - k + 1  total k-mers
+  Each substitution disrupts at most k overlapping k-mers -&gt; intact k-mers &gt;= M - e * k
+  Across e + 1 intact runs between substitutions, longest intact k-mer run satisfies:
+    L_intact &gt;= ceil((R - k + 1 - e * k) / (e + 1))
+
+  Guarantee condition:  L_intact &gt;= w_guard   ==&gt;   &gt;= 1 exact intact seed survives
+  For R = 150, k = 19, w_guard = 22:
+    e = 2  ==&gt;  M - 2*19 = 132 - 38 = 94  ==&gt;  ceil(94 / 3) = 32 &gt;= 22  (100% guaranteed)
+    e = 3  ==&gt;  M - 3*19 = 132 - 57 = 75  ==&gt;  ceil(75 / 4) = 19 &lt;  22  (empirical 99.06% at 5% rate)</code></pre>
+<h3>Binary Quotient-Filter Memory Layout and Rank Directory</h3>
+<p>Each <code>MmapQuotientIndex</code> occupies exact size <code>28 + 3 * ceil(2^q / 8) + 4 * 2^q</code> bytes on disk (<code>4.375</code> bytes per allocated slot regardless of <code>k</code>):</p>
+<pre><code>Offset 0..27   : Header (magic="OSQF0001", version=1, k, s, t, w_guard, q_bits, r_bits=16, n_slots, n_items, crc32)
+Offset 28..    : is_occupied bitvector     (ceil(n_slots / 8) bytes, 1 bit/slot)
+                 is_continuation bitvector (ceil(n_slots / 8) bytes, 1 bit/slot)
+                 is_shifted bitvector      (ceil(n_slots / 8) bytes, 1 bit/slot)
+                 remainders array          (n_slots * uint16, little-endian)
+                 taxon_id array            (n_slots * uint16, little-endian)</code></pre>
+<p>Rank queries <code>CompactBitvector.rank1(pos)</code> add the precomputed <code>uint32</code> cumulative popcount at <code>superblock[pos &gt;&gt; 8]</code> (<code>256</code>-bit stride, <code>1.56%</code> RAM metadata overhead) plus at most <code>31</code> byte popcounts (<code>int.bit_count()</code>) and one masked trailing byte, delivering constant-time bit counting without allocating <code>64</code>-bit pointer tables.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Range</th></tr></thead><tbody><tr><td><code>k</code> / <code>s</code> / <code>t</code></td><td><code>19</code> / <code>9</code> / <code>5</code></td><td>Canonical <code>k</code>-mer size, internal <code>s</code>-mer size, symmetric offset (<code>t = (L-1)/2</code>)</td><td><code>k in [15, 31]</code>, <code>s in [7, 13]</code></td></tr><tr><td><code>w_guard</code></td><td><code>22</code> <code>k</code>-mers</td><td>Tier-2 drought rescue window capping max inter-seed gap</td><td><code>16</code> to <code>32</code> <code>k</code>-mers</td></tr><tr><td><code>r_bits</code></td><td><code>16</code> bits</td><td>Quotient remainder width (<code>uint16</code>, <code>2^-16</code> per-probe FP rate)</td><td><code>16</code> bits (<code>uint16</code> aligned)</td></tr><tr><td><code>max_load_factor</code></td><td><code>0.65</code></td><td>Auto-sizing ceiling keeping average quotient clusters short</td><td><code>0.40</code> to <code>0.75</code></td></tr><tr><td><code>min_hits</code></td><td><code>2</code> seeds</td><td>Minimum matched seeds required before emitting a non-zero call</td><td><code>2</code> to <code>4</code> seeds</td></tr><tr><td><code>min_margin_ratio</code></td><td><code>0.55</code></td><td>Exclusive branch evidence ratio below which classifier steps up to LCA</td><td><code>0.50</code> to <code>0.75</code></td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The bundled script <code>code/benchmark.py</code> constructs a purely synthetic hierarchical benchmark (<code>seed = 20261207</code>, zero biological or personal data) of <code>16</code> synthetic genomes (<code>20,000 bp</code> each, <code>320,000 bp</code> total) arranged in <code>4</code> clades of <code>4</code> leaves diverging by <code>10%</code> from shared synthetic clade ancestors. That divergence retains roughly <code>13.5%</code> shared <code>19</code>-mers across sibling leaves, exercising deterministic LCA merging inside the index. From those genomes, <code>960</code> paired-strand <code>150 bp</code> reads (<code>320</code> each at <code>1%</code>, <code>3%</code>, and <code>5%</code> uniform base substitution noise) plus <code>200</code> random synthetic decoy reads are evaluated across four index architectures:</p>
+<ol><li><code>dense_kmer_flat</code>: all <code>311,362</code> unique canonical <code>19</code>-mers stored in sorted <code>uint64</code> + <code>uint16</code> arrays (<code>10</code> bytes/entry).</li><li><code>minimizer_flat_w21</code>: canonical <code>(21, 19)</code>-minimizers density-matched (<code>9.06%</code> vs <code>9.09%</code>) to open syncmers in sorted flat arrays.</li><li><code>pure_open_syncmer_qf</code>: Tier-1 open syncmers (<code>k=19, s=9, t=5</code>, <code>w_guard=None</code>) stored in <code>MmapQuotientIndex</code> (<code>q=16</code>, <code>65,536</code> slots).</li><li><code>wros_mmap_qf</code>: Proposed Tier-1 + Tier-2 Window-Rescue Open Syncmers (<code>k=19, s=9, t=5, w_guard=22</code>) in <code>MmapQuotientIndex</code>.</li></ol>
+<p>Running <code>python benchmark.py</code> locally on Python <code>3.14.3</code> (<code>numpy 2.5.2</code>) completes the entire suite in <code>3,983.31 ms</code> with the following exact measurements:</p>
+<table class="body"><thead><tr><th>Method</th><th>Index Bytes</th><th>Compression vs Dense</th><th>Unique Seeds (Density %)</th><th>Max Gap (bp)</th><th>1% Err Recall / Cons.</th><th>3% Err Recall / Cons.</th><th>5% Err Leaf Recall (Lineage Prec.)</th><th>5% Seed Cons.</th><th>Decoy FP %</th><th>Read Throughput (reads/s)</th></tr></thead><tbody><tr><td><code>dense_kmer_flat</code></td><td><code>3,113,620</code></td><td><code>1.00x</code></td><td><code>311,362</code> (<code>99.91%</code>)</td><td><code>1</code></td><td><code>100.00%</code> / <code>100.00%</code></td><td><code>100.00%</code> / <code>100.00%</code></td><td><code>99.69%</code> (<code>99.69%</code>)</td><td><code>100.00%</code></td><td><code>0.00%</code></td><td><code>4,105.7</code></td></tr><tr><td><code>minimizer_flat_w21</code></td><td><code>284,460</code></td><td><code>10.95x</code></td><td><code>28,446</code> (<code>9.06%</code>)</td><td><code>21</code></td><td><code>100.00%</code> / <code>100.00%</code></td><td><code>95.94%</code> / <code>99.38%</code></td><td><code>85.31%</code> (<code>85.94%</code>)</td><td><code>97.19%</code></td><td><code>0.00%</code></td><td><code>6,276.7</code></td></tr><tr><td><code>pure_open_syncmer_qf</code></td><td><code>286,748</code></td><td><code>10.86x</code></td><td><code>28,343</code> (<code>9.09%</code>)</td><td><code>37</code></td><td><code>100.00%</code> / <code>100.00%</code></td><td><code>98.44%</code> / <code>100.00%</code></td><td><code>93.44%</code> (<code>94.06%</code>)</td><td><code>99.06%</code></td><td><code>0.00%</code></td><td><code>5,703.2</code></td></tr><tr><td><code>wros_mmap_qf</code></td><td><code>286,748</code></td><td><code>10.86x</code></td><td><code>28,858</code> (<code>9.26%</code>)</td><td><code>22</code></td><td><code>100.00%</code> / <code>100.00%</code></td><td><code>98.44%</code> / <code>100.00%</code></td><td><code>93.75%</code> (<code>94.38%</code>)</td><td><code>99.06%</code></td><td><code>0.00%</code></td><td><code>4,404.0</code></td></tr></tbody></table>
+<p>Adding Tier-2 window rescue adds only <code>515</code> seeds (<code>+0.17%</code> sequence density, <code>28,858</code> vs <code>28,343</code>), stays inside the identical <code>286,748</code>-byte <code>q = 16</code> memory-mapped quotient index (<code>10.86x</code> smaller than <code>dense_kmer_flat</code> at <code>0.4403</code> load factor), cuts maximum inter-seed gap from <code>37 bp</code> down to the exact <code>22 bp</code> ceiling, and outperforms density-matched <code>(21, 19)</code>-minimizers by <code>+8.44</code> percentage points in leaf recall (<code>93.75%</code> vs <code>85.31%</code>) and <code>+1.87</code> percentage points in seed conservation (<code>99.06%</code> vs <code>97.19%</code>) at a <code>5%</code> substitution rate while holding decoy false positives at <code>0.00%</code>.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Homopolymer and Low-Complexity <code>s</code>-Mer Tie Droughts:</strong> Inside stretches such as <code>A * 35</code> or tandem dinucleotide/tetranucleotide repeats, all <code>L = 11</code> internal <code>s</code>-mers hash identically, causing Tier-1 open syncmers to reject every <code>k</code>-mer and create arbitrarily long seedless gaps. Tier-2 sliding-window rescue still triggers across every <code>w_guard = 22</code> span and applies canonical frame tie-breaking over <code>(hash64(canon_k), fwd_seq &lt; rev_seq)</code>, enforcing <code>gap_max &lt;= 22 bp</code> while keeping forward and reverse-complement seed multisets identical.</li><li><strong>Ambiguity Bases (<code>N</code>) Splitting Contiguous <code>ACGT</code> Runs:</strong> Non-<code>ACGT</code> characters invalidate any <code>k</code>-mer spanning them. Partitioning sequences into maximal <code>ACGT</code> runs before rolling bit-shift extraction prevents corrupted <code>2</code>-bit encodings from leaking across masked gaps while avoiding false cross-gap <code>k</code>-mers.</li><li><strong>Quotient-Filter Cluster Wraparound and Capacity Exhaustion:</strong> Inserting keys past <code>0.65</code> load lengthens linear-probing clusters, and inserting <code>n_slots</code> distinct keys would wrap around modulo <code>2^q</code>. <code>MmapQuotientIndex.for_expected_items</code> sizes <code>q_bits</code> dynamically for <code>&lt;= 0.65</code> load, while <code>insert_hash</code> raises an explicit <code>OverflowError</code> before corrupting cluster boundaries and <code>_find_cluster_start</code> guards against full-ring cycles.</li><li><strong>Cross-Clade Seed Collisions:</strong> Identical <code>k</code>-mers shared across sibling synthetic genomes inside a clade would bias downstream votes toward whichever genome happened to be inserted last under naive overwrite semantics. Intercepting matching <code>(quotient, remainder)</code> pairs inside <code>insert_hash</code> and merging via <code>compute_lca</code> shifts shared seeds upward to their exact taxonomic ancestor in place with zero extra slot allocation.</li><li><strong>Corrupt, Truncated, or Non-Closed Windows <code>mmap</code> Handles:</strong> Partial disk writes or flipped storage bytes silently poison quotient lookups unless validated before read mapping. <code>open_mmap</code> enforces exact file size (<code>HEADER_SIZE + 3 * bv_len + 4 * n_slots</code>) plus end-to-end header/body <code>CRC32</code> verification (raising <code>ValueError</code> on mismatch), and <code>close()</code> releases cast views before slice views prior to closing the <code>mmap</code> and OS file handle so temporary directories unlink cleanly without <code>WinError 32</code> descriptor locks.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic unit tests in <code>code/test_syncmer_index.py</code> passed locally via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 8.560s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_reverse_complement_canonical_invariance</code>: validates exact equality of canonical seed hash multisets across forward and reverse-complement strands containing ambiguity bases and homopolymers.</li><li><code>test_min_gap_and_strict_max_gap_bounds</code>: verifies Tier-1 minimum spacing <code>d_min &gt;= 6 bp</code> and Tier-2 worst-case gap <code>&lt;= 22 bp</code> across both random DNA and engineered syncmer-depleted repeat stretches.</li><li><code>test_pigeonhole_substitution_survival_guarantee</code>: confirms <code>pigeonhole_max_guaranteed_errors(150) == 2</code> and verifies <code>100.0%</code> seed survival across <code>200</code> synthetic <code>150 bp</code> reads bearing worst-case evenly spaced <code>e = 2</code> substitutions.</li><li><code>test_mmap_quotient_filter_roundtrip_lca_and_crc</code>: validates <code>CompactBitvector.rank1</code> superblock parity, <code>600</code>-key wraparound quotient insertion parity against Python <code>dict</code>, cross-clade LCA merge accuracy, zero-copy <code>mmap</code> round-trip, and <code>ValueError</code> rejection on a single flipped payload byte.</li><li><code>test_streaming_classification_accuracy_and_decoy_abstention</code>: verifies <code>&gt;= 95%</code> leaf classification accuracy on <code>3%</code>-mutated synthetic reads, <code>&lt;= 2%</code> false positives on random decoys, and bit-identical repeatability across two streaming passes.</li><li><code>test_benchmark_compression_and_minimizer_advantage</code>: confirms bit-identical repeatability of <code>run_benchmark(seed=20261207)</code>, <code>10.86x</code> compression (<code>&gt;= 8x</code>), <code>22 bp</code> max gap strictly below <code>pure_open_syncmer_qf</code> (<code>37 bp</code>), higher <code>5%</code> seed conservation and leaf recall than <code>minimizer_flat_w21</code>, and <code>0.0%</code> decoy false positives.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, Python/NumPy reference implementation, synthetic benchmark suite, and deterministic unit tests were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All benchmarks and unit tests ran locally on purely synthetic data prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0001/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0001/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0001/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/open-bio-0001/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

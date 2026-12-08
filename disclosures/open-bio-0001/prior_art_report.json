@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "open-bio-0001",
+  "track": "open-bio",
+  "candidate_title": "Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors",
+  "scanned_at_utc": "2026-12-08T03:35:52Z",
+  "queries_run": [
+    "open syncmer streaming genomic read classifier quotient filter",
+    "syncmer minimizer substitution error bound sequence indexing",
+    "compact bitvector k-mer index metagenomic classification"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 22,
+  "max_overlap_score": 0.0577,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4410770460",
+      "title": "Movi Color: fast and accurate long-read classification with the move structure",
+      "year": 2025,
+      "url": "https://doi.org/10.1101/2025.05.22.655637",
+      "snippet": "The number of reference genomes is rapidly increasing, thanks to advances in long-read sequencing and assembly. While these collections can improve the sensitivity and specificity of classification methods, this requires highly efficient compressed indexes. K-mer-based approaches like Kraken 2 are efficient but limit the analysis to a fixed k-mer length. This is hard for the user to set ahead of t",
+      "overlap_score": 0.0577
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7220834906",
+      "title": "Super Bloom: Fast and Precise Filter for Streaming k -Mer Queries",
+      "year": 2026,
+      "url": "https://doi.org/10.1177/15578666261493564",
+      "snippet": "Approximate membership query structures are used throughout sequence bioinformatics, from read screening and metagenomic classification to assembly, indexing, and error correction. Among them, Bloom filters remain the default choice. They are not the most efficient structures in either time or memory, but they provide an effective compromise between compactness, speed, simplicity, and dynamic inse",
+      "overlap_score": 0.0569
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1371/journal.pcbi.1010638",
+      "title": "Parameterized syncmer schemes improve long-read mapping",
+      "year": 2022,
+      "url": "https://doi.org/10.1371/journal.pcbi.1010638",
+      "snippet": "<h4>Motivation</h4>Sequencing long reads presents novel challenges to mapping. One such challenge is low sequence similarity between the reads and the reference, due to high sequencing error and mutation rates. This occurs, e.g., in a cancer tumor, or due to differences between strains of viruses or bacteria. A key idea in mapping algorithms is to sketch sequences with their minimizers. Recently, ",
+      "overlap_score": 0.0491
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3128964673",
+      "title": "Syncmers are more sensitive than minimizers for selecting conserved k ‑mers in biological sequences",
+      "year": 2021,
+      "url": "https://doi.org/10.7717/peerj.10805",
+      "snippet": "Minimizers are widely used to select subsets of fixed-length substrings (k-mers) from biological sequences in applications ranging from read mapping to taxonomy prediction and indexing of large datasets. The minimizer of a string of w consecutive k-mers is the k-mer with smallest value according to an ordering of all k-mers. Syncmers are defined here as a family of alternative methods which select",
+      "overlap_score": 0.0484
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7225750857",
+      "title": "Batch, Prefetch, Skip, Orient, Squeeze: Faster, Smaller k -mer dictionaries via the Spectral Burrows-Wheeler transform",
+      "year": 2026,
+      "url": "https://doi.org/10.64898/2026.11.09.765318",
+      "snippet": "Looking up k -mers in an index is a core operation in genomics, underlying read mapping, metagenomic classification, and many other tasks. Queries are often streaming: the k -mers come from a longer sequence such as a sequencing read, and consecutive k -mers overlap. The fastest index for such queries is currently the hashing-based SSHash; indexes based on the spectral Burrows–Wheeler transform (S",
+      "overlap_score": 0.0382
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

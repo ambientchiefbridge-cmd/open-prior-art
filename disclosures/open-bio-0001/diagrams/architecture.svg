@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6d28d9"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Window-Rescue Open-Syncmer Extractor &amp; Memory-Mapped Quotient Filter Architecture</text>
+
+  <!-- Synthetic DNA Stream -->
+  <rect x="20" y="54" width="165" height="128" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">2-Bit DNA Stream</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">ACGT -&gt; {00, 01, 10, 11}</text>
+  <text x="102" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Split at Ambiguity Bases</text>
+  <text x="102" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Canonical k-mer (k = 19)</text>
+  <text x="102" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Canonical s-mer (s = 9)</text>
+  <text x="102" y="169" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">SplitMix64 Strand-Invariant Hash</text>
+
+  <!-- Tier-1 Open Syncmer -->
+  <rect x="220" y="54" width="225" height="128" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="332" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Tier-1 Centered Open Syncmer</text>
+  <text x="332" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Window L = k - s + 1 = 11 s-mers</text>
+  <text x="332" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Symmetric Center Offset t = 5</text>
+  <text x="332" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Select iff Strict Min s-mer at t = 5</text>
+  <text x="332" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Exact Min Spacing d_min &gt;= 6 bp</text>
+  <text x="332" y="169" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Density ~9.09% | 0.99+ conserved at 5% err</text>
+
+  <!-- Tier-2 Window-Rescue Guard -->
+  <rect x="220" y="220" width="225" height="140" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="332" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Tier-2 Window-Rescue Guard</text>
+  <text x="332" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Sliding W_guard = 22 k-mer Window</text>
+  <text x="332" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Trigger iff Tier-1 Count == 0</text>
+  <text x="332" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Emit Canonical Min-Hash k-mer</text>
+  <text x="332" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Caps Max Gap &lt;= 22 bp Everywhere</text>
+  <text x="332" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Pigeonhole: 100% Hit for e &lt;= 2 on 150 bp</text>
+  <text x="332" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Symmetric Tie-Break Preserves RC Invariance</text>
+
+  <!-- Memory-Mapped Quotient Filter -->
+  <rect x="485" y="54" width="215" height="202" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="592" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">MmapQuotientIndex (OSQF)</text>
+  <text x="592" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">64-bit Hash -&gt; (q-bit Quot, 16-bit Rem)</text>
+  <text x="592" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">3 Packed CompactBitvectors:</text>
+  <text x="592" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">is_occupied | is_continuation | is_shifted</text>
+  <text x="592" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">256-bit Superblock O(1) rank1</text>
+  <text x="592" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">uint16 Remainder + uint16 Taxon ID</text>
+  <text x="592" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Duplicate Seed -&gt; Tree LCA Merge</text>
+  <text x="592" y="202" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">28-Byte Header + CRC32 Verification</text>
+  <text x="592" y="220" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Zero-Copy Read-Only mmap Lookup</text>
+  <text x="592" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">286.7 KB vs 3.11 MB Dense (10.86x smaller)</text>
+
+  <!-- Streaming LCA Classifier -->
+  <rect x="485" y="278" width="215" height="82" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="592" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Streaming LCA Classifier</text>
+  <text x="592" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Root-to-Node Path Hit Accumulation</text>
+  <text x="592" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Branch-Margin LCA Step-Up &amp; Abstain</text>
+  <text x="592" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">O(read_len) RAM | 4,404 reads/s</text>
+
+  <!-- Classification Output -->
+  <rect x="735" y="140" width="125" height="145" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="797" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Taxon Call</text>
+  <text x="797" y="187" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Leaf Taxon ID</text>
+  <text x="797" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">or Clade LCA</text>
+  <text x="797" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">or Abstain (0)</text>
+  <text x="797" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">93.75% Recall @ 5% err</text>
+  <text x="797" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">0.0% Decoy False Pos</text>
+
+  <!-- Arrows -->
+  <line x1="185" y1="118" x2="218" y2="118" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="332" y1="182" x2="332" y2="218" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <text x="378" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">zero-syncmer check</text>
+
+  <line x1="445" y1="118" x2="483" y2="118" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <path d="M 445 270 L 465 270 L 465 182 L 483 182" fill="none" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="466" y="106" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">seeds</text>
+
+  <line x1="592" y1="256" x2="592" y2="276" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <path d="M 700 318 L 797 318 L 797 287" fill="none" stroke="#6d28d9" stroke-width="1.6" marker-end="url(#arrow-purple)"/>
+  <path d="M 700 160 L 733 195" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Window-Rescue Open-Syncmer extraction with memory-mapped quotient-filter LCA indexing (CC0-1.0).</text>
+</svg>

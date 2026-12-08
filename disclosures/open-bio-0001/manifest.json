@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "open-bio-0001",
+  "track": "open-bio",
+  "cpc": [
+    "G16B 30/10",
+    "G16B 50/30"
+  ],
+  "title": "Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors",
+  "abstract": "Standard k-mer hash tables consume tens of gigabytes of RAM while fixed-window minimizers exhibit mutation-sensitivity blind spots. Open-syncmer sampling combined with compact quotient-filter storage reduces index memory and maintains deterministic seed-hit sensitivity under substitution errors.",
+  "topic_score": 94,
+  "published_at_utc": "2026-12-08T03:39:50Z",
+  "published_at_ct": "2026-12-07T21:39:50-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "f436c72f357d360c24714e4bcedfe45476dc1a1773b82edea7e93057cd439011",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-08T03:39:42Z",
+  "files": [
+    {
+      "path": "disclosures/open-bio-0001/code/benchmark.py",
+      "bytes": 12931,
+      "sha256": "8bf1adfd54467143b005cd6bd54461d9127056559810dd70c17177d5773ee8a7"
+    },
+    {
+      "path": "disclosures/open-bio-0001/code/syncmer_index.py",
+      "bytes": 37045,
+      "sha256": "b304dde453aeff30906f413107ec41dd13b38c0c4188b98d6445a68e10e3ba35"
+    },
+    {
+      "path": "disclosures/open-bio-0001/code/test_syncmer_index.py",
+      "bytes": 8883,
+      "sha256": "12b33f8cbb6326731f30f13f3c3d43b17d26615fb30cef6df9e367517313fed3"
+    },
+    {
+      "path": "disclosures/open-bio-0001/diagrams/architecture.svg",
+      "bytes": 9297,
+      "sha256": "95e13ef1acfb9bc88dea890ba1bd90de95c35286e7112585b0667fd55e8a7f64"
+    },
+    {
+      "path": "disclosures/open-bio-0001/disclosure.md",
+      "bytes": 19658,
+      "sha256": "04b17cd4b5564c4cb03fee47fcc30234070dd982e1a4084294972969e79bf0b9"
+    },
+    {
+      "path": "disclosures/open-bio-0001/disclosure.pdf",
+      "bytes": 408810,
+      "sha256": "22ba00d22c38fd1c35148fe983e800c2c3bb99adf44985e16736acfc77cd881b"
+    },
+    {
+      "path": "disclosures/open-bio-0001/prior_art_report.json",
+      "bytes": 4657,
+      "sha256": "36db646e2d655aef63b767c30c71a9d08480c93db170e8ed285418ea4a706106"
+    },
+    {
+      "path": "disclosures/open-bio-0001/timestamp.tsr",
+      "bytes": 6006,
+      "sha256": "b9b89e644394fbfdcb47136423a281738efd1254611dbe40fe25d8b95507dfa4"
+    },
+    {
+      "path": "disclosures/open-bio-0001/timestamp_proof.json",
+      "bytes": 1247,
+      "sha256": "46c8ce8b676b6b1f118e407d6ccea2ad6b08fc180d491c5c9ff7e96c085e233d"
+    },
+    {
+      "path": "docs/disclosures/open-bio-0001/index.html",
+      "bytes": 41031,
+      "sha256": "c205bf37ea0202a0a0b5238f3eb174cdcf03bcf3db6a6f6931b74705016ed237"
+    }
+  ]
+}
