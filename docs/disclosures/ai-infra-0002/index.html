@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ai-infra-0002 - Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors</title>
+<meta name="citation_title" content="Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-08">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0002/disclosure.pdf">
+<meta name="citation_keywords" content="ai-infra, defensive publication, prior art, G06N 3/045, G06F 12/08">
+<meta name="DC.identifier" content="ai-infra-0002">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Long-context inference engines degrade sharply when naive LRU or raw attention-sink eviction drops schema brackets, tool definitions, or entity cross-references. Stratifying cache pages by structural anchor class and cumulative decayed attention mass preserves exact JSON/code syntax under tight memo">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "ai-infra-0002", "headline": "Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors", "description": "Long-context inference engines degrade sharply when naive LRU or raw attention-sink eviction drops schema brackets, tool definitions, or entity cross-references. Stratifying cache pages by structural anchor class and cumulative decayed attention mass preserves exact JSON/code syntax under tight memory budgets.", "datePublished": "2026-12-08", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "ai-infra, defensive publication, prior art, G06N 3/045, G06F 12/08", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0002/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0002/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>ai-infra-0002</code></td><th>Publication Date (UTC)</th><td>2026-12-08</td></tr>
+    <tr><th>Domain Track</th><td><code>ai-infra</code></td><th>CPC Classifications</th><td>G06N 3/045, G06F 12/08</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>45b13a611a5b3aec2056a60dfa9d9a6274e8c456c739d8c31720d54836e83449</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors</h1>
+<p><strong>Disclosure ID:</strong> <code>ai-infra-0002</code> <strong>Domain Track:</strong> <code>ai-infra</code> <strong>CPC Classifications:</strong> <code>G06N 3/045</code>, <code>G06F 12/08</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Long-context autoregressive Transformer inference and multi-turn tool-calling agents store dense key-value (KV) tensor caches scaling linearly with sequence length and layer count. Under strict GPU or edge RAM page caps (<code>25%</code> to <code>33%</code> of total transcript length), conventional eviction policies routinely discard critical syntactic and referential tokens. Page-level Least Recently Used (LRU) and streaming sink-plus-window caches evict early JSON tool schemas, unclosed object/array brackets, and initial named entity bindings as soon as verbose intermediate tool outputs fill the physical page budget. Heavy-hitter attention accumulators (<code>H2O</code>-style policies) suffer a subtler failure mode: during a <code>1,000</code>-token verbose output turn, early structural delimiters and entity definitions receive negligible step-to-step softmax mass, causing their exponentially decayed attention scores to collapse below local middle-turn distractors right before final generation closes the open schema or retrieves the early entities. Dropping even one unclosed opening bracket or entity key breaks downstream structured output parsing and corrupts long-horizon reasoning.</p>
+<p>Recent KV-cache compression literature mitigates memory bottlenecks through low-rank residual factorization, graph centrality, sparse page retrieval, and chunking, yet leaves a clear architectural gap around deterministic page-level structural pinning coupled with sparse-anchor cold-page compaction and hierarchical pin-quota overflow demotion. <em>DepthWeave-KV: Token-Adaptive Cross-Layer Residual Factorization for Long-Context KV Cache Compression</em> (2026, <a href="https://doi.org/10.48550/arxiv.2607.06523">https://doi.org/10.48550/arxiv.2607.06523</a>) reduces memory via learned cross-layer low-rank residual projections rather than bitmask-pinned open-scope page management with exact <code>pos_id</code> compaction. <em>Global Importance Estimation for KV Cache Eviction</em> (2026, <a href="https://doi.org/10.48550/arxiv.2611.24969">https://doi.org/10.48550/arxiv.2611.24969</a>) runs Personalized PageRank over attention-induced transition graphs without separating open versus closed syntactic delimiter stacks or compacting sparsely anchored cold pages. <em>OVAL: Output-Aware Local Page Bases for KV Cache Compression</em> (2026, <a href="http://arxiv.org/abs/2610.06686v2">http://arxiv.org/abs/2610.06686v2</a>) retrieves top-scoring full KV pages using compact per-page digests, keeping every page intact rather than stripping dead filler tokens around pinned structural anchors to reclaim whole physical pages. <em>QubitCache: Quantum-Inspired Probabilistic Attention Preservation for KV-Cache Compression</em> (2026, <a href="https://doi.org/10.1109/access.2026.3680126">https://doi.org/10.1109/access.2026.3680126</a>) applies probabilistic state preservation across cache tokens rather than deterministic 4-bit structural anchor pinning and closed-scope overflow demotion. <em>Periodic Weak Spots: Phase Sensitivity from Chunked KV-Cache Compression</em> (2026, <a href="https://doi.org/10.48550/arxiv.2609.36322">https://doi.org/10.48550/arxiv.2609.36322</a>) characterizes periodic positional phase blind spots in fixed-stride chunking compressors rather than coalescing variable-offset sparse anchors while preserving exact original <code>pos_id</code> coordinates.</p>
+<p>This disclosure specifies and enables a deterministic <strong>Salience-Stratified Paged KV-Cache Manager (<code>SalienceStratifiedKVCache</code>)</strong> combining four interlocking mechanisms: (1) a 4-bit <code>AnchorFlag</code> structural tagger (<code>SYSTEM_SINK</code>, <code>SCHEMA_DELIMITER</code>, <code>ENTITY_ANCHOR</code>, <code>RECENT_WINDOW</code>) backed by an explicit open-versus-closed delimiter scope stack (<code>StructuralAnchorTagger</code>); (2) three-stratum physical page management separating hard-pinned structural pages (Stratum 0), sparsely anchored cold pages eligible for lossless anchor coalescing (Stratum 1), and zero-pin body pages evicted by decayed attention salience plus recency decay (Stratum 2); (3) proactive sparse-anchor cold-page compaction triggered whenever Stratum-2 working body pages fall below a configurable reserve ratio (<code>25%</code> of <code>max_pages</code>), preserving exact original <code>pos_ids</code>, keys, and values; and (4) a deterministic Pin-Quota Overflow Guard that demotes closed-scope delimiters first and oldest unreferenced entities second so physical page occupancy never exceeds <code>max_pages</code>.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Salience-Stratified Paged KV-Cache Manager with Lossless Structural &amp; Entity Pinning</text>
+
+  <!-- Token + Attention Input -->
+  <rect x="20" y="54" width="165" height="134" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Decode Stream Step</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Token pos_id, k_t, v_t</text>
+  <text x="102" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Attention Query q_t</text>
+  <text x="102" y="133" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Exact Softmax Salience:</text>
+  <text x="102" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">a_i = gamma*a_i + p_i</text>
+  <text x="102" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">gamma = 0.96 | 0.088 ms/step</text>
+
+  <!-- StructuralAnchorTagger -->
+  <rect x="20" y="222" width="165" height="142" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="102" y="244" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Structural Tagger</text>
+  <text x="102" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">0x01 SYSTEM_SINK (&lt;16)</text>
+  <text x="102" y="282" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">0x02 SCHEMA_DELIMITER</text>
+  <text x="102" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">  (Open vs Closed Stack)</text>
+  <text x="102" y="317" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">0x04 ENTITY_ANCHOR</text>
+  <text x="102" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">0x08 RECENT_WINDOW</text>
+  <text x="102" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">4-bit Pin Mask + Scope ID</text>
+
+  <!-- Three-Stratum Paged Pool -->
+  <rect x="220" y="54" width="235" height="310" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="337" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">3-Stratum Paged KV Pool</text>
+
+  <rect x="235" y="90" width="205" height="74" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="1.2"/>
+  <text x="337" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#064e3b">Stratum 0: Hard-Pinned</text>
+  <text x="337" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#065f46">Sinks, Open Schema, Entities, Recent</text>
+  <text x="337" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#065f46">100.0% Retention Across 1,536 Tokens</text>
+  <text x="337" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Exact pos_id Preserved</text>
+
+  <rect x="235" y="176" width="205" height="86" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="1.2"/>
+  <text x="337" y="194" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#713f12">Stratum 1: Sparse Compactor</text>
+  <text x="337" y="211" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#854d0e">Cold Pages w/ 1..4 Anchors</text>
+  <text x="337" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#854d0e">Strip Filler -&gt; Coalesce Packed Pages</text>
+  <text x="337" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#854d0e">Triggers when Body Reserve &lt;= 25%</text>
+  <text x="337" y="256" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#a16207">Lossless Copy of (pos_id, K, V)</text>
+
+  <rect x="235" y="274" width="205" height="76" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="337" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#7f1d1d">Stratum 2: Evictable Body</text>
+  <text x="337" y="309" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Zero-Pin Cold Pages (16 tok/page)</text>
+  <text x="337" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Score: mean(a_i) + beta*exp(-0.05*dt)</text>
+  <text x="337" y="341" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Evict Lowest-Salience Page First</text>
+
+  <!-- Pin-Quota Overflow Guard -->
+  <rect x="492" y="54" width="210" height="145" rx="6" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+  <text x="597" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#881337">Pin-Quota Overflow Guard</text>
+  <text x="597" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">Fires only if Stratum 1+2 Full</text>
+  <text x="597" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">1. Demote Closed-Scope Delimiters</text>
+  <text x="597" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">2. Demote Oldest Stale Entities</text>
+  <text x="597" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">3. Protect Sinks &amp; Open Scopes</text>
+  <text x="597" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">Re-run Stratum-2 Evict / Compact</text>
+  <text x="597" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#be123c">Strict Guarantee: used_pages &lt;= max</text>
+
+  <!-- Bounded Physical Page Table -->
+  <rect x="492" y="228" width="210" height="136" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="597" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Bounded Page Table</text>
+  <text x="597" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Physical Cap: 24 or 32 Pages</text>
+  <text x="597" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">(25% to 33% of 96-Page Context)</text>
+  <text x="597" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Preallocated Contiguous Slabs</text>
+  <text x="597" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Exact RoPE pos_id Ordering</text>
+  <text x="597" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Zero Unbounded RAM Growth</text>
+
+  <!-- Attention Readout Output -->
+  <rect x="735" y="142" width="125" height="138" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="797" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Exact Readout</text>
+  <text x="797" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">softmax(K q / sqrt(d)) V</text>
+  <text x="797" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Cosine Sim: 1.0000</text>
+  <text x="797" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">L1 Error: 0.0003</text>
+  <text x="797" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">vs 0.0526 / 0.2470</text>
+  <text x="797" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">for StreamingSink @ 25%</text>
+
+  <!-- Arrows -->
+  <line x1="102" y1="188" x2="102" y2="220" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="185" y1="120" x2="218" y2="120" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="185" y1="290" x2="218" y2="290" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+  <line x1="455" y1="126" x2="490" y2="126" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <path d="M 597 199 L 597 226" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="455" y1="296" x2="490" y2="296" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <line x1="702" y1="296" x2="733" y2="225" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Three-stratum salience-stratified KV-cache eviction with sparse-anchor compaction and overflow guard (CC0-1.0).</text>
+</svg><figcaption>Salience-Stratified Paged KV-Cache Manager with Lossless Structural and Entity Pinning</figcaption></figure>
+<p>Each decoding or ingestion step flows through four tightly coupled components operating over fixed-capacity <code>KVPage</code> slabs (<code>page_size = 16</code> tokens, preallocated contiguous <code>float32</code> key/value buffers):</p>
+<ol><li><strong>Incremental Structural &amp; Entity Tagger (<code>StructuralAnchorTagger</code>):</strong> Upon token arrival at sequence position <code>pos</code>, <code>feed_token</code> assigns a 4-bit <code>AnchorFlag</code> mask (<code>uint8</code>), an integer <code>scope_id</code>, and an integer <code>entity_id</code>. Positions <code>0 .. sink_tokens - 1</code> receive <code>SYSTEM_SINK</code> (<code>0x01</code>). Opening brackets (<code>{</code>, <code>[</code>, <code>(</code>) push fresh monotonic <code>scope_id</code> entries onto an explicit delimiter stack and set <code>SCHEMA_DELIMITER</code> (<code>0x02</code>). Matching closing brackets (<code>}</code>, <code>]</code>, <code>)</code>) pop the matching <code>scope_id</code> from the stack and move it into <code>closed_scopes</code>, while schema marker keys inside an active scope inherit the top active <code>scope_id</code>. Named entity definitions (<code>ENT_*</code>, <code>ANCHOR_*</code>, or explicit entity tags) register or refresh <code>entity_last_step[entity_id]</code> and receive <code>ENTITY_ANCHOR</code> (<code>0x04</code>). Tokens within the trailing <code>recent_window</code> of <code>head_pos</code> dynamically satisfy <code>RECENT_WINDOW</code> (<code>0x08</code>).</li><li><strong>Decayed Attention Salience Tracker (<code>_update_attention</code>):</strong> Whenever a step query vector <code>q_t</code> accompanies token <code>pos</code>, the cache computes exact numerically stabilized scaled dot-product softmax weights across all resident physical pages without extra tensor stack copies (<code>max_logit</code> subtraction over contiguous page slices <code>(p._k_buf[:n] @ q_t) / sqrt(d_k)</code>). Every cached token updates its exponentially decayed mass <code>a_i = gamma * a_i + prob_i</code> (<code>gamma = 0.96</code>), and pages receiving peak attention <code>&gt; 0.02</code> advance <code>last_access_step</code> to the current decoding step.</li><li><strong>Three-Stratum Page Pool &amp; Proactive Sparse Compactor (<code>_compact_sparse_pages</code>):</strong> Resident pages split logically across three strata during eviction checks (<code>len(pages) &gt; max_pages</code>). <strong>Stratum 2 (Evictable Body)</strong> holds cold non-recent pages containing zero pinned tokens (<code>len(pinned_indices) == 0</code>). <strong>Stratum 1 (Sparse-Anchor Cold Pages)</strong> holds cold non-sink, non-recent pages containing <code>1</code> to <code>compact_threshold</code> (<code>4</code>) pinned anchors mixed with <code>12</code> to <code>15</code> expendable body tokens. Whenever Stratum-2 count falls to or below <code>floor(body_reserve_ratio * max_pages)</code> (<code>25%</code>), or when Stratum 2 empties completely, <code>_compact_sparse_pages</code> extracts all pinned <code>(pos_id, K, V, flags, scope_id, entity_id, decayed_attn, last_access_step)</code> tuples from sparse cold pages, discards dead filler slots, sorts survivors by <code>pos_id</code>, and writes them into packed <code>is_compacted=True</code> pages of up to <code>16</code> anchors each. A second threshold pass up to <code>page_size - 1</code> reclaims remaining filler slots inside denser mixed pages whenever needed.</li><li><strong>Pin-Quota Overflow Guard (<code>_demote_by_pin_quota</code>):</strong> If adversarial inputs pack more than <code>max_pages</code> worth of pinned tokens even after full compaction, the guard clears pin flags strictly in reverse semantic durability order: first demoting <code>SCHEMA_DELIMITER</code> tokens whose <code>scope_id</code> belongs to <code>closed_scopes</code> (ordered by lowest <code>decayed_attn</code>), and second demoting <code>ENTITY_ANCHOR</code> tokens ordered by oldest <code>entity_last_step</code> and lowest <code>decayed_attn</code>, leaving <code>SYSTEM_SINK</code>, <code>RECENT_WINDOW</code>, and open unclosed delimiter scopes intact until no closed or stale anchors remain.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Page Salience Scoring &amp; Compaction Trigger Rule</h3>
+<p>For any resident page <code>p</code> at decoding step <code>step</code> with current head token position <code>head_pos</code>, token pinning, page salience, and compaction triggering obey:</p>
+<pre><code>is_pinned(p, i, head_pos):
+    pos_ids[i] &gt;= head_pos - recent_window + 1
+    OR (anchor_flags[i] &amp; (SYSTEM_SINK | SCHEMA_DELIMITER | ENTITY_ANCHOR)) != 0
+
+page_salience(p, step):
+    (1 / len(p)) * sum_{i=0}^{len(p)-1} decayed_attn[i]
+    + beta_recency * exp(-0.05 * max(0, step - p.last_access_step))
+
+Eviction &amp; Compaction Decision Loop (while len(pages) &gt; max_pages):
+    S2 = cold non-recent pages with 0 pinned tokens
+    reserve = max(1, floor(body_reserve_ratio * max_pages))
+
+    if len(S2) &lt;= reserve and compact_sparse_pages(head_pos) frees &gt;= 1 page:
+        continue
+    if S2 is non-empty:
+        pop argmin_{p in S2} page_salience(p, step)
+        continue
+    if compact_sparse_pages(head_pos) frees &gt;= 1 page:
+        continue
+    demote_by_pin_quota(head_pos)   # closed scopes first, then oldest entities</code></pre>
+<p>Because <code>KVPage</code> stores <code>pos_ids[i]</code> explicitly inside each token entry alongside <code>_k_buf[i]</code> and <code>_v_buf[i]</code>, compacting <code>K</code> sparse cold pages containing <code>P_total</code> anchors into <code>ceil(P_total / page_size)</code> packed pages leaves rotary or relative positional encodings (<code>RoPE</code> / <code>ALiBi</code>) completely exact without re-computing keys or shifting downstream offsets.</p>
+<h3>Two-Pass Sparse-Anchor Coalescing</h3>
+<p>Compaction executes in two deterministic passes over cold non-sink, non-recent pages (<code>pages[:-1]</code>):</p>
+<pre><code>Pass 1 (threshold = compact_threshold = 4):
+    Gather pages with 1 &lt;= pinned_count &lt;= 4 (or partially filled compacted pages).
+    If count &gt;= 2 and ceil(sum_pinned / page_size) &lt; count:
+        Sort survivors by original pos_id, write contiguous packed pages, replace in pool.
+Pass 2 (fallback threshold = page_size - 1 = 15):
+    Executed only if Pass 1 cannot free a page while Stratum 2 is exhausted or below reserve.</code></pre>
+<p>Separating Pass 1 from Pass 2 avoids thrashing mostly-full anchor pages (<code>5</code> to <code>15</code> anchors per page) whenever genuinely sparse pages (<code>1</code> to <code>4</code> anchors, <code>&gt;= 75%</code> filler waste) exist to reclaim physical capacity first.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Deployment Range</th></tr></thead><tbody><tr><td><code>max_pages</code> / <code>page_size</code></td><td><code>24</code> or <code>32</code> pages / <code>16</code> tokens</td><td>Physical KV memory cap (<code>384</code> or <code>512</code> token slots)</td><td>Sized to GPU/edge SRAM page budget</td></tr><tr><td><code>sink_tokens</code> / <code>recent_window</code></td><td><code>16</code> tokens (<code>1</code> page) / <code>64</code> tokens (<code>4</code> pages)</td><td>Attention-sink prefix and rolling tail protection</td><td><code>4..32</code> sinks; <code>32..256</code> recent</td></tr><tr><td><code>gamma</code></td><td><code>0.96</code> per decoding step</td><td>Exponential attention mass decay rate (<code>1/(1-gamma) = 25</code> step window)</td><td><code>0.90</code> to <code>0.99</code></td></tr><tr><td><code>compact_threshold</code></td><td><code>4</code> anchors/page (<code>&lt;= 25%</code> pin occupancy)</td><td>Primary sparse-page coalescing trigger</td><td><code>2</code> to <code>6</code> anchors/page</td></tr><tr><td><code>body_reserve_ratio</code></td><td><code>0.25</code> (<code>25%</code> of <code>max_pages</code>)</td><td>Minimum Stratum-2 body pages preserved before proactive compaction</td><td><code>0.15</code> to <code>0.40</code></td></tr><tr><td><code>max_pinned_ratio</code></td><td><code>0.75</code></td><td>Soft target guiding closed-scope / stale-entity demotion</td><td><code>0.60</code> to <code>0.85</code></td></tr><tr><td><code>beta_recency</code></td><td><code>0.05</code></td><td>Recency tie-break weight inside Stratum-2 page salience</td><td><code>0.01</code> to <code>0.10</code></td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The bundled benchmark script <code>code/benchmark.py</code> constructs <code>12</code> deterministic multi-turn synthetic agent sessions (<code>seed = 20261207</code>, <code>1,536</code> tokens per session = <code>96</code> full <code>16</code>-token pages, <code>d_k = 32</code>) under two tight memory caps: <code>32</code> pages (<code>33.3%</code> of full context) and <code>24</code> pages (<code>25.0%</code> of full context). Each session opens with <code>16</code> system sink tokens (<code>0..15</code>), an open JSON/tool schema preamble (<code>16..95</code>) containing both an unclosed outer <code>{ ... [ ... {</code> hierarchy and an inner closed <code>{ ... }</code> block (<code>40..60</code>), <code>14</code> sparse entity bindings (<code>ENT_0 .. ENT_13</code>) spaced <code>32</code> tokens apart (<code>100..516</code>, one anchor every two pages to induce severe page fragmentation), and <code>900+</code> noisy intermediate tool-output tokens (<code>600..1399</code>) containing distractor heavy hitters that divert softmax attention away from early schema and entity tokens. At step <code>1,536</code>, <code>18</code> evaluation queries (<code>4</code> schema-retrieval queries and <code>14</code> entity-retrieval queries) score each manager's cached attention readout against the exact un-evicted <code>96</code>-page full KV cache.</p>
+<p>Running <code>python benchmark.py</code> locally on Python <code>3.14.3</code> (<code>numpy 2.5.2</code>) completes all <code>8</code> budget-by-controller runs (<code>147,456</code> total token steps) in <code>14,781.91 ms</code> with the following exact measurements:</p>
+<table class="body"><thead><tr><th>Physical Budget</th><th>Manager Mode</th><th>Peak Pages</th><th>Open Schema Retention (%)</th><th>Entity Anchor Recall (%)</th><th>Attention Cosine Sim</th><th>Attention L1 Error</th><th>Total Compactions</th><th>Mean Step Latency (ms)</th></tr></thead><tbody><tr><td><code>32</code> pages (<code>33.3%</code>)</td><td><code>lru_page</code></td><td><code>32</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.0384</code></td><td><code>0.2469</code></td><td><code>0</code></td><td><code>0.1103</code></td></tr><tr><td><code>32</code> pages (<code>33.3%</code>)</td><td><code>streaming_sink</code></td><td><code>32</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.0397</code></td><td><code>0.2469</code></td><td><code>0</code></td><td><code>0.1105</code></td></tr><tr><td><code>32</code> pages (<code>33.3%</code>)</td><td><code>heavy_hitter_h2o</code></td><td><code>32</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.0325</code></td><td><code>0.2467</code></td><td><code>0</code></td><td><code>0.1112</code></td></tr><tr><td><code>32</code> pages (<code>33.3%</code>)</td><td><code>salience_stratified_pinned</code></td><td><code>32</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>1.0000</code></td><td><code>0.0003</code></td><td><code>12</code></td><td><code>0.1071</code></td></tr><tr><td><code>24</code> pages (<code>25.0%</code>)</td><td><code>lru_page</code></td><td><code>24</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.0480</code></td><td><code>0.2469</code></td><td><code>0</code></td><td><code>0.0869</code></td></tr><tr><td><code>24</code> pages (<code>25.0%</code>)</td><td><code>streaming_sink</code></td><td><code>24</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.0526</code></td><td><code>0.2470</code></td><td><code>0</code></td><td><code>0.0885</code></td></tr><tr><td><code>24</code> pages (<code>25.0%</code>)</td><td><code>heavy_hitter_h2o</code></td><td><code>24</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.0368</code></td><td><code>0.2467</code></td><td><code>0</code></td><td><code>0.0894</code></td></tr><tr><td><code>24</code> pages (<code>25.0%</code>)</td><td><code>salience_stratified_pinned</code></td><td><code>24</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>1.0000</code></td><td><code>0.0003</code></td><td><code>12</code></td><td><code>0.0881</code></td></tr></tbody></table>
+<p>Because the <code>14</code> entity anchors and <code>5</code> open schema delimiters initially scatter across <code>18</code> fragmented pages alongside <code>269</code> filler tokens, <code>lru_page</code>, <code>streaming_sink</code>, and <code>heavy_hitter_h2o</code> all evict <code>100%</code> of early structural and entity anchors (<code>0.00%</code> retention, collapsing attention cosine similarity to <code>0.0325..0.0526</code> and leaving <code>0.2467..0.2470</code> L1 error). Conversely, <code>salience_stratified_pinned</code> executes <code>1</code> proactive compaction per session (<code>12</code> total per budget) to pack all <code>19</code> critical anchors cleanly into <code>2</code> pages (<code>16</code> + <code>3</code> tokens), retaining <code>100.00%</code> of open schema delimiters and entity anchors, raising exact attention cosine similarity to <code>1.0000</code>, cutting attention L1 error by over <code>800x</code> (<code>0.0003</code> vs <code>0.2467</code>), and maintaining <code>0.0881</code> to <code>0.1071 ms/step</code> overhead—slightly faster than uncompacted baselines due to compact active page residency.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Unbounded Open Delimiters Exceeding Physical Page Budget:</strong> Adversarial or malformed streams containing hundreds of unclosed <code>{</code> or <code>[</code> characters without closing brackets would lock every page into Stratum 0 under naive hard pinning and violate <code>max_pages</code>. <code>SalienceStratifiedKVCache</code> runs <code>_demote_by_pin_quota</code> whenever compaction and Stratum-2 eviction cannot free space, stripping closed-scope delimiters first, then stale unreferenced entities, and falling back to non-sink non-recent eviction only if unclosed tokens alone exceed physical capacity.</li><li><strong>Sparse-Anchor Fragmentation Starving Active Context:</strong> Placing just <code>1</code> pinned token per <code>16</code>-token page leaves <code>93.75%</code> of physical cache capacity occupied by stale filler tokens, squeezing working Stratum-2 body space and driving up attention error. Monitoring the <code>body_reserve_ratio</code> (<code>25%</code> of <code>max_pages</code>) triggers <code>_compact_sparse_pages</code> before Stratum-2 capacity collapses, reclaiming fragmented filler slots while preserving bit-exact <code>pos_ids</code>, <code>keys</code>, and <code>values</code>.</li><li><strong>Positional Encoding Corruption Under Token Relocation:</strong> Moving surviving anchor tokens into compacted pages breaks positional attention if keys were tagged by physical page index instead of sequence position. Storing each token's original integer <code>pos_id</code> inside <code>KVPage.pos_ids</code> and sorting compacted tokens by <code>pos_id</code> preserves exact causal order and positional invariants across arbitrary compaction passes.</li><li><strong>Closed Sub-Scope Bloat Inside Long-Running Outer Schemas:</strong> Multi-turn tool calls frequently open a persistent outer JSON envelope while streaming dozens of temporary inner <code>{ ... }</code> sub-objects that complete and become irrelevant. Tracking an explicit open-bracket stack with <code>closed_scopes</code> lets the overflow guard demote completed inner blocks cleanly while keeping the unclosed outer schema boundaries pinned.</li><li><strong>Stale Former Heavy-Hitter Lock-In (<code>gamma = 1.0</code> Trap):</strong> Accumulating attention mass without exponential decay allows early bursty filler pages to permanently outrank newly active context pages. Multiplying token scores by <code>gamma = 0.96</code> on every decoding step causes unused filler pages to decay smoothly (<code>0.96^100 = 0.0169</code>) and yield physical space to recently attended pages.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic unit tests in <code>code/test_kv_eviction.py</code> passed locally via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 30.223s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_hard_page_budget_invariant</code>: streams <code>2,048</code> tokens interspersed with open delimiters and entity tags into a <code>32</code>-page cache and confirms <code>used_pages() &lt;= 32</code> at every single step (<code>peak_pages == 32</code>).</li><li><code>test_lossless_pinning_of_open_delimiters_and_entities</code>: verifies <code>100%</code> retention of <code>SYSTEM_SINK</code> (<code>0..15</code>), open schema brackets (<code>{</code>, <code>SCHEMA_KEY</code>, <code>[</code>), and entity bindings across <code>1,100</code> intervening tokens under a <code>20</code>-page cap.</li><li><code>test_sparse_anchor_compaction_reclaims_pages_losslessly</code>: injects <code>20</code> anchors across <code>10</code> sparse <code>16</code>-token pages under <code>max_pages = 10</code>, verifying <code>compactions &gt;= 1</code> and bit-identical preservation (<code>np.testing.assert_array_equal</code>) of every surviving <code>pos_id</code>, key vector, and value vector.</li><li><code>test_pin_quota_overflow_graceful_demotion</code>: saturates an <code>8</code>-page cache with <code>320</code> alternating closed scopes and entity tokens alongside an unclosed root <code>{</code> at position <code>16</code>, verifying <code>quota_demotions &gt; 0</code>, strict <code>&lt;= 8</code> page compliance, and survival of <code>SYSTEM_SINK</code> plus the unclosed root delimiter.</li><li><code>test_decayed_attention_adapts_to_recency_shift</code>: shifts query focus from early pages (<code>16..47</code>) to later pages (<code>64..95</code>) at <code>gamma = 0.88</code>, confirming exponential decay retains strictly more late heavy-hitter tokens than stale early ones.</li><li><code>test_multi_turn_benchmark_dominance_and_determinism</code>: confirms bit-identical repeatability across independent <code>run_benchmark(seed=20261207, n_sessions=12)</code> runs under both <code>32</code>-page and <code>24</code>-page budgets, <code>100.0%</code> open-delimiter and entity retention, nonzero compactions (<code>12</code>), higher <code>attn_cosine_sim</code>, and strictly lower <code>attn_l1_error</code> (<code>0.0003</code>) than <code>lru_page</code>, <code>streaming_sink</code>, and <code>heavy_hitter_h2o</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, Python/NumPy reference implementation, multi-turn benchmark suite, and deterministic unit tests were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests ran locally on purely synthetic data prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0002/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0002/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0002/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/ai-infra-0002/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

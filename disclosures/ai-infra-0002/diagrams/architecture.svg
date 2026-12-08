@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Salience-Stratified Paged KV-Cache Manager with Lossless Structural &amp; Entity Pinning</text>
+
+  <!-- Token + Attention Input -->
+  <rect x="20" y="54" width="165" height="134" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Decode Stream Step</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Token pos_id, k_t, v_t</text>
+  <text x="102" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Attention Query q_t</text>
+  <text x="102" y="133" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Exact Softmax Salience:</text>
+  <text x="102" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">a_i = gamma*a_i + p_i</text>
+  <text x="102" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">gamma = 0.96 | 0.088 ms/step</text>
+
+  <!-- StructuralAnchorTagger -->
+  <rect x="20" y="222" width="165" height="142" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="102" y="244" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Structural Tagger</text>
+  <text x="102" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">0x01 SYSTEM_SINK (&lt;16)</text>
+  <text x="102" y="282" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">0x02 SCHEMA_DELIMITER</text>
+  <text x="102" y="299" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">  (Open vs Closed Stack)</text>
+  <text x="102" y="317" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">0x04 ENTITY_ANCHOR</text>
+  <text x="102" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">0x08 RECENT_WINDOW</text>
+  <text x="102" y="353" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">4-bit Pin Mask + Scope ID</text>
+
+  <!-- Three-Stratum Paged Pool -->
+  <rect x="220" y="54" width="235" height="310" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="337" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">3-Stratum Paged KV Pool</text>
+
+  <rect x="235" y="90" width="205" height="74" rx="4" fill="#ecfdf5" stroke="#047857" stroke-width="1.2"/>
+  <text x="337" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#064e3b">Stratum 0: Hard-Pinned</text>
+  <text x="337" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#065f46">Sinks, Open Schema, Entities, Recent</text>
+  <text x="337" y="141" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#065f46">100.0% Retention Across 1,536 Tokens</text>
+  <text x="337" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Exact pos_id Preserved</text>
+
+  <rect x="235" y="176" width="205" height="86" rx="4" fill="#fefce8" stroke="#ca8a04" stroke-width="1.2"/>
+  <text x="337" y="194" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#713f12">Stratum 1: Sparse Compactor</text>
+  <text x="337" y="211" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#854d0e">Cold Pages w/ 1..4 Anchors</text>
+  <text x="337" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#854d0e">Strip Filler -&gt; Coalesce Packed Pages</text>
+  <text x="337" y="243" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#854d0e">Triggers when Body Reserve &lt;= 25%</text>
+  <text x="337" y="256" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#a16207">Lossless Copy of (pos_id, K, V)</text>
+
+  <rect x="235" y="274" width="205" height="76" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="337" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#7f1d1d">Stratum 2: Evictable Body</text>
+  <text x="337" y="309" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Zero-Pin Cold Pages (16 tok/page)</text>
+  <text x="337" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Score: mean(a_i) + beta*exp(-0.05*dt)</text>
+  <text x="337" y="341" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Evict Lowest-Salience Page First</text>
+
+  <!-- Pin-Quota Overflow Guard -->
+  <rect x="492" y="54" width="210" height="145" rx="6" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+  <text x="597" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#881337">Pin-Quota Overflow Guard</text>
+  <text x="597" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">Fires only if Stratum 1+2 Full</text>
+  <text x="597" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">1. Demote Closed-Scope Delimiters</text>
+  <text x="597" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">2. Demote Oldest Stale Entities</text>
+  <text x="597" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">3. Protect Sinks &amp; Open Scopes</text>
+  <text x="597" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#9f1239">Re-run Stratum-2 Evict / Compact</text>
+  <text x="597" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#be123c">Strict Guarantee: used_pages &lt;= max</text>
+
+  <!-- Bounded Physical Page Table -->
+  <rect x="492" y="228" width="210" height="136" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="597" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Bounded Page Table</text>
+  <text x="597" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Physical Cap: 24 or 32 Pages</text>
+  <text x="597" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">(25% to 33% of 96-Page Context)</text>
+  <text x="597" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Preallocated Contiguous Slabs</text>
+  <text x="597" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Exact RoPE pos_id Ordering</text>
+  <text x="597" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Zero Unbounded RAM Growth</text>
+
+  <!-- Attention Readout Output -->
+  <rect x="735" y="142" width="125" height="138" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="797" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Exact Readout</text>
+  <text x="797" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">softmax(K q / sqrt(d)) V</text>
+  <text x="797" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">Cosine Sim: 1.0000</text>
+  <text x="797" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">L1 Error: 0.0003</text>
+  <text x="797" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">vs 0.0526 / 0.2470</text>
+  <text x="797" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">for StreamingSink @ 25%</text>
+
+  <!-- Arrows -->
+  <line x1="102" y1="188" x2="102" y2="220" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="185" y1="120" x2="218" y2="120" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="185" y1="290" x2="218" y2="290" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+  <line x1="455" y1="126" x2="490" y2="126" stroke="#b91c1c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+  <path d="M 597 199 L 597 226" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="455" y1="296" x2="490" y2="296" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <line x1="702" y1="296" x2="733" y2="225" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Three-stratum salience-stratified KV-cache eviction with sparse-anchor compaction and overflow guard (CC0-1.0).</text>
+</svg>

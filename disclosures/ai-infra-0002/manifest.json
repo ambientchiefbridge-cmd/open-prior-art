@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "ai-infra-0002",
+  "track": "ai-infra",
+  "cpc": [
+    "G06N 3/045",
+    "G06F 12/08"
+  ],
+  "title": "Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors",
+  "abstract": "Long-context inference engines degrade sharply when naive LRU or raw attention-sink eviction drops schema brackets, tool definitions, or entity cross-references. Stratifying cache pages by structural anchor class and cumulative decayed attention mass preserves exact JSON/code syntax under tight memory budgets.",
+  "topic_score": 94,
+  "published_at_utc": "2026-12-08T03:51:26Z",
+  "published_at_ct": "2026-12-07T21:51:26-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "13ac2fc7f8b092aa80e0166fb50107d52b824e64f4fedeb622a063c22e1d6d18",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-08T03:50:56Z",
+  "files": [
+    {
+      "path": "disclosures/ai-infra-0002/code/benchmark.py",
+      "bytes": 9764,
+      "sha256": "dedfa368093754734e7e21586f1c13ead26adf44ce51905aeba9cef10addf23d"
+    },
+    {
+      "path": "disclosures/ai-infra-0002/code/kv_eviction.py",
+      "bytes": 22281,
+      "sha256": "2ce9a0c0ba491ca33224f7cf62bdef0a0a8bf250127741211c7536bfbceb5222"
+    },
+    {
+      "path": "disclosures/ai-infra-0002/code/test_kv_eviction.py",
+      "bytes": 7889,
+      "sha256": "bc7555beff3ba1fba137668049d4655e4f45d2546b20f0112a6dfabe424ae36a"
+    },
+    {
+      "path": "disclosures/ai-infra-0002/diagrams/architecture.svg",
+      "bytes": 10281,
+      "sha256": "145e4520d895d46797ce815e35099e34249c80264e4fcc88af35fb1ff7140da1"
+    },
+    {
+      "path": "disclosures/ai-infra-0002/disclosure.md",
+      "bytes": 19701,
+      "sha256": "86c9913c3e1f01b7ac9c1a25db5229931317bdaf9e4af0a1463192dd7b2346b4"
+    },
+    {
+      "path": "disclosures/ai-infra-0002/disclosure.pdf",
+      "bytes": 416383,
+      "sha256": "840248ef90ee96a2a89a434da4ee36a1471628e7a13f5ed315568ee9d135b90e"
+    },
+    {
+      "path": "disclosures/ai-infra-0002/prior_art_report.json",
+      "bytes": 4551,
+      "sha256": "27ea298f490755033e9d174ba764c985218c0077633b8bf311f9514478eab0d3"
+    },
+    {
+      "path": "disclosures/ai-infra-0002/timestamp.tsr",
+      "bytes": 6007,
+      "sha256": "1d448bfb980cd0ce48dd928abe69d8c550bd37b576eb6e16fbba9a86b95be7c1"
+    },
+    {
+      "path": "disclosures/ai-infra-0002/timestamp_proof.json",
+      "bytes": 1243,
+      "sha256": "71c4a752b960514948893a4954b5a966f0a10e397db9932deab331698c5dcb4a"
+    },
+    {
+      "path": "docs/disclosures/ai-infra-0002/index.html",
+      "bytes": 42130,
+      "sha256": "b7436fa7e9dd3096319c6684b9a3b0b889e208a20ba2068b9666ffd3cdd8541f"
+    }
+  ]
+}

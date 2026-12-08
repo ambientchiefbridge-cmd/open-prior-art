@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "ai-infra-0002",
+  "track": "ai-infra",
+  "candidate_title": "Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors",
+  "scanned_at_utc": "2026-12-08T03:42:15Z",
+  "queries_run": [
+    "KV cache eviction structural anchor pinning transformer inference",
+    "paged attention memory budget salience stratified eviction",
+    "long context cache compression lossless delimiter retention"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 44,
+  "max_overlap_score": 0.0915,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7167687203",
+      "title": "DepthWeave-KV: Token-Adaptive Cross-Layer Residual Factorization for Long-Context KV Cache Compression",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2607.06523",
+      "snippet": "Long-context language model inference is increasingly limited by the memory bandwidth and capacity required to store key-value caches, yet existing compression methods often apply uniform budgets across layers or tokens and degrade retrieval when lexical cues and semantic states require different preservation. We introduce DepthWeave-KV, a token-adaptive cache compression method that factorizes ke",
+      "overlap_score": 0.0915
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7237263649",
+      "title": "Global Importance Estimation for KV Cache Eviction",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2611.24969",
+      "snippet": "Memory consumption of the key-value (KV) cache remains a central bottleneck for long-context LLM inference. We introduce PRKV, a training-free KV eviction method that estimates multi-hop global token importance by applying Personalized PageRank over attention-induced transition graphs. This enables importance propagation beyond recency or instantaneous attention, without modifying the model. We be",
+      "overlap_score": 0.0735
+    },
+    {
+      "source": "arxiv",
+      "id": "2610.06686v2",
+      "title": "OVAL: Output-Aware Local Page Bases for KV Cache Compression",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2610.06686v2",
+      "snippet": "Long-context decoding, whether over long reasoning traces, long videos, or robot episodes, is increasingly limited by the memory of the key-value (KV) cache. Page-retrieval sparse attention makes each decoding step cheaper by attending only to the top-scoring KV pages. However, it still stores every page exactly, and adds a small digest per page for scoring, so the cache ends up slightly \\emph{lar",
+      "overlap_score": 0.0734
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7153184966",
+      "title": "QubitCache: Quantum-Inspired Probabilistic Attention Preservation for KV-Cache Compression",
+      "year": 2026,
+      "url": "https://doi.org/10.1109/access.2026.3680126",
+      "snippet": "Large language model inference faces a critical memory bottleneck from KV cache, which grows linearly with sequence length and dominates GPU memory during long-context generation. Existing compression methods reduce memory through token eviction but irreversibly discard attention relationships essential for complex reasoning. We present QubitCache, a framework that reframes KV cache compression as",
+      "overlap_score": 0.0724
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7214890368",
+      "title": "Periodic Weak Spots: Phase Sensitivity from Chunked KV-Cache Compression",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2609.36322",
+      "snippet": "Chunked KV-cache compression reduces the memory and attention costs of long-context inference by compressing windows of consecutive tokens into fewer cache entries at a fixed stride. Such compression also introduces a new positional coordinate: a token's phase, or its position relative to compression-window boundaries. We uncover a systematic asymmetry in models using such compression: the same in",
+      "overlap_score": 0.0679
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
