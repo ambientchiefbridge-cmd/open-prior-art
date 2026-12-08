@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "crypto-verif-0002",
+  "track": "crypto-verif",
+  "cpc": [
+    "H04L 9/08",
+    "G06F 21/62"
+  ],
+  "title": "Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback",
+  "abstract": "Concurrent analytics queries on shared datasets can overspend epsilon-delta privacy budgets through race conditions or crashed query retries. A hierarchical Renyi-DP odometer using two-phase budget leases prevents concurrent overspend without leaking aborted query parameters.",
+  "topic_score": 93,
+  "published_at_utc": "2026-12-08T08:21:56Z",
+  "published_at_ct": "2026-12-08T02:21:56-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "e15c8d5a9fca74c9d8439b8b9793825a9a2e282eaf92beae2909f2fc70bbaf0a",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-08T08:21:54Z",
+  "files": [
+    {
+      "path": "disclosures/crypto-verif-0002/code/benchmark.py",
+      "bytes": 8527,
+      "sha256": "3c96c4b51d183f2918920aa40d02de7195619289b7414537b9c29e0c0d25cdb3"
+    },
+    {
+      "path": "disclosures/crypto-verif-0002/code/rdp_ledger.py",
+      "bytes": 23810,
+      "sha256": "9c391450d33ca5ad3c75c5ea1be92cecb424635706a3f8bbdae0ba21e496d4f0"
+    },
+    {
+      "path": "disclosures/crypto-verif-0002/code/test_rdp_ledger.py",
+      "bytes": 7859,
+      "sha256": "6c76079a14bd1ea2b877944f4d2dfb6ed42082b80ff0f5a9a50a2cb43b5f5153"
+    },
+    {
+      "path": "disclosures/crypto-verif-0002/diagrams/architecture.svg",
+      "bytes": 8765,
+      "sha256": "61e219733353af0b91cc57bb7ed15a6e3b7e35d6841d3d108b9a39d1d4dcc3da"
+    },
+    {
+      "path": "disclosures/crypto-verif-0002/disclosure.md",
+      "bytes": 17269,
+      "sha256": "221c32fd3e1d5c47f19d16b0fb705a9cc0e62ae46a494c03fa5c2cef0c128d8a"
+    },
+    {
+      "path": "disclosures/crypto-verif-0002/disclosure.pdf",
+      "bytes": 363187,
+      "sha256": "1717a27b3e0d448de5a8f97cdb827ea9dfdf8203ba10b61ad411ee8bff4d9d41"
+    },
+    {
+      "path": "disclosures/crypto-verif-0002/prior_art_report.json",
+      "bytes": 4460,
+      "sha256": "143fb43d29d6af0692dde63e644ec0d32f609efe808deeaf7a49ddd93978e492"
+    },
+    {
+      "path": "disclosures/crypto-verif-0002/timestamp.tsr",
+      "bytes": 6006,
+      "sha256": "2fbbef42d13dcbf1f8af46accf7b1ec76483f95a3e0f6d54d9425775984c9a24"
+    },
+    {
+      "path": "disclosures/crypto-verif-0002/timestamp_proof.json",
+      "bytes": 1241,
+      "sha256": "6aa2d604a212483aa332ebcfc737304ef4293e517564be403b3434a784cec9bc"
+    },
+    {
+      "path": "docs/disclosures/crypto-verif-0002/index.html",
+      "bytes": 36762,
+      "sha256": "b36744e064bb1b8fa6e64d81af3036fdeec0bdb73fc06402a289cb08b369ad8b"
+    }
+  ]
+}

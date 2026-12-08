@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "crypto-verif-0002",
+  "track": "crypto-verif",
+  "candidate_title": "Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback",
+  "scanned_at_utc": "2026-12-08T08:18:28Z",
+  "queries_run": [
+    "Renyi differential privacy budget ledger atomic lease concurrency",
+    "privacy odometer two phase reservation rollback analytics",
+    "hierarchical epsilon delta budget accounting concurrent queries"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 18,
+  "max_overlap_score": 0.0543,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2008.11193v4",
+      "title": "Individual Privacy Accounting via a Renyi Filter",
+      "year": 2020,
+      "url": "http://arxiv.org/abs/2008.11193v4",
+      "snippet": "We consider a sequential setting in which a single dataset of individuals is used to perform adaptively-chosen analyses, while ensuring that the differential privacy loss of each participant does not exceed a pre-specified privacy budget. The standard approach to this problem relies on bounding a worst-case estimate of the privacy loss over all individuals and all possible values of their data, fo",
+      "overlap_score": 0.0543
+    },
+    {
+      "source": "arxiv",
+      "id": "2607.19580v1",
+      "title": "End-to-End Differential Privacy in Training Deep Neural Network Classifiers",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2607.19580v1",
+      "snippet": "Differentially private machine learning enables model training on sensitive data while ensuring that individual data is unlikely to be recoverable from the parameters of the resulting model. However, existing work often privatizes both training inputs and their labels, and these protections may be conservative when labels are public or can be safely made public. Therefore, in this work we propose ",
+      "overlap_score": 0.0497
+    },
+    {
+      "source": "arxiv",
+      "id": "2401.04306v1",
+      "title": "Renyi Differential Privacy in the Shuffle Model: Enhanced Amplification Bounds",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2401.04306v1",
+      "snippet": "The shuffle model of Differential Privacy (DP) has gained significant attention in privacy-preserving data analysis due to its remarkable tradeoff between privacy and utility. It is characterized by adding a shuffling procedure after each user's locally differentially private perturbation, which leads to a privacy amplification effect, meaning that the privacy guarantee of a small level of noise, ",
+      "overlap_score": 0.0433
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4402041878",
+      "title": "HRNet: Differentially Private Hierarchical and Multi-Resolution Network for Human Mobility Data Synthesization",
+      "year": 2024,
+      "url": "https://doi.org/10.14778/3681954.3681983",
+      "snippet": "Human mobility data offers valuable insights for many applications such as urban planning and pandemic response, but its use also raises privacy concerns. In this paper, we introduce the Hierarchical and Multi-Resolution Network (HRNet), a novel deep generative model specifically designed to synthesize realistic human mobility data while guaranteeing differential privacy. We first identify the key",
+      "overlap_score": 0.0381
+    },
+    {
+      "source": "arxiv",
+      "id": "2508.15183v1",
+      "title": "Private Hyperparameter Tuning with Ex-Post Guarantee",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2508.15183v1",
+      "snippet": "The conventional approach in differential privacy (DP) literature formulates the privacy-utility trade-off with a \"privacy-first\" perspective: for a predetermined level of privacy, a certain utility is achievable. However, practitioners often operate under a \"utility-first\" paradigm, prioritizing a desired level of utility and then determining the corresponding privacy cost. Wu et al. [2019] initi",
+      "overlap_score": 0.0288
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

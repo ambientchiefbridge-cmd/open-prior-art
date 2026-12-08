@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Hierarchical Renyi-DP Budget Ledger with Two-Phase Leases &amp; Zero-Leakage Rollback</text>
+
+  <!-- Concurrent Query Workers -->
+  <rect x="20" y="54" width="165" height="128" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Query Workers (8x)</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Gaussian / Laplace</text>
+  <text x="102" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Subsampled Gaussian</text>
+  <text x="102" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">17-Order RDP Vector</text>
+  <text x="102" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Target Tenant Node + TTL</text>
+  <text x="102" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">81.9 us mean reserve+commit</text>
+
+  <!-- Phase 1 Atomic Lease Gate -->
+  <rect x="218" y="54" width="218" height="145" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="327" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Phase-1 Atomic Lease Gate</text>
+  <text x="327" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Single Reentrant Mutex (RLock)</text>
+  <text x="327" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Bottom-Up Ancestor Validation</text>
+  <text x="327" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Balle 2020 Thm 21 RDP-&gt;eps</text>
+  <text x="327" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Reject -&gt; Zero State Mutation</text>
+  <text x="327" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Grant -&gt; State = RESERVED</text>
+  <text x="327" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Zero Concurrent TOCTOU Overspend</text>
+
+  <!-- Hierarchical Budget Tree -->
+  <rect x="218" y="226" width="218" height="138" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="327" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Hierarchical Budget Tree</text>
+  <text x="327" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">root (Parallel Max over Shards)</text>
+  <text x="327" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">shard_a, shard_b (Sequential Sum)</text>
+  <text x="327" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">tenants t1..t4 (committed + reserved)</text>
+  <text x="327" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Elementwise Max / Sum in R^17</text>
+  <text x="327" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">2.27x throughput vs flat RDP</text>
+
+  <!-- Data-Touch Barrier & Two-Phase Resolution -->
+  <rect x="472" y="54" width="225" height="196" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="584" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Irreversible Data-Touch Barrier</text>
+  <text x="584" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Before Record Access: data_touched=False</text>
+  <text x="584" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#047857">- Pre-Touch Abort / Timeout:</text>
+  <text x="584" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#047857">  Zero-Leakage Rollback (100% Reclaimed)</text>
+  <text x="584" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">mark_data_touched() -&gt; DATA_TOUCHED</text>
+  <text x="584" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">- Rollback Raised RollbackForbiddenError</text>
+  <text x="584" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">- Normal Finish -&gt; COMMITTED</text>
+  <text x="584" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">- Worker Crash / TTL -&gt; Conservative Commit</text>
+  <text x="584" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Zero Post-Touch Leakage Refunds</text>
+
+  <!-- Hash-Chained Audit Ledger -->
+  <rect x="472" y="274" width="225" height="90" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="584" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">SHA-256 Hash-Chained Log</text>
+  <text x="584" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">entry[k] = H(seq, op, rdp_sha, prev_hash)</text>
+  <text x="584" y="331" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Logs RESERVE, TOUCH, ROLLBACK, COMMIT</text>
+  <text x="584" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Tamper-Evident Offline Chain Verification</text>
+
+  <!-- Certified Privacy Envelope -->
+  <rect x="730" y="140" width="130" height="140" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="795" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Privacy Envelope</text>
+  <text x="795" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">eps &lt;= 2.0000</text>
+  <text x="795" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">delta = 1e-6</text>
+  <text x="795" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">0.0000 Overspend</text>
+  <text x="795" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">68 Committed vs</text>
+  <text x="795" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">30 Flat / 6 Basic</text>
+
+  <!-- Arrows -->
+  <line x1="185" y1="118" x2="216" y2="118" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="327" y1="199" x2="327" y2="224" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <line x1="436" y1="126" x2="470" y2="126" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <line x1="584" y1="250" x2="584" y2="272" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <line x1="697" y1="316" x2="728" y2="235" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line x1="697" y1="162" x2="728" y2="195" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Hierarchical Renyi-DP budget ledger with atomic two-phase leases, data-touch barrier, and hash-chained audit log (CC0-1.0).</text>
+</svg>

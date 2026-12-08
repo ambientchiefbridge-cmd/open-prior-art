@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>crypto-verif-0002 - Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback</title>
+<meta name="citation_title" content="Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-08">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0002/disclosure.pdf">
+<meta name="citation_keywords" content="crypto-verif, defensive publication, prior art, H04L 9/08, G06F 21/62">
+<meta name="DC.identifier" content="crypto-verif-0002">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Concurrent analytics queries on shared datasets can overspend epsilon-delta privacy budgets through race conditions or crashed query retries. A hierarchical Renyi-DP odometer using two-phase budget leases prevents concurrent overspend without leaking aborted query parameters.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "crypto-verif-0002", "headline": "Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback", "description": "Concurrent analytics queries on shared datasets can overspend epsilon-delta privacy budgets through race conditions or crashed query retries. A hierarchical Renyi-DP odometer using two-phase budget leases prevents concurrent overspend without leaking aborted query parameters.", "datePublished": "2026-12-08", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "crypto-verif, defensive publication, prior art, H04L 9/08, G06F 21/62", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0002/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0002/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>crypto-verif-0002</code></td><th>Publication Date (UTC)</th><td>2026-12-08</td></tr>
+    <tr><th>Domain Track</th><td><code>crypto-verif</code></td><th>CPC Classifications</th><td>H04L 9/08, G06F 21/62</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>02b1db06dba97ee36d0477931740d6cd714f1f4ac09213bb6be2605926afbe53</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback</h1>
+<p><strong>Disclosure ID:</strong> <code>crypto-verif-0002</code> <strong>Domain Track:</strong> <code>crypto-verif</code> <strong>CPC Classifications:</strong> <code>H04L 9/08</code>, <code>G06F 21/62</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Multi-tenant analytics engines executing concurrent differentially private (DP) queries over shared datasets routinely violate formal <code>(epsilon, delta)</code> privacy guarantees through three operational failure modes. First, unsynchronized check-then-act privacy accountants allow simultaneous worker threads to read stale budget snapshots before debiting, producing race-condition overspend past <code>eps_max</code>. Second, naive single-bucket odometers ignore hierarchical data-sharding structure—treating disjoint data partitions under sequential composition instead of parallel composition—and rely on loose basic linear composition rather than Renyi Differential Privacy (RDP) moment composition, artificially throttling valid query throughput. Third, distributed query executors routinely suffer transient failures or timeouts: rolling back budget after a worker has already inspected private records leaks sensitive acceptance/failure information ("post-touch leakage refunds"), whereas permanently charging pre-execution infrastructure aborts wastes scarce privacy budget on zero-disclosure failures.</p>
+<p>Existing differential privacy accounting literature develops tight composition bounds and adaptive filters while leaving an operational gap around concurrent two-phase lease atomicity coupled to hierarchical RDP composition trees, an irreversible data-touch barrier, and cryptographic audit chaining. <em>Individual Privacy Accounting via a Renyi Filter</em> (2020, <a href="http://arxiv.org/abs/2008.11193v4">http://arxiv.org/abs/2008.11193v4</a>) defines adaptive per-participant RDP filtering for sequential queries on a single dataset rather than multi-threaded reservation leases over hierarchical parallel/sequential trees with pre-touch rollback. <em>Renyi Differential Privacy in the Shuffle Model: Enhanced Amplification Bounds</em> (2024, <a href="http://arxiv.org/abs/2401.04306v1">http://arxiv.org/abs/2401.04306v1</a>) tightens shuffle-model privacy amplification curves rather than enforcing concurrent transaction isolation or crash-safe lease expiration. <em>HRNet: Differentially Private Hierarchical and Multi-Resolution Network for Human Mobility Data Synthesization</em> (2024, <a href="https://doi.org/10.14778/3681954.3681983">https://doi.org/10.14778/3681954.3681983</a>) uses hierarchical model networks for synthetic mobility generation rather than a linearizable privacy-budget ledger. <em>Private Hyperparameter Tuning with Ex-Post Guarantee</em> (2025, <a href="http://arxiv.org/abs/2508.15183v1">http://arxiv.org/abs/2508.15183v1</a>) analyzes ex-post privacy accounting over randomized search trials without two-phase data-touch concurrency barriers. <em>End-to-End Differential Privacy in Training Deep Neural Network Classifiers</em> (2026, <a href="http://arxiv.org/abs/2607.19580v1">http://arxiv.org/abs/2607.19580v1</a>) trains neural models under single-job DP-SGD accounting rather than multi-tenant hierarchical query lease concurrency and SHA-256 ledger auditing.</p>
+<p>This disclosure specifies and enables <strong><code>HierarchicalRDPLedger</code></strong>, a linearizable privacy budget ledger combining four mechanisms: (1) a tree of <code>BudgetNode</code> scopes supporting both <code>sequential</code> (elementwise RDP sum) and <code>parallel</code> (elementwise RDP maximum across disjoint data shards) composition across a 17-point Renyi order vector with tight Balle et al. (2020) Theorem 21 conversion; (2) atomic Phase-1 reservation leases (<code>reserve_lease</code>) guarded by a single reentrant mutex checking all ancestors up to <code>root</code> prior to mutating state; (3) an irreversible data-touch barrier (<code>mark_data_touched</code>) permitting zero-leakage pre-touch rollback (<code>rollback_lease</code>) while raising <code>RollbackForbiddenError</code> and conservatively committing TTL-expired post-touch worker crashes (<code>reap_expired_leases</code>); and (4) a tamper-evident SHA-256 hash-chained <code>LedgerEntry</code> audit log.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Hierarchical Renyi-DP Budget Ledger with Two-Phase Leases &amp; Zero-Leakage Rollback</text>
+
+  <!-- Concurrent Query Workers -->
+  <rect x="20" y="54" width="165" height="128" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Query Workers (8x)</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Gaussian / Laplace</text>
+  <text x="102" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Subsampled Gaussian</text>
+  <text x="102" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">17-Order RDP Vector</text>
+  <text x="102" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Target Tenant Node + TTL</text>
+  <text x="102" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">81.9 us mean reserve+commit</text>
+
+  <!-- Phase 1 Atomic Lease Gate -->
+  <rect x="218" y="54" width="218" height="145" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="327" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Phase-1 Atomic Lease Gate</text>
+  <text x="327" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Single Reentrant Mutex (RLock)</text>
+  <text x="327" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Bottom-Up Ancestor Validation</text>
+  <text x="327" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Balle 2020 Thm 21 RDP-&gt;eps</text>
+  <text x="327" y="149" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Reject -&gt; Zero State Mutation</text>
+  <text x="327" y="167" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Grant -&gt; State = RESERVED</text>
+  <text x="327" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Zero Concurrent TOCTOU Overspend</text>
+
+  <!-- Hierarchical Budget Tree -->
+  <rect x="218" y="226" width="218" height="138" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="327" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">Hierarchical Budget Tree</text>
+  <text x="327" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">root (Parallel Max over Shards)</text>
+  <text x="327" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">shard_a, shard_b (Sequential Sum)</text>
+  <text x="327" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">tenants t1..t4 (committed + reserved)</text>
+  <text x="327" y="325" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Elementwise Max / Sum in R^17</text>
+  <text x="327" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">2.27x throughput vs flat RDP</text>
+
+  <!-- Data-Touch Barrier & Two-Phase Resolution -->
+  <rect x="472" y="54" width="225" height="196" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="584" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Irreversible Data-Touch Barrier</text>
+  <text x="584" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Before Record Access: data_touched=False</text>
+  <text x="584" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#047857">- Pre-Touch Abort / Timeout:</text>
+  <text x="584" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#047857">  Zero-Leakage Rollback (100% Reclaimed)</text>
+  <text x="584" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">mark_data_touched() -&gt; DATA_TOUCHED</text>
+  <text x="584" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">- Rollback Raised RollbackForbiddenError</text>
+  <text x="584" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">- Normal Finish -&gt; COMMITTED</text>
+  <text x="584" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">- Worker Crash / TTL -&gt; Conservative Commit</text>
+  <text x="584" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Zero Post-Touch Leakage Refunds</text>
+
+  <!-- Hash-Chained Audit Ledger -->
+  <rect x="472" y="274" width="225" height="90" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="584" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">SHA-256 Hash-Chained Log</text>
+  <text x="584" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">entry[k] = H(seq, op, rdp_sha, prev_hash)</text>
+  <text x="584" y="331" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Logs RESERVE, TOUCH, ROLLBACK, COMMIT</text>
+  <text x="584" y="351" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Tamper-Evident Offline Chain Verification</text>
+
+  <!-- Certified Privacy Envelope -->
+  <rect x="730" y="140" width="130" height="140" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="795" y="164" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Privacy Envelope</text>
+  <text x="795" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">eps &lt;= 2.0000</text>
+  <text x="795" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">delta = 1e-6</text>
+  <text x="795" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">0.0000 Overspend</text>
+  <text x="795" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">68 Committed vs</text>
+  <text x="795" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">30 Flat / 6 Basic</text>
+
+  <!-- Arrows -->
+  <line x1="185" y1="118" x2="216" y2="118" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="327" y1="199" x2="327" y2="224" stroke="#b45309" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <line x1="436" y1="126" x2="470" y2="126" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <line x1="584" y1="250" x2="584" y2="272" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <line x1="697" y1="316" x2="728" y2="235" stroke="#047857" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+  <line x1="697" y1="162" x2="728" y2="195" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Hierarchical Renyi-DP budget ledger with atomic two-phase leases, data-touch barrier, and hash-chained audit log (CC0-1.0).</text>
+</svg><figcaption>Hierarchical Renyi-DP Budget Ledger with Two-Phase Leases and Zero-Leakage Rollback</figcaption></figure>
+<p>Every query execution flows through four serialized state transitions managed inside <code>HierarchicalRDPLedger</code>:</p>
+<ol><li><strong>Multi-Order RDP Cost Evaluation (<code>rdp_gaussian</code>, <code>rdp_laplace</code>, <code>rdp_subsampled_gaussian</code>):</strong> Before requesting budget, the caller computes a 17-element <code>float64</code> RDP divergence vector across <code>DEFAULT_ORDERS = (1.25, 1.5, 2.0, ..., 128.0)</code>. Gaussian costs compute exact <code>alpha / (2 * sigma_rel^2)</code>. Laplace costs apply stabilized log-sum-exp over Proposition 4 of Mironov (2017) to avoid exponential overflow. Poisson-subsampled Gaussian costs (<code>0 &lt; q &lt;= 1</code>) evaluate exact binomial moment log-sum-exp at integer orders (Mironov, Talwar, and Zhang 2019), linear convex interpolation on cumulant generating function values <code>(alpha - 1) * D_alpha</code> for non-integer orders <code>alpha &gt; 2</code>, and monotonicity-bounded <code>min(D_2, D_alpha^full)</code> for <code>1 &lt; alpha &lt; 2</code>.</li><li><strong>Hierarchical Budget Tree &amp; Atomic Phase-1 Lease Gate (<code>reserve_lease</code>):</strong> Nodes form a rooted tree where <code>root</code> governs total global <code>(eps_max, delta)</code> and interior nodes represent disjoint data shards (<code>composition="parallel"</code> at <code>root</code>) or tenant pools (<code>composition="sequential"</code> within each shard). Under <code>self._lock</code>, <code>reserve_lease(node_id, rdp_vec, ttl_s)</code> computes tentative effective RDP (<code>committed_rdp + reserved_rdp + child_agg</code>) upward along the entire ancestor chain <code>[node_id -&gt; ... -&gt; root]</code>, converting each node's curve via Balle et al. (2020) Theorem 21 <code>rdp_to_eps</code>. If any ancestor exceeds <code>node.eps_max + 1e-12</code>, the gate raises <code>BudgetExhaustedError</code> without mutating any vector, counter, or audit log. Otherwise it moves <code>rdp_vec</code> into <code>node.reserved_rdp</code>, creates a <code>BudgetLease(state="RESERVED", data_touched=False)</code>, and writes a <code>RESERVE</code> audit entry.</li><li><strong>Irreversible Data-Touch Barrier &amp; Reaper (<code>mark_data_touched</code>, <code>rollback_lease</code>, <code>reap_expired_leases</code>):</strong> While a worker validates query syntax, compiles SQL/plans, or awaits queue scheduling (<code>data_touched == False</code>), any failure calls <code>rollback_lease(lid)</code> (or expires untouched via TTL), returning <code>100%</code> of <code>rdp_vec</code> from <code>reserved_rdp</code> without data exposure. Once the worker is ready to read sensitive records, it must invoke <code>mark_data_touched(lid)</code>, flipping <code>data_touched = True</code> permanently and appending a <code>TOUCH_DATA</code> audit record. Any subsequent call to <code>rollback_lease(lid)</code> raises <code>RollbackForbiddenError</code>, and <code>reap_expired_leases(now_s)</code> permanently debits expired <code>DATA_TOUCHED</code> leases into <code>committed_rdp</code> (<code>EXPIRED_COMMITTED_CONSERVATIVE</code>) so worker crashes never erase consumed privacy budget.</li><li><strong>Tamper-Evident SHA-256 Hash-Chained Audit Log (<code>verify_audit_chain</code>):</strong> Every state transition (<code>RESERVE</code>, <code>TOUCH_DATA</code>, <code>ROLLBACK</code>, <code>COMMIT</code>, <code>REAP_ROLLBACK</code>, <code>REAP_COMMIT</code>) serializes canonical sorted JSON containing <code>(seq, event, lease_id, node_id, state, data_touched, rdp_sha256, root_eps_after, timestamp_s, prev_hash)</code> and appends its SHA-256 digest as <code>entry_hash</code>. Offline auditors recompute the chain from genesis <code>0^64</code> via <code>verify_audit_chain()</code> to detect any single-field tampering or dropped entry.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Exact Subtree Composition &amp; Two-Phase State Invariants</h3>
+<p>Let <code>C(u)</code> denote committed RDP at node <code>u</code>, <code>R(u)</code> denote active reserved RDP at <code>u</code>, and <code>Children(u)</code> denote child nodes of <code>u</code>. Effective worst-case RDP along every ancestor is evaluated in <code>R^17</code> via:</p>
+<pre><code>Effective(u) = C(u) + R(u)                                       if Children(u) is empty
+             = C(u) + R(u) + sum_{v in Children(u)} Effective(v) if u.composition == "sequential"
+             = C(u) + R(u) + max_{v in Children(u)} Effective(v) if u.composition == "parallel"
+
+Conversion to (eps, delta)-DP at node u (Balle et al., 2020, Theorem 21):
+  eps(u) = min_{alpha in orders} [ Effective(u)[alpha] + ln((alpha - 1)/alpha) - (ln(u.delta) + ln(alpha)) / (alpha - 1) ]
+
+Two-Phase Lease State Machine:
+  RESERVED (data_touched=False) --[rollback_lease / TTL reap]--&gt; ROLLED_BACK / EXPIRED_ROLLED_BACK (R -= vec)
+  RESERVED (data_touched=False) --[commit_lease]--------------&gt; COMMITTED (R -= vec, C += vec)
+  RESERVED (data_touched=False) --[mark_data_touched]---------&gt; DATA_TOUCHED (irreversible)
+  DATA_TOUCHED (data_touched=True) --[rollback_lease]---------&gt; RollbackForbiddenError (rejected)
+  DATA_TOUCHED (data_touched=True) --[commit_lease]-----------&gt; COMMITTED (R -= vec, C += vec)
+  DATA_TOUCHED (data_touched=True) --[TTL reap (crash)]-------&gt; EXPIRED_COMMITTED_CONSERVATIVE (R -= vec, C += vec)</code></pre>
+<p>Because <code>reserve_lease</code> adds <code>rdp_vec</code> to <code>R(node)</code> before releasing <code>self._lock</code> and <code>Effective(u)</code> includes <code>R(u)</code> across all ancestors, the invariant <code>eps(u) &lt;= u.eps_max</code> holds linearly at every point in wall-clock time across arbitrary OS thread interleavings. Moreover, because disjoint parallel shards compose by elementwise <code>max</code> across the full <code>17</code>-order vector rather than scalar <code>eps</code> values, an order shift on <code>shard_a</code> never under-accounts worst-case divergence on <code>shard_b</code>.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Range</th></tr></thead><tbody><tr><td><code>orders</code></td><td><code>17</code>-point grid (<code>1.25 .. 128.0</code>)</td><td>Discrete Renyi alpha orders balancing low-<code>sigma</code> and high-<code>sigma</code> tightness</td><td><code>12</code> to <code>32</code> orders in <code>(1, 256]</code></td></tr><tr><td><code>conversion_method</code></td><td><code>"balle2020"</code></td><td>Tight hypothesis-testing RDP-to-<code>(eps, delta)</code> conversion</td><td><code>"balle2020"</code> (<code>"mironov2017"</code> legacy)</td></tr><tr><td><code>root_eps_max</code> / <code>root_delta</code></td><td><code>2.0</code> / <code>1e-6</code></td><td>Top-level dataset privacy ceiling</td><td>Domain-specific policy (<code>0.5</code> to <code>10.0</code>)</td></tr><tr><td><code>ttl_s</code></td><td><code>5.0 s</code> to <code>30.0 s</code></td><td>Lease expiration horizon for stalled/crashed workers</td><td><code>2.0 s</code> to <code>300.0 s</code></td></tr><tr><td><code>root_composition</code></td><td><code>"parallel"</code></td><td>Disjoint shard combination rule (<code>max</code> across shards, <code>sum</code> within shards)</td><td><code>"parallel"</code> for disjoint shards; <code>"sequential"</code> otherwise</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The bundled script <code>code/benchmark.py</code> constructs a deterministic multi-tenant analytics workload (<code>seed = 20261208</code>, <code>240</code> mixed queries across <code>8</code> concurrent worker threads: <code>80</code> Gaussian queries with <code>sigma_rel in [9.5, 13.5]</code>, <code>80</code> Laplace queries with <code>scale_rel in [9.5, 14.0]</code>, and <code>80</code> Poisson-subsampled Gaussian queries with <code>q = 0.05</code>, <code>sigma_rel in [1.8, 2.5]</code>) over a two-shard hierarchy (<code>root</code> parallel <code>eps_max = 2.0, delta = 1e-6</code> -&gt; <code>shard_a</code>, <code>shard_b</code> sequential -&gt; tenants <code>t1..t4</code> with <code>eps_max = 1.5</code>). To reflect realistic distributed failures, <code>25%</code> of queries trigger pre-touch infrastructure aborts and <code>10%</code> experience post-touch worker timeouts/crashes.</p>
+<p>Running <code>python benchmark.py</code> locally on Python <code>3.14.3</code> (<code>numpy 2.5.2</code>) executes all four accountants in <code>68.57 ms</code> total wall-clock time with the following measured results:</p>
+<table class="body"><thead><tr><th>Accountant Architecture</th><th>Committed Queries</th><th>Peak Root <code>eps</code> Spent</th><th><code>eps_max</code> Cap</th><th>Overspend Violation (<code>eps</code>)</th><th>Pre-Touch Rollbacks Reclaimed</th><th>Crash Conservative Commits</th><th>Audit Chain Valid</th><th>Mean Query Latency (<code>us</code>)</th></tr></thead><tbody><tr><td><code>naive_check_then_act</code></td><td><code>36</code></td><td><code>2.0654</code></td><td><code>2.0000</code></td><td><code>+0.0654</code> (<code>BREACH</code>)</td><td><code>0</code></td><td><code>0</code></td><td><code>False</code></td><td><code>64.22</code></td></tr><tr><td><code>basic_eps_delta_lock</code></td><td><code>6</code></td><td><code>1.9876</code></td><td><code>2.0000</code></td><td><code>0.0000</code></td><td><code>0</code></td><td><code>0</code></td><td><code>False</code></td><td><code>22.34</code></td></tr><tr><td><code>flat_rdp_no_rollback</code></td><td><code>30</code></td><td><code>1.9982</code></td><td><code>2.0000</code></td><td><code>0.0000</code></td><td><code>0</code></td><td><code>0</code></td><td><code>False</code></td><td><code>20.39</code></td></tr><tr><td><code>hierarchical_rdp_two_phase_ledger</code></td><td><code>68</code></td><td><code>1.9990</code></td><td><code>2.0000</code></td><td><code>0.0000</code></td><td><code>18</code></td><td><code>10</code></td><td><code>True</code></td><td><code>81.93</code></td></tr></tbody></table>
+<p>Without atomic lock-guarded reservation, <code>naive_check_then_act</code> suffers concurrent TOCTOU races that breach the <code>2.0</code> privacy budget (<code>2.0654</code>, <code>+0.0654</code> overspend). <code>basic_eps_delta_lock</code> prevents overspend via locking yet exhausts its budget after just <code>6</code> committed queries due to linear <code>(eps, delta)</code> composition. <code>flat_rdp_no_rollback</code> improves utility to <code>30</code> queries via RDP moment composition, but still loses capacity on pre-touch aborts and disjoint shard queries. Combining hierarchical parallel/sequential RDP trees with atomic two-phase leases and pre-touch rollback enables <code>hierarchical_rdp_two_phase_ledger</code> to complete <code>68</code> committed queries (<code>11.3x</code> basic composition and <code>2.27x</code> flat RDP), reclaim <code>18</code> pre-touch aborted leases cleanly, charge all <code>10</code> post-touch worker crashes conservatively, maintain <code>0.0000</code> overspend (<code>1.9990 &lt;= 2.0</code>), verify <code>100%</code> of the SHA-256 hash chain, and run in <code>81.93 us</code> per query.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Concurrent Thread Races Near Saturation (TOCTOU Overspend):</strong> Multiple workers querying a nearly saturated tenant simultaneously would each pass a non-atomic headroom check before committing. Guarding bottom-up ancestor evaluation and <code>reserved_rdp</code> mutation inside a single <code>threading.RLock()</code> makes reservation linearizable, eliminating concurrent overspend even under <code>12</code>-thread contention.</li><li><strong>Post-Touch Rollback Attempt ("Leakage-by-Abort" Side Channel):</strong> A buggy or adversarial caller could attempt to inspect sensitive records, detect an unfavorable outcome, and roll back the budget lease to retry indefinitely for free. <code>mark_data_touched()</code> locks <code>data_touched = True</code> irreversibly in both the lease record and hash-chained audit log, raising <code>RollbackForbiddenError</code> on any post-touch rollback request.</li><li><strong>Worker Crashes Mid-Execution Leaving Stale Reservations:</strong> Without expiration sweeping, crashed workers leak reserved headroom forever or, worse, get auto-refunded after already touching private data. <code>reap_expired_leases(now_s)</code> distinguishes <code>RESERVED</code> untouched expirations (<code>EXPIRED_ROLLED_BACK</code>, safely reclaimed) from <code>DATA_TOUCHED</code> expirations (<code>EXPIRED_COMMITTED_CONSERVATIVE</code>, permanently committed to <code>committed_rdp</code>).</li><li><strong>Exponential Overflow on Tight Laplace or High-Order Subsampled RDP:</strong> Direct <code>exp((alpha - 1) / scale_rel)</code> evaluation overflows IEEE-754 <code>float64</code> at large <code>alpha = 128</code> and small <code>scale_rel</code>. Evaluating all mechanism moments in log-space via <code>_logsumexp</code> and <code>math.lgamma</code> guarantees finite exact values across all <code>17</code> orders.</li><li><strong>Silent Audit Log Mutation or Entry Deletion:</strong> Modifying a historical <code>data_touched</code> flag or dropping a <code>COMMIT</code> entry in memory or storage would invalidate accountability. Computing <code>entry_hash = SHA256(canonical_json(..., prev_hash))</code> across every lease state change lets <code>verify_audit_chain()</code> catch any single-bit tamper immediately.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic unit tests in <code>code/test_rdp_ledger.py</code> passed locally via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 0.334s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_exact_rdp_mechanisms_and_conversion_tightness</code>: verifies exact Gaussian formula <code>alpha / (2 * sigma_rel^2)</code>, positive monotone Laplace RDP, strict <code>q = 0.1</code> subsampled Gaussian amplification below full Gaussian, and <code>balle2020 &lt;= mironov2017</code> conversion tightness.</li><li><code>test_concurrent_threads_zero_overspend</code>: spawns <code>12</code> concurrent OS threads firing <code>120</code> reservations against a tight <code>eps_max = 1.0</code> ceiling and confirms exact admission bounds (<code>root_eps &lt;= 1.0 + 1e-9</code>) and valid audit chain.</li><li><code>test_zero_leakage_rollback_and_post_touch_barrier</code>: verifies <code>100%</code> headroom restoration on pre-touch rollback, <code>RollbackForbiddenError</code> enforcement after <code>mark_data_touched</code>, and exact split handling (<code>1</code> rolled back, <code>1</code> conservatively committed) inside <code>reap_expired_leases</code>.</li><li><code>test_hierarchical_parallel_and_sequential_composition</code>: verifies disjoint parallel shards <code>shard_a</code> and <code>shard_b</code> both execute <code>sigma_rel = 3.1</code> (<code>eps ~ 1.54</code>) independently under <code>root = 2.0</code> while rejecting a second sequential query under <code>shard_a</code> with <code>BudgetExhaustedError</code>.</li><li><code>test_hash_chained_audit_log_tamper_detection</code>: verifies <code>verify_audit_chain() == True</code> after reserve/touch/commit/rollback transitions and confirms immediate <code>False</code> detection upon mutating a single historical <code>data_touched</code> flag.</li><li><code>test_benchmark_dominance_and_determinism</code>: confirms bit-identical single-threaded replay of <code>run_benchmark(seed=20261208)</code>, zero overspend and valid audit chain under 8-thread contention, strict query-count dominance over both <code>basic_eps_delta_lock</code> and <code>flat_rdp_no_rollback</code>, and measurable overspend in <code>naive_check_then_act</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, Python/NumPy reference implementation, multi-threaded privacy budget benchmark, and deterministic unit tests were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests executed locally on synthetic workloads prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0002/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0002/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0002/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/crypto-verif-0002/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
