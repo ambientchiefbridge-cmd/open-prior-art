@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dist-data-0002 - Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring</title>
+<meta name="citation_title" content="Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-08">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0002/disclosure.pdf">
+<meta name="citation_keywords" content="dist-data, defensive publication, prior art, G06F 16/22, G06F 16/2455">
+<meta name="DC.identifier" content="dist-data-0002">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Streaming ingestion into columnar table formats fragments files and degrades scan pruning, while eager full rewrites explode write amplification. A budget-constrained compaction planner guided by recent query filter heatmaps and multi-dimensional bounding-box overlap targets only high-leverage file ">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "dist-data-0002", "headline": "Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring", "description": "Streaming ingestion into columnar table formats fragments files and degrades scan pruning, while eager full rewrites explode write amplification. A budget-constrained compaction planner guided by recent query filter heatmaps and multi-dimensional bounding-box overlap targets only high-leverage file groups.", "datePublished": "2026-12-08", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "dist-data, defensive publication, prior art, G06F 16/22, G06F 16/2455", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0002/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0002/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>dist-data-0002</code></td><th>Publication Date (UTC)</th><td>2026-12-08</td></tr>
+    <tr><th>Domain Track</th><td><code>dist-data</code></td><th>CPC Classifications</th><td>G06F 16/22, G06F 16/2455</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>7d537c3bab68b3a6881a9d0b011ffbee8bf8a6905eca3fee45574cf06163ab96</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring</h1>
+<p><strong>Disclosure ID:</strong> <code>dist-data-0002</code> <strong>Domain Track:</strong> <code>dist-data</code> <strong>CPC Classifications:</strong> <code>G06F 16/22</code>, <code>G06F 16/2455</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Cloud data lakehouses built atop immutable columnar formats (such as Apache Iceberg, Delta Lake, and Apache Hudi) accumulate thousands of small streaming micro-partitions whose multi-dimensional zone-map bounding boxes (<code>min</code>, <code>max</code> statistics per column) overlap heavily across time, shard keys, and metric dimensions. When multi-dimensional range queries arrive, intersecting bounding boxes prevent metadata pruning, forcing engines to download and scan unselective data files. Standard background maintenance strategies face an undesirable trade-off. Blind size-tiered bin-packing (<code>BINPACK</code>) merges small files sequentially by arrival order without re-clustering coordinates, which enlarges per-file bounding boxes even further and degrades zone-map scan pruning. Conversely, eager full-table space-filling sorting (<code>Z-ORDER</code> or Hilbert rewrites across all partitions) delivers strong spatial clustering at the cost of massive write amplification (<code>4x</code> to <code>8x</code> bytes rewritten per byte ingested), inflating cloud object-store I/O bills and metadata commit contention.</p>
+<p>Published lakehouse compaction and LSM maintenance work addresses automated thresholds and file hygiene without combining exponentially decayed multi-dimensional query-predicate heatmaps, per-cell bounding-box overlap leverage scoring, multi-scale disjoint overlap neighborhood selection, and hard per-cycle write-amplification byte budgets in a deterministic Z-order planner. <em>AutoComp: Automated Data Compaction for Log-Structured Tables in Data Lakes</em> (2025, <a href="https://doi.org/10.1145/3722212.3724430">https://doi.org/10.1145/3722212.3724430</a>) automates compaction scheduling across log-structured table layouts based on small-file fragmentation metrics rather than decaying 2D/3D predicate heatmaps and Z-order overlap-leverage knapsack selection. <em>Delta Lake Optimization Techniques for Scalable Lakehouse Architectures</em> (2026, <a href="https://doi.org/10.56830/ijsie202409">https://doi.org/10.56830/ijsie202409</a>) catalogs operational tuning playbooks (<code>OPTIMIZE</code>, <code>ZORDER BY</code>, checkpoint cadence, <code>VACUUM</code>) without a unified overlap-heat reduction objective constrained by strict per-cycle byte-amplification caps. <em>LSM-OPD: Boosting Scan in LSM-Trees by Enabling Direct Computing on Compressed Data</em> (2025, <a href="http://arxiv.org/abs/2508.11862v1">http://arxiv.org/abs/2508.11862v1</a>) accelerates SSTable scans by pushing predicates onto compressed blocks inside LSM trees rather than planning selective micro-partition Z-order rewrites in immutable lakehouses. <em>Fast updates on read-optimized databases using multi-core CPUs</em> (2011, <a href="https://doi.org/10.14778/2047485.2047491">https://doi.org/10.14778/2047485.2047491</a>) and <em>Mainlining databases: supporting fast transactional workloads on universal columnar data file formats</em> (2020, <a href="https://doi.org/10.14778/3436905.3436913">https://doi.org/10.14778/3436905.3436913</a>) merge delta buffers into read-optimized columnar files rather than ranking overlapping multi-dimensional zone maps by shifting query heatmaps.</p>
+<p>This disclosure specifies and enables a deterministic <strong>Write-Amplification-Bounded Compaction Planner (<code>ZOrderCompactionPlanner</code>)</strong> combining four mechanisms: (1) an exponentially decayed <code>D</code>-dimensional <code>QueryHeatmap</code> (<code>16 x 16</code> grid, decay <code>0.985</code> per query) tracking active predicate hotspots across shifting workloads; (2) a multi-scale spatial overlap candidate builder (<code>prefix_sizes = {2, 4, 6, 8, 12}</code>) scored by heatmap-weighted scan cost reduction (including realistic per-file open/footer overhead) per rewritten byte; (3) a strict disjoint greedy knapsack selector enforcing <code>bytes_rewritten &lt;= wa_budget_bytes</code> every cycle while skipping well-clustered disjoint tiles; and (4) vectorized 64-bit Morton (<code>Z</code>-order) bit-interleaved sorting with atomic <code>TableSnapshot</code> swap and SHA-256 canonical data-preservation verification.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Write-Amplification-Bounded Lakehouse Compaction via Query Heatmaps &amp; Z-Order Overlap Scoring</text>
+
+  <!-- Streaming Ingestion + Queries -->
+  <rect x="20" y="54" width="165" height="128" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Lakehouse Stream</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">12 Micro-Partitions / Cyc</text>
+  <text x="102" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Overlapping 2D Bounds</text>
+  <text x="102" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">100 Skewed Range Queries</text>
+  <text x="102" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Hotspot Shift at Cycle 4</text>
+  <text x="102" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">96 Ingested Files | 26,761 Rows</text>
+
+  <!-- Decayed QueryHeatmap + Zone-Map Bounds -->
+  <rect x="20" y="220" width="165" height="142" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="102" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">QueryHeatmap Grid</text>
+  <text x="102" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">16x16 Predicate Grid H[c]</text>
+  <text x="102" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">EWMA Decay = 0.985 / query</text>
+  <text x="102" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Tight Zone Maps [min, max]</text>
+  <text x="102" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Cell Coverage Counts</text>
+  <text x="102" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Tracks Shifting Hot Predicates</text>
+
+  <!-- Overlap-Heat Leverage Scorer -->
+  <rect x="220" y="54" width="225" height="150" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="332" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Overlap-Heat Scorer</text>
+  <text x="332" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Intersecting Anchor Neighborhoods</text>
+  <text x="332" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Multi-Scale Groups: 2, 4, 6, 8, 12</text>
+  <text x="332" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Before Cost: sum((B + open)*heat_p)</text>
+  <text x="332" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">After Cost: Z-Tile Seam Estimation</text>
+  <text x="332" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Leverage = (Before - After) / Bytes</text>
+  <text x="332" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Zero Rewrites on Disjoint Tiles</text>
+
+  <!-- WA-Bounded Greedy Disjoint Knapsack -->
+  <rect x="220" y="226" width="225" height="136" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="332" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">WA-Bounded Selector</text>
+  <text x="332" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Rank by Descending Leverage/Byte</text>
+  <text x="332" y="287" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Hard Cap: rewritten &lt;= 1.5x ingested</text>
+  <text x="332" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Disjoint File-ID Lockout Per Cycle</text>
+  <text x="332" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Zero Budget Violations Enforced</text>
+  <text x="332" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">1.32x WA vs 4.51x Eager Full</text>
+
+  <!-- Morton Z-Order Sort & Atomic Snapshot -->
+  <rect x="480" y="54" width="220" height="196" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="590" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Morton Z-Order Rewriter</text>
+  <text x="590" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">16-Bit Axis Quantization</text>
+  <text x="590" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">2D / 3D Bit-Interleaved Key</text>
+  <text x="590" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Lexsort (morton_code, row_id)</text>
+  <text x="590" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Balanced 600-Row Micro-Partitions</text>
+  <text x="590" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Recompute Tight [min, max] Zones</text>
+  <text x="590" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Atomic TableSnapshot Replacement</text>
+  <text x="590" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">100% SHA-256 Data Equivalence</text>
+  <text x="590" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Zero Row Loss or Duplication</text>
+
+  <!-- Pruned Columnar Snapshot -->
+  <rect x="480" y="276" width="220" height="86" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="590" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Pruned Lakehouse Table</text>
+  <text x="590" y="317" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">57.49% Mean Zone-Map Pruning</text>
+  <text x="590" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">26.6% Pruning / Rewritten MB</text>
+  <text x="590" y="352" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">vs 11.3% BinPack | 9.3% Eager Full</text>
+
+  <!-- Query Engine Output -->
+  <rect x="735" y="146" width="125" height="132" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="797" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Range Scan</text>
+  <text x="797" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">382.2 KB Scanned</text>
+  <text x="797" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">vs 800.5 KB BinPack</text>
+  <text x="797" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">vs 519.9 KB No-Cmp</text>
+  <text x="797" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">3.4x Less WA vs Eager</text>
+
+  <!-- Arrows -->
+  <line x1="102" y1="182" x2="102" y2="218" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="185" y1="118" x2="218" y2="118" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="185" y1="286" x2="218" y2="165" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="332" y1="204" x2="332" y2="224" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <path d="M 445 292 L 463 292 L 463 148 L 478 148" fill="none" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <line x1="590" y1="250" x2="590" y2="274" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <path d="M 700 318 L 797 318 L 797 280" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Query-heatmap and Z-order overlap compaction planner under strict write-amplification budgets (CC0-1.0).</text>
+</svg><figcaption>Write-Amplification-Bounded Lakehouse Compaction via Query Heatmaps and Z-Order Overlap Scoring</figcaption></figure>
+<p>Each ingestion and maintenance cycle operates across four modular stages over immutable <code>MicroPartition</code> metadata and row arrays:</p>
+<ol><li><strong>Immutable Micro-Partition Store &amp; Tight Zone Maps (<code>MicroPartition</code>, <code>TableSnapshot</code>):</strong> Every file holds immutable <code>int64</code> <code>row_ids</code>, <code>float64</code> coordinate vectors <code>coords</code> of shape <code>(n, D)</code>, byte size <code>size_bytes</code>, commit <code>epoch</code>, and automatically computed tight bounding boxes <code>[bounds_min, bounds_max]</code>. Queries filter files via <code>p.intersects(q_min, q_max)</code> before scanning constituent rows, returning matched IDs alongside exact <code>files_scanned</code> and <code>bytes_scanned</code> telemetry. <code>TableSnapshot.data_digest()</code> computes a canonical SHA-256 hash over globally sorted <code>(row_id, coords)</code> pairs to certify lossless equivalence across all compactions.</li><li><strong>Decayed Multi-Dimensional Predicate Heatmap (<code>QueryHeatmap</code>):</strong> Every incoming range query <code>(q_min, q_max)</code> decays all cells in a <code>16 x 16</code> (<code>256</code>-cell) grid by <code>decay = 0.985</code> (<code>grid *= decay</code>) and increments cells intersecting <code>[q_min, q_max]</code> by <code>1.0</code>. Mapping any file's <code>[bounds_min, bounds_max]</code> through <code>_box_cell_ranges</code> immediately recovers <code>box_heat</code> (total decayed predicate weight landing on that file) and <code>cell_count</code> (discretized bounding area) in constant array-slice time without scanning row data.</li><li><strong>Multi-Scale Overlap-Heat Leverage Planner (<code>ZOrderCompactionPlanner</code>):</strong> For every file <code>anchor</code>, <code>_build_candidates</code> collects all intersecting partitions, orders them by descending overlapping heat <code>box_heat(intersection)</code> and ascending byte size, and generates candidate groups at prefix sizes <code>{2, 4, 6, 8, max_group_files}</code> (plus undersized cold fallback batches). <code>_score_group</code> computes heatmap-weighted scan cost before compaction (<code>cost_before</code>) minus estimated post-Z-order scan cost (<code>cost_after</code>, accounting for <code>m_after = ceil(total_rows / target_rows)</code> balanced tiles, a <code>1.25x</code> Z-tile seam factor, and per-file open overhead equivalent to <code>60</code> rows) and divides by <code>total_bytes</code> to yield <code>leverage_per_byte</code>. <code>plan_and_compact</code> iterates candidates in descending <code>leverage_per_byte</code> order, selecting disjoint groups that fit strictly within <code>wa_budget_bytes</code>.</li><li><strong>Vectorized Morton Z-Order Rewriter (<code>morton_encode_coords</code>, <code>execute_zorder_compact</code>):</strong> Selected groups normalize coordinates onto <code>[0, 1]^D</code>, quantize each dimension to 16-bit unsigned integers (<code>0..65535</code>), bit-interleave dimensions into exact 32-bit (2D) or 48-bit (3D) Morton keys using vectorized bit-dilation masks, sort rows lexicographically by <code>(morton_code, row_id)</code>, slice evenly into <code>ceil(n_total / target_rows)</code> micro-partitions, recompute tight zone maps, and atomically swap old partitions for new tiles inside <code>TableSnapshot</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Vectorized Morton Encoding &amp; Overlap-Heat Leverage Equations</h3>
+<p>Given normalized <code>16</code>-bit integer coordinates <code>(q_0, q_1)</code> in <code>[0, 65535]^2</code>, 2D bit-interleaving maps bit <code>b</code> of <code>q_0</code> to bit <code>2*b</code> and bit <code>b</code> of <code>q_1</code> to bit <code>2*b + 1</code> via four bitwise shift-and-mask rounds (<code>0x00FF00FF</code>, <code>0x0F0F0F0F</code>, <code>0x33333333</code>, <code>0x55555555</code>); 3D encoding interleaves <code>(q_0, q_1, q_2)</code> across 48 bits analogously. Candidate group scoring evaluates:</p>
+<pre><code>open_penalty_bytes = 60.0 * (total_bytes / max(1, total_rows))
+
+cost_before(C) = sum_{p in C} (p.size_bytes + open_penalty_bytes)
+                            * (base_cold_weight * cells(p) + sum_{c in cells(p)} H[c])
+
+m_after = max(1, ceil(total_rows / target_rows))
+tile_bytes = (total_bytes / m_after) + open_penalty_bytes
+avg_tile_cells = clamp(1.25 * cells(Union(C)) / m_after, 1.0, cells(Union(C)))
+expected_mult = min(m_after, 1.25)
+
+cost_after(C) = tile_bytes * expected_mult
+              * (base_cold_weight * avg_tile_cells + sum_{c in cells(Union(C))} H[c] / m_after)
+
+gain(C)     = max(0.0, cost_before(C) - cost_after(C))
+leverage(C) = gain(C) / total_bytes</code></pre>
+<p>Notice two built-in invariants: (1) when a group <code>C</code> consists of already-disjoint well-sized Z-order tiles covering <code>cells(p)</code> without overlap, <code>cost_after &gt;= cost_before</code> drives <code>gain(C) = 0</code> so disjoint files never churn needlessly; (2) when two overlapping groups share identical file sizes and bounding geometry, the group intersecting hotter <code>H[c]</code> cells produces proportionally larger <code>leverage(C)</code> and wins scarce WA budget first.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Range</th></tr></thead><tbody><tr><td><code>grid_res</code></td><td><code>16</code> per axis (<code>256</code> cells in 2D)</td><td>Spatial resolution of <code>QueryHeatmap</code></td><td><code>8</code> to <code>32</code> per axis</td></tr><tr><td><code>decay</code></td><td><code>0.985</code> per query</td><td>Exponential forgetting factor adapting to shifting hot regions</td><td><code>0.95</code> to <code>0.995</code></td></tr><tr><td><code>target_rows</code> / <code>bytes_per_row</code></td><td><code>600</code> rows / <code>64 B</code> (<code>~38.4 KB</code> tile)</td><td>Target micro-partition granularity after compaction</td><td>Sized to <code>64 MB–256 MB</code> in production</td></tr><tr><td><code>max_group_files</code></td><td><code>12</code> files</td><td>Maximum candidate fan-in bounding compaction memory and transaction size</td><td><code>6</code> to <code>24</code> files</td></tr><tr><td><code>wa_ratio_cap</code></td><td><code>1.5x</code> ingested bytes/cycle</td><td>Hard write-amplification ceiling per maintenance window</td><td><code>0.5x</code> to <code>2.0x</code></td></tr><tr><td><code>base_cold_weight</code></td><td><code>1e-3</code></td><td>Tie-breaker enabling cold small-file consolidation once hot overlaps clear</td><td><code>1e-4</code> to <code>1e-2</code></td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The bundled script <code>code/benchmark.py</code> runs an 8-cycle streaming lakehouse benchmark (<code>seed = 20261208</code>) ingesting <code>12</code> overlapping 2D micro-partitions per cycle (<code>220</code> to <code>339</code> rows each, <code>96</code> total ingested files, <code>26,761</code> total rows = <code>1.6334 MB</code>). Half of ingested partitions span full <code>x</code> with random <code>0.55</code>-wide <code>y</code> bands and half span full <code>y</code> with <code>0.55</code>-wide <code>x</code> bands, modeling unclustered streaming flushes. Each cycle executes <code>100</code> multi-dimensional range queries (<code>800</code> total, <code>85%</code> skewed toward an active hotspot that shifts abruptly from <code>(0.22, 0.22)</code> to <code>(0.78, 0.78)</code> at cycle <code>4</code>) under a <code>1.5x</code> WA cap for bounded strategies.</p>
+<p>Running <code>python benchmark.py</code> locally on Python <code>3.14.3</code> (<code>numpy 2.5.2</code>) completes all four policies in <code>1,342.76 ms</code> total wall-clock time with exact measured results:</p>
+<table class="body"><thead><tr><th>Compaction Policy</th><th>Final Files</th><th>Ingested (MB)</th><th>Rewritten (MB)</th><th>Write Amplification</th><th>WA Violations</th><th>Mean Files Scanned</th><th>Mean KB Scanned</th><th>Scan Pruning Rate (%)</th><th>Pruning % per Rewritten MB</th><th>Data Preserved (SHA-256)</th></tr></thead><tbody><tr><td><code>no_compaction</code></td><td><code>96</code></td><td><code>1.6334</code></td><td><code>0.0000</code></td><td><code>0.0000</code></td><td><code>0</code></td><td><code>29.87</code></td><td><code>519.94</code></td><td><code>46.91%</code></td><td><code>0.00</code></td><td><code>True</code></td></tr><tr><td><code>size_tiered_binpack</code></td><td><code>48</code></td><td><code>1.6334</code></td><td><code>2.2408</code></td><td><code>1.3719</code></td><td><code>0</code></td><td><code>26.18</code></td><td><code>800.53</code></td><td><code>25.36%</code></td><td><code>11.32</code></td><td><code>True</code></td></tr><tr><td><code>eager_full_zorder</code></td><td><code>45</code></td><td><code>1.6334</code></td><td><code>7.3591</code></td><td><code>4.5055</code></td><td><code>0</code></td><td><code>8.97</code></td><td><code>204.59</code></td><td><code>68.33%</code></td><td><code>9.29</code></td><td><code>True</code></td></tr><tr><td><code>heatmap_zorder_bounded</code></td><td><code>62</code></td><td><code>1.6334</code></td><td><code>2.1615</code></td><td><code>1.3233</code></td><td><code>0</code></td><td><code>16.12</code></td><td><code>382.22</code></td><td><code>57.49%</code></td><td><code>26.60</code></td><td><code>True</code></td></tr></tbody></table>
+<p>Notice the stark failure of naive <code>size_tiered_binpack</code>: although it cuts file count in half (<code>96 -&gt; 48</code>) within <code>1.3719x</code> WA, blind arrival-order concatenation stretches each output file's 2D zone-map bounding box across <code>[0, 1]^2</code>, collapsing scan pruning from <code>46.91%</code> down to <code>25.36%</code> and inflating scanned bytes per query to <code>800.53 KB</code> (<code>+54%</code> worse than doing nothing). Meanwhile, <code>eager_full_zorder</code> reaches <code>68.33%</code> pruning by rewriting <code>7.3591 MB</code> (<code>4.5055x</code> WA), yielding just <code>9.29</code> pruning percentage points per rewritten MB. Under the strict <code>1.5x</code> WA ceiling (<code>0</code> violations, <code>1.3233x</code> actual WA = <code>3.40x</code> less write traffic than <code>eager_full_zorder</code>), <code>heatmap_zorder_bounded</code> delivers <code>57.49%</code> scan pruning (<code>+10.58</code> points above <code>no_compaction</code> and <code>+32.13</code> points above <code>size_tiered_binpack</code>), cuts scanned bytes to <code>382.22 KB</code> (<code>52.2%</code> below <code>size_tiered_binpack</code>), and achieves <code>26.60</code> pruning points per rewritten MB—<code>2.86x</code> the byte-efficiency of <code>eager_full_zorder</code>—with exact SHA-256 data equivalence (<code>a9407683...</code>).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Zero-Byte WA Budget or Empty Table Snapshots:</strong> During peak ingestion bursts, operators may set <code>wa_budget_bytes = 0</code>, or invoke compaction on tables with <code>0</code> or <code>1</code> files. <code>plan_and_compact</code> returns immediately in <code>O(1)</code> time with zero rewrites and zero metadata churn.</li><li><strong>Degenerate Zero-Volume Bounding Boxes (<code>bounds_min == bounds_max</code>):</strong> Constant-coordinate hot keys collapse bounding-box volume to zero, causing volume-based overlap heuristics to assign zero gain even when dozens of tiny files pile up on the same coordinate. Because <code>_score_group</code> models discretized heatmap cell coverage and a <code>60</code>-row per-file open penalty, co-located degenerate files receive positive merge leverage and coalesce cleanly into <code>1</code> partition.</li><li><strong>Abrupt Query Predicate Hotspot Shifts:</strong> A static or cumulative-ever heatmap would continue optimizing an obsolete quadrant after traffic shifts. Decaying the grid by <code>0.985</code> per query causes past heat to drop below <code>22%</code> within <code>100</code> queries and <code>1%</code> within <code>305</code> queries, redirecting Z-order rewrites to newly hot overlap groups.</li><li><strong>Oversized Candidate Groups Stranding Budget (<code>Budget Fragmentation</code>):</strong> Emitting only full <code>12</code>-file candidate groups strands budget whenever <code>remaining</code> falls just below one <code>12</code>-file block. Generating multi-scale prefixes (<code>2, 4, 6, 8, 12</code> intersecting files) lets the greedy selector pack remaining budget tightly without violating the cap.</li><li><strong>Already-Disjoint Properly Sized Z-Order Tiles:</strong> Re-compacting disjoint Z-order partitions wastes I/O for zero pruning gain. Comparing <code>sum_cell_coverage</code> and <code>cost_after</code> against <code>cost_before</code> keeps <code>gain == 0</code> for disjoint tiles, suppressing unnecessary background rewrites.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic unit tests in <code>code/test_compaction_planner.py</code> passed locally via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 2.833s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_morton_code_exact_bit_interleaving_and_monotonicity</code>: verifies exact 2D and 3D Morton bit patterns (<code>(0,0)-&gt;0</code>, <code>(1,0)-&gt;1</code>, <code>(0,1)-&gt;2</code>, <code>(1,1)-&gt;3</code>, <code>(0b10,0b01)-&gt;0b0110</code>, 3D unit axes <code>1, 2, 4, 7</code>) and diagonal monotonicity.</li><li><code>test_exact_data_preservation_and_query_equivalence</code>: verifies identical SHA-256 <code>data_digest()</code> and exact <code>row_id</code> set equality across <code>30</code> random 2D range queries before and after compaction.</li><li><code>test_strict_write_amplification_budget_cap</code>: runs four ingestion/compaction cycles across <code>0.5x</code>, <code>1.0x</code>, and <code>1.5x</code> WA caps and verifies <code>bytes_rewritten &lt;= wa_budget_bytes</code> at every single cycle.</li><li><code>test_heatmap_prioritizes_hot_cluster_and_adapts_on_shift</code>: confirms Cluster A (<code>hot</code>) compacts first under single-cluster budget while identical Cluster B (<code>cold</code>) remains untouched, then verifies Cluster B compacts immediately after shifting query heat to Cluster B.</li><li><code>test_edge_cases_empty_zero_budget_degenerate_and_disjoint</code>: exercises empty snapshots, zero-byte budgets, degenerate constant-point bounding boxes (<code>2 -&gt; 1</code> file merge), and already-disjoint partitions (<code>0</code> unnecessary rewrites).</li><li><code>test_benchmark_pruning_and_wa_dominance</code>: verifies bit-identical determinism of <code>run_benchmark(seed=20261208)</code>, <code>data_preserved == True</code> across all four policies, zero WA violations, strictly higher pruning rate and fewer scanned KB than both <code>no_compaction</code> and <code>size_tiered_binpack</code>, and <code>&lt; 0.5x</code> the write amplification of <code>eager_full_zorder</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, Python/NumPy reference implementation, 8-cycle lakehouse benchmark, and deterministic unit test suite were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests ran locally on synthetic workloads prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0002/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0002/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0002/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/dist-data-0002/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

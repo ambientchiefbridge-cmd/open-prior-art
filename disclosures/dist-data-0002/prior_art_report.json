@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "dist-data-0002",
+  "track": "dist-data",
+  "candidate_title": "Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring",
+  "scanned_at_utc": "2026-12-08T08:24:23Z",
+  "queries_run": [
+    "lakehouse compaction planner query predicate heatmap bounding box overlap",
+    "write amplification bounded columnar micro partition clustering",
+    "data skipping file compaction optimization Apache Iceberg Parquet"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "europepmc": "error:HTTPError",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 19,
+  "max_overlap_score": 0.0836,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4411374464",
+      "title": "A uto C omp: Automated Data Compaction for Log-Structured Tables in Data Lakes",
+      "year": 2025,
+      "url": "https://doi.org/10.1145/3722212.3724430",
+      "snippet": "The proliferation of small files in data lakes poses significant challenges, including degraded query performance, increased storage costs, and scalability bottlenecks in distributed storage systems. Log-structured table formats (LSTs) such as Delta Lake, Apache Iceberg, and Apache Hudi exacerbate this issue due to their append-only write patterns and metadata-intensive operations. While compactio",
+      "overlap_score": 0.0836
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4414929773",
+      "title": "Delta Lake Optimization Techniques for Scalable Lakehouse Architectures",
+      "year": 2026,
+      "url": "https://doi.org/10.56830/ijsie202409",
+      "snippet": "This paper provides a validated, tested playbook to tune Delta Lake on cloud object store to a terabyte-level scale. It is posed as a multi-objective control problem that improves the read latency, write cost, maintenance cost, and reliability against bursty ingestion and mixed workloads. These methods include metadata (checkpoint cadence, log compaction, conservative VACUUM), file hygiene (bin-pa",
+      "overlap_score": 0.0589
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W2091459966",
+      "title": "Fast updates on read-optimized databases using multi-core CPUs",
+      "year": 2011,
+      "url": "https://doi.org/10.14778/2047485.2047491",
+      "snippet": "Read-optimized columnar databases use differential updates to handle writes by maintaining a separate write-optimized delta partition which is periodically merged with the read-optimized and compressed main partition. This merge process introduces significant overheads and unacceptable downtimes in update intensive systems, aspiring to combine transactional and analytical workloads into one system",
+      "overlap_score": 0.0417
+    },
+    {
+      "source": "arxiv",
+      "id": "2508.11862v1",
+      "title": "LSM-OPD: Boosting Scan in LSM-Trees by Enabling Direct Computing on Compressed Data",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2508.11862v1",
+      "snippet": "Scan-based operations, such as backstage compaction and value filtering, have emerged as the main bottleneck for LSM-Trees in supporting contemporary data-intensive applications. For slower external storage devices, such as HDD and SATA SSD, the scan performance is primarily limited by the I/O bandwidth (i.e., I/O bound) due to the substantial read/write amplifications in LSM-Trees. Recent adoptio",
+      "overlap_score": 0.0406
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3131834909",
+      "title": "Mainlining databases: supporting fast transactional workloads on universal columnar data file formats",
+      "year": 2020,
+      "url": "https://doi.org/10.14778/3436905.3436913",
+      "snippet": "The proliferation of modern data processing tools has given rise to open-source columnar data formats. These formats help organizations avoid repeated conversion of data to a new format for each application. However, these formats are read-only, and organizations must use a heavy-weight transformation process to load data from on-line transactional processing (OLTP) systems. As a result, DBMSs oft",
+      "overlap_score": 0.0406
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

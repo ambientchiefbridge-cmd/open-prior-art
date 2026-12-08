@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "dist-data-0002",
+  "track": "dist-data",
+  "cpc": [
+    "G06F 16/22",
+    "G06F 16/2455"
+  ],
+  "title": "Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring",
+  "abstract": "Streaming ingestion into columnar table formats fragments files and degrades scan pruning, while eager full rewrites explode write amplification. A budget-constrained compaction planner guided by recent query filter heatmaps and multi-dimensional bounding-box overlap targets only high-leverage file groups.",
+  "topic_score": 93,
+  "published_at_utc": "2026-12-08T08:27:28Z",
+  "published_at_ct": "2026-12-08T02:27:28-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "016108b323d123f7302175ecc6fc678c0e65df8fdb134bd1ff4a4e2efe61c231",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-08T08:27:25Z",
+  "files": [
+    {
+      "path": "disclosures/dist-data-0002/code/benchmark.py",
+      "bytes": 6836,
+      "sha256": "22974e742926f22caabdc42a4326a5d73700f370c89301958e8016da84e28d48"
+    },
+    {
+      "path": "disclosures/dist-data-0002/code/compaction_planner.py",
+      "bytes": 19901,
+      "sha256": "def6a88623373cb599227bb3041ddbea158b0fa0d14be011cbea87e68a4ce88e"
+    },
+    {
+      "path": "disclosures/dist-data-0002/code/test_compaction_planner.py",
+      "bytes": 8333,
+      "sha256": "71f365b8f2e7f48b3a00026b668c0c4616ba20238c2976e58337bfc648fdf9c3"
+    },
+    {
+      "path": "disclosures/dist-data-0002/diagrams/architecture.svg",
+      "bytes": 9711,
+      "sha256": "e4d258b638dea1234f0cb6ba30db7fb8e3f85baaa37ae1032bc1caa924cafdf2"
+    },
+    {
+      "path": "disclosures/dist-data-0002/disclosure.md",
+      "bytes": 16511,
+      "sha256": "ef25652d72ba2c3e01229e8d04abf4c9759e7ffcffbfa8c38575dfd90e2c817a"
+    },
+    {
+      "path": "disclosures/dist-data-0002/disclosure.pdf",
+      "bytes": 367790,
+      "sha256": "b436283988ecca308d68411afd16bb5ca6c1e70f1bc3a6ad7c42c615fa99496c"
+    },
+    {
+      "path": "disclosures/dist-data-0002/prior_art_report.json",
+      "bytes": 4640,
+      "sha256": "7ff0bef33b3f27ce6b239ae51e9755a593ccfbe5bb5d2b77a27127a37da38880"
+    },
+    {
+      "path": "disclosures/dist-data-0002/timestamp.tsr",
+      "bytes": 6006,
+      "sha256": "68c695657987686f4169cf42b4b260fc3e92d740cecf123ffb75d4857849b36e"
+    },
+    {
+      "path": "disclosures/dist-data-0002/timestamp_proof.json",
+      "bytes": 1257,
+      "sha256": "55d5e49f198d19a4651c6e01c9f82f06b8bcdaf611c447935eb31bd169a25d2f"
+    },
+    {
+      "path": "docs/disclosures/dist-data-0002/index.html",
+      "bytes": 37244,
+      "sha256": "e07704a7a2bfa0d3d7103b2a6050473815d1e482e8e91f227c0634809c21bbbf"
+    }
+  ]
+}

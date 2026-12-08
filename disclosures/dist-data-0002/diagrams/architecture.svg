@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Write-Amplification-Bounded Lakehouse Compaction via Query Heatmaps &amp; Z-Order Overlap Scoring</text>
+
+  <!-- Streaming Ingestion + Queries -->
+  <rect x="20" y="54" width="165" height="128" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Lakehouse Stream</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">12 Micro-Partitions / Cyc</text>
+  <text x="102" y="113" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Overlapping 2D Bounds</text>
+  <text x="102" y="131" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">100 Skewed Range Queries</text>
+  <text x="102" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Hotspot Shift at Cycle 4</text>
+  <text x="102" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">96 Ingested Files | 26,761 Rows</text>
+
+  <!-- Decayed QueryHeatmap + Zone-Map Bounds -->
+  <rect x="20" y="220" width="165" height="142" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="102" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">QueryHeatmap Grid</text>
+  <text x="102" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">16x16 Predicate Grid H[c]</text>
+  <text x="102" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">EWMA Decay = 0.985 / query</text>
+  <text x="102" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Tight Zone Maps [min, max]</text>
+  <text x="102" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Cell Coverage Counts</text>
+  <text x="102" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Tracks Shifting Hot Predicates</text>
+
+  <!-- Overlap-Heat Leverage Scorer -->
+  <rect x="220" y="54" width="225" height="150" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="332" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Overlap-Heat Scorer</text>
+  <text x="332" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Intersecting Anchor Neighborhoods</text>
+  <text x="332" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Multi-Scale Groups: 2, 4, 6, 8, 12</text>
+  <text x="332" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Before Cost: sum((B + open)*heat_p)</text>
+  <text x="332" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">After Cost: Z-Tile Seam Estimation</text>
+  <text x="332" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Leverage = (Before - After) / Bytes</text>
+  <text x="332" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Zero Rewrites on Disjoint Tiles</text>
+
+  <!-- WA-Bounded Greedy Disjoint Knapsack -->
+  <rect x="220" y="226" width="225" height="136" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="332" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">WA-Bounded Selector</text>
+  <text x="332" y="269" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Rank by Descending Leverage/Byte</text>
+  <text x="332" y="287" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Hard Cap: rewritten &lt;= 1.5x ingested</text>
+  <text x="332" y="305" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Disjoint File-ID Lockout Per Cycle</text>
+  <text x="332" y="323" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Zero Budget Violations Enforced</text>
+  <text x="332" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">1.32x WA vs 4.51x Eager Full</text>
+
+  <!-- Morton Z-Order Sort & Atomic Snapshot -->
+  <rect x="480" y="54" width="220" height="196" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="590" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Morton Z-Order Rewriter</text>
+  <text x="590" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">16-Bit Axis Quantization</text>
+  <text x="590" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">2D / 3D Bit-Interleaved Key</text>
+  <text x="590" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Lexsort (morton_code, row_id)</text>
+  <text x="590" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Balanced 600-Row Micro-Partitions</text>
+  <text x="590" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Recompute Tight [min, max] Zones</text>
+  <text x="590" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Atomic TableSnapshot Replacement</text>
+  <text x="590" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">100% SHA-256 Data Equivalence</text>
+  <text x="590" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Zero Row Loss or Duplication</text>
+
+  <!-- Pruned Columnar Snapshot -->
+  <rect x="480" y="276" width="220" height="86" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="590" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Pruned Lakehouse Table</text>
+  <text x="590" y="317" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">57.49% Mean Zone-Map Pruning</text>
+  <text x="590" y="335" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">26.6% Pruning / Rewritten MB</text>
+  <text x="590" y="352" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">vs 11.3% BinPack | 9.3% Eager Full</text>
+
+  <!-- Query Engine Output -->
+  <rect x="735" y="146" width="125" height="132" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="797" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">Range Scan</text>
+  <text x="797" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">382.2 KB Scanned</text>
+  <text x="797" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">vs 800.5 KB BinPack</text>
+  <text x="797" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">vs 519.9 KB No-Cmp</text>
+  <text x="797" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">3.4x Less WA vs Eager</text>
+
+  <!-- Arrows -->
+  <line x1="102" y1="182" x2="102" y2="218" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="185" y1="118" x2="218" y2="118" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="185" y1="286" x2="218" y2="165" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="332" y1="204" x2="332" y2="224" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <path d="M 445 292 L 463 292 L 463 148 L 478 148" fill="none" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <line x1="590" y1="250" x2="590" y2="274" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <path d="M 700 318 L 797 318 L 797 280" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Query-heatmap and Z-order overlap compaction planner under strict write-amplification budgets (CC0-1.0).</text>
+</svg>
