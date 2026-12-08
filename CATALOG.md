@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **7** | Open seed topics in backlog: **29**
+Published machine-verified defensive disclosures: **8** | Open seed topics in backlog: **28**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `crypto-verif-0002` | `crypto-verif` | `H04L 9/08, G06F 21/62` | 2026-12-08 | Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0002/) / [PDF](disclosures/crypto-verif-0002/disclosure.pdf) |
 | `ai-infra-0002` | `ai-infra` | `G06N 3/045, G06F 12/08` | 2026-12-08 | Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0002/) / [PDF](disclosures/ai-infra-0002/disclosure.pdf) |
 | `open-bio-0001` | `open-bio` | `G16B 30/10, G16B 50/30` | 2026-12-08 | Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0001/) / [PDF](disclosures/open-bio-0001/disclosure.pdf) |
 | `edge-hw-0001` | `edge-hw` | `G01C 21/16, B25J 9/16, G05D 1/00` | 2026-12-07 | Outlier-Rejecting Error-State Extended Kalman Filter (ES-EKF) with Huber-Weighted Mahalanobis Gating and Asynchronous Delayed-Measurement Ring Buffer | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0001/) / [PDF](disclosures/edge-hw-0001/disclosure.pdf) |
@@ -18,7 +19,6 @@ Published machine-verified defensive disclosures: **7** | Open seed topics in ba
 
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
-| `crypto-verif-0002` | `crypto-verif` | 93 | `H04L 9/08, G06F 21/62` | Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback |
 | `dist-data-0002` | `dist-data` | 93 | `G06F 16/22, G06F 16/2455` | Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring |
 | `open-bio-0002` | `open-bio` | 93 | `G16H 40/60, A61B 5/00, G06F 17/14` | Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation |
 | `ai-infra-0003` | `ai-infra` | 92 | `G06N 5/04, G06F 16/33` | Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration |

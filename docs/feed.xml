@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-08T03:54:18Z</updated>
+  <updated>2026-12-08T08:23:09Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0002/</id>
+    <title>crypto-verif-0002: Hierarchical Renyi Differential Privacy Budget Ledger with Atomic Reservation Leases and Zero-Leakage Rollback</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0002/"/>
+    <updated>2026-12-08T08:21:56Z</updated>
+    <summary>Concurrent analytics queries on shared datasets can overspend epsilon-delta privacy budgets through race conditions or crashed query retries. A hierarchical Renyi-DP odometer using two-phase budget leases prevents concurrent overspend without leaking aborted query parameters.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0002/</id>
     <title>ai-infra-0002: Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors</title>
