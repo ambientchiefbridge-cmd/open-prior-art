@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-08T03:41:23Z</updated>
+  <updated>2026-12-08T03:54:18Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0002/</id>
+    <title>ai-infra-0002: Salience-Stratified KV-Cache Page Eviction with Lossless Pinning of Structural Delimiters and Entity Anchors</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0002/"/>
+    <updated>2026-12-08T03:51:26Z</updated>
+    <summary>Long-context inference engines degrade sharply when naive LRU or raw attention-sink eviction drops schema brackets, tool definitions, or entity cross-references. Stratifying cache pages by structural anchor class and cumulative decayed attention mass preserves exact JSON/code syntax under tight memory budgets.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0001/</id>
     <title>open-bio-0001: Syncmer-Indexed Streaming Genomic Read Classifier with Exact Minimizer-Gap Error Bounds and Memory-Mapped Compressed Bitvectors</title>
