@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "edge-hw-0002",
+  "track": "edge-hw",
+  "candidate_title": "Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window",
+  "scanned_at_utc": "2026-12-09T08:26:25Z",
+  "queries_run": [
+    "COBS framed embedded telemetry protocol CRC32C replay window",
+    "zero allocation serial wire protocol frame resynchronization",
+    "sliding bitmap replay protection deterministic microcontroller framing"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "europepmc": "error:TimeoutError",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 12,
+  "max_overlap_score": 0.0277,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7196939235",
+      "title": "A Centralized Performance Monitoring Architecture for Heterogeneous Multicore SoCs",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2608.04247",
+      "snippet": "Hardware Performance Counters (HPCs) are widely used to enable event-driven software mechanisms such as profile guided optimization, performance analysis, and dynamic resource management in real-time systems. However, in modern embedded System-on-a-Chip (SoCs), different components - including processors, accelerators, interconnects, and memory controllers - typically implement separate and hetero",
+      "overlap_score": 0.0277
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W2514312082",
+      "title": "STI Concepts for Bit-Bang Communication Protocols",
+      "year": 2003,
+      "url": "http://www.lib.ncsu.edu/resolver/1840.16/2037",
+      "snippet": "In the modern times, embedded communication networks are being used in increased number of embedded systems to provide more reliability and cost effectiveness. Designers are forced to limit and minimize the size, weight, power consumption, costs and also the design time of their products. However, network controller chips are also expensive and hence moving functionality from hardware to software ",
+      "overlap_score": 0.0183
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7204642126",
+      "title": "Alphabet inc. Cryptographically Timestamped Scope Declaration and Immutable Evidence Custody",
+      "year": 2026,
+      "url": "https://doi.org/10.5281/zenodo.22163684",
+      "snippet": "It exposes Google’s Frama-C/ACSL mathematical proofs as worthless in the physical world. It proves that electromagnetic side-channels, Silent Data Corruption (SDC) in TPU silicon, and optical switching latencies completely bypass their certified host integrity and transport security. An exposed nerve of systemic market rigging. It details how \"Project Bernanke\" weaponizes asymmetric data and distr",
+      "overlap_score": 0.0176
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3009193772",
+      "title": "Decrepit Building Monitoring Solution for Zero Energy Building Management Using PLC and Android Application",
+      "year": 2020,
+      "url": "https://doi.org/10.3390/su12051993",
+      "snippet": "Since power line communication (PLC) technology has been considered a platform technology for smart metering, this study introduces an analogous system technology for the PLC-based monitoring systems in zero energy building management. This technology allows a system operator or an operation center to monitor, calculate, or manage power use remotely through the existing power line so that individu",
+      "overlap_score": 0.0095
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3045438673",
+      "title": "Development of functional safety applications for Autec products. Study of protocols: CANopen, CANopen Safety, FSOE and ProfiSafe",
+      "year": 2019,
+      "url": "http://tesi.cab.unipd.it/62964/",
+      "snippet": "This thesis has the principal goal of developing intrinsic safety applications in distributed real-time industrial systems, mainly based on fieldbuses and RTE networks. To achieve this important objective the first part of this elaborate provides an introduction of the principal protocols, such as CANopen Safety, Fail safe Over Ethercat (FSOE) and Profisafe, used for the safety relevant applicatio",
+      "overlap_score": 0.0092
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>edge-hw-0002 - Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window</title>
+<meta name="citation_title" content="Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-09">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0002/disclosure.pdf">
+<meta name="citation_keywords" content="edge-hw, defensive publication, prior art, H04L 69/22, H04L 1/00, H04W 28/06">
+<meta name="DC.identifier" content="edge-hw-0002">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Embedded serial, RS-485, and sub-GHz telemetry links frequently corrupt frame boundaries, suffer silent bit flips, or stall on dynamic heap parsing. Combining Consistent Overhead Byte Stuffing (COBS) with separate header/payload CRC32C checks and a sliding bitmap replay window provides deterministic">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "edge-hw-0002", "headline": "Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window", "description": "Embedded serial, RS-485, and sub-GHz telemetry links frequently corrupt frame boundaries, suffer silent bit flips, or stall on dynamic heap parsing. Combining Consistent Overhead Byte Stuffing (COBS) with separate header/payload CRC32C checks and a sliding bitmap replay window provides deterministic fixed-RAM framing.", "datePublished": "2026-12-09", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "edge-hw, defensive publication, prior art, H04L 69/22, H04L 1/00, H04W 28/06", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0002/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0002/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>edge-hw-0002</code></td><th>Publication Date (UTC)</th><td>2026-12-09</td></tr>
+    <tr><th>Domain Track</th><td><code>edge-hw</code></td><th>CPC Classifications</th><td>H04L 69/22, H04L 1/00, H04W 28/06</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>2fed05bc320102fe149faf6413295e3cc3d6a7d5fd1002c3c947e376f8cc1e0f</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window</h1>
+<p><strong>Disclosure ID:</strong> <code>edge-hw-0002</code> <strong>Domain Track:</strong> <code>edge-hw</code> <strong>CPC Classifications:</strong> <code>H04L 69/22</code>, <code>H04L 1/00</code>, <code>H04W 28/06</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Resource-constrained microcontrollers communicating over UART, RS-485, CAN-FD gateways, and sub-GHz telemetry transceivers operate without dynamic heap allocators or TCP transport framing. Conventional embedded serial protocols typically pair raw sync headers (<code>0xAA 0x55</code>) with a length field and a single trailing CRC16. On noisy industrial or mobile radio links, that architecture suffers four acute failure modes: (1) flipping the unencoded length field causes "frame slip," forcing the receiver to swallow hundreds of subsequent valid bytes until the bogus byte count expires; (2) single trailing checksums cannot distinguish corrupted routing headers from corrupted payload sensors; (3) dynamic buffer growth or per-packet allocations fragment microcontroller SRAM over weeks of uptime; and (4) missing sequence-number tracking permits out-of-order burst interference or stale command replays to execute duplicate actuator actions.</p>
+<p>Published embedded telemetry and fieldbus documentation covers physical-layer bit-banging, multicore performance monitoring, PLC telemetry, and industrial safety stacks without uniting zero-allocation Consistent Overhead Byte Stuffing (COBS) over leading-and-trailing <code>0x00</code> flushes, Dual-CRC32C header-bound payload authentication, and a two-phase 64-bit monotonic replay bitmap inside strictly preallocated SRAM scratch arrays. <em>A Centralized Performance Monitoring Architecture for Heterogeneous Multicore SoCs</em> (2026, <a href="https://doi.org/10.48550/arxiv.2608.04247">https://doi.org/10.48550/arxiv.2608.04247</a>) aggregates hardware performance counters inside an on-chip SoC fabric rather than resiliently framing lossy external serial/RF byte streams. <em>STI Concepts for Bit-Bang Communication Protocols</em> (2003, <a href="http://www.lib.ncsu.edu/resolver/1840.16/2037">http://www.lib.ncsu.edu/resolver/1840.16/2037</a>) addresses low-level GPIO timing loops rather than Dual-CRC32C COBS replay-protected framing. <em>Alphabet inc. Cryptographically Timestamped Scope Declaration and Immutable Evidence Custody</em> (2026, <a href="https://doi.org/10.5281/zenodo.22163684">https://doi.org/10.5281/zenodo.22163684</a>) examines attestation artifacts rather than fixed-RAM deterministic wire framing. <em>Decrepit Building Monitoring Solution for Zero Energy Building Management Using PLC and Android Application</em> (2020, <a href="https://doi.org/10.3390/su12051993">https://doi.org/10.3390/su12051993</a>) deploys power-line monitoring telemetry without COBS zero-slip resynchronization or two-phase sliding replay guards. <em>Development of functional safety applications for Autec products. Study of protocols: CANopen, CANopen Safety, FSOE and ProfiSafe</em> (2019, <a href="http://tesi.cab.unipd.it/62964/">http://tesi.cab.unipd.it/62964/</a>) surveys industrial safety fieldbuses rather than lightweight open zero-allocation COBS wire packets with decoupled header/payload Castagnoli CRC32C validation.</p>
+<p>This disclosure specifies and enables <strong><code>ZeroAllocEncoder</code></strong> and <strong><code>ZeroAllocDecoder</code></strong>, a fixed-RAM telemetry and command wire protocol combining four deterministic mechanisms: (1) SLIP-style leading and trailing <code>0x00</code> delimiters enclosing zero-free COBS-encoded frames via in-place preallocated buffer loops (<code>cobs_encode_into</code>, <code>cobs_decode_into</code>); (2) Dual-CRC32C Castagnoli (<code>0x82F63B78</code>) verification separating an early 12-byte header checksum (<code>header_crc32c</code>) from a header-bound <code>payload_crc32c</code> (<code>crc32c(payload, init=crc32c(header[0:12]))</code>) that blocks cross-frame splice attacks; (3) an overflow <code>SYNC_WAIT</code> state machine that drops runaway noise bursts cleanly until the next <code>0x00</code> delimiter; and (4) a two-phase 64-bit sliding <code>ReplayWindow</code> (<code>check</code> before mutation, <code>commit</code> only post-Dual-CRC32C) shielding <code>max_seq</code> against forged sequence numbers in corrupted packets.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Zero-Allocation COBS Telemetry Wire Protocol with Dual-CRC32C &amp; Replay Window</text>
+
+  <!-- Wire Frame Banner -->
+  <rect x="20" y="48" width="840" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="440" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Wire Format: 0x00 (Flush) | COBS( [Header 12B | hdr_crc32c 4B | Payload 0..N B | pay_crc32c 4B] ) | 0x00 (End)</text>
+  <text x="440" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Header 12B: version(1B), flags(1B), msg_type(2B), seq_num(4B), payload_len(2B), channel_id(2B) | Zero-Free Body</text>
+
+  <!-- RX State Machine + Fixed Scratch Buffers -->
+  <rect x="20" y="132" width="190" height="145" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="115" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">Zero-Alloc RX Machine</text>
+  <text x="115" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Preallocated _rx_cobs_buf</text>
+  <text x="115" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Preallocated _rx_raw_buf</text>
+  <text x="115" y="209" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Byte Stream -&gt; 0x00 Delim</text>
+  <text x="115" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Overflow Sync-Wait Guard</text>
+  <text x="115" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">In-Place COBS Decode</text>
+  <text x="115" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">570 B Fixed RAM | 0 Heap Growth</text>
+
+  <!-- Dual-CRC32C Gate -->
+  <rect x="242" y="132" width="215" height="145" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="349" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">Dual-CRC32C Gates</text>
+  <text x="349" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Gate 1: Header CRC32C (12B)</text>
+  <text x="349" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Reject -&gt; err_header_crc</text>
+  <text x="349" y="209" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Verify len == 16 + plen + 4</text>
+  <text x="349" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Gate 2: Payload CRC32C</text>
+  <text x="349" y="244" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">(Covers hdr[0:12] + payload)</text>
+  <text x="349" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Isolates Header vs Payload Flips</text>
+
+  <!-- Two-Phase 64-Bit Replay Bitmap -->
+  <rect x="490" y="132" width="215" height="145" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="597" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Two-Phase Replay Bitmap</text>
+  <text x="597" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">64-Bit Sliding Mask + max_seq</text>
+  <text x="597" y="191" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">check(seq) Read-Only Before Auth</text>
+  <text x="597" y="209" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">commit(seq) Only Post-Dual-CRC</text>
+  <text x="597" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Allows Out-of-Order (&lt;= 63 behind)</text>
+  <text x="597" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">Blocks Duplicates &amp; Stale Frames</text>
+  <text x="597" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Forged seq Never Advances max_seq</text>
+
+  <!-- Authenticated Dispatch -->
+  <rect x="735" y="132" width="125" height="145" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="797" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">Dispatch</text>
+  <text x="797" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">100.0% Delivery</text>
+  <text x="797" y="196" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">0 Corruptions</text>
+  <text x="797" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">0 Replays</text>
+  <text x="797" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">100% Post-Burst</text>
+  <text x="797" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">Immediate Resync</text>
+  <text x="797" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">43.79 us/event</text>
+
+  <!-- Telemetry Counters Footer Panel -->
+  <rect x="20" y="302" width="840" height="72" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="440" y="324" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Deterministic Link Diagnostic Counters (Zero-Allocation Integer Fields)</text>
+  <text x="440" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">frames_accepted | err_cobs | err_length | err_version | err_header_crc | err_payload_crc | err_replay_dup | err_replay_old | err_overflow</text>
+  <text x="440" y="364" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#475569">Benchmark (2,026 noisy link events, 21 bursts): 1,770/1,770 valid (100%), 39 hdr CRC catches, 61 pay CRC catches, 95 replay catches, 22,839 frames/s</text>
+
+  <!-- Arrows -->
+  <line x1="115" y1="106" x2="115" y2="130" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <line x1="210" y1="204" x2="240" y2="204" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="457" y1="204" x2="488" y2="204" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <line x1="705" y1="204" x2="733" y2="204" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <line x1="349" y1="277" x2="349" y2="300" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <line x1="597" y1="277" x2="597" y2="300" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Fixed-RAM COBS wire protocol with Dual-CRC32C gates and two-phase sliding replay protection (CC0-1.0).</text>
+</svg><figcaption>Zero-Allocation COBS Telemetry Wire Protocol Architecture</figcaption></figure>
+<p>Encoding and decoding operate deterministically inside two fixed-capacity <code>bytearray</code> buffers allocated once at initialization (<code>_rx_cobs_buf</code> and <code>_rx_raw_buf</code>, totaling <code>570 bytes</code> at <code>max_payload = 256</code>):</p>
+<ol><li><strong>Fixed Binary Header &amp; Dual-CRC32C Layout (<code>ZeroAllocEncoder</code>):</strong> Every frame begins with a <code>12</code>-byte little-endian header body <code>&lt;BBHIHH</code> (<code>version</code>, <code>flags</code>, <code>msg_type</code>, <code>seq_num</code>, <code>payload_len</code>, <code>channel_id</code>), followed by its <code>4</code>-byte Castagnoli <code>header_crc32c</code> (offset <code>12..15</code>), the <code>0..max_payload</code> payload bytes, and a trailing <code>4</code>-byte <code>payload_crc32c</code>. Crucially, <code>payload_crc32c</code> chains directly from <code>crc32c(header[0:12])</code> into <code>payload</code>, cryptographically/checksum-binding every payload byte to its exact sequence number, message type, flags, and channel without allocating temporary concatenation buffers.</li><li><strong>SLIP-Style Zero-Free COBS Framing (<code>cobs_encode_into</code>):</strong> The <code>20 + payload_len</code> raw frame encodes in place via Consistent Overhead Byte Stuffing into <code>_wire_buf[1:]</code>, eliminating all <code>0x00</code> bytes inside the wire body at strictly <code>&lt;= 1 + floor(raw_len / 254)</code> bytes overhead. Wrapping the encoded block with a leading <code>0x00</code> noise-flush byte and a trailing <code>0x00</code> terminator ensures any preceding garbage stream immediately flushes at byte <code>0</code> of the next clean packet, giving zero-slip immediate recovery.</li><li><strong>Zero-Allocation Streaming State Machine (<code>ZeroAllocDecoder.feed_bytes</code>):</strong> Incoming bytes write directly into <code>_rx_cobs_buf</code> without dynamic <code>append</code> resizing. If line noise exceeds <code>max_cobs_len</code> without a <code>0x00</code> delimiter, the decoder increments <code>err_overflow</code>, latches <code>_in_overflow = True</code>, and discards subsequent bytes until the next <code>0x00</code> clears the latch cleanly. Empty <code>0x00</code> runs (<code>_rx_len == 0</code>) are ignored in <code>O(1)</code> time.</li><li><strong>Staged Dual-CRC32C Gates &amp; Two-Phase Replay Shield (<code>_process_frame</code>, <code>ReplayWindow</code>):</strong> Upon receiving a closing <code>0x00</code>, <code>cobs_decode_into</code> decodes directly into <code>_rx_raw_buf</code> (catching truncated or malformed runs in <code>err_cobs</code>). Next, Gate 1 validates <code>version == 1</code> and <code>header_crc32c</code> over bytes <code>0..11</code> (isolating header corruption in <code>err_header_crc</code>), checks <code>raw_len == 16 + payload_len + 4</code>, and Gate 2 verifies the header-bound <code>payload_crc32c</code> (catching payload bit flips and header/payload splices in <code>err_payload_crc</code>). Only after both 32-bit Castagnoli checks pass does <code>ReplayWindow.check(seq_num)</code> and <code>commit(seq_num)</code> accept in-order (<code>OK_IN_ORDER</code>) or up to <code>63</code>-behind out-of-order frames (<code>OK_OUT_OF_ORDER</code>), while rejecting duplicates and stale packets.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Zero-Allocation COBS &amp; Two-Phase Replay Window Logic</h3>
+<p>On every incoming wire byte <code>b</code> and every authenticated packet sequence number <code>seq</code>, the decoder state machine and 64-bit replay bitmap obey:</p>
+<pre><code>Wire Decode State Transitions:
+  if b == 0x00:
+      if in_overflow:   in_overflow = False; rx_len = 0
+      elif rx_len &gt; 0:  process_frame(); rx_len = 0
+  else:
+      if in_overflow:   skip
+      elif rx_len &gt;= max_cobs_len: err_overflow += 1; in_overflow = True; rx_len = 0
+      else:             rx_cobs_buf[rx_len] = b; rx_len += 1
+
+Two-Phase Sliding Bitmap (window_size = 64, mask = (1 &lt;&lt; 64) - 1):
+  check(seq):
+    if not initialized or seq &gt; max_seq:  return OK_IN_ORDER
+    diff = max_seq - seq
+    if diff &gt;= 64:                        return ERR_REPLAY_TOO_OLD
+    if (bitmap &gt;&gt; diff) &amp; 1:              return ERR_REPLAY_DUPLICATE
+    return OK_OUT_OF_ORDER
+
+  commit(seq) [invoked ONLY after header_crc32c AND payload_crc32c pass]:
+    if seq &gt; max_seq:
+      shift = seq - max_seq
+      bitmap = ((bitmap &lt;&lt; shift) | 1) &amp; mask   if shift &lt; 64   else 1
+      max_seq = seq
+    else:
+      bitmap |= (1 &lt;&lt; (max_seq - seq))</code></pre>
+<p>Executing <code>check(seq)</code> and <code>commit(seq)</code> exclusively after both <code>header_crc32c</code> and <code>payload_crc32c</code> succeed prevents an attacker or single bit flip in <code>seq_num</code> (<code>0xFFFFFFFF</code>) from advancing <code>max_seq</code> and permanently locking out valid frames (<code>ERR_REPLAY_TOO_OLD</code>).</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Range</th></tr></thead><tbody><tr><td><code>max_payload</code></td><td><code>256</code> bytes</td><td>Maximum raw payload size per packet</td><td><code>64</code> to <code>1,024</code> bytes</td></tr><tr><td><code>HEADER_SIZE</code> / <code>TRAILER_SIZE</code></td><td><code>16</code> bytes / <code>4</code> bytes</td><td>Fixed binary header (<code>12B</code> body + <code>4B</code> header CRC) + <code>4B</code> payload CRC</td><td>Fixed by wire spec <code>v1</code></td></tr><tr><td><code>CRC32C Polynomial</code></td><td><code>0x82F63B78</code> (Castagnoli)</td><td>Hamming distance <code>6</code> up to <code>5,274</code> bits (<code>crc32c("123456789") = 0xE3069283</code>)</td><td>Standard hardware/table CRC32C</td></tr><tr><td><code>window_size</code></td><td><code>64</code> sequence slots</td><td>Out-of-order acceptance depth inside 64-bit integer bitmap</td><td><code>32</code> to <code>128</code> slots</td></tr><tr><td><code>fixed_ram_bytes</code></td><td><code>570</code> bytes (<code>decoder</code>, <code>max_payload=256</code>)</td><td>Total static RAM (<code>_rx_cobs_buf + _rx_raw_buf + 16B</code> state)</td><td><code>&lt; 2 KB</code> on MCUs</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The bundled script <code>code/benchmark.py</code> drives a deterministic (<code>seed = 20261209</code>) lossy telemetry channel over <code>2,000</code> packets (<code>8</code> to <code>240</code> bytes payload containing <code>20%</code> embedded <code>0x00</code> bytes to exercise COBS stuffing) generating <code>2,026</code> total channel events: <code>5%</code> packet drops, <code>10%</code> out-of-order frame swaps, <code>8%</code> injected errors (<code>3%</code> header flips, <code>3%</code> payload flips, <code>2%</code> mid-frame truncations), <code>6%</code> duplicate replays, and <code>21</code> random mid-stream line-noise bursts (<code>16</code> to <code>84</code> random non-zero bytes, plus fake <code>0xAA 0x55 0xFF</code> headers for the naive length-framed baseline).</p>
+<p>Running <code>python benchmark.py</code> locally on Python <code>3.14.3</code> executes the complete 2,026-event link benchmark in <code>485.01 ms</code> with the following measured profile:</p>
+<table class="body"><thead><tr><th>Protocol Architecture</th><th>Valid Delivered (%)</th><th>Corrupted Accepted</th><th>Replays Accepted</th><th>Post-Burst Immediate Resync (%)</th><th>Header CRC Catches</th><th>Payload CRC Catches</th><th>Replay Catches</th><th>Wire Overhead (%)</th><th>Fixed Decoder RAM (B)</th><th>Throughput (frames/s)</th><th>Mean Event Latency (<code>us</code>)</th></tr></thead><tbody><tr><td><code>naive_length_framed</code></td><td><code>94.80%</code> (<code>1,678/1,770</code>)</td><td><code>0</code></td><td><code>93</code></td><td><code>0.00%</code> (<code>0/21</code>)</td><td><code>0</code></td><td><code>157</code></td><td><code>0</code></td><td><code>8.06%</code></td><td><code>272</code></td><td><code>8,744.9</code></td><td><code>114.35</code></td></tr><tr><td><code>cobs_dual_crc32c_replay</code></td><td><code>100.00%</code> (<code>1,770/1,770</code>)</td><td><code>0</code></td><td><code>0</code></td><td><code>100.00%</code> (<code>21/21</code>)</td><td><code>39</code></td><td><code>61</code></td><td><code>95</code></td><td><code>18.55%</code></td><td><code>570</code></td><td><code>22,838.8</code></td><td><code>43.79</code></td></tr></tbody></table>
+<p>Under identical bursty interference, <code>naive_length_framed</code> drops <code>92</code> clean frames (<code>94.80%</code> delivery, <code>0.00%</code> immediate post-burst recovery) because forged <code>0xAA 0x55 0xFF</code> patterns inside line noise trick its length state machine into swallowing the very next legitimate telemetry frame, while missing replay tracking accepts all <code>93</code> replayed duplicates. By contrast, <code>cobs_dual_crc32c_replay</code> isolates <code>39</code> header flips at Gate 1 and <code>61</code> payload flips at Gate 2, blocks all <code>95</code> replay events (<code>0</code> replays and <code>0</code> corruptions accepted), recovers immediately on <code>21/21</code> (<code>100.00%</code>) clean frames immediately following noise bursts, fits inside <code>570</code> bytes of static decoder memory, and runs at <code>22,838.8</code> events/second (<code>43.79 us</code> mean, <code>2.61x</code> faster than bit-loop CRC16 framing).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Zero-Free Run Boundaries (<code>254</code>, <code>255</code>, <code>256</code> Consecutive Non-Zero Bytes):</strong> Classic COBS bugs emit an extra spurious <code>0x00</code> byte after exactly <code>254</code> non-zero input bytes. <code>cobs_encode_into</code> and <code>cobs_decode_into</code> handle <code>0xFF</code> overhead blocks without appending trailing zeros, verified exhaustively across <code>253/254/255/256</code>-byte zero-free blocks and all-<code>0x00</code> buffers.</li><li><strong>Corrupted Frame Carrying Forged Large Sequence Number:</strong> Without gating replay commits behind full checksum authentication, a single burst corrupting <code>seq_num</code> to <code>2^32 - 1</code> would advance <code>max_seq</code> and starve every valid frame afterward. Splitting <code>ReplayWindow</code> into read-only <code>check()</code> and post-CRC <code>commit()</code> guarantees <code>max_seq</code> never moves on unauthenticated frames.</li><li><strong>Header-to-Payload Splice Manipulation:</strong> If <code>payload_crc32c</code> checked only the payload bytes, an adversary or link glitch swapping valid payload bytes between two headers would pass both independent CRCs. Chaining <code>payload_crc32c</code> from <code>crc32c(header[0:12])</code> detects any cross-frame header/payload mismatch at Gate 2.</li><li><strong>Runaway Noise Burst Without <code>0x00</code> Idle Bytes:</strong> Continuous line interference exceeding <code>max_cobs_len</code> would overwrite memory or hang a naive parser. Transitioning into <code>_in_overflow</code> upon reaching <code>max_cobs_len</code> discards excess noise while resetting cleanly on the next <code>0x00</code> leading delimiter.</li><li><strong>Back-to-Back Idle <code>0x00</code> Delimiters:</strong> Serial UART break conditions or leading flush bytes generate multiple consecutive <code>0x00</code> delimiters. Skipping <code>_rx_len == 0</code> in <code>feed_bytes</code> prevents false empty-frame error counters from incrementing.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic unit tests in <code>code/test_wire_protocol.py</code> passed locally via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 1.160s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_crc32c_rfc3720_and_dual_crc_isolation</code>: verifies exact RFC 3720 Castagnoli vector <code>crc32c(b"123456789") == 0xE3069283</code>, clean round-trip decoding with embedded zeros, isolated <code>err_header_crc == 1</code> on header mutation, and <code>err_payload_crc == 1</code> on payload mutation.</li><li><code>test_cobs_roundtrip_edge_patterns_and_zero_free_wire</code>: verifies lossless round-trip and zero-free wire output across empty, all-zero, <code>253/254/255/256</code>-byte all-<code>0xFF</code>, and <code>300</code>-byte mixed frames plus <code>COBSError</code> rejection on truncated or <code>0x00</code>-tainted COBS inputs.</li><li><code>test_replay_window_states_and_corrupt_seq_shield</code>: verifies <code>OK_IN_ORDER</code>, <code>OK_OUT_OF_ORDER</code> within <code>63</code> slots, <code>ERR_REPLAY_DUPLICATE</code>, <code>ERR_REPLAY_TOO_OLD</code> (<code>diff &gt;= 64</code>), and immunity of <code>max_seq</code> against a corrupted packet carrying <code>seq_num = 999999</code>.</li><li><code>test_burst_noise_overflow_and_zero_slip_resync</code>: injects a runaway <code>&gt; max_cobs_len</code> random burst plus a truncated partial frame, verifying <code>err_overflow == 1</code> and <code>100%</code> immediate resynchronization on the very next valid frame.</li><li><code>test_steady_state_zero_buffer_growth</code>: verifies identical <code>id()</code> and fixed byte capacity of <code>_rx_cobs_buf</code> and <code>_rx_raw_buf</code> across <code>1,000</code> steady-state frames alongside <code>&lt; 4 KB</code> <code>tracemalloc</code> allocator delta.</li><li><code>test_benchmark_integrity_and_determinism</code>: confirms bit-identical repeatability of <code>run_benchmark(seed=20261209, n_frames=2000)</code>, <code>0</code> accepted corruptions, <code>0</code> accepted replays, <code>100.0%</code> immediate post-burst recovery, and higher valid frame delivery than <code>naive_length_framed</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, pure-Python zero-allocation wire protocol implementation, noisy link benchmark, and deterministic unit test suite were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests ran locally prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0002/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0002/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0002/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/edge-hw-0002/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

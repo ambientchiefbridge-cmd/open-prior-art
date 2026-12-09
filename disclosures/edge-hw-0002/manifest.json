@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "edge-hw-0002",
+  "track": "edge-hw",
+  "cpc": [
+    "H04L 69/22",
+    "H04L 1/00",
+    "H04W 28/06"
+  ],
+  "title": "Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window",
+  "abstract": "Embedded serial, RS-485, and sub-GHz telemetry links frequently corrupt frame boundaries, suffer silent bit flips, or stall on dynamic heap parsing. Combining Consistent Overhead Byte Stuffing (COBS) with separate header/payload CRC32C checks and a sliding bitmap replay window provides deterministic fixed-RAM framing.",
+  "topic_score": 92,
+  "published_at_utc": "2026-12-09T08:28:48Z",
+  "published_at_ct": "2026-12-09T02:28:48-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "c2e6f82bd444d01bd3d55fb65ff3e5fb0e31413fa55484a5a61174091b675d07",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-09T08:28:47Z",
+  "files": [
+    {
+      "path": "disclosures/edge-hw-0002/code/benchmark.py",
+      "bytes": 9984,
+      "sha256": "a3199bd459c257a363f9c93494eedc142ea1b29d06fa86a85b3387b30aab25da"
+    },
+    {
+      "path": "disclosures/edge-hw-0002/code/test_wire_protocol.py",
+      "bytes": 8257,
+      "sha256": "a66ac491f43e69ba75092a3b87239b04859cebc9b579ca0d2a4239fa44d7325b"
+    },
+    {
+      "path": "disclosures/edge-hw-0002/code/wire_protocol.py",
+      "bytes": 16319,
+      "sha256": "5414b10742779302670bebbde64a7ed764a0b64b85426be90768590244bb04d2"
+    },
+    {
+      "path": "disclosures/edge-hw-0002/diagrams/architecture.svg",
+      "bytes": 8351,
+      "sha256": "a2384fb7cabdc61e033e03e81487e40c8527b4fcd0e469664d316cbbf054e791"
+    },
+    {
+      "path": "disclosures/edge-hw-0002/disclosure.md",
+      "bytes": 15450,
+      "sha256": "f6b89b0b51bb8c5796c263f6fba48495493a1688b01825afca5d2944cac5132a"
+    },
+    {
+      "path": "disclosures/edge-hw-0002/disclosure.pdf",
+      "bytes": 354108,
+      "sha256": "6edb7d6cd53e065deeaeaf91b01043f445399e26ce567e9483b43154fa730431"
+    },
+    {
+      "path": "disclosures/edge-hw-0002/prior_art_report.json",
+      "bytes": 4723,
+      "sha256": "29c42c15253c785a91a613691dbfca67d1012d12f5b0866ad39ef83f553662ab"
+    },
+    {
+      "path": "disclosures/edge-hw-0002/timestamp.tsr",
+      "bytes": 6007,
+      "sha256": "41a749da57e95672208d69029f7fcb9af628d6e03c022b61b997dfcfbecb5147"
+    },
+    {
+      "path": "disclosures/edge-hw-0002/timestamp_proof.json",
+      "bytes": 1247,
+      "sha256": "bbb31ffb6884adf7b1a4ee397d7240eccc4ac695ac2d520fd2965ac6396f7a24"
+    },
+    {
+      "path": "docs/disclosures/edge-hw-0002/index.html",
+      "bytes": 34511,
+      "sha256": "d327194ed549bf52bc909dc8bcd8910da4f1963e5ed83d2bbb2191475ee81b25"
+    }
+  ]
+}
