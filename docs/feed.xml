@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-09T08:24:39Z</updated>
+  <updated>2026-12-09T08:30:17Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0002/</id>
+    <title>edge-hw-0002: Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0002/"/>
+    <updated>2026-12-09T08:28:48Z</updated>
+    <summary>Embedded serial, RS-485, and sub-GHz telemetry links frequently corrupt frame boundaries, suffer silent bit flips, or stall on dynamic heap parsing. Combining Consistent Overhead Byte Stuffing (COBS) with separate header/payload CRC32C checks and a sliding bitmap replay window provides deterministic fixed-RAM framing.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0002/</id>
     <title>open-bio-0002: Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation</title>
