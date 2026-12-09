@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>open-bio-0002 - Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation</title>
+<meta name="citation_title" content="Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-09">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0002/disclosure.pdf">
+<meta name="citation_keywords" content="open-bio, defensive publication, prior art, G16H 40/60, A61B 5/00, G06F 17/14">
+<meta name="DC.identifier" content="open-bio-0002">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Wearable optical pulse sensors lose accuracy during rhythmic motion when accelerometer harmonics overlap cardiac frequencies. Combining normalized LMS accelerometer harmonic subtraction with dual-band spectral coherence gating recovers pulse rate cleanly on low-power processors.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "open-bio-0002", "headline": "Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation", "description": "Wearable optical pulse sensors lose accuracy during rhythmic motion when accelerometer harmonics overlap cardiac frequencies. Combining normalized LMS accelerometer harmonic subtraction with dual-band spectral coherence gating recovers pulse rate cleanly on low-power processors.", "datePublished": "2026-12-09", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "open-bio, defensive publication, prior art, G16H 40/60, A61B 5/00, G06F 17/14", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0002/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0002/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>open-bio-0002</code></td><th>Publication Date (UTC)</th><td>2026-12-09</td></tr>
+    <tr><th>Domain Track</th><td><code>open-bio</code></td><th>CPC Classifications</th><td>G16H 40/60, A61B 5/00, G06F 17/14</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>54cf93166b4a2aee01ee098a5be5b990d86225ba61108c834943533bff46a7b8</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation</h1>
+<p><strong>Disclosure ID:</strong> <code>open-bio-0002</code> <strong>Domain Track:</strong> <code>open-bio</code> <strong>CPC Classifications:</strong> <code>G16H 40/60</code>, <code>A61B 5/00</code>, <code>G06F 17/14</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Optical photoplethysmography (PPG) sensors mounted on low-power wrist or finger wearables sample volumetric pulse waveforms across the <code>0.5 Hz</code> to <code>4.0 Hz</code> (<code>30</code> to <code>240 BPM</code>) cardiac band. During rhythmic physical activity such as walking or running, mechanical sensor displacement and ambient light leakage couple triaxial acceleration (<code>ax, ay, az</code>) both linearly at the fundamental step cadence <code>f_m</code> and nonlinearly at its second harmonic <code>2 * f_m</code> through tissue compression and squared contact-pressure modulation. When step cadence sweeps across the active cardiac frequency during accelerating or decelerating intervals ("crossover motion") alongside high-amplitude footstrike impulse jolts, simple bandpass filtering locks onto the stronger motion peak (<code>-6 dB</code> to <code>-8 dB</code> signal-to-artifact ratio). Even conventional 3-axis adaptive filters fail during cadence crossover or nonlinear second-harmonic leakage, while sharp impact transients smear broadband energy across standard FFT bins and corrupt naive temporal peak trackers.</p>
+<p>Existing PPG artifact removal literature addresses isolated segments of this signal chain while leaving an operational gap around combining a fourth quadratic harmonic accelerometer channel inside a multi-pass leaky Normalized Least Mean Squares (NLMS) stage, an exact-reconstruction dual-band Daubechies-4 stationary wavelet (<code>à trous</code>) denoiser with separate high-frequency and cardiac-band impulse clamping, and single-pass Welch magnitude-squared spectral coherence gating with fundamental-conditioned harmonic reinforcement. <em>Combining Parallel Adaptive Filtering and Wavelet Threshold Denoising for Photoplethysmography-Based Pulse Rate Monitoring during Intensive Physical Exercise</em> (2020, <a href="https://doi.org/10.1587/transinf.2019edp7156">https://doi.org/10.1587/transinf.2019edp7156</a>) pairs parallel recursive adaptive filtering and wavelet thresholding without incorporating a squared-norm quadratic accelerometer channel (<code>ax^2 + ay^2 + az^2</code>) or magnitude-squared coherence suppression <code>(1 - C_ya(f))^2</code> conditioned on fundamental presence. <em>A Novel Time-Varying Spectral Filtering Algorithm for Reconstruction of Motion Artifact Corrupted Heart Rate Signals During Intense Physical Activities Using a Wearable Photoplethysmogram Sensor</em> (2015, <a href="https://doi.org/10.3390/s16010010">https://doi.org/10.3390/s16010010</a>) suppresses motion spectra via time-varying spectral masks rather than cascading 4-channel NLMS, shift-invariant <code>db4</code> stationary wavelets, and coherence-gated harmonic fusion. <em>An Accurate Non-accelerometer-based PPG Motion Artifact Removal Technique using CycleGAN</em> (2023, <a href="https://doi.org/10.1145/3563949">https://doi.org/10.1145/3563949</a>) and <em>A Self-Supervised Algorithm for Denoising Photoplethysmography Signals for Heart Rate Estimation From Wearables</em> (2024, <a href="https://doi.org/10.1162/99608f92.8636cb81">https://doi.org/10.1162/99608f92.8636cb81</a>) rely on heavy deep generative or neural models rather than deterministic sub-<code>10 ms</code> DSP pipelines bounded for low-power microcontrollers. <em>Color-filter-array-based multispectral photoplethysmography optical sensor and its motion artifact correction algorithm</em> (2026, <a href="https://doi.org/10.1117/1.jbo.31.3.037001">https://doi.org/10.1117/1.jbo.31.3.037001</a>) targets specialized multi-wavelength optical hardware arrays using blind source separation rather than single-channel PPG paired with standard triaxial accelerometry.</p>
+<p>This disclosure specifies and enables <strong><code>MotionResistantPPGEstimator</code></strong>, a real-time DSP pipeline validated strictly on purely synthetic mathematical waveforms (zero biological or personal data) uniting four deterministic stages: (1) zero-phase 4th-order Butterworth SOS bandpass filtering (<code>0.5–4.0 Hz</code>) paired with a synthetic quadratic harmonic reference <code>a_quad = BP(ax^2 + ay^2 + az^2)</code>; (2) two-pass 4-channel leaky NLMS adaptive subtraction (<code>48</code> total taps); (3) a 4-level shift-invariant <code>db4</code> stationary wavelet denoiser (<code>DualBandSWT</code>) providing exact <code>&lt; 1e-11</code> unthresholded reconstruction and dual-band impulse suppression; and (4) <code>SpectralCoherenceTracker</code>, computing single-pass Welch coherence at both <code>f</code> and <code>2*f</code>, fundamental-gated harmonic boost, bounded slew tracking (<code>+/- 14 BPM/hop</code>), and parabolic sub-bin interpolation.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f2937"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Motion-Artifact-Resistant PPG Pulse-Rate Estimator (4-Ch NLMS + Dual-Band SWT + Coherence Gate)</text>
+
+  <!-- Synthetic Input Stream -->
+  <rect x="20" y="54" width="165" height="134" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="102" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">50 Hz Sensor Stream</text>
+  <text x="102" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Synthetic PPG Signal y(t)</text>
+  <text x="102" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Triaxial Accel (ax, ay, az)</text>
+  <text x="102" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">8.0 s Window (400 samples)</text>
+  <text x="102" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">2.0 s Hop (100 samples)</text>
+  <text x="102" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Crossover &amp; Jolt Motion Regime</text>
+
+  <!-- Bandpass + Quadratic Harmonic Reference -->
+  <rect x="20" y="220" width="165" height="142" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="102" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#78350f">CardiacBandpass</text>
+  <text x="102" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">4th-Order Zero-Phase SOS</text>
+  <text x="102" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Passband: 0.5 - 4.0 Hz</text>
+  <text x="102" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">Quadratic Harmonic Ref:</text>
+  <text x="102" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#92400e">a_quad = BP(ax^2+ay^2+az^2)</text>
+  <text x="102" y="344" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">4 RMS-Normalized Ref Channels</text>
+
+  <!-- 4-Channel Leaky NLMS -->
+  <rect x="218" y="54" width="225" height="145" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="330" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7f1d1d">4-Channel Leaky NLMS</text>
+  <text x="330" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">12 Taps/Ch = 48 Weights w</text>
+  <text x="330" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Refs: [ax, ay, az, a_quad]</text>
+  <text x="330" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">mu = 0.14, leak = 1e-4, 2 passes</text>
+  <text x="330" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#991b1b">Cancels Linear + 2f Cadence</text>
+  <text x="330" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">&gt; 12 dB In-Band Motion Rejection</text>
+
+  <!-- Dual-Band Stationary Wavelet Transform -->
+  <rect x="218" y="226" width="225" height="136" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="330" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#064e3b">Dual-Band db4 SWT</text>
+  <text x="330" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">4-Level Undecimated QMF (a trous)</text>
+  <text x="330" y="286" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">d1 (12.5-25 Hz): Zeroed</text>
+  <text x="330" y="304" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">d2, d3: Garrote / Soft + MAD Clamp</text>
+  <text x="330" y="322" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#065f46">d4, a4: Preserve Sinusoids, Clamp Jolts</text>
+  <text x="330" y="346" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Exact Reconstruction Error &lt; 1e-11</text>
+
+  <!-- Spectral Coherence Gate & Slew Tracker -->
+  <rect x="478" y="94" width="225" height="226" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="590" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">SpectralCoherenceTracker</text>
+  <text x="590" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">2048-pt Hann PSD (0.024 Hz/bin)</text>
+  <text x="590" y="157" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Single-Pass Welch Coherence C_ya(f)</text>
+  <text x="590" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Gate: max(0.04, 1 - max_c C_ya)^2</text>
+  <text x="590" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">+0.30 * Gated 2f Harmonic Boost</text>
+  <text x="590" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">(Gated on Fundamental Presence)</text>
+  <text x="590" y="234" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Gaussian Slew Prior (sigma=13 BPM)</text>
+  <text x="590" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Bounded Max Slew: +/- 14 BPM/hop</text>
+  <text x="590" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">Parabolic Sub-Bin Peak Refinement</text>
+  <text x="590" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">7.59 ms/window (263.5x Real-Time)</text>
+
+  <!-- Pulse Rate Output -->
+  <rect x="735" y="142" width="125" height="132" rx="6" fill="#f3e8ff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="797" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#4c1d95">BPM Output</text>
+  <text x="797" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">1.511 BPM RMSE</text>
+  <text x="797" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">0.905 BPM MAE</text>
+  <text x="797" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#5b21b6">97.70% &lt;= 5 BPM</text>
+  <text x="797" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">vs 37.18 Raw FFT</text>
+  <text x="797" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#6d28d9">3.77 Notch Track</text>
+
+  <!-- Arrows -->
+  <line x1="102" y1="188" x2="102" y2="218" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <line x1="185" y1="270" x2="216" y2="142" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="330" y1="199" x2="330" y2="224" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <path d="M 443 292 L 460 292 L 460 190 L 476 190" fill="none" stroke="#047857" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+  <path d="M 185 330 L 468 330 L 468 250 L 476 250" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arrow-amber)"/>
+  <line x1="703" y1="208" x2="733" y2="208" stroke="#1f2937" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <text x="440" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#4b5563">Figure 1: Four-channel NLMS, dual-band stationary wavelet denoising, and Welch coherence-gated PPG pulse-rate tracker (CC0-1.0).</text>
+</svg><figcaption>Motion-Artifact-Resistant PPG Pulse-Rate Estimator Architecture</figcaption></figure>
+<p>Incoming <code>50 Hz</code> data streams advance in <code>8.0 s</code> sliding windows (<code>400</code> samples) stepped every <code>2.0 s</code> (<code>100</code>-sample hop) through four sequential stages:</p>
+<ol><li><strong>Zero-Phase Bandpass &amp; Quadratic Harmonic Conditioning (<code>CardiacBandpass</code>):</strong> Raw synthetic PPG <code>y_raw</code> and triaxial acceleration <code>(ax, ay, az)</code> pass through a 4th-order Butterworth second-order-section bandpass (<code>0.5 Hz</code> to <code>4.0 Hz</code>, <code>sosfiltfilt</code> when length permits so phase delay stays strictly zero). Before filtering the fourth reference channel, the pipeline computes <code>ax^2 + ay^2 + az^2</code>, passes it through the identical bandpass, and RMS-normalizes all four reference columns <code>[ax_bp, ay_bp, az_bp, a_quad_bp]</code> independently (<code>rms &gt; 1e-8</code>), exposing second-harmonic cadence energy linearly to the adaptive filter.</li><li><strong>Four-Channel Leaky NLMS Canceller (<code>TriaxialNLMSCanceller</code>):</strong> Using <code>M = 12</code> FIR taps per channel (<code>48</code> total weights <code>w</code>), the filter executes two passes across the <code>400</code>-sample window with leaky normalized updates <code>w &lt;- (1 - leak) * w + (mu / (||x_n||^2 + eps_reg)) * e_n * x_n</code> (<code>mu = 0.14</code>, <code>leak = 1e-4</code>, <code>eps_reg = 1e-3</code>). Subtracting <code>w^T x_n</code> attenuates both fundamental footstrike leakage and nonlinear <code>2 * f_m</code> harmonic coupling before spectral inspection, while skipping adaptation cleanly whenever accelerometer motion RMS drops near zero.</li><li><strong>Dual-Band Stationary Wavelet Denoiser (<code>DualBandSWT</code>):</strong> To suppress footstrike impulses without distorting sinusoidal cardiac peaks, the NLMS residual is reflect-padded (<code>64</code> samples per boundary) and decomposed across <code>4</code> undecimated levels (<code>d1</code> <code>12.5–25 Hz</code>, <code>d2</code> <code>6.25–12.5 Hz</code>, <code>d3</code> <code>3.125–6.25 Hz</code>, <code>d4</code> <code>1.56–3.125 Hz</code>, <code>a4</code> <code>0–1.56 Hz</code>) using orthonormal <code>db4</code> QMF filters. High-frequency band <code>d1</code> is zeroed, <code>d2</code> applies MAD-scaled non-negative Garrote shrinkage with <code>3.0 * sigma_MAD</code> clamping, <code>d3</code> applies soft thresholding with <code>2.6 * sigma_MAD</code> clamping, and cardiac bands <code>d4</code>/<code>a4</code> softly attenuate extreme macro-impulses exceeding <code>2.4 * sigma_MAD</code> (<code>d4</code>) or <code>3.5 * sigma_MAD</code> (<code>a4</code>) without altering normal cardiac amplitudes. Exact dual-frame adjoint reconstruction returns the center <code>N</code> samples cleanly.</li><li><strong>Coherence-Gated Harmonic Tracker (<code>SpectralCoherenceTracker</code>):</strong> Over a Hann-windowed <code>2048</code>-point FFT (<code>0.0244 Hz</code> = <code>1.46 BPM</code> spacing), a single Welch pass (<code>nperseg = 128</code>, <code>75%</code> overlap) across all <code>4</code> reference axes produces <code>C_max(f)</code> interpolated simultaneously at candidate frequencies <code>f</code> (<code>45–205 BPM</code>) and second harmonics <code>2 * f</code>. Coherence gating scales power by <code>max(0.04, 1 - C_max(f))^2</code>, adds <code>0.30</code> gated second-harmonic power strictly where fundamental gated power exceeds <code>20%</code> of peak, applies a Gaussian slew prior (<code>sigma = 13.0 BPM</code>) plus a <code>+/- 14.0 BPM</code> bounded jump mask when confidence permits, and refines the winning peak via quadratic parabolic interpolation.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Undecimated <code>db4</code> Stationary Wavelet &amp; Coherence Equations</h3>
+<p>Let <code>h0</code> (<code>8</code>-tap Daubechies-4 scaling filter) and <code>h1[m] = (-1)^m h0[7 - m]</code> form an orthonormal QMF pair satisfying <code>|H0(w)|^2 + |H1(w)|^2 = 2</code> identically across all frequencies. For any padded signal length <code>N_p</code> and level <code>j in {0..3}</code> with stride <code>s_j = 2^j</code>:</p>
+<pre><code>Forward a trous step:
+  a_{j+1}[n] = sum_{m=0}^7 h0[m] * a_j[(n + m * s_j) mod N_p]
+  d_{j+1}[n] = sum_{m=0}^7 h1[m] * a_j[(n + m * s_j) mod N_p]
+
+Exact adjoint inverse step:
+  a_rec[n] = 0.5 * sum_{m=0}^7 (h0[m] * a_{j+1}[(n - m * s_j) mod N_p]
+                              + h1[m] * d_{j+1}[(n - m * s_j) mod N_p])
+
+Single-Pass Welch Coherence Gate &amp; Harmonic Score:
+  C_max(f) = max_{c in 0..3} C_{y, r_c}(f)
+  G(f)     = (max(0.04, 1.0 - C_max(f)))^2 * P_yy(f)
+  S(f)     = G(f) + 0.30 * I[G(f) &gt;= 0.20 * max(G)] * (max(0.04, 1.0 - C_max(2f)))^2 * P_yy(2f)</code></pre>
+<p>Because <code>|H0(w)|^2 + |H1(w)|^2 = 2</code> holds without downsampling aliasing, zero-threshold <code>reconstruct(decompose(x))</code> reproduces arbitrary even or odd length vectors <code>x</code> within <code>&lt; 1e-11</code>. Conditioning harmonic reinforcement on <code>G(f) &gt;= 0.20 * max(G)</code> eliminates subharmonic <code>f_cardiac / 2</code> false locks when the fundamental is weak or zero.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Range</th></tr></thead><tbody><tr><td><code>fs</code> / <code>window_s</code> / <code>hop_s</code></td><td><code>50.0 Hz</code> / <code>8.0 s</code> / <code>2.0 s</code></td><td>Sampling rate, analysis window (<code>400</code> samples), output cadence</td><td><code>25–100 Hz</code>; <code>6–10 s</code> window</td></tr><tr><td><code>taps_per_axis</code> / <code>mu</code> / <code>leak</code></td><td><code>12</code> taps (<code>48</code> total) / <code>0.14</code> / <code>1e-4</code></td><td>4-channel NLMS filter memory, adaptation speed, weight stability</td><td><code>8–20</code> taps; <code>mu in [0.05, 0.25]</code></td></tr><tr><td><code>levels</code> / <code>pad_len</code></td><td><code>4</code> levels (<code>db4</code>) / <code>64</code> samples</td><td>Multi-band frequency split and reflect boundary padding</td><td><code>3–5</code> levels</td></tr><tr><td><code>n_fft</code> / <code>nperseg</code></td><td><code>2048</code> bins / <code>128</code> (<code>75%</code> overlap)</td><td>Spectral resolution (<code>0.024 Hz</code>) and Welch coherence smoothing</td><td><code>1024–4096</code> FFT</td></tr><tr><td><code>coh_gamma</code> / <code>max_slew_bpm</code></td><td><code>2.0</code> / <code>14.0 BPM</code> per <code>2 s</code> hop</td><td>Coherence penalty exponent and physiological jump bound</td><td><code>1.5–3.0</code>; <code>10–20 BPM</code></td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The bundled script <code>code/benchmark.py</code> simulates a reproducible <code>180</code>-second (<code>9,000</code> samples at <code>50 Hz</code>, <code>87</code> overlapping <code>8 s</code> windows, <code>seed = 20261209</code>) purely synthetic waveform testbed comprising a smooth cardiac fundamental plus <code>0.35</code> dicrotic second harmonic sweeping from <code>72</code> to <code>162</code> to <code>96 BPM</code>. Triaxial accelerometer motion runs across walking (<code>0–45 s</code>, <code>~104 BPM</code>), <strong>crossover running</strong> (<code>45–110 s</code>, sweeping <code>168 -&gt; 130 BPM</code> directly through the rising cardiac curve alongside quadratic harmonic coupling and <code>7.5x</code> footstrike jolts every <code>2.7 s</code>), and variable cooldown (<code>110–180 s</code>), injecting <code>-6 dB</code> to <code>-8 dB</code> motion corruption.</p>
+<p>Running <code>python benchmark.py</code> locally on Python <code>3.14.3</code> (<code>numpy 2.5.2</code>, <code>scipy 1.18.1</code>) completes all four estimators in <code>977.37 ms</code> total with the following measured metrics:</p>
+<table class="body"><thead><tr><th>Estimator Architecture</th><th>Overall RMSE (BPM)</th><th>Overall MAE (BPM)</th><th>Max Abs Error (BPM)</th><th>Within 5 BPM (%)</th><th>Crossover RMSE (BPM)</th><th>Mean Window Runtime (ms)</th><th>Real-Time Speedup (<code>2 s</code> hop)</th></tr></thead><tbody><tr><td><code>raw_bandpass_fft</code></td><td><code>37.176</code></td><td><code>30.785</code></td><td><code>73.466</code></td><td><code>8.05%</code></td><td><code>38.870</code></td><td><code>0.226</code></td><td><code>8,830.5x</code></td></tr><tr><td><code>nlms_only_fft</code></td><td><code>30.040</code></td><td><code>9.725</code></td><td><code>101.964</code></td><td><code>88.51%</code></td><td><code>1.660</code></td><td><code>2.435</code></td><td><code>821.5x</code></td></tr><tr><td><code>bandpass_notch_tracker</code></td><td><code>3.771</code></td><td><code>1.903</code></td><td><code>18.980</code></td><td><code>89.66%</code></td><td><code>2.109</code></td><td><code>0.922</code></td><td><code>2,168.2x</code></td></tr><tr><td><code>proposed_nlms_swt_coherence</code></td><td><code>1.511</code></td><td><code>0.905</code></td><td><code>6.997</code></td><td><code>97.70%</code></td><td><code>1.983</code></td><td><code>7.589</code></td><td><code>263.5x</code></td></tr></tbody></table>
+<p>Without motion cancellation, <code>raw_bandpass_fft</code> locks onto accelerometer cadence peaks (<code>37.176 BPM</code> RMSE, <code>8.05%</code> within <code>5 BPM</code>). Standard 3-axis <code>nlms_only_fft</code> suppresses fundamental linear coupling during steady motion (<code>1.660 BPM</code> crossover RMSE), yet suffers occasional <code>101.964 BPM</code> spikes from uncancelled second harmonics and step jolts (<code>30.040 BPM</code> overall RMSE). <code>bandpass_notch_tracker</code> stabilizes tracking (<code>3.771 BPM</code> RMSE) but attenuates cardiac peaks whenever <code>f_m</code> crosses <code>f_c</code> directly, raising max error to <code>18.980 BPM</code>. Uniting 4-channel NLMS, <code>db4</code> dual-band wavelet denoising, and Welch coherence gating cuts overall RMSE to <code>1.511 BPM</code> (<code>95.9%</code> reduction vs <code>raw_bandpass_fft</code>, <code>59.9%</code> reduction vs <code>bandpass_notch_tracker</code>), narrows MAE to <code>0.905 BPM</code> with <code>97.70%</code> of windows within <code>5 BPM</code>, caps max error at <code>6.997 BPM</code>, and executes in <code>7.589 ms</code> per window (<code>263.5x</code> faster than real-time <code>2 s</code> updates).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Zero-Motion Static Segments (<code>accel RMS -&gt; 0</code>):</strong> Standard adaptive dividers blow up or inject numerical noise when accelerometer channels carry zero energy. Both <code>CardiacBandpass.build_motion_references</code> (<code>rms &gt; 1e-8</code>) and <code>TriaxialNLMSCanceller.cancel</code> (<code>max(|r|) &lt; 1e-8</code>) bypass adaptation cleanly, and <code>_welch_max_coherence_dual</code> returns zero coherence so clean PPG passes through unaltered (<code>&lt; 0.5 BPM</code> RMSE).</li><li><strong>Flatline Optical Dropout or Large DC Offsets:</strong> Sensor liftoff or LED saturation produces all-zero windows or thousands of DC counts. Mean subtraction before SOS filtering, short-array <code>sosfilt</code> fallback, and a finite fallback (<code>prev_bpm</code> or <code>75.0 BPM</code>) when <code>std(y) &lt; 1e-9</code> guarantee bounded, NaN-free outputs across arbitrary odd or short windows.</li><li><strong>Severe Step-Jolt Impulse Bursts:</strong> Sharp single-sample mechanical shocks spread broadband energy across <code>[0.5, 4.0] Hz</code>, blinding pure FFT peak pickers. Zeroing <code>d1</code>, clamping <code>d2</code>/<code>d3</code> outliers at <code>3.0</code>/<code>2.6 * sigma_MAD</code>, and softly damping <code>d4</code>/<code>a4</code> spikes above <code>2.4</code>/<code>3.5 * sigma_MAD</code> removes step-jolt energy before spectral peak scoring.</li><li><strong>Subharmonic <code>f_c / 2</code> False Reinforcement:</strong> Adding unconstrained <code>0.30 * P(2*f)</code> harmonic energy boosts half-rate candidates whenever the cardiac second harmonic is strong. Gating harmonic addition on <code>G(f) &gt;= 0.20 * max(G)</code> ensures subharmonic frequencies without fundamental support never overtake the true pulse rate.</li><li><strong>Post-Dropout Slew Lock-In:</strong> Hard slew bounds can trap a tracker on an obsolete frequency after real heart-rate jumps or transient signal dropouts. Weighting the slew clamp with <code>prev_conf &gt;= 0.25</code> and unlocking automatically whenever the local candidate scores below <code>22%</code> of the global coherence-gated peak restores rapid re-acquisition.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic unit tests in <code>code/test_ppg_estimator.py</code> passed locally via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 2.024s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_swt_exact_perfect_reconstruction_and_spike_suppression</code>: verifies <code>&lt; 1e-11</code> unthresholded <code>DualBandSWT</code> reconstruction error on even (<code>400</code>) and odd (<code>397</code>) sample lengths, <code>&gt; 75%</code> attenuation of a <code>+12/-7</code> impulse spike, and <code>&gt; 0.95</code> clean waveform correlation.</li><li><code>test_nlms_cancels_fundamental_and_second_harmonic_motion</code>: injects triaxial linear plus nonlinear squared motion onto <code>115 BPM</code> PPG and verifies <code>&gt; 12 dB</code> adaptive cancellation SNR gain.</li><li><code>test_coherence_gate_rejects_dominant_cadence_peak</code>: tests a <code>3x</code>-stronger <code>150 BPM</code> accelerometer-coherent artifact against a <code>95 BPM</code> cardiac wave, confirming recovery within <code>&lt; 2.0 BPM</code>.</li><li><code>test_zero_motion_clean_ppg_accuracy</code>: sweeps clean static synthetic PPG across <code>60, 90, 120, 150, 180 BPM</code> confirming <code>&lt; 0.5 BPM</code> RMSE.</li><li><code>test_edge_cases_flatline_dc_impulses_and_odd_length</code>: confirms finite valid output on zero flatlines and <code>&lt; 3.0 BPM</code> error on odd-length (<code>397</code>-sample) windows carrying <code>5,000</code>-unit DC offsets and <code>+50</code> impulse shocks.</li><li><code>test_180s_benchmark_dominance_and_determinism</code>: confirms exact repeatability of <code>run_benchmark(seed=20261209)</code>, <code>1.511 BPM</code> overall RMSE (<code>&lt; 4.0 BPM</code> and <code>&gt; 60%</code> below <code>raw_bandpass_fft</code>), strictly lower RMSE than <code>nlms_only_fft</code> and <code>bandpass_notch_tracker</code>, and <code>7.589 ms</code> per-window runtime (<code>&lt; 10 ms</code>).</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including its Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, Python/NumPy/SciPy reference implementation, <code>180</code>-second synthetic benchmark, and deterministic unit test suite were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests ran locally on purely synthetic waveforms prior to publication, and the final disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0002/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0002/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0002/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/open-bio-0002/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

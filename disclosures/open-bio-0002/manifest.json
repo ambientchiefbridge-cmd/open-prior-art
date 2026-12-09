@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "open-bio-0002",
+  "track": "open-bio",
+  "cpc": [
+    "G16H 40/60",
+    "A61B 5/00",
+    "G06F 17/14"
+  ],
+  "title": "Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation",
+  "abstract": "Wearable optical pulse sensors lose accuracy during rhythmic motion when accelerometer harmonics overlap cardiac frequencies. Combining normalized LMS accelerometer harmonic subtraction with dual-band spectral coherence gating recovers pulse rate cleanly on low-power processors.",
+  "topic_score": 93,
+  "published_at_utc": "2026-12-09T08:23:28Z",
+  "published_at_ct": "2026-12-09T02:23:28-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "14ee50bea820e0e59629a4a89f86449fb7e0c4c061fce9257a26065b88bd6ed7",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-09T08:23:24Z",
+  "files": [
+    {
+      "path": "disclosures/open-bio-0002/code/benchmark.py",
+      "bytes": 6448,
+      "sha256": "e394be448342baadb8fbc13e667e9303398c4b612025536e214da60a029aaf0b"
+    },
+    {
+      "path": "disclosures/open-bio-0002/code/ppg_estimator.py",
+      "bytes": 20490,
+      "sha256": "68440c98060f0153729e437324c6bf331de57a367c9d20c2f4617fb2f23b1c46"
+    },
+    {
+      "path": "disclosures/open-bio-0002/code/test_ppg_estimator.py",
+      "bytes": 6086,
+      "sha256": "67b55986685b999e32382026adad60c0979ee0eab5940d2e3f4309c77e7afe32"
+    },
+    {
+      "path": "disclosures/open-bio-0002/diagrams/architecture.svg",
+      "bytes": 9025,
+      "sha256": "405bbce75578bb3e13405d1b4e142797c59a6d06a377bfad94031eacc98782a9"
+    },
+    {
+      "path": "disclosures/open-bio-0002/disclosure.md",
+      "bytes": 16488,
+      "sha256": "aa0ae07e517f41fd72b26dc9b25cb608835b0672e1262b2d70240bec10436fc4"
+    },
+    {
+      "path": "disclosures/open-bio-0002/disclosure.pdf",
+      "bytes": 376946,
+      "sha256": "0d8087be5d1cc21f7059b6d5e8e109ef71222a037af14e32aa858e2b5dfc2425"
+    },
+    {
+      "path": "disclosures/open-bio-0002/prior_art_report.json",
+      "bytes": 4943,
+      "sha256": "8cfd0b2c4027803cf4f3bc79f7df6f1c18cd4fe78ca671ef9495a197362bca3d"
+    },
+    {
+      "path": "disclosures/open-bio-0002/timestamp.tsr",
+      "bytes": 6007,
+      "sha256": "7fea07da66d2bad5966e361ff459883faef5b541e11957f6617fbf7fbbe251f6"
+    },
+    {
+      "path": "disclosures/open-bio-0002/timestamp_proof.json",
+      "bytes": 1247,
+      "sha256": "12b24b0d465be4a7ce78bf17a4c1d2e12a4632b0233323b3090ffe48121cee10"
+    },
+    {
+      "path": "docs/disclosures/open-bio-0002/index.html",
+      "bytes": 36801,
+      "sha256": "a05f0416727e1e26618fd5084d7f249540097ed188e1116a585692398e8ed627"
+    }
+  ]
+}

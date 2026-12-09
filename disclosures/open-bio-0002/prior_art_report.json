@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "open-bio-0002",
+  "track": "open-bio",
+  "candidate_title": "Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation",
+  "scanned_at_utc": "2026-12-09T08:20:34Z",
+  "queries_run": [
+    "photoplethysmography motion artifact removal adaptive NLMS wavelet",
+    "PPG accelerometer harmonic cancellation spectral coherence pulse rate",
+    "real time wearable optical heart rate denoising open algorithm"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 44,
+  "max_overlap_score": 0.1397,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3008553841",
+      "title": "Combining Parallel Adaptive Filtering and Wavelet Threshold Denoising for Photoplethysmography-Based Pulse Rate Monitoring during Intensive Physical Exercise",
+      "year": 2020,
+      "url": "https://doi.org/10.1587/transinf.2019edp7156",
+      "snippet": "Real-time pulse rate (PR) monitoring based on photoplethysmography (PPG) has been drawn much attention in recent years. However, PPG signal detected under movement is easily affected by random noises, especially motion artifacts (MA), affecting the accuracy of PR estimation. In this paper, a parallel method structure is proposed, which effectively combines wavelet threshold denoising with recursiv",
+      "overlap_score": 0.1397
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3175951349",
+      "title": "An Accurate Non-accelerometer-based PPG Motion Artifact Removal Technique using CycleGAN",
+      "year": 2023,
+      "url": "https://doi.org/10.1145/3563949",
+      "snippet": "A photoplethysmography (PPG) is an uncomplicated and inexpensive optical technique widely used in the healthcare domain to extract valuable health-related information, e.g., heart rate variability, blood pressure, and respiration rate. PPG signals can easily be collected continuously and remotely using portable wearable devices. However, these measuring devices are vulnerable to motion artifacts c",
+      "overlap_score": 0.0947
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W2204117563",
+      "title": "A Novel Time-Varying Spectral Filtering Algorithm for Reconstruction of Motion Artifact Corrupted Heart Rate Signals During Intense Physical Activities Using a Wearable Photoplethysmogram Sensor",
+      "year": 2015,
+      "url": "https://doi.org/10.3390/s16010010",
+      "snippet": "Accurate estimation of heart rates from photoplethysmogram (PPG) signals during intense physical activity is a very challenging problem. This is because strenuous and high intensity exercise can result in severe motion artifacts in PPG signals, making accurate heart rate (HR) estimation difficult. In this study we investigated a novel technique to accurately reconstruct motion-corrupted PPG signal",
+      "overlap_score": 0.0893
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1117/1.jbo.31.3.037001",
+      "title": "Color-filter-array-based multispectral photoplethysmography optical sensor and its motion artifact correction algorithm",
+      "year": 2026,
+      "url": "https://doi.org/10.1117/1.jbo.31.3.037001",
+      "snippet": "<h4>Significance</h4>The performance of wearable biosensors is highly influenced by motion artifacts (MAs).<h4>Aim</h4>We propose a motion artifact removal algorithm using blind source separation-multi-stage least mean square adaptive filtering with multi-wavelength photoplethysmography (PPG) signals to enable accurate physiological parameter estimation in wearable devices.<h4>Approach</h4>The alg",
+      "overlap_score": 0.0827
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4400190205",
+      "title": "A Self-Supervised Algorithm for Denoising Photoplethysmography Signals for Heart Rate Estimation From Wearables",
+      "year": 2024,
+      "url": "https://doi.org/10.1162/99608f92.8636cb81",
+      "snippet": "Smartwatches and other wearable devices are equipped with photoplethysmography (PPG) sensors for monitoring heart rate and other aspects of cardiovascular health. However, PPG signals collected from such devices are susceptible to corruption from noise and motion artifacts, resulting in inaccuracies during heart rate estimation. Conventional denoising methods filter or reconstruct signals in ways ",
+      "overlap_score": 0.0824
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

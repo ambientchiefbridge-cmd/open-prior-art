@@ -1,0 +1,21 @@
+{
+  "schema": "open-prior-art-rfc3161.v1",
+  "tsa_url": "http://timestamp.digicert.com",
+  "hash_algorithm": "sha256",
+  "payload_sha256": "14ee50bea820e0e59629a4a89f86449fb7e0c4c061fce9257a26065b88bd6ed7",
+  "nonce_hex": "715afbe12f91d594",
+  "requested_at_utc": "2026-12-09T08:23:24Z",
+  "tsr_file": "timestamp.tsr",
+  "tsr_bytes": 6007,
+  "tsr_sha256": "7fea07da66d2bad5966e361ff459883faef5b541e11957f6617fbf7fbbe251f6",
+  "included_files": {
+    "code/benchmark.py": "e394be448342baadb8fbc13e667e9303398c4b612025536e214da60a029aaf0b",
+    "code/ppg_estimator.py": "68440c98060f0153729e437324c6bf331de57a367c9d20c2f4617fb2f23b1c46",
+    "code/test_ppg_estimator.py": "67b55986685b999e32382026adad60c0979ee0eab5940d2e3f4309c77e7afe32",
+    "diagrams/architecture.svg": "405bbce75578bb3e13405d1b4e142797c59a6d06a377bfad94031eacc98782a9",
+    "disclosure.md": "aa0ae07e517f41fd72b26dc9b25cb608835b0672e1262b2d70240bec10436fc4",
+    "disclosure.pdf": "0d8087be5d1cc21f7059b6d5e8e109ef71222a037af14e32aa858e2b5dfc2425",
+    "prior_art_report.json": "8cfd0b2c4027803cf4f3bc79f7df6f1c18cd4fe78ca671ef9495a197362bca3d"
+  },
+  "openssl_reply_summary": "Status: Granted. | Hash Algorithm: sha256 | Message data: | Time stamp: Dec  9 08:23:25 2026 GMT"
+}
