@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "ai-infra-0003",
+  "track": "ai-infra",
+  "cpc": [
+    "G06N 5/04",
+    "G06F 16/33"
+  ],
+  "title": "Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration",
+  "abstract": "Retrieval-augmented systems routinely emit plausible citations that contradict or misquote retrieved passages. Decomposing draft outputs into atomic claims bound to cryptographic byte-range span hashes with calibrated entailment/contradiction abstention prevents silent fabrication.",
+  "topic_score": 92,
+  "published_at_utc": "2026-12-10T08:27:37Z",
+  "published_at_ct": "2026-12-10T02:27:37-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "7bf0ae314a899ca087e00ab0b79877127876d6be2dedac6f46b91ec180fa47b5",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-10T08:27:36Z",
+  "files": [
+    {
+      "path": "disclosures/ai-infra-0003/code/benchmark.py",
+      "bytes": 15082,
+      "sha256": "f80d2c293974b1582a0cb1be84ec1ed72a5769c78a6281c540208d3c40e01d52"
+    },
+    {
+      "path": "disclosures/ai-infra-0003/code/claim_verifier.py",
+      "bytes": 16661,
+      "sha256": "c2e5d5f3417d5eb90cdf636dd9243d7e5fde3039ae2ea027cf2a1adf2aa1d3e0"
+    },
+    {
+      "path": "disclosures/ai-infra-0003/code/test_claim_verifier.py",
+      "bytes": 6909,
+      "sha256": "4b203c6707aa9ea058364fc8028e212ea2d5449bcf32d69862dd838c15179878"
+    },
+    {
+      "path": "disclosures/ai-infra-0003/diagrams/architecture.svg",
+      "bytes": 8405,
+      "sha256": "c374e76232b34fab3a58153ab6219d3cb450c7f15dbca0beb0c87bf542727da9"
+    },
+    {
+      "path": "disclosures/ai-infra-0003/disclosure.md",
+      "bytes": 16898,
+      "sha256": "4a60dd084fbeb6d4a56bf711f5fdf400ad3a413275bea52f7e85e7df88b2e985"
+    },
+    {
+      "path": "disclosures/ai-infra-0003/disclosure.pdf",
+      "bytes": 348523,
+      "sha256": "f4aea1247e921b0d4183406af99a85a2f7cf6f345d8e9c8e18b04373d6619f05"
+    },
+    {
+      "path": "disclosures/ai-infra-0003/prior_art_report.json",
+      "bytes": 4456,
+      "sha256": "ea2b8e8cf531fe021e6bbcbff576ce43dab03ef69910dd29b0f5d239f16ce87d"
+    },
+    {
+      "path": "disclosures/ai-infra-0003/timestamp.tsr",
+      "bytes": 6006,
+      "sha256": "72a49357ddc07136c23fffe0a4adc96576614fc4a4649a69b91cc8dc41350af7"
+    },
+    {
+      "path": "disclosures/ai-infra-0003/timestamp_proof.json",
+      "bytes": 1249,
+      "sha256": "95874386b24a2d13b556f0f4a1f1f88a3fe90765adcd74e70ad3513815e22e27"
+    },
+    {
+      "path": "docs/disclosures/ai-infra-0003/index.html",
+      "bytes": 35722,
+      "sha256": "3b772b7ee8ddef5720f0b33d15081072ec9e964be6821eab3dff633122d96242"
+    }
+  ]
+}

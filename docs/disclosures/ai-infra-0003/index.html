@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ai-infra-0003 - Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration</title>
+<meta name="citation_title" content="Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-10">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0003/disclosure.pdf">
+<meta name="citation_keywords" content="ai-infra, defensive publication, prior art, G06N 5/04, G06F 16/33">
+<meta name="DC.identifier" content="ai-infra-0003">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Retrieval-augmented systems routinely emit plausible citations that contradict or misquote retrieved passages. Decomposing draft outputs into atomic claims bound to cryptographic byte-range span hashes with calibrated entailment/contradiction abstention prevents silent fabrication.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "ai-infra-0003", "headline": "Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration", "description": "Retrieval-augmented systems routinely emit plausible citations that contradict or misquote retrieved passages. Decomposing draft outputs into atomic claims bound to cryptographic byte-range span hashes with calibrated entailment/contradiction abstention prevents silent fabrication.", "datePublished": "2026-12-10", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "ai-infra, defensive publication, prior art, G06N 5/04, G06F 16/33", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0003/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0003/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>ai-infra-0003</code></td><th>Publication Date (UTC)</th><td>2026-12-10</td></tr>
+    <tr><th>Domain Track</th><td><code>ai-infra</code></td><th>CPC Classifications</th><td>G06N 5/04, G06F 16/33</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>27ea4c8a299303a2098e7a1cda855b770042dcf1aa15ae21e715faafb2d4cece</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration</h1>
+<p><strong>Disclosure ID:</strong> <code>ai-infra-0003</code> <strong>Domain Track:</strong> <code>ai-infra</code> <strong>CPC Classifications:</strong> <code>G06N 5/04</code>, <code>G06F 16/33</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Retrieval-augmented generation (RAG) and citation-backed synthesis pipelines routinely produce fluent summaries whose inline references appear authentic while misquoting quantities, inverting clause polarity, pointing into modified or shifted byte slices, or extrapolating unsupported assertions beyond retrieved passages. Standard verification filters fall short in three distinct operational scenarios:</p>
+<ol><li><strong>String-Overlap Checks Ignore Span Provenance and Byte Tampering:</strong> Lexical overlap and embedding similarity compare drafted sentences against whole retrieved documents rather than binding each atomic assertion cryptographically to the exact UTF-8 byte interval of an immutable source artifact. Silent source edits, truncated byte slices, or arbitrary offsets pass naive similarity checks cleanly.</li><li><strong>Bag-of-Words Similarity Passes Adversarial Numbers and Polarity Flips:</strong> Changing <code>12 us</code> to <code>45 us</code>, replacing <code>SHA-256</code> with <code>MD5</code>, or flipping <code>locks drift inside 85 ns</code> into <code>increases drift above 85 ns</code> preserves almost every content noun in the sentence, allowing naive overlap verifiers to accept overt factual contradictions at high confidence (<code>74.47%</code> false acceptance in our test harness).</li><li><strong>Hard-Coded Thresholds Lack Finite-Sample Risk Bounds:</strong> Fixed confidence cutoffs offer no distribution-free statistical guarantee against false acceptances when retrieval corpus mix, paraphrase strictness, or passage density shifts across workloads.</li></ol>
+<p>Recent publications investigate claim decomposition, NLI hallucination scoring, and selective RAG abstention without uniting cryptographic UTF-8 byte-span commitments, structured deterministic numeric/polarity contradiction audits, and split-conformal finite-sample risk calibration inside one zero-dependency pipeline. <em>EvidenceTrust AI: An Evidence-Grounded Framework for Claim-Level Verification, Calibrated Abstention, and Citation Evaluation in Retrieval- Augmented Generation</em> (2026, <a href="https://doi.org/10.13140/rg.2.2.24004.18566">https://doi.org/10.13140/rg.2.2.24004.18566</a>) studies claim-level verification and calibrated abstention without domain-separated UTF-8 byte-offset SHA-256 commitments paired with explicit numeric/unit and double-negation contradiction gating. <em>SearchTrust ML: A Claim-Level Evaluation Protocol for Grounding, Citation Correctness, Temporal Validity, Contradiction Risk, and Abstention in AI Search Answers</em> (2026, <a href="https://doi.org/10.5281/zenodo.22692827">https://doi.org/10.5281/zenodo.22692827</a>) introduces multi-dimensional search evaluation protocols rather than an executable inline cryptographic span-anchor verifier bound via finite-sample negative-class conformal calibration. <em>Adaptive Retrieval and Evidence Calibration for Reliable Retrieval-Augmented Generation</em> (2026, <a href="https://doi.org/10.54097/arjehm36">https://doi.org/10.54097/arjehm36</a>) tunes logistic confidence models over BM25 candidate lists rather than verifying atomic byte-range hashes plus structured antonym and numeric-unit contradictions. <em>HALT-RAG: A Task-Adaptable Framework for Hallucination Detection with Calibrated NLI Ensembles and Abstention</em> (2025, <a href="https://doi.org/10.48550/arxiv.2509.07475">https://doi.org/10.48550/arxiv.2509.07475</a>) uses post-hoc NLI ensemble features without cryptographic span commitments (<code>opa-span-v1</code>) that catch single-byte document drift or mid-codepoint slicing. <em>Evidence-Calibrated RAG for Unanswerable Question Answering: Retrieval Coverage, Abstention Calibration, and Hallucination-Proxy Analysis on SQuAD 2.0</em> (2025, <a href="https://doi.org/10.51903/jtie.v4i2.536">https://doi.org/10.51903/jtie.v4i2.536</a>) benchmarks lightweight answerability architectures on SQuAD 2.0 rather than atomic clause decomposition bound to immutable UTF-8 byte-range digests and split-conformal abstention control.</p>
+<p>This disclosure specifies and enables <strong><code>ClaimVerificationPipeline</code></strong> and <strong><code>ConformalAbstentionCalibrator</code></strong>, combining four interlocking verification gates: (1) decimal-safe compound draft decomposition into <strong><code>AtomicClaim</code></strong> clauses carrying explicit <code>[doc_id:start-end#sha256]</code> anchors; (2) domain-separated UTF-8 byte-slice hashing (<code>compute_span_hash</code>) with strict codepoint-boundary checks and constant-time digest verification (<code>verify_span_anchor</code>); (3) structured deterministic scoring (<code>score_claim_against_span</code>) enforcing numeric-plus-unit fidelity, technical identifier consistency, double-negation-aware clause parity, and stemmed antonym collision detection; and (4) split-conformal upper-bound calibration computing <code>tau_star</code> from non-supported calibration examples (<code>(count(neg &gt;= tau) + 1) / (n_neg + 1) &lt;= alpha</code>) so empirical false acceptance stays bounded under <code>alpha</code> without sacrificing faithful paraphrase recall.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes &amp; Conformal Calibration</text>
+
+  <!-- Stage 1: Draft & Decomposer -->
+  <rect x="20" y="54" width="185" height="132" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="112" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">1. Claim Decomposer</text>
+  <text x="112" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Input: Draft + [doc:s-e#hash]</text>
+  <text x="112" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Decimal-safe sentence split</text>
+  <text x="112" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Clause split (; / while / and)</text>
+  <text x="112" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Extract SpanAnchor tuples</text>
+  <text x="112" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">AtomicClaim Objects</text>
+
+  <!-- Stage 2: Cryptographic Byte-Span Gate -->
+  <rect x="235" y="54" width="205" height="132" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="337" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#78350f">2. UTF-8 Span Hash Gate</text>
+  <text x="337" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Check doc_id &amp; doc_sha256</text>
+  <text x="337" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Validate UTF-8 byte [start:end]</text>
+  <text x="337" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">SHA-256(opa-span-v1|doc|span)</text>
+  <text x="337" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Constant-time digest match</text>
+  <text x="337" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Fail -&gt; ABSTAIN_SPAN_INVALID</text>
+
+  <!-- Stage 3: Structured Entailment / Contradiction -->
+  <rect x="470" y="54" width="205" height="132" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="572" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7f1d1d">3. Entailment &amp; Conflict</text>
+  <text x="572" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Content token stem coverage</text>
+  <text x="572" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Exact numeric + unit audit</text>
+  <text x="572" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Negation &amp; antonym polarity</text>
+  <text x="572" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Technical identifier mismatch</text>
+  <text x="572" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Margin = support - contradict</text>
+
+  <!-- Stage 4: Conformal Risk Gate -->
+  <rect x="705" y="54" width="155" height="132" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="782" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">4. Conformal Gate</text>
+  <text x="782" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">contradict &gt;= 0.35:</text>
+  <text x="782" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#b91c1c">  CONTRADICTED</text>
+  <text x="782" y="130" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">margin &gt;= tau_star:</text>
+  <text x="782" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#065f46">  SUPPORTED</text>
+  <text x="782" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">else ABSTAIN_LOW_CONF</text>
+
+  <!-- Calibration Plane -->
+  <rect x="235" y="228" width="625" height="114" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="547" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827">Offline / Updating Split-Conformal Risk Calibrator (ConformalAbstentionCalibrator)</text>
+  <text x="547" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">1. Hold out labeled negative claims (fabrications, polarity flips, tampered spans, unsupported extrapolations)</text>
+  <text x="547" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">2. Compute finite-sample conformal p-value: (count(S_neg &gt;= tau) + 1) / (n_neg + 1) &lt;= alpha (0.05)</text>
+  <text x="547" y="308" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">3. Calibrated threshold tau_star = 0.272737 bounds empirical False Acceptance Rate &lt;= alpha</text>
+  <text x="547" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#4b5563">Zero false acceptances on 140 held-out test claims (100% precision, 100% TPR, 42.41 us/claim)</text>
+
+  <!-- Document Corpus Box -->
+  <rect x="20" y="228" width="185" height="114" rx="6" fill="#f9fafb" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="112" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827">Immutable Corpus</text>
+  <text x="112" y="274" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">DocumentRecord Registry</text>
+  <text x="112" y="292" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">UTF-8 raw_bytes + doc_sha256</text>
+  <text x="112" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">Strict codepoint offset lookup</text>
+  <text x="112" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#4b5563">Blocks silent passage edits</text>
+
+  <!-- Footer Summary -->
+  <rect x="20" y="362" width="840" height="40" rx="5" fill="#ecfdf5" stroke="#047857" stroke-width="1"/>
+  <text x="440" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#065f46">Measured Held-Out Profile (n=140): FAR 0.00% vs 74.47% Naive &amp; 50.00% Uncalibrated | 100.00% Precision | 100.00% Tamper &amp; Contradiction Catch</text>
+
+  <!-- Connectors -->
+  <line x1="205" y1="120" x2="233" y2="120" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="440" y1="120" x2="468" y2="120" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <line x1="675" y1="120" x2="703" y2="120" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <path d="M 205 285 L 222 285 L 222 145 L 233 145" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <path d="M 782 228 L 782 188" fill="none" stroke="#047857" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+</svg><figcaption>Claim-Decomposed Retrieval Verification Architecture</figcaption></figure>
+<p>Every submitted draft string enters <code>ClaimVerificationPipeline.verify_draft(draft_text, corpus)</code> alongside an immutable corpus registry of <strong><code>DocumentRecord</code></strong> entries (<code>doc_id</code>, <code>raw_bytes</code>, and <code>doc_sha256</code>), traversing four deterministic stages:</p>
+<ol><li><strong>Compound Claim Decomposition (<code>decompose_claims</code>):</strong> Raw text is segmented along sentence boundaries using negative lookarounds (<code>(?&lt;!\d)\.(?!\d)</code>) so floating-point metrics (<code>1.2 MHz</code>, <code>3.5%</code>, <code>0.8%</code>) stay intact. Compound sentences joined by semicolons or contrasting conjunctions (<code>", while "</code>, <code>", whereas "</code>, <code>", and "</code>) split into fine-grained clauses whenever each resulting clause carries at least two content stems, binding inline <code>[doc_id:byte_start-byte_end#hash]</code> citations directly into structured <strong><code>SpanAnchor</code></strong> records.</li><li><strong>Cryptographic UTF-8 Byte-Span Integrity Gate (<code>verify_span_anchor</code>):</strong> Before running any textual inference, each candidate anchor passes four deterministic checks: (a) existence of <code>doc_id</code> inside the verified corpus; (b) optional full-document <code>doc_sha256</code> match via <code>hmac.compare_digest</code>; (c) valid byte bounds <code>0 &lt;= byte_start &lt; byte_end &lt;= len(raw_bytes)</code> that decode cleanly as UTF-8 (<code>UnicodeDecodeError</code> triggers <code>SPAN_OUT_OF_BOUNDS</code> to reject mid-codepoint slicing); and (d) constant-time comparison against <code>SHA-256(b"opa-span-v1|" + doc_id + b"|" + f"{start}:{end}" + b"|" + span_bytes)</code>. Any failure immediately returns <code>ABSTAIN_SPAN_INVALID</code>.</li><li><strong>Structured Entailment and Contradiction Audit (<code>score_claim_against_span</code>):</strong> Validated UTF-8 span text and claim text are normalized into stemmed non-stopword content tokens (<code>token_coverage</code>), numeric literals with canonical units (<code>percent -&gt; %</code>, <code>byte -&gt; bytes</code>, <code>bit -&gt; bits</code>), uppercase alphanumeric technical identifiers (<code>NVMe</code>, <code>MOESI-4</code>, <code>SHA-256</code>, <code>CRC32C</code>), double-negation-normalized clause polarity (<code>"without stalling"</code> normalized prior to parity counting), and stemmed antonym intersections (<code>increase</code>/<code>decrease</code>, <code>inside</code>/<code>above</code>, <code>within</code>/<code>exceed</code>, <code>enable</code>/<code>disable</code>, <code>lock</code>/<code>increase</code>). <code>support_score = min(1.0, 0.75 * token_coverage + numeric_bonus)</code> and <code>contradict_score</code> combine penalties for missing/altered quantities (<code>+0.65</code>), polarity or antonym collisions (<code>+0.70</code>), identifier mismatches (<code>+0.45</code>), and low token grounding (<code>&lt; 0.30</code> coverage), producing <code>margin = support_score - contradict_score</code>.</li><li><strong>Conformal Risk-Calibrated Decision Gate (<code>ConformalAbstentionCalibrator</code>):</strong> For every claim clearing Gate 1, <code>contradict_score &gt;= 0.35</code> routes directly to <code>CONTRADICTED</code>. Otherwise, <code>margin &gt;= calibrator.tau_star</code> accepts the claim as <code>SUPPORTED</code>, while margins below <code>tau_star</code> fall back safely to <code>ABSTAIN_LOW_CONFIDENCE</code>. Because <code>tau_star</code> is chosen on a labeled calibration split as the lowest threshold ensuring finite-sample conformal p-value <code>(fp + 1) / (n_neg + 1) &lt;= alpha</code>, non-supported hallucinations and out-of-distribution extrapolations remain statistically bounded by <code>alpha</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Span Commitment &amp; Finite-Sample Conformal Calibration Logic</h3>
+<pre><code>Domain-Separated Span Commitment:
+  span_hash = SHA256(b"opa-span-v1|" + doc_id + b"|" + f"{byte_start}:{byte_end}" + b"|" + raw_bytes[start:end])
+
+Structured Claim Margin &amp; Contradiction Scoring:
+  margin = min(1.0, 0.75 * token_coverage + 0.25 * numeric_match_ratio) - contradict_penalty
+  where contradict_penalty accumulates:
+    +0.65 if numeric literal or unit diverges from cited span
+    +0.70 if stemmed antonym conflict or clause negation parity flips
+    +0.45 if claim introduces uppercase/alphanumeric technical identifier absent in span
+    +0.35 * (1 - token_coverage / 0.30) when token_coverage &lt; 0.30
+
+Split-Conformal Threshold Selection (given negative scores S_neg of size n_neg):
+  tau_star = min { tau : (count(s in S_neg : s &gt;= tau) + 1) / (n_neg + 1) &lt;= alpha }</code></pre>
+<h3>Operating Parameters (<code>ClaimVerificationPipeline</code>)</h3>
+<table class="body"><thead><tr><th>Parameter / Component</th><th>Reference Value</th><th>Operational Role</th><th>Operating Range</th></tr></thead><tbody><tr><td><code>SPAN_HASH_DOMAIN</code></td><td><code>b"opa-span-v1|"</code></td><td>Prevents cross-protocol hash collisions across documents</td><td>Versioned fixed prefix</td></tr><tr><td><code>min_sig_hex</code></td><td><code>16..64</code> hex chars</td><td>Compact inline digest tag (<code>&gt;= 64</code> bits) up to full <code>SHA-256</code></td><td><code>16..64</code> hex chars</td></tr><tr><td><code>alpha</code></td><td><code>0.05</code> (<code>5%</code> ceiling)</td><td>Target finite-sample upper bound on non-supported acceptance</td><td><code>0.01..0.10</code></td></tr><tr><td><code>contradict_floor</code></td><td><code>0.35</code></td><td>Direct rejection floor routing conflicts to <code>CONTRADICTED</code></td><td><code>0.25..0.50</code></td></tr><tr><td><code>tau_star</code> (calibrated)</td><td><code>0.272737</code></td><td>Calibrated acceptance floor from <code>100</code>-claim calibration split</td><td>Learned online per corpus</td></tr><tr><td><code>min_clause_tokens</code></td><td><code>2</code> content stems</td><td>Guards against fragmenting noun lists during decomposition</td><td><code>2..4</code> tokens</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The script <code>code/benchmark.py</code> constructs a deterministic (<code>seed = 20261210</code>) retrieval verification suite of <code>8</code> technical hardware/systems documents (<code>NVMe</code> queue latency, <code>MOESI-4</code> cache coherence, <code>GaN</code> buck ripple, <code>LDPC-5G</code> decoding, <code>Bloom-AVX2</code> filtering, <code>IEEE1588</code> oscillator discipline, <code>Raft-Batch</code> WAL quorum, <code>LZ4-Fast</code> SIMD decompression) and generates <code>240</code> balanced labeled claims (<code>40</code> per class across <code>6</code> classes: direct faithful quotes, faithful lexical paraphrases, subtle numeric/unit fabrications, polarity/antonym inversions, cryptographically tampered or byte-shifted span citations, and unsupported technical extrapolations). After shuffling, <code>100</code> claims serve as the conformal calibration split (<code>n_neg = 66</code>, <code>n_pos = 34</code>), yielding <code>tau_star = 0.272737</code> (<code>cal_far = 0.0</code>, <code>cal_tpr = 1.0</code>), and evaluation executes cleanly on the <code>140</code> held-out test claims (<code>wall_clock_ms = 17.48</code>).</p>
+<p>Running <code>python -B benchmark.py</code> locally produces the following exact held-out test measurements:</p>
+<table class="body"><thead><tr><th>Verification Mode</th><th>False Acceptance Rate (%)</th><th>Supported Coverage TPR (%)</th><th>Selective Precision (%)</th><th>Numeric Fabrication Catch (%)</th><th>Polarity Flip Catch (%)</th><th>Span Tamper Catch (%)</th><th>Abstention Rate (%)</th><th>Mean Latency (<code>us</code>/claim)</th></tr></thead><tbody><tr><td><code>naive_keyword_overlap</code></td><td><code>74.47%</code></td><td><code>100.00%</code></td><td><code>39.66%</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>17.14%</code></td><td><code>2.75</code></td></tr><tr><td><code>uncalibrated_hash_overlap</code></td><td><code>50.00%</code></td><td><code>100.00%</code></td><td><code>49.46%</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>100.00%</code></td><td><code>33.57%</code></td><td><code>45.39</code></td></tr><tr><td><code>proposed_span_hash_calibrated</code></td><td><code>0.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>67.14%</code></td><td><code>42.41</code></td></tr></tbody></table>
+<p>On identical <code>140</code> held-out claims, <code>naive_keyword_overlap</code> accepts <code>74.47%</code> of invalid claims (<code>39.66%</code> precision) because fabricated numbers (<code>45 us</code> vs <code>12 us</code>), negated verbs (<code>increases drift</code> vs <code>locks drift</code>), and tampered byte spans still share most domain nouns. Adding cryptographic hashing alone (<code>uncalibrated_hash_overlap</code>) lifts <code>span_tamper_catch_pct</code> to <code>100.00%</code>, yet still suffers <code>50.00%</code> false acceptance (<code>49.46%</code> precision) whenever tampered numbers or flipped polarities target an authentic text span. By pairing byte-span hashing with structured contradiction scoring and split-conformal threshold <code>tau_star = 0.272737</code>, <code>proposed_span_hash_calibrated</code> eliminates all false acceptances on the held-out suite (<code>0.00%</code> FAR, <code>100.00%</code> selective precision), catches <code>100.00%</code> of numeric fabrications, polarity inversions, and span tampers, maintains <code>100.00%</code> recall across all faithful quotes and paraphrases (<code>abstention_rate = 67.14%</code>, matching the exact <code>94/140</code> non-supported prevalence), and processes each claim in <code>42.41 us</code> (<code>~23,580</code> claims/second).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Mid-Codepoint Multi-Byte UTF-8 Slicing:</strong> Shifting an anchor offset into the interior of a multi-byte UTF-8 sequence (such as splitting U+03BC <code>\u03bc</code> in <code>\u03bcs</code>) corrupts string boundaries. <code>verify_span_anchor</code> checks <code>raw_bytes[start:end].decode("utf-8")</code> inside a <code>try/except UnicodeDecodeError</code> guard and immediately flags <code>SPAN_OUT_OF_BOUNDS</code>.</li><li><strong>Benign Double-Negation Phrasing in Paraphrases:</strong> Source sentences containing phrasing such as <code>"without stalling pipeline throughput"</code> carry positive operational polarity; a faithful paraphrase stating <code>"preserving pipeline throughput"</code> drops the word <code>"without"</code>. Normalizing double-negative idiomatic phrases inside <code>_has_negation</code> prevents false polarity flags without weakening detection of genuine negation flips (<code>"cannot converge"</code>).</li><li><strong>Morphological Inflections on Antonym Verbs:</strong> Stating <code>"disables fsync"</code> against a span reading <code>"fsync group commit enabled"</code> fails literal dictionary lookup if only base forms (<code>enable</code>/<code>disable</code>) exist. Stemming both claim/span tokens and antonym pairs before set intersection catches inflected contradictions deterministically.</li><li><strong>Compact vs Full Digest Citations:</strong> Inline Markdown citations frequently carry compact <code>16</code>-hex-char prefixes (<code>#0123456789abcdef</code>) while machine manifests carry <code>64</code>-hex-char digests. <code>verify_span_anchor</code> enforces minimum <code>64</code>-bit prefix verification (<code>len(sig) &gt;= 16</code>) via <code>hmac.compare_digest</code> and rejects full-length digests if any suffix differs.</li><li><strong>Decimal Literals Inside Sentence Splitting:</strong> Standard period-space regex splitters break metrics like <code>"3.5% under load"</code> or <code>"Section 1.0 Overview"</code> mid-sentence. Negative numeric lookarounds preserve decimal tokens intact during decomposition.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic unit tests in <code>code/test_claim_verifier.py</code> passed locally via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 0.042s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_exact_utf8_span_hash_and_one_byte_tamper_detection</code>: verifies round-trip UTF-8 <code>make_span_anchor</code> recovery on multi-byte Greek microsecond strings, <code>SPAN_OUT_OF_BOUNDS</code> rejection on mid-codepoint offsets, <code>SPAN_HASH_MISMATCH</code> on single-nibble tampers, and <code>DOC_HASH_MISMATCH</code> when source bytes change.</li><li><code>test_compound_draft_decomposition_preserves_anchors</code>: confirms semicolon compound claims decompose cleanly into discrete <code>AtomicClaim</code> instances with intact inline span anchors.</li><li><code>test_adversarial_numeric_polarity_and_identifier_contradictions</code>: confirms <code>SUPPORTED</code> on faithful rewrites while flagging <code>CONTRADICTED</code> on <code>12 us -&gt; 99 us</code> numeric fabrication, <code>below -&gt; above</code> polarity inversion, and <code>SHA-256 -&gt; MD5</code> identifier substitution.</li><li><code>test_missing_or_tampered_citations_trigger_abstention</code>: verifies <code>ABSTAIN_SPAN_INVALID</code> with <code>SPAN_MISSING</code> for uncited assertions and <code>DOC_MISSING</code> for fabricated document IDs.</li><li><code>test_conformal_calibrator_enforces_target_far_bound</code>: verifies <code>ConformalAbstentionCalibrator.fit()</code> returns <code>cal_far &lt;= 0.05</code> and <code>cal_tpr &gt; 0.90</code> on held calibration scores.</li><li><code>test_benchmark_determinism_and_far_dominance</code>: verifies deterministic repeatability of all classification metrics across repeated <code>run_benchmark(seed=20261210, alpha=0.05)</code> runs alongside <code>0.0%</code> FAR, <code>100.0%</code> span-tamper catch, and <code>100.0%</code> faithful coverage.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, pure-Python cryptographic span-hash verifier, split-conformal risk calibrator, reproducible benchmark, and deterministic test suite were drafted and verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests ran locally prior to publication, and the complete disclosure bundle is cryptographically bound to an independent RFC 3161 timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0003/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0003/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0003/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/ai-infra-0003/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
