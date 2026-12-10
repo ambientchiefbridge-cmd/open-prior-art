@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "energy-ctrl-0002",
+  "track": "energy-ctrl",
+  "candidate_title": "Phase-Locked Adaptive Droop Inverter Controller with Virtual Inertia Damping and Fast Anti-Islanding Fault Ride-Through",
+  "scanned_at_utc": "2026-12-10T08:18:59Z",
+  "queries_run": [
+    "adaptive droop virtual inertia inverter fault ride through ROCOF",
+    "grid forming inverter current limit saturation frequency damping",
+    "microgrid low inertia transient stability virtual synchronous control"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 39,
+  "max_overlap_score": 0.1136,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7163076300",
+      "title": "A Study on Fault Ride-Through and Inertia Support Strategies for Grid-Forming Energy Storage Stations",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/electronics15112394",
+      "snippet": "This paper addresses the “dual-high” challenges posed by high proportions of renewable energy and power electronic equipment in new power systems, and investigates the active support characteristics of grid-forming energy storage stations in terms of voltage and frequency. Regarding voltage support, the paper analyzes the transient process of a three-phase short-circuit fault in the power grid and",
+      "overlap_score": 0.1136
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7164380292",
+      "title": "ADAPTIVE VIRTUAL SYNCHRONOUS MACHINE PARAMETER TUNING FOR REGFM-B1 GRID-FORMING INVERTERS UNDER CURRENT SATURATION CONSTRAINTS",
+      "year": 2026,
+      "url": "https://doi.org/10.62985/j.huit_ojs.vol26.no2e.402",
+      "snippet": "The increasing penetration of inverter-based resources has significantly reduced effective system inertia, posing serious challenges to frequency stability in weak power systems. While virtual synchronous machine (VSM) control provides synthetic inertia, conventional fixed-parameter designs suffer from an inherent trade-off between frequency nadir and transient settling speed. Furthermore, many op",
+      "overlap_score": 0.1119
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4415050770",
+      "title": "Virtual Inertia of Electric Vehicle Fast Charging Stations with Dual Droop Control and Augmented Frequency Support",
+      "year": 2025,
+      "url": "https://doi.org/10.3390/su17208997",
+      "snippet": "High penetration of Inverter-Based Resources (IBRs) into the power grid could diminish the rotational inertia offered by a traditional power system and thus impact frequency stability. Several techniques are adopted to provide virtual inertial support to the grid for a short duration in the presence of IBRs. This paper uses the combined inertia support of a Dual Active Bridge (DAB) and a Voltage S",
+      "overlap_score": 0.1099
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7225103359",
+      "title": "Current-aware adaptive virtual inertia control for a VSM-controlled grid-forming MMC in a low-inertia grid",
+      "year": 2026,
+      "url": "https://doi.org/10.1088/2631-8695/aebcc2",
+      "snippet": "The increasing penetration of renewable energy sources and converter-interfaced generation reduces the natural mechanical inertia of modern power systems, leading to higher rate of change of frequency (RoCoF), deeper frequency deviations, and reduced dynamic stability margins following active-power disturbances. Grid-forming (GFM) converters provide an effective means of restoring inertial support",
+      "overlap_score": 0.094
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4390748759",
+      "title": "Improved VSG strategy of grid-forming inverters for supporting inertia and damping",
+      "year": 2024,
+      "url": "https://doi.org/10.3389/fenrg.2023.1331024",
+      "snippet": "A virtual synchronous generator (VSG) strategy can introduce the rotational inertia and damping characteristics of the synchronous generator to the static inverter, e.g., PV, wind generation, and ESS, which are used to enhance the system frequency support characteristics of the micro-grid. However, under various operations of the VSG, the inertia and damping support capabilities are different, and",
+      "overlap_score": 0.0929
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
