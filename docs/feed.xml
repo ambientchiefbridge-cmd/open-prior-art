@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-09T08:30:20Z</updated>
+  <updated>2026-12-10T08:22:45Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0002/</id>
+    <title>energy-ctrl-0002: Phase-Locked Adaptive Droop Inverter Controller with Virtual Inertia Damping and Fast Anti-Islanding Fault Ride-Through</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0002/"/>
+    <updated>2026-12-10T08:21:49Z</updated>
+    <summary>High inverter penetration lowers grid rotational inertia, causing frequency excursions and nuisance trips during transient voltage sags. An adaptive virtual-inertia droop law with bounded ROCOF clamping and smooth current-limit saturation stabilizes frequency without losing synchronization.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0002/</id>
     <title>edge-hw-0002: Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window</title>

@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **11** | Open seed topics in backlog: **25**
+Published machine-verified defensive disclosures: **12** | Open seed topics in backlog: **24**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `energy-ctrl-0002` | `energy-ctrl` | `H02J 3/38, G05B 19/042, Y02E 10/56` | 2026-12-10 | Phase-Locked Adaptive Droop Inverter Controller with Virtual Inertia Damping and Fast Anti-Islanding Fault Ride-Through | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0002/) / [PDF](disclosures/energy-ctrl-0002/disclosure.pdf) |
 | `edge-hw-0002` | `edge-hw` | `H04L 69/22, H04L 1/00, H04W 28/06` | 2026-12-09 | Zero-Allocation COBS-Framed Telemetry and Command Wire Protocol with Dual-CRC32C Header/Payload Integrity and Monotonic Replay Window | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0002/) / [PDF](disclosures/edge-hw-0002/disclosure.pdf) |
 | `open-bio-0002` | `open-bio` | `G16H 40/60, A61B 5/00, G06F 17/14` | 2026-12-09 | Real-Time Motion-Artifact-Resistant Photoplethysmography (PPG) Pulse-Rate Estimator Using Dual-Band Wavelet Thresholding and Accelerometer Adaptive Cancellation | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0002/) / [PDF](disclosures/open-bio-0002/disclosure.pdf) |
 | `dist-data-0002` | `dist-data` | `G06F 16/22, G06F 16/2455` | 2026-12-08 | Write-Amplification-Bounded Lakehouse Micro-Partition Compaction Planner Using Query-Predicate Heatmaps and Z-Order Overlap Scoring | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0002/) / [PDF](disclosures/dist-data-0002/disclosure.pdf) |
@@ -24,7 +25,6 @@ Published machine-verified defensive disclosures: **11** | Open seed topics in b
 | --- | --- | --- | --- | --- |
 | `ai-infra-0003` | `ai-infra` | 92 | `G06N 5/04, G06F 16/33` | Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration |
 | `dist-data-0003` | `dist-data` | 92 | `G06F 9/48, G06F 11/14` | Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation |
-| `energy-ctrl-0002` | `energy-ctrl` | 92 | `H02J 3/38, G05B 19/042, Y02E 10/56` | Phase-Locked Adaptive Droop Inverter Controller with Virtual Inertia Damping and Fast Anti-Islanding Fault Ride-Through |
 | `ai-infra-0004` | `ai-infra` | 91 | `G06N 3/08, G06F 9/48` | Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals |
 | `crypto-verif-0003` | `crypto-verif` | 91 | `H04L 9/30, H04L 9/32` | Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding |
 | `energy-ctrl-0003` | `energy-ctrl` | 91 | `F24F 11/64, G05B 13/02, Y02B 30/00` | Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions |
