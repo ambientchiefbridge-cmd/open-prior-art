@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "ai-infra-0003",
+  "track": "ai-infra",
+  "candidate_title": "Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration",
+  "scanned_at_utc": "2026-12-10T08:25:04Z",
+  "queries_run": [
+    "claim decomposition retrieval verification span hash abstention",
+    "hallucination detection exact byte offset citation verification",
+    "calibrated abstention retrieval augmented generation"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 39,
+  "max_overlap_score": 0.1017,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7222891378",
+      "title": "EvidenceTrust AI: An Evidence-Grounded Framework for Claim-Level Verification, Calibrated Abstention, and Citation Evaluation in Retrieval- Augmented Generation",
+      "year": 2026,
+      "url": "https://doi.org/10.13140/rg.2.2.24004.18566",
+      "snippet": "",
+      "overlap_score": 0.1017
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7212396923",
+      "title": "SearchTrust ML: A Claim-Level Evaluation Protocol for Grounding, Citation Correctness, Temporal Validity, Contradiction Risk, and Abstention in AI Search Answers",
+      "year": 2026,
+      "url": "https://doi.org/10.5281/zenodo.22692827",
+      "snippet": "Search outputs produced by AI can be fluent and well cited yet still contain unsupported, outdated, incomplete, or internally inconsistent claims. Prior work offers many useful but largely separate methods for factuality estimation, claim decomposition, evidence retrieval, natural-language inference, citation evaluation, retrieval-augmented generation assessment, temporal freshness, confidence cal",
+      "overlap_score": 0.081
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7226013721",
+      "title": "Adaptive Retrieval and Evidence Calibration for Reliable Retrieval-Augmented Generation",
+      "year": 2026,
+      "url": "https://doi.org/10.54097/arjehm36",
+      "snippet": "Retrieval-augmented generation (RAG) can expose a response to incorrect evidence when a retrieved source is plausible but mismatched. This paper presents ACRE, a compact pipeline that couples query-dependent reranking depth, source-evidence confidence estimation, and a selective output decision. A BM25 candidate list is augmented with lexical similarity signals; logistic confidence models select o",
+      "overlap_score": 0.0744
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4416066396",
+      "title": "HALT-RAG: A Task-Adaptable Framework for Hallucination Detection with Calibrated NLI Ensembles and Abstention",
+      "year": 2025,
+      "url": "https://doi.org/10.48550/arxiv.2509.07475",
+      "snippet": "Detecting content that contradicts or is unsupported by a given source text is a critical challenge for the safe deployment of generative language models. We introduce HALT-RAG, a post-hoc verification system designed to identify hallucinations in the outputs of Retrieval-Augmented Generation (RAG) pipelines. Our flexible and task-adaptable framework uses a universal feature set derived from an en",
+      "overlap_score": 0.074
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7165572977",
+      "title": "Evidence-Calibrated RAG for Unanswerable Question Answering: Retrieval Coverage, Abstention Calibration, and Hallucination-Proxy Analysis on SQuAD 2.0",
+      "year": 2025,
+      "url": "https://doi.org/10.51903/jtie.v4i2.536",
+      "snippet": "This paper presents a controlled and reproducible empirical study of evidence-calibrated retrieval-augmented question answering (RAG) for answerable and unanswerable reading-comprehension tasks using the SQuAD 2.0 benchmark. The study focuses on whether a system should abstain when retrieved evidence is insufficient rather than always producing an answer. Six lightweight architectures were evaluat",
+      "overlap_score": 0.0738
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
