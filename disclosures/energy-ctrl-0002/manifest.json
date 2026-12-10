@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "energy-ctrl-0002",
+  "track": "energy-ctrl",
+  "cpc": [
+    "H02J 3/38",
+    "G05B 19/042",
+    "Y02E 10/56"
+  ],
+  "title": "Phase-Locked Adaptive Droop Inverter Controller with Virtual Inertia Damping and Fast Anti-Islanding Fault Ride-Through",
+  "abstract": "High inverter penetration lowers grid rotational inertia, causing frequency excursions and nuisance trips during transient voltage sags. An adaptive virtual-inertia droop law with bounded ROCOF clamping and smooth current-limit saturation stabilizes frequency without losing synchronization.",
+  "topic_score": 92,
+  "published_at_utc": "2026-12-10T08:21:49Z",
+  "published_at_ct": "2026-12-10T02:21:49-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "963bbc0e66e3a0604d20327a83f1538357b396864c100eb7d5ed8df6c7228816",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-10T08:21:48Z",
+  "files": [
+    {
+      "path": "disclosures/energy-ctrl-0002/code/benchmark.py",
+      "bytes": 6828,
+      "sha256": "67b4dddfe86bb7c9a49e127a1db6a90e22b30a0e49aab3af1dd42a7b54e18a46"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0002/code/inverter_controller.py",
+      "bytes": 18412,
+      "sha256": "e19ac9662742db7837620cd4b36872abff1022a05dc8017716e874d8cc1fb916"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0002/code/test_inverter_controller.py",
+      "bytes": 5853,
+      "sha256": "40e1f41e0966357871f497d6bb9ae66a343a797c41377620196511f2f2bde63b"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0002/diagrams/architecture.svg",
+      "bytes": 7635,
+      "sha256": "d47445587c5602c428b976384fc2fbfada54eebd2f75fc57d7729148e5f1a7bd"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0002/disclosure.md",
+      "bytes": 18779,
+      "sha256": "f4bb66a84785a2cf8cb1adcf256f735768b16f47c7a0195c6a374fd26408c591"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0002/disclosure.pdf",
+      "bytes": 373693,
+      "sha256": "71fab218b42e11e216aa28413278451f182a8228f06bfd5b43e14459860a8fce"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0002/prior_art_report.json",
+      "bytes": 4773,
+      "sha256": "e7fc8389182e38b071f4d3201be5f3acbf7b310dc643b6aee4af3eb37c304fef"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0002/timestamp.tsr",
+      "bytes": 6006,
+      "sha256": "6398d37565b625385f6974172db107912f2076df047333cb80b469f00a781f68"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0002/timestamp_proof.json",
+      "bytes": 1259,
+      "sha256": "4139f1121aede65dcff6a34ac02e33dbb2c79bc034c00f33b92076e0062094c6"
+    },
+    {
+      "path": "docs/disclosures/energy-ctrl-0002/index.html",
+      "bytes": 37619,
+      "sha256": "86adb11a4f3bd9c556a26ac6f9a05edfafbfb70c9ea26961efbf14e6153282d4"
+    }
+  ]
+}
