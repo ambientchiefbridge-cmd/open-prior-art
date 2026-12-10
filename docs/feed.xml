@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-10T08:22:45Z</updated>
+  <updated>2026-12-10T08:28:38Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0003/</id>
+    <title>ai-infra-0003: Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0003/"/>
+    <updated>2026-12-10T08:27:37Z</updated>
+    <summary>Retrieval-augmented systems routinely emit plausible citations that contradict or misquote retrieved passages. Decomposing draft outputs into atomic claims bound to cryptographic byte-range span hashes with calibrated entailment/contradiction abstention prevents silent fabrication.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0002/</id>
     <title>energy-ctrl-0002: Phase-Locked Adaptive Droop Inverter Controller with Virtual Inertia Damping and Fast Anti-Islanding Fault Ride-Through</title>
