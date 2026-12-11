@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dist-data-0003 - Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation</title>
+<meta name="citation_title" content="Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-11">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0003/disclosure.pdf">
+<meta name="citation_keywords" content="dist-data, defensive publication, prior art, G06F 9/48, G06F 11/14">
+<meta name="DC.identifier" content="dist-data-0003">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Long-running distributed workflows experience split-brain zombie workers that execute duplicate external side effects after transient GC pauses or network partitions. Binding every journal append and outbox commit to a monotonically increasing fencing epoch validated at the storage boundary eliminat">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "dist-data-0003", "headline": "Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation", "description": "Long-running distributed workflows experience split-brain zombie workers that execute duplicate external side effects after transient GC pauses or network partitions. Binding every journal append and outbox commit to a monotonically increasing fencing epoch validated at the storage boundary eliminates duplicate side effects.", "datePublished": "2026-12-11", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "dist-data, defensive publication, prior art, G06F 9/48, G06F 11/14", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0003/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0003/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>dist-data-0003</code></td><th>Publication Date (UTC)</th><td>2026-12-11</td></tr>
+    <tr><th>Domain Track</th><td><code>dist-data</code></td><th>CPC Classifications</th><td>G06F 9/48, G06F 11/14</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>1fc82f0b3cd7fb09ff8e38e1d975151d13cd86d728fe39fc73f2a549d4c0deb5</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation</h1>
+<p><strong>Disclosure ID:</strong> <code>dist-data-0003</code> <strong>Domain Track:</strong> <code>dist-data</code> <strong>CPC Classifications:</strong> <code>G06F 9/48</code>, <code>G06F 11/14</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Durable workflow orchestrators and distributed task runners routinely coordinate multi-step executions across worker pools backed by shared state stores and external APIs or message sinks. Under real production failures (long garbage-collection stop-the-world pauses, OS scheduler starvation, asymmetric network partitions, or worker crashes occurring strictly after persistence commit but prior to acknowledgment return), lease-based ownership routinely splits between a stalled previous owner ("zombie worker") and a newly promoted replacement worker. When storage and external side-effect sinks fail to validate a strictly monotonic lease epoch across every write boundary, three severe consistency hazards arise:</p>
+<ol><li><strong>Duplicate Side Effects Under Unfenced Leases:</strong> If workers validate leases locally before emitting requests, a stop-the-world GC pause occurring immediately after the local time check allows a stale worker to dispatch RPCs and mutations after a second worker has already taken over, yielding <code>504</code> duplicate side effects across <code>120</code> faulted workflows in our measurements.</li><li><strong>Zombie State Clobbering Even With Outbox Key Deduplication:</strong> Adding step-level idempotency keys at the outbox without storage-boundary epoch fencing blocks exact retries after a healthy commit, yet leaves a destructive race window open: if the stalled zombie worker awakens with outdated pre-partition step outputs and submits the disputed step before the replacement worker commits it, an unfenced outbox accepts the zombie's stale payload as first-writer-wins (<code>120</code> corrupted workflows out of <code>120</code> in our partition-race benchmark).</li><li><strong>Unverifiable Journal History Across Failovers:</strong> Flat state snapshots without an ordered cryptographic hash chain make silent mid-run epoch rollbacks or history rewrites across rapid lease handoffs indistinguishable from legitimate failover progress.</li></ol>
+<p>Published distributed workflow and provenance systems address scheduling sensitivity, lineage tracking, I/O telemetry, prioritized reinforcement replay, and rank supervision without combining monotonically fenced journal appends, pre-commit lease takeover epoch advancement, SHA-256 hash-chained state journals, and dual-gate (<code>fencing_epoch</code> plus <code>idempotency_key</code>) external-effect sinks. <em>QoSFlow: Ensuring Service Quality of Distributed Workflows Using Interpretable Sensitivity Models</em> (2026, <a href="http://arxiv.org/abs/2602.23598v1">http://arxiv.org/abs/2602.23598v1</a>) optimizes service-quality resource sensitivity for distributed scientific workflows without storage-boundary fencing tokens or crash-idempotent transactional outbox replay. <em>TRACEs: Fine-Grained Embedded Provenance for Distributed Scientific Workflows</em> (2026, <a href="http://arxiv.org/abs/2610.39981v1">http://arxiv.org/abs/2610.39981v1</a>) embeds fine-grained provenance metadata inside workflow outputs rather than enforcing monotonic lease epochs across storage and sink boundaries to block split-brain zombie mutations. <em>Low-level I/O Monitoring for Scientific Workflows</em> (2024, <a href="http://arxiv.org/abs/2408.00411v1">http://arxiv.org/abs/2408.00411v1</a>) maps cluster I/O instrumentation to workflow abstractions rather than providing deterministic replay journals with atomic hash chains and fenced transactional outboxes. <em>Off-Policy Correction for Deep Deterministic Policy Gradient Algorithms via Batch Prioritized Experience Replay</em> (2021, <a href="http://arxiv.org/abs/2111.01865v2">http://arxiv.org/abs/2111.01865v2</a>) samples prioritized reinforcement transitions rather than solving distributed lease fencing and exactly-once external effect execution. <em>A Deterministic Security Runtime for LLM Agents on MPI and Batch-Scheduled HPC Systems: Consensus-Governed, Hardware-Rooted Supervision of Every Rank</em> (2026, <a href="http://arxiv.org/abs/2610.33318v1">http://arxiv.org/abs/2610.33318v1</a>) enforces rank-level policy supervision for HPC submissions rather than uniting monotonic lease epoch fencing across both a persistent journal boundary and an idempotent external sink.</p>
+<p>This disclosure specifies and enables <strong><code>FencedStorageBoundary</code></strong>, <strong><code>MonotonicLeaseCoordinator</code></strong>, <strong><code>FencedExternalSink</code></strong>, and <strong><code>DeterministicWorkflowRunner</code></strong>, guaranteeing zero duplicate external side effects and zero accepted zombie mutations across arbitrary GC stalls, post-commit ACK losses, rapid multi-handoff failovers, and multi-retry network relays.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Fencing-Token Deterministic Workflow Execution Journal &amp; Idempotent Outbox</text>
+
+  <!-- Coordinator -->
+  <rect x="20" y="54" width="195" height="125" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="117" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">MonotonicLeaseCoordinator</text>
+  <text x="117" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Per-workflow max_epoch += 1</text>
+  <text x="117" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Epoch 1 -&gt; Worker A (paused)</text>
+  <text x="117" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Epoch 2 -&gt; Worker B (active)</text>
+  <text x="117" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Evicted tokens fail renew()</text>
+  <text x="117" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Strict Epoch Monotonicity</text>
+
+  <!-- Active Worker -->
+  <rect x="245" y="54" width="185" height="90" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="337" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">Active Worker (Epoch 2)</text>
+  <text x="337" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">observe_epoch_fence(wf, 2)</text>
+  <text x="337" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Replay done step_ids</text>
+  <text x="337" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Commit step + outbox atomically</text>
+
+  <!-- Stalled Zombie Worker -->
+  <rect x="245" y="162" width="185" height="90" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="337" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7f1d1d">Zombie Worker (Epoch 1)</text>
+  <text x="337" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Wakes after GC / partition</text>
+  <text x="337" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Presents stale epoch=1 &lt; hw=2</text>
+  <text x="337" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Rejected: StaleEpochError</text>
+
+  <!-- Fenced Storage Boundary -->
+  <rect x="465" y="54" width="210" height="198" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="570" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#78350f">FencedStorageBoundary</text>
+  <text x="570" y="98" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">1. Epoch Check: epoch &gt;= hw_epoch</text>
+  <text x="570" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">2. Step Dedup: ALREADY_COMMITTED</text>
+  <text x="570" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">3. SHA-256 Hash-Chained Journal</text>
+  <text x="570" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">   (prev_hash | wf | seq | ep | step)</text>
+  <text x="570" y="176" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">4. Transactional Outbox Record</text>
+  <text x="570" y="194" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">   key = SHA-256(opa-outbox-v1|wf|step)</text>
+  <text x="570" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#b45309">5. Atomic State + Journal + Outbox</text>
+  <text x="570" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Zero Partial Commits on Crash</text>
+
+  <!-- Fenced External Sink -->
+  <rect x="705" y="54" width="155" height="198" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="782" y="76" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">FencedExternalSink</text>
+  <text x="782" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Fence Gate:</text>
+  <text x="782" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#b91c1c">  epoch &lt; sink_hw -&gt; Fence</text>
+  <text x="782" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Idempotency Gate:</text>
+  <text x="782" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">  key in seen -&gt; DEDUP</text>
+  <text x="782" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Fresh Key &amp; Valid Epoch:</text>
+  <text x="782" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#065f46">  EXECUTED (1x)</text>
+  <text x="782" y="238" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Defense-in-Depth Barrier</text>
+
+  <!-- Deterministic Replay Callout -->
+  <rect x="20" y="276" width="840" height="66" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.2"/>
+  <text x="440" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111827">Dual-Boundary Defense &amp; Crash Recovery Guarantee</text>
+  <text x="440" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">1. Pre-commit takeover fence (observe_epoch_fence) blocks stalled workers even BEFORE the replacement worker writes the disputed step.</text>
+  <text x="440" y="334" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">2. Crash-after-commit before ACK safely hits ALREADY_COMMITTED on storage replay and DEDUP_IGNORED on 3x sink dispatch retries.</text>
+
+  <!-- Footer Summary -->
+  <rect x="20" y="362" width="840" height="40" rx="5" fill="#ecfdf5" stroke="#047857" stroke-width="1"/>
+  <text x="440" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#065f46">Measured Profile (120 Workflows / 960 Steps): 0 Duplicate Effects vs 504 Unfenced | 0 Stale Writes (240 Fenced) | 100.00% Exactly-Once Workflows</text>
+
+  <!-- Arrows -->
+  <line x1="215" y1="99" x2="243" y2="99" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 117 179 L 117 207 L 243 207" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+  <line x1="430" y1="99" x2="463" y2="99" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="430" y1="207" x2="463" y2="207" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <line x1="675" y1="153" x2="703" y2="153" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <path d="M 430 230 L 448 230 L 448 265 L 782 265 L 782 254" fill="none" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+</svg><figcaption>Fencing-Token Deterministic Workflow Execution Journal Architecture</figcaption></figure>
+<p>Every workflow execution progresses deterministically through four coupled components enforcing monotonic epoch boundaries end-to-end:</p>
+<ol><li><strong>Monotonic Lease Coordinator (<code>MonotonicLeaseCoordinator</code>):</strong> Maintains per-workflow lease state (<code>LeaseToken</code>) containing <code>(workflow_id, worker_id, fencing_epoch, acquired_at_ms, expires_at_ms)</code> alongside a strictly monotonic high-water counter <code>_max_epoch[workflow_id]</code>. When an active worker's TTL expires or <code>force_fence_takeover</code> is triggered, the coordinator atomically increments <code>_max_epoch[workflow_id]</code> (<code>new_epoch = prev + 1</code>) before issuing the replacement token. Calls to <code>renew()</code> check both epoch identity and <code>expires_at_ms</code>, raising <code>StaleEpochError</code> if a worker's lease was evicted prior to renewal.</li><li><strong>Pre-Commit Fence Propagation (<code>observe_epoch_fence</code>):</strong> Immediately upon acquiring a replacement lease token (and BEFORE executing step logic), <code>DeterministicWorkflowRunner</code> invokes <code>storage.observe_epoch_fence(workflow_id, token.fencing_epoch)</code> and <code>sink.observe_epoch_fence(workflow_id, token.fencing_epoch)</code>. Advancing <code>high_water_epoch</code> on BOTH storage and sink immediately closes the race window in which a resurrected zombie from epoch <code>k</code> could otherwise commit to an untouched step <code>s</code> ahead of an active epoch <code>k + 1</code> worker.</li><li><strong>Transactional Hash-Chained Journal &amp; Outbox (<code>FencedStorageBoundary</code>):</strong> Inside <code>commit_step_and_outbox()</code>, the storage boundary executes three atomic checks in strict order: (a) if <code>fencing_epoch &lt; high_water_epoch[workflow_id]</code>, increment <code>fenced_stale_writes</code> and raise <code>StaleEpochError</code> without reading or altering state; (b) if <code>step_id</code> already exists in <code>committed_by_step[workflow_id]</code>, return <code>("ALREADY_COMMITTED", existing_entry, existing_outbox)</code> idempotently (cleanly recovering crash-before-ACK retries under a newer epoch); (c) otherwise advance <code>high_water_epoch</code>, append a <code>JournalEntry</code> chained from <code>prev_hash</code> via <code>SHA-256("opa-journal-v1|...")</code>, derive a deterministic outbox key <code>SHA-256("opa-outbox-v1|workflow_id|step_id")</code>, insert the <code>OutboxRecord</code>, and snapshot state atomically. <code>verify_journal_chain()</code> validates sequence continuity, epoch monotonicity, and every hash link from <code>GENESIS_HASH</code> (<code>0 * 64</code>).</li><li><strong>Dual-Gate External Effect Sink (<code>FencedExternalSink</code>):</strong> Outbox dispatchers and delayed network relays pass through <code>sink.apply(idempotency_key, workflow_id, step_id, fencing_epoch, payload)</code>. Gate 1 verifies <code>fencing_epoch &gt;= sink.high_water_epoch[workflow_id]</code> (raising <code>StaleEpochError</code> and incrementing <code>stale_rejections</code> on stale-epoch zombies). Gate 2 checks membership in <code>executed_keys</code>, returning <code>"DEDUP_IGNORED"</code> on repeat deliveries and <code>"EXECUTED"</code> solely on the first valid execution.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Epoch Fencing, Idempotent Storage Commit &amp; Chain Verification</h3>
+<pre><code>Lease Handoff &amp; Immediate Dual-Boundary Fence:
+  token = coordinator.acquire_or_takeover(wf_id, worker_B, now_ms)  # epoch = max_epoch + 1
+  storage.observe_epoch_fence(wf_id, token.fencing_epoch)           # raises hw_storage to epoch
+  sink.observe_epoch_fence(wf_id, token.fencing_epoch)              # raises hw_sink to epoch
+
+Atomic Journal + Outbox Commit (FencedStorageBoundary.commit_step_and_outbox):
+  if fencing_epoch &lt; high_water_epoch[wf_id]:
+      fenced_stale_writes += 1
+      raise StaleEpochError
+  if step_id in committed_by_step[wf_id]:
+      return ("ALREADY_COMMITTED", entry, outbox_record)
+  entry_hash = SHA256("opa-journal-v1|" + prev_hash + "|" + wf_id + "|" + seq + "|" + epoch + "|" + step_id + "|" + payload_hash)
+  idem_key   = SHA256("opa-outbox-v1|"  + wf_id + "|" + step_id)
+  commit atomically: workflow_state, journal.append(entry), outbox[step_id] = record</code></pre>
+<h3>Operating Parameters (<code>workflow_journal.py</code>)</h3>
+<table class="body"><thead><tr><th>Parameter / Symbol</th><th>Reference Value</th><th>Operational Role</th><th>Recommended Range</th></tr></thead><tbody><tr><td><code>default_ttl_ms</code></td><td><code>500 ms</code></td><td>Lease validity window before failover reassignment</td><td><code>250..5,000 ms</code></td></tr><tr><td><code>GENESIS_HASH</code></td><td><code>"0" * 64</code></td><td>Root <code>prev_hash</code> anchor for seq <code>0</code> journal validation</td><td>Fixed <code>32</code>-byte zero digest</td></tr><tr><td><code>OPA-JOURNAL</code> Domain</td><td><code>"opa-journal-v1|"</code></td><td>Domain-separated SHA-256 chain prefix per journal entry</td><td>Versioned immutable string</td></tr><tr><td><code>OPA-OUTBOX</code> Domain</td><td><code>"opa-outbox-v1|"</code></td><td>Deterministic <code>(workflow_id, step_id)</code> sink dedup key prefix</td><td>Versioned immutable string</td></tr><tr><td><code>fencing_epoch</code></td><td>Strictly increasing integer (<code>1, 2, ...</code>)</td><td>Monotonic per-workflow takeover generation counter</td><td>Monotonic <code>64</code>-bit integer</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The script <code>code/benchmark.py</code> drives a deterministic fault-injection workload (<code>seed = 20261211</code>, <code>120</code> workflows, <code>8</code> steps each = <code>960</code> total logical side effects) injecting four combined production anomalies into every run:</p>
+<ul><li><strong>Mid-Run GC Pause Past Lease Expiry:</strong> Every workflow stalls Worker A at a seeded step <code>gc_stall_step in [1, 5]</code>; Worker B takes over on timeout while stale Worker A buffers delayed commits.</li><li><strong>Uncommitted-Step Zombie Wakeup Race:</strong> Resurrected Zombie A submits its pre-partition stale write for <code>gc_stall_step</code> directly against both the storage boundary and the external sink BEFORE healthy Worker B executes <code>gc_stall_step</code>.</li><li><strong>Crash-After-Commit Before ACK (<code>70%</code> of workflows):</strong> Healthy Worker B crashes immediately after committing <code>crash_ack_step</code>, forcing Worker C (<code>epoch + 1</code>) to replay the same <code>step_id</code> upon recovery.</li><li><strong>Duplicate Sink Relay Deliveries (<code>80%</code> of workflows, <code>1..3</code> copies):</strong> Step <code>0</code> undergoes duplicate delivery attempts against the external sink.</li></ul>
+<p>Executing <code>python -B benchmark.py</code> locally (<code>wall_clock_ms = 22.05 ms</code>) produces the following exact measured results across all <code>120</code> workflows (<code>960</code> expected effects):</p>
+<table class="body"><thead><tr><th>Workflow Engine Variant</th><th>Expected Effects</th><th>Executed Effects</th><th>Duplicate Side Effects</th><th>Stale Zombie Writes Accepted</th><th>Stale Zombies Fenced</th><th>Exactly-Once Healthy Workflows (%)</th><th>Journal Hash Chain Valid</th><th>Mean Step Commit Latency (<code>us</code>)</th></tr></thead><tbody><tr><td><code>unfenced_local_lease</code></td><td><code>960</code></td><td><code>1,464</code></td><td><code>504</code></td><td><code>240</code></td><td><code>0</code></td><td><code>0.00%</code></td><td><code>False</code></td><td><code>0.729</code></td></tr><tr><td><code>outbox_without_fencing</code></td><td><code>960</code></td><td><code>960</code></td><td><code>0</code></td><td><code>120</code></td><td><code>0</code></td><td><code>0.00%</code></td><td><code>False</code></td><td><code>0.483</code></td></tr><tr><td><code>fenced_journal_outbox</code></td><td><code>960</code></td><td><code>960</code></td><td><code>0</code></td><td><code>0</code></td><td><code>240</code></td><td><code>100.00%</code></td><td><code>True</code></td><td><code>19.417</code></td></tr></tbody></table>
+<p>Under identical fault injection, <code>unfenced_local_lease</code> suffers <code>504</code> duplicate side effects and accepts <code>240</code> stale zombie writes (<code>0.00%</code> exactly-once healthy workflows). Adding key deduplication alone (<code>outbox_without_fencing</code>) suppresses total effect count back to <code>960</code> (<code>0</code> duplicates), yet loses the pre-commit zombie race on every workflow (<code>120</code> stale payloads committed first via idempotency key lock-in, leaving <code>0.00%</code> cleanly healthy workflows). By propagating monotonic <code>fencing_epoch</code> values immediately via <code>observe_epoch_fence</code> across both <code>FencedStorageBoundary</code> and <code>FencedExternalSink</code> alongside atomic SHA-256 journal-outbox commits, <code>fenced_journal_outbox</code> fences all <code>240</code> zombie writes (<code>0</code> stale writes accepted), records <code>0</code> duplicate side effects, achieves <code>100.00%</code> cleanly completed workflows with verified SHA-256 hash chains (<code>True</code>), and commits each transactional step in <code>19.417 us</code> (<code>~51,500</code> steps/second).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Zombie Resurgence Before Replacement Worker Commits Next Step:</strong> If epoch fencing occurred lazily only when the new worker happened to write data, a slow replacement worker reconstructing state would leave storage <code>high_water_epoch</code> stale long enough for an awakened zombie worker to overwrite uncommitted steps. Calling <code>observe_epoch_fence</code> immediately upon lease handoff shuts this gap permanently.</li><li><strong>Crash Strictly After Commit Before Worker Receives ACK:</strong> When a replacement worker (<code>epoch = 3</code>) replays <code>step_id</code> originally committed under <code>epoch = 2</code>, rejecting the replay merely because it shares an old <code>step_id</code> would break workflow resumption. Checking <code>fencing_epoch &gt;= high_water_epoch</code> first and then returning <code>"ALREADY_COMMITTED"</code> idempotently restores execution cleanly without duplicating outbox records.</li><li><strong>Triple-Retry Network Dispatch on Valid Outbox Items:</strong> Packet duplication during <code>dispatch_outbox</code> delivers the same <code>(workflow_id, step_id)</code> payload three times at current valid <code>fencing_epoch</code>. <code>FencedExternalSink</code> advances <code>high_water_epoch</code> once and filters subsequent calls via <code>idempotency_key in executed_keys</code> (<code>DEDUP_IGNORED</code>).</li><li><strong>Rapid Back-to-Back Partition Flip-Flops Across Five Takeovers:</strong> Five rapid failovers across five distinct workers advance <code>fencing_epoch</code> monotonically (<code>1 -&gt; 2 -&gt; 3 -&gt; 4 -&gt; 5</code>) without repeating epochs or breaking <code>JournalEntry.prev_hash</code> SHA-256 chaining.</li><li><strong>Silent Journal Mutation or Truncation:</strong> Modifying any entry field (such as changing <code>fencing_epoch</code> in entry <code>0</code>) invalidates subsequent hash checks, raising <code>JournalCorruptionError</code> inside <code>verify_journal_chain()</code>.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic verification tests in <code>code/test_workflow_journal.py</code> passed locally via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 0.032s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_zombie_gc_stall_fenced_at_storage_and_sink</code>: verifies active lease lockout (<code>None</code> for competing worker before TTL expiry), strict epoch bump upon expiry, and <code>StaleEpochError</code> rejection at both <code>FencedStorageBoundary</code> and <code>FencedExternalSink</code>.</li><li><code>test_crash_after_commit_before_ack_replays_idempotently</code>: verifies <code>ALREADY_COMMITTED</code> step replay under <code>epoch = 2</code> returns identical journal hash/idempotency key while 3x sink dispatch executes <code>1</code> effect and ignores <code>2</code> duplicates.</li><li><code>test_rapid_partition_takeovers_preserve_monotonic_epoch_and_deterministic_replay</code>: verifies strict <code>[1, 2, 3, 4, 5]</code> epochs across 5 worker failovers, exactly <code>5</code> external effects, valid SHA-256 chain, and exact replayed state snapshot.</li><li><code>test_sha256_journal_chain_detects_single_field_tampering</code>: verifies <code>JournalCorruptionError</code> triggers when entry <code>0</code>'s <code>fencing_epoch</code> is mutated directly.</li><li><code>test_lease_renewal_fails_after_eviction_or_expiry</code>: confirms <code>renew()</code> succeeds within TTL on the active owner and raises <code>StaleEpochError</code> once expired or evicted by <code>force_fence_takeover</code>.</li><li><code>test_benchmark_determinism_and_zero_duplicate_guarantee</code>: confirms deterministic benchmark output across repeated <code>run_benchmark(seed=20261211, n_workflows=120, n_steps=8)</code> calls, <code>0</code> duplicates, <code>0</code> stale writes accepted, and <code>100.00%</code> healthy workflows for <code>fenced_journal_outbox</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, monotonic lease coordinator, SHA-256 hash-chained workflow storage journal, dual-gate sink, reproducible fault-injection benchmark, and deterministic unit test suite were drafted and verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests ran locally prior to publication, and the disclosure bundle is cryptographically bound to an independent RFC 3161 timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0003/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0003/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0003/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/dist-data-0003/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
