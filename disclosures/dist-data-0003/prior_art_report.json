@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "dist-data-0003",
+  "track": "dist-data",
+  "candidate_title": "Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation",
+  "scanned_at_utc": "2026-12-11T08:20:51Z",
+  "queries_run": [
+    "distributed workflow",
+    "deterministic replay",
+    "lease consensus",
+    "idempotent log"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 30,
+  "max_overlap_score": 0.056,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2602.23598v1",
+      "title": "QoSFlow: Ensuring Service Quality of Distributed Workflows Using Interpretable Sensitivity Models",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2602.23598v1",
+      "snippet": "With the increasing importance of distributed scientific workflows, there is a critical need to ensure Quality of Service (QoS) constraints, such as minimizing time or limiting execution to resource subsets. However, the unpredictable nature of workflow behavior, even with similar configurations, makes it difficult to provide QoS guarantees. For effective reasoning about QoS scheduling, we introdu",
+      "overlap_score": 0.056
+    },
+    {
+      "source": "arxiv",
+      "id": "2610.39981v1",
+      "title": "TRACEs: Fine-Grained Embedded Provenance for Distributed Scientific Workflows",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2610.39981v1",
+      "snippet": "Large-scale scientific workflows run on distributed HPC resources, making it hard to explain how scientific data products are generated and why similar workflow executions can yield very different results. Existing systems usually focus on either distributed workflow execution or provenance management and rarely treat fine-grained provenance as an intrinsic property of distributed scientific data ",
+      "overlap_score": 0.0458
+    },
+    {
+      "source": "arxiv",
+      "id": "2408.00411v1",
+      "title": "Low-level I/O Monitoring for Scientific Workflows",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2408.00411v1",
+      "snippet": "While detailed resource usage monitoring is possible on the low-level using proper tools, associating such usage with higher-level abstractions in the application layer that actually cause the resource usage in the first place presents a number of challenges. Suppose a large-scale scientific data analysis workflow is run using a distributed execution environment such as a compute cluster or cloud ",
+      "overlap_score": 0.043
+    },
+    {
+      "source": "arxiv",
+      "id": "2111.01865v2",
+      "title": "Off-Policy Correction for Deep Deterministic Policy Gradient Algorithms via Batch Prioritized Experience Replay",
+      "year": 2021,
+      "url": "http://arxiv.org/abs/2111.01865v2",
+      "snippet": "The experience replay mechanism allows agents to use the experiences multiple times. In prior works, the sampling probability of the transitions was adjusted according to their importance. Reassigning sampling probabilities for every transition in the replay buffer after each iteration is highly inefficient. Therefore, experience replay prioritization algorithms recalculate the significance of a t",
+      "overlap_score": 0.0415
+    },
+    {
+      "source": "arxiv",
+      "id": "2610.33318v1",
+      "title": "A Deterministic Security Runtime for LLM Agents on MPI and Batch-Scheduled HPC Systems: Consensus-Governed, Hardware-Rooted Supervision of Every Rank",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2610.33318v1",
+      "snippet": "Large language model agents launch simulations on high-performance computing (HPC) systems, where one sbatch or mpirun can commit thousands of node-hours and a forged result can cost lives. Of 23 surveyed systems, none supervises the running job, and none holds when the control host is compromised. We fix both. Enclawed, our deterministic security runtime for AI agents, has until now served a sing",
+      "overlap_score": 0.0382
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

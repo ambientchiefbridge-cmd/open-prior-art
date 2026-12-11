@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "dist-data-0003",
+  "track": "dist-data",
+  "cpc": [
+    "G06F 9/48",
+    "G06F 11/14"
+  ],
+  "title": "Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation",
+  "abstract": "Long-running distributed workflows experience split-brain zombie workers that execute duplicate external side effects after transient GC pauses or network partitions. Binding every journal append and outbox commit to a monotonically increasing fencing epoch validated at the storage boundary eliminates duplicate side effects.",
+  "topic_score": 92,
+  "published_at_utc": "2026-12-11T08:22:57Z",
+  "published_at_ct": "2026-12-11T02:22:57-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "c29aeb7973585f1a9575102b302633ed959d3e60d1c8befef1d0f5f09dbe9aeb",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-11T08:22:57Z",
+  "files": [
+    {
+      "path": "disclosures/dist-data-0003/code/benchmark.py",
+      "bytes": 14229,
+      "sha256": "5d7a4c40212dc10cdc980e399bd72daa24611ff2b2825712a1a9361ee9e03b71"
+    },
+    {
+      "path": "disclosures/dist-data-0003/code/test_workflow_journal.py",
+      "bytes": 7359,
+      "sha256": "bac261c2fe90ec25eaa157a1be976ee332df0db69d5e10124ea43b61960b8321"
+    },
+    {
+      "path": "disclosures/dist-data-0003/code/workflow_journal.py",
+      "bytes": 14180,
+      "sha256": "5b581bec68e5b34e4c5eef35aef67cb2a0e369143a3a5329a0f6c3e8e205c24e"
+    },
+    {
+      "path": "disclosures/dist-data-0003/diagrams/architecture.svg",
+      "bytes": 8399,
+      "sha256": "f996956c8094d124773f71fce7d41929e14fa6bbcc5bafde783e07f860db04cf"
+    },
+    {
+      "path": "disclosures/dist-data-0003/disclosure.md",
+      "bytes": 16273,
+      "sha256": "84bd350606f9c5f5037ada2edd247e8ffe836b261726e44e1a57cc24a36c1a86"
+    },
+    {
+      "path": "disclosures/dist-data-0003/disclosure.pdf",
+      "bytes": 340394,
+      "sha256": "63b01394242ea1c32f5c74dd390688891e56d2baa4d1c6bdf957232aea75ad0c"
+    },
+    {
+      "path": "disclosures/dist-data-0003/prior_art_report.json",
+      "bytes": 4462,
+      "sha256": "44a07361f6eea103906e025e6211a054598ab5fea6d2eec8891de79583e84977"
+    },
+    {
+      "path": "disclosures/dist-data-0003/timestamp.tsr",
+      "bytes": 6006,
+      "sha256": "a0380105a383fd652fe5892c56aa72efd360acb9dbba4ff80901195d97d02d00"
+    },
+    {
+      "path": "disclosures/dist-data-0003/timestamp_proof.json",
+      "bytes": 1253,
+      "sha256": "09937ce595366715d821ac21e1a65f9284285435074626cf69266ec98e1806a5"
+    },
+    {
+      "path": "docs/disclosures/dist-data-0003/index.html",
+      "bytes": 34803,
+      "sha256": "e488f4c7c68b3efc3fbff0dcd560b2e453a70fab0ceb8553218b935043234530"
+    }
+  ]
+}
