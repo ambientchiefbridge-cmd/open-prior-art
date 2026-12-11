@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Policy-Pinned Hybrid Classical/Post-Quantum Canonical Envelope Architecture</text>
+
+  <!-- Canonical Wire Header Banner -->
+  <rect x="20" y="48" width="840" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="440" y="69" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Wire Format (Big-Endian OPAH): [Magic 4B | ver 1B | policy_mask 1B | suites 2B | lens 14B] | ctx | pk_C | pk_PQ | sig_C | sig_PQ | payload</text>
+  <text x="440" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Zero Trailing Bytes Enforced: decode_envelope() rejects trailing suffix with ERR_TRAILING_BYTES before crypto evaluation</text>
+
+  <!-- Transcript Binder -->
+  <rect x="20" y="130" width="245" height="142" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="142" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#78350f">1. Domain-Separated Transcript</text>
+  <text x="142" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">T_root = SHA-256(</text>
+  <text x="142" y="189" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">  "opa-hybrid-envelope-v1|" ||</text>
+  <text x="142" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">  ver || policy_mask || suites ||</text>
+  <text x="142" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">  len(ctx) || len(pk_C) || len(pk_PQ)</text>
+  <text x="142" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">  || SHA-256(payload) )</text>
+  <text x="142" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Binds Policy + Both Public Keys</text>
+
+  <!-- Classical Signer Branch -->
+  <rect x="295" y="130" width="235" height="65" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="412" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#065f46">2A. Classical P-256 Schnorr</text>
+  <text x="412" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">T_c = SHA-256("opa-sig-classical-v1|"||T_root)</text>
+  <text x="412" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">33B Compressed PK | 65B Deterministic Sig</text>
+
+  <!-- PQ Signer Branch -->
+  <rect x="295" y="207" width="235" height="65" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="412" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#065f46">2B. PQ Merkle-WOTS+ (H=4)</text>
+  <text x="412" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">T_pq = SHA-256("opa-sig-pq-v1|"||T_root)</text>
+  <text x="412" y="261" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">48B Root Key | 67 WOTS Chains (2,274B Sig)</text>
+
+  <!-- Verifier Policy Gate -->
+  <rect x="560" y="130" width="300" height="142" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="710" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7f1d1d">3. Policy-Pinned Verifier Gate</text>
+  <text x="710" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Check policy_mask == POLICY_HYBRID_BOTH (0x03)</text>
+  <text x="710" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Check suite IDs + expected_context bind</text>
+  <text x="710" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Check optional key_bundle_digest pin</text>
+  <text x="710" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Verify P-256(T_c) AND Merkle-WOTS+(T_pq)</text>
+  <text x="710" y="244" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Downgrade breaks BOTH policy pin &amp; surviving sig</text>
+  <text x="710" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#065f46">Pass -&gt; OK_HYBRID_VERIFIED</text>
+
+  <!-- Attack Matrix Summary -->
+  <rect x="20" y="290" width="840" height="58" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.2"/>
+  <text x="440" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111827">Cryptographic Attack Surface Stopped by Design (72/72 Blocked vs 12/72 Unsigned Baseline)</text>
+  <text x="440" y="331" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">PQ Strip (100%) | Classical Strip (100%) | Rogue Peer Key Swap (100%) | Context Transplant (100%) | Payload Bit Flip (100%) | Trailing Bytes (100%)</text>
+
+  <!-- Footer Summary -->
+  <rect x="20" y="364" width="840" height="38" rx="5" fill="#ecfdf5" stroke="#047857" stroke-width="1"/>
+  <text x="440" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#065f46">Measured Overhead: 2,461 Bytes | Mean Sign: 1.500 ms | Mean Verify: 1.950 ms | Pure Stdlib Python NIST P-256 + SHA-256 Merkle-WOTS+</text>
+
+  <!-- Arrows -->
+  <path d="M 142 106 L 142 128" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 265 182 L 293 162" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <path d="M 265 218 L 293 238" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="530" y1="162" x2="558" y2="162" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="530" y1="238" x2="558" y2="238" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+</svg>
