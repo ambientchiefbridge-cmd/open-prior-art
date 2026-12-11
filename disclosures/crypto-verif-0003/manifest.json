@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "crypto-verif-0003",
+  "track": "crypto-verif",
+  "cpc": [
+    "H04L 9/30",
+    "H04L 9/32"
+  ],
+  "title": "Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding",
+  "abstract": "Migrating signed artifacts from classical signatures to post-quantum schemes risks downgrade attacks where an attacker strips the newer signature block. Binding the required algorithm policy bitmask and both public keys into a canonical domain-separated transcript prevents silent algorithm stripping.",
+  "topic_score": 91,
+  "published_at_utc": "2026-12-11T08:27:51Z",
+  "published_at_ct": "2026-12-11T02:27:51-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "451f1b3ccca2e70fe9dd643ecc4c4bfcf67481e1262b2fc93d999ce94bc890bc",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-11T08:27:49Z",
+  "files": [
+    {
+      "path": "disclosures/crypto-verif-0003/code/benchmark.py",
+      "bytes": 10578,
+      "sha256": "eb45d18d6e736a294b70a2b07ded1eeb8731ee6ab8157edf0de997eb58a0e259"
+    },
+    {
+      "path": "disclosures/crypto-verif-0003/code/hybrid_envelope.py",
+      "bytes": 18815,
+      "sha256": "88fc78a7a55ab0c98ec244a5be154f23eb4b7af027bcb02c704371041eccb291"
+    },
+    {
+      "path": "disclosures/crypto-verif-0003/code/test_hybrid_envelope.py",
+      "bytes": 6711,
+      "sha256": "f93466ff7fd54e19e8e17b8451d496e5598922aeaddae2a1d9b83cde9fc059d2"
+    },
+    {
+      "path": "disclosures/crypto-verif-0003/diagrams/architecture.svg",
+      "bytes": 7082,
+      "sha256": "418d410b7f35052850a1fd838e78d4a1f0fcfcb97e8e1aaf3ce179b21a99666c"
+    },
+    {
+      "path": "disclosures/crypto-verif-0003/disclosure.md",
+      "bytes": 15963,
+      "sha256": "4d417bd23284d489758c19143706670355cf881a3f459221572b0231b30143d2"
+    },
+    {
+      "path": "disclosures/crypto-verif-0003/disclosure.pdf",
+      "bytes": 361955,
+      "sha256": "eaba9a4dedb8679a1d54b442a810a8510396ac67dc5e376ae2b73101045b5601"
+    },
+    {
+      "path": "disclosures/crypto-verif-0003/prior_art_report.json",
+      "bytes": 4446,
+      "sha256": "7bba057df9fb85775e8b6f1108a9d746d942bb479f0a7cd3a7d0b73ebbf34120"
+    },
+    {
+      "path": "disclosures/crypto-verif-0003/timestamp.tsr",
+      "bytes": 6007,
+      "sha256": "47d7f9a5c21691a23efd3dd8f8341c84729c4c345f6d3116a3124ccfd0417955"
+    },
+    {
+      "path": "disclosures/crypto-verif-0003/timestamp_proof.json",
+      "bytes": 1251,
+      "sha256": "7780c3a296cc721340773cda1f6ef473d0048edca31b4cd743d0f234397abb89"
+    },
+    {
+      "path": "docs/disclosures/crypto-verif-0003/index.html",
+      "bytes": 33682,
+      "sha256": "91d33b2923f936bff25c7a3233d2d0a96e854bbddb089a74e1309aadcc1b0b66"
+    }
+  ]
+}

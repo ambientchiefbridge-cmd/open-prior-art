@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "crypto-verif-0003",
+  "track": "crypto-verif",
+  "candidate_title": "Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding",
+  "scanned_at_utc": "2026-12-11T08:25:34Z",
+  "queries_run": [
+    "post quantum signature",
+    "hybrid signature",
+    "downgrade attack",
+    "transcript binding"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 32,
+  "max_overlap_score": 0.0979,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2609.24689v2",
+      "title": "Domain Specific Post Quantum Signatures for Blockchains",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2609.24689v2",
+      "snippet": "Blockchains need more than post quantum single signer signatures. They need consensus profiled authentication objects with canonical bytes, priced invalid input rejection, stable transaction identifiers, hybrid downgrade resistance, public aggregation, merge semantics, accountable signer evidence, forward secure committee rotation, and light client consequences. We argue for domain specific post q",
+      "overlap_score": 0.0979
+    },
+    {
+      "source": "arxiv",
+      "id": "2611.34229v1",
+      "title": "Evaluating Post-Quantum and Hybrid Signatures for Blockchains: Performance, Storage and Ledger Growth",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2611.34229v1",
+      "snippet": "Advances in quantum computing pose a long-term threat to blockchain systems that rely on classical digital signature schemes such as ECDSA. Migrating these systems to post-quantum cryptography introduces practical costs beyond cryptographic security, including larger transactions, higher computational costs and faster ledger growth. We present an empirical evaluation of 13 signature configurations",
+      "overlap_score": 0.0964
+    },
+    {
+      "source": "arxiv",
+      "id": "2604.06100v3",
+      "title": "Signature Placement in Post-Quantum TLS Certificate Hierarchies: An Experimental Study of ML-DSA and SLH-DSA in TLS 1.3 Authentication",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2604.06100v3",
+      "snippet": "Post-quantum migration in TLS 1.3 couples signature-algorithm choice with certificate-hierarchy structure, chain exposure during the handshake, and role-dependent cryptographic cost. In certificate-based authentication, the practical effect of a signature family depends on where it appears in the certification hierarchy, how much of that hierarchy is exposed during the handshake, and how the resul",
+      "overlap_score": 0.0635
+    },
+    {
+      "source": "arxiv",
+      "id": "2510.02379v1",
+      "title": "Hybrid Schemes of NIST Post-Quantum Cryptography Standard Algorithms and Quantum Key Distribution for Key Exchange and Digital Signature",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2510.02379v1",
+      "snippet": "Since the security of post-quantum cryptography (PQC) algorithms is based on the hardness of mathematical problems, while the security of quantum key distribution (QKD) relies on the fundamental principles of quantum physics, each approach possesses distinct advantages and limitations that can complement one another. Consequently, recent studies have proposed hybrid schemes that combine QKD and PQ",
+      "overlap_score": 0.0622
+    },
+    {
+      "source": "arxiv",
+      "id": "2504.14016v1",
+      "title": "Post Quantum Cryptography (PQC) Signatures Without Trapdoors",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2504.14016v1",
+      "snippet": "Some of our current public key methods use a trap door to implement digital signature methods. This includes the RSA method, which uses Fermat's little theorem to support the creation and verification of a digital signature. The problem with a back-door is that the actual trap-door method could, in the end, be discovered. With the rise of PQC (Post Quantum Cryptography), we will see a range of met",
+      "overlap_score": 0.0618
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

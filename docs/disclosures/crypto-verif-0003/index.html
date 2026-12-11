@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>crypto-verif-0003 - Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding</title>
+<meta name="citation_title" content="Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-11">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0003/disclosure.pdf">
+<meta name="citation_keywords" content="crypto-verif, defensive publication, prior art, H04L 9/30, H04L 9/32">
+<meta name="DC.identifier" content="crypto-verif-0003">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Migrating signed artifacts from classical signatures to post-quantum schemes risks downgrade attacks where an attacker strips the newer signature block. Binding the required algorithm policy bitmask and both public keys into a canonical domain-separated transcript prevents silent algorithm stripping">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "crypto-verif-0003", "headline": "Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding", "description": "Migrating signed artifacts from classical signatures to post-quantum schemes risks downgrade attacks where an attacker strips the newer signature block. Binding the required algorithm policy bitmask and both public keys into a canonical domain-separated transcript prevents silent algorithm stripping.", "datePublished": "2026-12-11", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "crypto-verif, defensive publication, prior art, H04L 9/30, H04L 9/32", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0003/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0003/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>crypto-verif-0003</code></td><th>Publication Date (UTC)</th><td>2026-12-11</td></tr>
+    <tr><th>Domain Track</th><td><code>crypto-verif</code></td><th>CPC Classifications</th><td>H04L 9/30, H04L 9/32</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>4d5fb4ff2e2a4a7a27d6aa45b546de6f23808b5977491076e45809ee335443f6</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding</h1>
+<p><strong>Disclosure ID:</strong> <code>crypto-verif-0003</code> <strong>Domain Track:</strong> <code>crypto-verif</code> <strong>CPC Classifications:</strong> <code>H04L 9/30</code>, <code>H04L 9/32</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Software supply chains, container registries, firmware update managers, and ledger attestations migrating from classical elliptic-curve signatures (ECDSA/Schnorr over P-256) to post-quantum cryptography (hash-based or lattice signatures) frequently ship dual signatures inside a transitional container format. When implementations sign raw payload digests independently per algorithm without binding algorithm policies, peer keys, and domain context into a shared transcript, four structural vulnerabilities undermine the entire transition:</p>
+<ol><li><strong>Silent Post-Quantum Downgrade (Algorithm Stripping):</strong> An active intermediary deletes the post-quantum public key and signature block, flips the container header's <code>policy_mask</code> field from dual-mandatory (<code>0x03</code>) to classical-only (<code>0x01</code>), and forwards a payload whose surviving classical signature verifies cleanly under an unpinned decoder (<code>0.00%</code> blocked by the naive header-trusting baseline in our benchmark).</li><li><strong>Symmetric Classical Downgrade:</strong> Stripping the classical signature block (<code>0x03 -&gt; 0x02</code>) while leaving the hash-based signature intact succeeds against unpinned hybrid consumers whenever either branch signs raw <code>SHA-256(payload)</code> independently.</li><li><strong>Rogue Peer Public-Key Substitution:</strong> Because the classical signature validates <code>SHA-256(payload)</code> without committing to the post-quantum signer's public key <code>pk_pq</code>, an attacker can generate a rogue post-quantum keypair, sign <code>SHA-256(payload)</code> under the rogue key, and transplant <code>(rogue.pk_pq, rogue_sig_pq)</code> next to an authentic <code>(victim.pk_classical, victim_sig_classical)</code> (<code>0.00%</code> blocked by unpinned verification).</li><li><strong>Cross-Context Transplant and Wire Malleability:</strong> Signing raw payload digests permits transplanting a valid test-environment release into production without context rejection (<code>ERR_CONTEXT_MISMATCH</code>), and non-strict parsers ignore trailing wire bytes (<code>ERR_TRAILING_BYTES</code>).</li></ol>
+<p>Prior literature explores post-quantum signature placement, ledger storage size trade-offs, and hybrid QKD/PQC compositions without defining a self-contained canonical binary wire envelope combining dual-domain separation, shared key-plus-policy transcript binding (<code>T_root</code>), zero-trailing-byte wire parsing, and concrete pure-Python NIST P-256 Schnorr + stateful Merkle-WOTS+ validation. <em>Domain Specific Post Quantum Signatures for Blockchains</em> (2026, <a href="http://arxiv.org/abs/2609.24689v2">http://arxiv.org/abs/2609.24689v2</a>) surveys consensus-profiled transaction formats and desirable downgrade properties at an architectural level rather than specifying a domain-separated <code>OPAH</code> binary header transcript binding exact <code>policy_mask</code>, length-prefixed context, and both <code>pk_classical</code> and <code>pk_pq</code> bytes into distinct signature sub-digests (<code>T_classical</code>, <code>T_pq</code>). <em>Evaluating Post-Quantum and Hybrid Signatures for Blockchains: Performance, Storage and Ledger Growth</em> (2026, <a href="http://arxiv.org/abs/2611.34229v1">http://arxiv.org/abs/2611.34229v1</a>) benchmarks empirical byte overhead across 13 schemes rather than constructing a downgrade-proof, key-substitution-resistant wire transcript format. <em>Signature Placement in Post-Quantum TLS Certificate Hierarchies: An Experimental Study of ML-DSA and SLH-DSA in TLS 1.3 Authentication</em> (2026, <a href="http://arxiv.org/abs/2604.06100v3">http://arxiv.org/abs/2604.06100v3</a>) evaluates handshake placement of ML-DSA and SLH-DSA inside X.509 TLS chains rather than standalone detached/embedded hybrid envelopes immune to peer public-key transplantation. <em>Hybrid Schemes of NIST Post-Quantum Cryptography Standard Algorithms and Quantum Key Distribution for Key Exchange and Digital Signature</em> (2025, <a href="http://arxiv.org/abs/2510.02379v1">http://arxiv.org/abs/2510.02379v1</a>) pairs PQC algorithms with physical QKD channels rather than transcript-bound software wire formats. <em>Post Quantum Cryptography (PQC) Signatures Without Trapdoors</em> (2025, <a href="http://arxiv.org/abs/2504.14016v1">http://arxiv.org/abs/2504.14016v1</a>) analyzes trapdoor-free signatures independently rather than policy-pinned hybrid classical/PQ composition.</p>
+<p>This disclosure specifies and enables <strong><code>HybridEnvelope</code></strong>, <strong><code>VerifierPolicy</code></strong>, <strong><code>P256Schnorr</code></strong>, and <strong><code>MerkleWOTSSigner</code></strong>, binding every envelope version byte, mandatory <code>policy_mask</code> bitmask, algorithm suite IDs, length-prefixed application <code>context</code>, classical NIST P-256 public key (<code>33</code> bytes), post-quantum Merkle-WOTS+ public root (<code>48</code> bytes), and <code>SHA-256(payload)</code> inside a domain-separated root transcript <code>T_root</code> before deriving independent classical (<code>T_classical</code>) and PQ (<code>T_pq</code>) challenge digests.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="420" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Policy-Pinned Hybrid Classical/Post-Quantum Canonical Envelope Architecture</text>
+
+  <!-- Canonical Wire Header Banner -->
+  <rect x="20" y="48" width="840" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="440" y="69" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Wire Format (Big-Endian OPAH): [Magic 4B | ver 1B | policy_mask 1B | suites 2B | lens 14B] | ctx | pk_C | pk_PQ | sig_C | sig_PQ | payload</text>
+  <text x="440" y="89" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1e40af">Zero Trailing Bytes Enforced: decode_envelope() rejects trailing suffix with ERR_TRAILING_BYTES before crypto evaluation</text>
+
+  <!-- Transcript Binder -->
+  <rect x="20" y="130" width="245" height="142" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="142" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#78350f">1. Domain-Separated Transcript</text>
+  <text x="142" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">T_root = SHA-256(</text>
+  <text x="142" y="189" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">  "opa-hybrid-envelope-v1|" ||</text>
+  <text x="142" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">  ver || policy_mask || suites ||</text>
+  <text x="142" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">  len(ctx) || len(pk_C) || len(pk_PQ)</text>
+  <text x="142" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#92400e">  || SHA-256(payload) )</text>
+  <text x="142" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Binds Policy + Both Public Keys</text>
+
+  <!-- Classical Signer Branch -->
+  <rect x="295" y="130" width="235" height="65" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="412" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#065f46">2A. Classical P-256 Schnorr</text>
+  <text x="412" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">T_c = SHA-256("opa-sig-classical-v1|"||T_root)</text>
+  <text x="412" y="184" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">33B Compressed PK | 65B Deterministic Sig</text>
+
+  <!-- PQ Signer Branch -->
+  <rect x="295" y="207" width="235" height="65" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="412" y="227" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#065f46">2B. PQ Merkle-WOTS+ (H=4)</text>
+  <text x="412" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">T_pq = SHA-256("opa-sig-pq-v1|"||T_root)</text>
+  <text x="412" y="261" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">48B Root Key | 67 WOTS Chains (2,274B Sig)</text>
+
+  <!-- Verifier Policy Gate -->
+  <rect x="560" y="130" width="300" height="142" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="710" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7f1d1d">3. Policy-Pinned Verifier Gate</text>
+  <text x="710" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Check policy_mask == POLICY_HYBRID_BOTH (0x03)</text>
+  <text x="710" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Check suite IDs + expected_context bind</text>
+  <text x="710" y="208" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Check optional key_bundle_digest pin</text>
+  <text x="710" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Verify P-256(T_c) AND Merkle-WOTS+(T_pq)</text>
+  <text x="710" y="244" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b91c1c">Downgrade breaks BOTH policy pin &amp; surviving sig</text>
+  <text x="710" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#065f46">Pass -&gt; OK_HYBRID_VERIFIED</text>
+
+  <!-- Attack Matrix Summary -->
+  <rect x="20" y="290" width="840" height="58" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.2"/>
+  <text x="440" y="311" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111827">Cryptographic Attack Surface Stopped by Design (72/72 Blocked vs 12/72 Unsigned Baseline)</text>
+  <text x="440" y="331" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">PQ Strip (100%) | Classical Strip (100%) | Rogue Peer Key Swap (100%) | Context Transplant (100%) | Payload Bit Flip (100%) | Trailing Bytes (100%)</text>
+
+  <!-- Footer Summary -->
+  <rect x="20" y="364" width="840" height="38" rx="5" fill="#ecfdf5" stroke="#047857" stroke-width="1"/>
+  <text x="440" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#065f46">Measured Overhead: 2,461 Bytes | Mean Sign: 1.500 ms | Mean Verify: 1.950 ms | Pure Stdlib Python NIST P-256 + SHA-256 Merkle-WOTS+</text>
+
+  <!-- Arrows -->
+  <path d="M 142 106 L 142 128" fill="none" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M 265 182 L 293 162" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <path d="M 265 218 L 293 238" fill="none" stroke="#b45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <line x1="530" y1="162" x2="558" y2="162" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="530" y1="238" x2="558" y2="238" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+</svg><figcaption>Policy-Pinned Hybrid Classical/Post-Quantum Envelope Architecture</figcaption></figure>
+<p>Signing and verification follow a deterministic three-stage cryptographic architecture using zero third-party dependencies:</p>
+<ol><li><strong>Canonical Wire Header &amp; Zero-Trailing-Byte Codec (<code>encode_envelope</code>, <code>decode_envelope</code>):</strong> Envelopes use a fixed big-endian binary header prefixed by 4-byte magic <code>b"OPAH"</code> (<code>version = 1</code>, <code>policy_mask</code>, <code>classical_suite = 1</code>, <code>pq_suite = 1</code>, plus exact field byte lengths <code>&gt;HHHHHI</code> for <code>context</code>, <code>pk_classical</code>, <code>pk_pq</code>, <code>sig_classical</code>, <code>sig_pq</code>, and <code>payload</code>). <code>decode_envelope()</code> rejects truncated headers, unsupported version bytes, mismatched suites, or any single extra byte beyond the declared total frame size (<code>ERR_TRAILING_BYTES</code>).</li><li><strong>Domain-Separated Shared Transcript Binding (<code>compute_envelope_transcripts</code>):</strong> Before either signer operates, header fields, length-prefixed <code>context</code>, length-prefixed <code>pk_classical</code>, length-prefixed <code>pk_pq</code>, and <code>SHA-256(payload)</code> feed into <code>T_root = SHA-256(b"opa-hybrid-envelope-v1|" + ...)</code>. Two distinct sub-digests then prevent cross-branch transcript reuse: <code>T_classical = SHA-256(b"opa-sig-classical-v1|" + T_root)</code> and <code>T_pq = SHA-256(b"opa-sig-pq-v1|" + T_root)</code>. Because <code>policy_mask</code> and both public keys sit inside <code>T_root</code>, stripping one signature and altering <code>policy_mask</code> or swapping <code>pk_pq</code> immediately breaks the surviving signature cryptographically.</li><li><strong>Dual Independent Primitives + Policy-Pinned Verification (<code>verify_hybrid_envelope</code>):</strong></li></ol>
+<ul><li><strong>Classical Signer (<code>P256Schnorr</code>):</strong> Implements NIST FIPS 186-4 curve <code>secp256r1</code> arithmetic in Jacobian projective coordinates (<code>_jac_double</code>, <code>_jac_add</code>, <code>_jac_to_affine</code>), generating deterministic RFC-6979-style nonces (<code>b"opa-p256-nonce-v1|"</code>) and verifying compressed <code>33</code>-byte public keys (<code>0x02</code>/<code>0x03</code>) with strict curve membership checks.</li><li><strong>Post-Quantum Signer (<code>MerkleWOTSSigner</code>):</strong> Implements RFC-8391-style hash-based Winternitz One-Time Signatures (<code>W = 16</code>, <code>64</code> message nibbles plus <code>3</code> big-endian checksum nibbles = <code>67</code> hash chains) parameterized by a <code>16</code>-byte <code>pub_seed16</code> inside a <code>16</code>-leaf height-<code>4</code> Merkle authentication tree (<code>48</code>-byte public root key, <code>2,274</code>-byte deterministic signature).</li><li><strong>Verification Gate (<code>VerifierPolicy</code>):</strong> Confirms <code>(env.policy_mask &amp; required_policy_mask) == required_policy_mask</code>, matching suites, optional constant-time <code>expected_context</code> and <code>pinned_key_bundle_digest</code> (<code>SHA-256("opa-keybundle-v1|" || pk_classical || pk_pq)</code>), and finally verifies both signatures over <code>T_classical</code> and <code>T_pq</code>.</li></ul>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Downgrade-Proof Transcript Construction &amp; Verification Gate</h3>
+<pre><code>Domain-Separated Transcript &amp; Sub-Digest Derivation:
+  T_root = SHA256(
+      b"opa-hybrid-envelope-v1|"
+      || uint8(ver) || uint8(policy_mask) || uint8(c_suite) || uint8(pq_suite)
+      || uint16(len(ctx))  || ctx
+      || uint16(len(pk_C)) || pk_C
+      || uint16(len(pk_PQ))|| pk_PQ
+      || SHA256(payload)
+  )
+  T_classical = SHA256(b"opa-sig-classical-v1|" || T_root)
+  T_pq        = SHA256(b"opa-sig-pq-v1|"        || T_root)
+
+Dual-Defense Verification Order:
+  1. Strict length &amp; magic check -&gt; ERR_WIRE_FORMAT / ERR_TRAILING_BYTES
+  2. Header policy check (mask &amp; required_mask == required_mask) -&gt; ERR_POLICY_DOWNGRADE
+  3. Context &amp; optional key_bundle_digest check -&gt; ERR_CONTEXT_MISMATCH / ERR_KEY_BUNDLE_MISMATCH
+  4. Verify P-256 Schnorr(pk_C, T_classical, sig_C) -&gt; ERR_CLASSICAL_SIG_INVALID
+  5. Verify Merkle-WOTS+(pk_PQ, T_pq, sig_PQ)      -&gt; ERR_PQ_SIG_INVALID</code></pre>
+<h3>Operating Parameters (<code>hybrid_envelope.py</code>)</h3>
+<table class="body"><thead><tr><th>Parameter / Constant</th><th>Reference Value</th><th>Cryptographic / Framing Role</th><th>Bounds &amp; Format</th></tr></thead><tbody><tr><td><code>MAGIC</code> / <code>FORMAT_VERSION</code></td><td><code>b"OPAH"</code> / <code>1</code></td><td>Canonical wire identifier and parser version byte</td><td>Fixed 4-byte + 1-byte header</td></tr><tr><td><code>POLICY_HYBRID_BOTH</code></td><td><code>0x03</code> (<code>0x01 | 0x02</code>)</td><td>Mandatory classical + post-quantum policy bitmask</td><td>Bit <code>0</code>: P-256, Bit <code>1</code>: Merkle-WOTS+</td></tr><tr><td><code>pk_classical</code> / <code>sig_classical</code></td><td><code>33 B</code> / <code>65 B</code></td><td>Compressed P-256 SEC1 key and <code>(R_compressed || s)</code> Schnorr sig</td><td>On-curve <code>secp256r1</code> invariant</td></tr><tr><td><code>WOTS_W</code> / <code>WOTS_LEN</code></td><td><code>16</code> / <code>67</code> chains</td><td><code>64</code> digest nibbles + <code>3</code> checksum nibbles (<code>15</code> hash steps max)</td><td>SHA-256 per step</td></tr><tr><td><code>MERKLE_HEIGHT</code> / <code>pk_pq</code> / <code>sig_pq</code></td><td><code>4</code> (<code>16</code> leaves) / <code>48 B</code> / <code>2,274 B</code></td><td>Height-4 OTS Merkle tree root (<code>pub_seed16 || root32</code>)</td><td>Configurable height <code>h &gt;= 4</code></td></tr><tr><td>Total Fixed Metadata Overhead</td><td><code>2,461 B</code> (at <code>19 B</code> context)</td><td><code>22 B</code> header + <code>19 B</code> context + <code>81 B</code> keys + <code>2,339 B</code> sigs</td><td>Linear in <code>context</code> length</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The benchmark in <code>code/benchmark.py</code> (<code>seed = 20261211</code>, executed locally in <code>wall_clock_ms = 713.85</code>) signs <code>48</code> distinct payloads across three hybrid keypairs (<code>16</code> Merkle leaves per keypair; golden envelope <code>0</code> canonical SHA-256 = <code>f1460763b5976931f64c382d1574089bbbcc707f4ffb572de804aa2409429a2f</code>) and constructs <code>72</code> adversarial attack envelopes (<code>12</code> per exploit class):</p>
+<ol><li><code>pq_strip_downgrade</code>: strips <code>pk_pq</code> and <code>sig_pq</code> and alters header <code>policy_mask</code> from <code>0x03</code> to <code>0x01</code>.</li><li><code>classical_strip_downgrade</code>: strips <code>pk_classical</code> and <code>sig_classical</code> and alters <code>policy_mask</code> from <code>0x03</code> to <code>0x02</code>.</li><li><code>peer_key_substitution</code>: preserves honest <code>(pk_classical, sig_classical)</code> while transplanting a valid <code>(rogue.pk_pq, rogue_sig_pq)</code> signed freshly with the rogue post-quantum key.</li><li><code>cross_context_transplant</code>: transplants a signed payload into <code>b"rogue-staging-context"</code>.</li><li><code>payload_bit_flip</code>: flips one trailing payload bit (<code>byte ^= 0x01</code>).</li><li><code>trailing_byte_malleability</code>: appends <code>b"\x00\xFF"</code> after the end of a valid envelope.</li></ol>
+<p>Running <code>python -B benchmark.py</code> locally produces the following measured profile:</p>
+<table class="body"><thead><tr><th>Verification Scheme</th><th>Valid Accepted (%)</th><th>Overall Attacks Blocked (%)</th><th>PQ Downgrade Blocked (%)</th><th>Classical Downgrade Blocked (%)</th><th>Peer Key Swap Blocked (%)</th><th>Context Replay Blocked (%)</th><th>Trailing Malleability Blocked (%)</th><th>Envelope Overhead (B)</th><th>Sign Latency (<code>ms</code>)</th><th>Verify Latency (<code>ms</code>)</th></tr></thead><tbody><tr><td><code>independent_unsigned_header</code></td><td><code>100.00%</code> (<code>48/48</code>)</td><td><code>16.67%</code> (<code>12/72</code>)</td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>0.00%</code></td><td><code>2,461</code></td><td><code>1.509</code></td><td><code>2.248</code></td></tr><tr><td><code>proposed_policy_pinned_hybrid</code></td><td><code>100.00%</code> (<code>48/48</code>)</td><td><code>100.00%</code> (<code>72/72</code>)</td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>100.00%</code></td><td><code>2,461</code></td><td><code>1.500</code></td><td><code>1.950</code></td></tr></tbody></table>
+<p>Whereas <code>independent_unsigned_header</code> accepts valid envelopes at <code>100.00%</code>, it fails against five of the six attack classes (<code>16.67%</code> overall block rate, failing on every PQ/classical downgrade, valid-rogue-key swap, context shift, and trailing byte append). By contrast, <code>proposed_policy_pinned_hybrid</code> stops all <code>72/72</code> attack frames (<code>100.00%</code> across all six categories), even catching PQ strip downgrades cryptographically inside <code>T_classical</code> when tested against a relaxed classical-only policy (<code>ERR_CLASSICAL_SIG_INVALID</code>), at zero overhead increase (<code>2,461</code> bytes), <code>1.500 ms</code> mean signing time, and <code>1.950 ms</code> mean verify time in pure stdlib Python.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Legacy Decoder Configured with Relaxed Policy Mask (<code>0x01</code>):</strong> Even if an operator temporarily configures <code>VerifierPolicy(required_policy_mask=0x01)</code> during staged rollout, stripping PQ bytes and lowering <code>policy_mask</code> on the wire alters <code>T_root</code> and rejects the surviving P-256 signature cleanly (<code>ERR_CLASSICAL_SIG_INVALID</code>).</li><li><strong>Invalid Curve Point or Non-Canonical Scalar Injection:</strong> Submitting <code>x &gt;= P256_P</code>, infinity encodings, uncompressed points, or <code>s == 0</code> / <code>s &gt;= P256_N</code> inside <code>sig_classical</code> fails explicit <code>decode_p256_compressed</code> / scalar range checks prior to Jacobian group operations.</li><li><strong>One-Time-Signature (OTS) Leaf Budget Exhaustion:</strong> Attempting to sign a 17th message under a <code>height = 4</code> (<code>16</code>-leaf) tree without explicit leaf override raises <code>ValueError("Merkle-WOTS+ OTS leaf budget exhausted")</code> inside <code>MerkleWOTSSigner.sign()</code>, preventing two-time OTS secret chain exposure.</li><li><strong>Length-Field Extension &amp; Context Collision Attacks:</strong> Variable-length <code>context</code>, <code>pk_classical</code>, and <code>pk_pq</code> fields are length-prefixed (<code>uint16</code>) inside <code>T_root</code>, making split shifts (<code>context || pk_classical</code>) cryptographically non-equivalent even when concatenations are byte-identical.</li><li><strong>Truncated or Unrecognized Headers:</strong> Frames shorter than <code>26</code> bytes, missing <code>b"OPAH"</code> magic, or bearing unsupported <code>version != 1</code> return <code>ERR_WIRE_FORMAT</code> immediately before parsing sub-fields.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic unit tests in <code>code/test_hybrid_envelope.py</code> passed locally via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 1.498s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_p256_generator_and_merkle_wots_primitives</code>: verifies P-256 generator on-curve equation, sign/verify roundtrip and digest tamper rejection, plus Merkle-WOTS+ roundtrip and 1-bit signature rejection.</li><li><code>test_golden_vector_roundtrip_and_key_bundle_pinning</code>: confirms full hybrid verification (<code>OK_HYBRID_VERIFIED</code>), pinned key-bundle digest acceptance, and bit-identical canonical wire encoding.</li><li><code>test_downgrade_proof_blocks_stripping_even_under_relaxed_policy</code>: verifies PQ stripping fails strict policy with <code>ERR_POLICY_DOWNGRADE</code> AND fails relaxed classical policy with <code>ERR_CLASSICAL_SIG_INVALID</code> via <code>T_root</code> transcript mismatch.</li><li><code>test_peer_key_substitution_and_context_replay_rejected</code>: confirms rogue PQ key swaps fail with <code>ERR_CLASSICAL_SIG_INVALID</code>, mismatched contexts return <code>ERR_CONTEXT_MISMATCH</code>, and rogue key-bundle pins return <code>ERR_KEY_BUNDLE_MISMATCH</code>.</li><li><code>test_canonical_wire_rejects_trailing_bytes_truncation_and_bad_magic</code>: validates <code>ERR_TRAILING_BYTES</code> on trailing octets and <code>ERR_WIRE_FORMAT</code> on truncated or altered-magic headers.</li><li><code>test_benchmark_determinism_and_complete_attack_blocking</code>: confirms identical golden vector SHA-256 and exact metric repeatability across <code>run_benchmark(seed=20261211)</code> calls alongside <code>100.0%</code> attack blocking vs <code>0.0%</code> baseline downgrade/context protection.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Text and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation and Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, pure-Python FIPS 186-4 P-256 Schnorr engine, SHA-256 Merkle-WOTS+ post-quantum signer, policy-pinned canonical envelope format, adversarial attack benchmark, and deterministic unit test suite were drafted and verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All code, benchmarks, and unit tests ran locally prior to publication, and the disclosure bundle is bound to an independent RFC 3161 cryptographic timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0003/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0003/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0003/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/crypto-verif-0003/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
