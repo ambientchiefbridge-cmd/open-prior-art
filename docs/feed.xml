@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-10T08:28:42Z</updated>
+  <updated>2026-12-11T08:24:10Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0003/</id>
+    <title>dist-data-0003: Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0003/"/>
+    <updated>2026-12-11T08:22:57Z</updated>
+    <summary>Long-running distributed workflows experience split-brain zombie workers that execute duplicate external side effects after transient GC pauses or network partitions. Binding every journal append and outbox commit to a monotonically increasing fencing epoch validated at the storage boundary eliminates duplicate side effects.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0003/</id>
     <title>ai-infra-0003: Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration</title>
