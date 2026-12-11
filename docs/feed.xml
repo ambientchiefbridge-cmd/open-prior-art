@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-11T08:24:10Z</updated>
+  <updated>2026-12-11T08:28:48Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0003/</id>
+    <title>crypto-verif-0003: Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0003/"/>
+    <updated>2026-12-11T08:27:51Z</updated>
+    <summary>Migrating signed artifacts from classical signatures to post-quantum schemes risks downgrade attacks where an attacker strips the newer signature block. Binding the required algorithm policy bitmask and both public keys into a canonical domain-separated transcript prevents silent algorithm stripping.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0003/</id>
     <title>dist-data-0003: Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation</title>
