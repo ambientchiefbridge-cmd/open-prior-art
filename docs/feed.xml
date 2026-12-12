@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-12T08:31:24Z</updated>
+  <updated>2026-12-12T08:40:24Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0003/</id>
+    <title>edge-hw-0003: Closed-Loop Kinematic Self-Calibration for Low-Cost Articulated Arms Using Planar-Touch Constraints and Levenberg-Marquardt DH Parameter Identification</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0003/"/>
+    <updated>2026-12-12T08:37:55Z</updated>
+    <summary>3D-printed and low-cost robotic manipulators suffer millimeter-level end-effector error from joint zero-offset and link-length tolerances without access to expensive laser trackers. Touching a single flat reference surface across diverse joint poses provides sufficient geometric constraints to identify Denavit-Hartenberg offsets via damped least squares.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0003/</id>
     <title>energy-ctrl-0003: Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions</title>

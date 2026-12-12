@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **16** | Open seed topics in backlog: **20**
+Published machine-verified defensive disclosures: **17** | Open seed topics in backlog: **19**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `edge-hw-0003` | `edge-hw` | `B25J 9/16, G05B 19/401` | 2026-12-12 | Closed-Loop Kinematic Self-Calibration for Low-Cost Articulated Arms Using Planar-Touch Constraints and Levenberg-Marquardt DH Parameter Identification | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0003/) / [PDF](disclosures/edge-hw-0003/disclosure.pdf) |
 | `energy-ctrl-0003` | `energy-ctrl` | `F24F 11/64, G05B 13/02, Y02B 30/00` | 2026-12-12 | Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0003/) / [PDF](disclosures/energy-ctrl-0003/disclosure.pdf) |
 | `crypto-verif-0003` | `crypto-verif` | `H04L 9/30, H04L 9/32` | 2026-12-11 | Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0003/) / [PDF](disclosures/crypto-verif-0003/disclosure.pdf) |
 | `dist-data-0003` | `dist-data` | `G06F 9/48, G06F 11/14` | 2026-12-11 | Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0003/) / [PDF](disclosures/dist-data-0003/disclosure.pdf) |
@@ -30,7 +31,6 @@ Published machine-verified defensive disclosures: **16** | Open seed topics in b
 | `ai-infra-0004` | `ai-infra` | 91 | `G06N 3/08, G06F 9/48` | Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals |
 | `crypto-verif-0004` | `crypto-verif` | 90 | `G06F 21/60, H04L 9/32` | Selective-Disclosure Redactable JSON Document Commitments Using Canonical Path-Keyed Salted Merkle Leaves |
 | `dist-data-0004` | `dist-data` | 90 | `G06F 16/2453, G06F 16/2458` | Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets |
-| `edge-hw-0003` | `edge-hw` | 90 | `B25J 9/16, G05B 19/401` | Closed-Loop Kinematic Self-Calibration for Low-Cost Articulated Arms Using Planar-Touch Constraints and Levenberg-Marquardt DH Parameter Identification |
 | `open-bio-0003` | `open-bio` | 90 | `G16B 20/20, G16B 40/20` | Interval-Tree Structural Variant Breakpoint Reconciler Using Fuzzy Homology-Shift Clustering and Strand-Consistent Evidence Scoring |
 | `ai-infra-0005` | `ai-infra` | 89 | `G06F 9/455, G06F 21/53` | Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification |
 | `edge-hw-0004` | `edge-hw` | 89 | `H02J 7/34, H04W 52/02, G06F 1/32` | Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing |
