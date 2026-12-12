@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **15** | Open seed topics in backlog: **21**
+Published machine-verified defensive disclosures: **16** | Open seed topics in backlog: **20**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `energy-ctrl-0003` | `energy-ctrl` | `F24F 11/64, G05B 13/02, Y02B 30/00` | 2026-12-12 | Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0003/) / [PDF](disclosures/energy-ctrl-0003/disclosure.pdf) |
 | `crypto-verif-0003` | `crypto-verif` | `H04L 9/30, H04L 9/32` | 2026-12-11 | Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0003/) / [PDF](disclosures/crypto-verif-0003/disclosure.pdf) |
 | `dist-data-0003` | `dist-data` | `G06F 9/48, G06F 11/14` | 2026-12-11 | Fencing-Token Deterministic Workflow Execution Journal with Idempotent External-Effect Outbox and Monotonic Lease Epoch Validation | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0003/) / [PDF](disclosures/dist-data-0003/disclosure.pdf) |
 | `ai-infra-0003` | `ai-infra` | `G06N 5/04, G06F 16/33` | 2026-12-10 | Claim-Decomposed Retrieval Verification Pipeline Using Exact Span Hashes and Abstention Threshold Calibration | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0003/) / [PDF](disclosures/ai-infra-0003/disclosure.pdf) |
@@ -27,7 +28,6 @@ Published machine-verified defensive disclosures: **15** | Open seed topics in b
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
 | `ai-infra-0004` | `ai-infra` | 91 | `G06N 3/08, G06F 9/48` | Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals |
-| `energy-ctrl-0003` | `energy-ctrl` | 91 | `F24F 11/64, G05B 13/02, Y02B 30/00` | Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions |
 | `crypto-verif-0004` | `crypto-verif` | 90 | `G06F 21/60, H04L 9/32` | Selective-Disclosure Redactable JSON Document Commitments Using Canonical Path-Keyed Salted Merkle Leaves |
 | `dist-data-0004` | `dist-data` | 90 | `G06F 16/2453, G06F 16/2458` | Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets |
 | `edge-hw-0003` | `edge-hw` | 90 | `B25J 9/16, G05B 19/401` | Closed-Loop Kinematic Self-Calibration for Low-Cost Articulated Arms Using Planar-Touch Constraints and Levenberg-Marquardt DH Parameter Identification |

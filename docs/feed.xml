@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-11T08:28:50Z</updated>
+  <updated>2026-12-12T08:31:18Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0003/</id>
+    <title>energy-ctrl-0003: Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0003/"/>
+    <updated>2026-12-12T08:29:55Z</updated>
+    <summary>Demand-response HVAC controllers frequently overshoot comfort limits or trigger compressor short-cycling during utility peak events. Coupling a two-node RC building thermal model with discrete control barrier functions and minimum-run-time hysteresis shifts peak load safely.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0003/</id>
     <title>crypto-verif-0003: Policy-Pinned Hybrid Classical/Post-Quantum Envelope Format with Downgrade-Proof Transcript Binding</title>
