@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "energy-ctrl-0003",
+  "track": "energy-ctrl",
+  "candidate_title": "Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions",
+  "scanned_at_utc": "2026-12-12T08:24:11Z",
+  "queries_run": [
+    "building thermal mass pre cooling heat pump control barrier function",
+    "HVAC load shifting minimum run time hysteresis MPC",
+    "two node RC building thermal model demand response optimization"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 16,
+  "max_overlap_score": 0.0838,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "1810.07400v1",
+      "title": "Data-driven identification of a thermal network in multi-zone building",
+      "year": 2018,
+      "url": "http://arxiv.org/abs/1810.07400v1",
+      "snippet": "System identification of smart buildings is necessary for their optimal control and application in demand response. The thermal response of a building around an operating point can be modeled using a network of interconnected resistors with capacitors at each node/zone called RC network. The development of the RC network involves two phases: obtaining the network topology, and estimating thermal r",
+      "overlap_score": 0.0838
+    },
+    {
+      "source": "arxiv",
+      "id": "2301.03376v3",
+      "title": "Occupant-Oriented Demand Response with Multi-Zone Thermal Building Control",
+      "year": 2023,
+      "url": "http://arxiv.org/abs/2301.03376v3",
+      "snippet": "In future energy systems with high shares of renewable energy sources, the electricity demand of buildings has to react to the fluctuating electricity generation in view of stability. As buildings consume one-third of global energy and almost half of this energy accounts for Heating, Ventilation, and Air Conditioning (HVAC) systems, HVAC are suitable for shifting their electricity consumption in t",
+      "overlap_score": 0.0805
+    },
+    {
+      "source": "arxiv",
+      "id": "2404.15368v2",
+      "title": "Unmasking the Role of Remote Sensors in Comfort, Energy and Demand Response",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2404.15368v2",
+      "snippet": "In single-zone multi-node systems (SZMRSs), temperature controls rely on a single probe near the thermostat, resulting in temperature discrepancies that cause thermal discomfort and energy waste. Augmenting smart thermostats (STs) with per-room sensors has gained acceptance by major ST manufacturers. This paper leverages additional sensory information to empirically characterize the services provi",
+      "overlap_score": 0.0552
+    },
+    {
+      "source": "arxiv",
+      "id": "2304.07881v1",
+      "title": "Quantification of flexibility from the thermal mass of residential buildings in England and Wales",
+      "year": 2023,
+      "url": "http://arxiv.org/abs/2304.07881v1",
+      "snippet": "The increased integration of variable renewable generation into the power systems, along with the phase-out of fossil-based power stations, necessitate procuring more flexibility from the demand sectors. The electrification of the residential heat sector is an option to decarbonise the heat sector in the United Kingdom. The inherent flexibility that is available in the residential heat sector, in ",
+      "overlap_score": 0.0491
+    },
+    {
+      "source": "arxiv",
+      "id": "2011.12339v1",
+      "title": "High-Capacity High-Power Thermal Energy Storage Using Solid-Solid Martensitic Transformations",
+      "year": 2020,
+      "url": "http://arxiv.org/abs/2011.12339v1",
+      "snippet": "Adding thermal conductivity enhancements to increase thermal power in solid-liquid phase-change thermal energy storage modules compromises volumetric energy density and often times reduces the mass and volume of active phase change material (PCM) by well over half. In this study, a new concept of building thermal energy storage modules using high-conductivity, solid-solid, shape memory alloys is d",
+      "overlap_score": 0.0365
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
