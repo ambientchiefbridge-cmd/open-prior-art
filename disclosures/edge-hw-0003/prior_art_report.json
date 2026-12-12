@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "edge-hw-0003",
+  "track": "edge-hw",
+  "candidate_title": "Closed-Loop Kinematic Self-Calibration for Low-Cost Articulated Arms Using Planar-Touch Constraints and Levenberg-Marquardt DH Parameter Identification",
+  "scanned_at_utc": "2026-12-12T08:32:16Z",
+  "queries_run": [
+    "robotic arm kinematic self calibration planar constraint Levenberg Marquardt",
+    "low cost manipulator Denavit Hartenberg offset calibration flat surface",
+    "closed loop geometric calibration without external tracker"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 17,
+  "max_overlap_score": 0.1085,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2012.07548v3",
+      "title": "Automatic self-contained calibration of an industrial dual-arm robot with cameras using self-contact, planar constraints, and self-observation",
+      "year": 2020,
+      "url": "http://arxiv.org/abs/2012.07548v3",
+      "snippet": "We present a robot kinematic calibration method that combines complementary calibration approaches: self-contact, planar constraints, and self-observation. We analyze the estimation of the end effector parameters, joint offsets of the manipulators, and calibration of the complete kinematic chain (DH parameters). The results are compared with ground truth measurements provided by a laser tracker. O",
+      "overlap_score": 0.1085
+    },
+    {
+      "source": "arxiv",
+      "id": "2606.19240v1",
+      "title": "Seeing Through Occlusion: Deterministic Arm Kinematic Correction for Robot Teleoperation",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2606.19240v1",
+      "snippet": "Markerless, single-RGB-D-camera motion capture provides a low-cost and non-invasive alternative to conventional marker-based systems for robot teleoperation; however, depth estimation often degrades in the presence of self-occlusion, particularly during upper-limb motion. This paper presents an Arm Kinematic Correction (AKC) method that improves depth estimation by enforcing geometric constraints ",
+      "overlap_score": 0.0657
+    },
+    {
+      "source": "arxiv",
+      "id": "2005.08420v1",
+      "title": "A Visual Kinematics Calibration Method for Manipulator Based on Nonlinear Optimization",
+      "year": 2020,
+      "url": "http://arxiv.org/abs/2005.08420v1",
+      "snippet": "The traditional kinematic calibration method for manipulators requires precise three-dimensional measuring instruments to measure the end pose, which is not only expensive due to the high cost of the measuring instruments but also not applicable to all manipulators. Another calibration method uses a camera, but the system error caused by the camera's parameters affects the calibration accuracy of ",
+      "overlap_score": 0.0648
+    },
+    {
+      "source": "arxiv",
+      "id": "2511.22996v2",
+      "title": "Analytical Inverse Kinematic Solution for \"Moz1\" NonSRS 7-DOF Robot arm with novel arm angle",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2511.22996v2",
+      "snippet": "This paper presents an analytical solution to the inverse kinematic problem(IKP) for the seven degree-of-freedom (7-DOF) Moz1 Robot Arm with offsets on wrist. We provide closed-form solutions with the novel arm angle . it allow fully self-motion and solve the problem of algorithmic singularities within the workspace. It also provides information on how the redundancy is resolved in a new arm angle",
+      "overlap_score": 0.0447
+    },
+    {
+      "source": "arxiv",
+      "id": "2608.05773v1",
+      "title": "Neuro-Symbolic Closed-Loop Control of Laser Powder Bed Fusion with an In-Loop Ontology",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2608.05773v1",
+      "snippet": "A geometry-conditioned, neuro-symbolic closed-loop architecture is proposed for laser powder bed fusion, in which a standards-aligned ontology operates inside the control loop and couples symbolic reasoning with statistical learning to set the targets of a constraint-aware predictive controller. The ontology links the process objectives and constraints to the signals a controller can observe, and ",
+      "overlap_score": 0.0398
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

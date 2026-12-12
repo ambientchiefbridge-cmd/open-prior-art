@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "edge-hw-0003",
+  "track": "edge-hw",
+  "cpc": [
+    "B25J 9/16",
+    "G05B 19/401"
+  ],
+  "title": "Closed-Loop Kinematic Self-Calibration for Low-Cost Articulated Arms Using Planar-Touch Constraints and Levenberg-Marquardt DH Parameter Identification",
+  "abstract": "3D-printed and low-cost robotic manipulators suffer millimeter-level end-effector error from joint zero-offset and link-length tolerances without access to expensive laser trackers. Touching a single flat reference surface across diverse joint poses provides sufficient geometric constraints to identify Denavit-Hartenberg offsets via damped least squares.",
+  "topic_score": 90,
+  "published_at_utc": "2026-12-12T08:37:55Z",
+  "published_at_ct": "2026-12-12T02:37:55-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "bd92eeb48cb572eba628ffb93fc2123aaca96d92aa32bf8dda6e39602420dc85",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-12T08:37:30Z",
+  "files": [
+    {
+      "path": "disclosures/edge-hw-0003/code/benchmark.py",
+      "bytes": 6779,
+      "sha256": "1ca3c689374077517feda83af71b1337a8bc4123d2bf2c6897d659bff3b287ca"
+    },
+    {
+      "path": "disclosures/edge-hw-0003/code/kinematic_calibrator.py",
+      "bytes": 16662,
+      "sha256": "d102801d6d989fc374a48e6dd396b50c86cbc4668d1d7ba709e3b1810e549ff4"
+    },
+    {
+      "path": "disclosures/edge-hw-0003/code/test_kinematic_calibrator.py",
+      "bytes": 7004,
+      "sha256": "db27b86b1d085bc90a82c265828fb44411ec3d55176e40a17fc48504241b562f"
+    },
+    {
+      "path": "disclosures/edge-hw-0003/diagrams/architecture.svg",
+      "bytes": 7736,
+      "sha256": "5f98810e5d73726dbb849ce8a5367ef8e3cc57e6d31b19759f2d2c958231e8d0"
+    },
+    {
+      "path": "disclosures/edge-hw-0003/disclosure.md",
+      "bytes": 19487,
+      "sha256": "d16ab4ecfa2140de189fa95693f2edc4ee8e99198fd78bde879d58bdebab976d"
+    },
+    {
+      "path": "disclosures/edge-hw-0003/disclosure.pdf",
+      "bytes": 395205,
+      "sha256": "82bcc3f632de54c7ef196c46591203a53fa07e96dcfb128619138390f6823fd6"
+    },
+    {
+      "path": "disclosures/edge-hw-0003/prior_art_report.json",
+      "bytes": 4623,
+      "sha256": "13c1edb7cca1e36e3e021f113709aeca2185f8bfac9912783552f45e158e9ed8"
+    },
+    {
+      "path": "disclosures/edge-hw-0003/timestamp.tsr",
+      "bytes": 6007,
+      "sha256": "5244595c51adb4821a13cb2eec3192c78c10914fe45b0a3a9fc2cc2266d05c43"
+    },
+    {
+      "path": "disclosures/edge-hw-0003/timestamp_proof.json",
+      "bytes": 1261,
+      "sha256": "3a3082addd09ec33d7758caf56230144c6c63f18ebc4e08750aabca3f040b6e0"
+    },
+    {
+      "path": "docs/disclosures/edge-hw-0003/index.html",
+      "bytes": 39102,
+      "sha256": "5aaad14aeedfd396867d53043e027c2cf66bdc4f6717165ea1ae10798a56f192"
+    }
+  ]
+}
