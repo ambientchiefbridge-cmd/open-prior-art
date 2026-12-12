@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Closed-Loop Planar-Touch 6-DOF DH Self-Calibration Architecture</text>
+
+  <!-- Candidate & Eccentric Stylus Rig -->
+  <rect x="20" y="54" width="190" height="132" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="115" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">6-DOF Arm &amp; L-Stylus</text>
+  <text x="115" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">p_tool = [45, 0, 85] mm</text>
+  <text x="115" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">240 Collision-Free Poses</text>
+  <text x="115" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Clearance >= 25 mm Above</text>
+  <text x="115" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Unknown Plane (rx, ry, h)</text>
+  <text x="115" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Scale-Anchoring Probe Rig</text>
+
+  <!-- D-Optimal Selector -->
+  <rect x="242" y="54" width="206" height="132" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="345" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#78350f">D-Optimal Pose Selector</text>
+  <text x="345" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Column-Normalized J_0</text>
+  <text x="345" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Sherman-Morrison Rank-1</text>
+  <text x="345" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Max log det(J^T J + eps I)</text>
+  <text x="345" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Select 72 Touch Poses</text>
+  <text x="345" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Cond Drops 213.6 -&gt; 122.8</text>
+
+  <!-- Huber-IRLS SVD LM Solver -->
+  <rect x="480" y="54" width="222" height="132" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="591" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">Huber-IRLS SVD-LM Solver</text>
+  <text x="591" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Residual r_i = n(rx,ry)^T p_i - h</text>
+  <text x="591" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Huber IRLS (delta = 0.45 mm)</text>
+  <text x="591" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">SVD Cutoff: s_i &gt; 1e-3 * s_max</text>
+  <text x="591" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Jointly Fits 11 DH + 3 Plane</text>
+  <text x="591" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Suppresses Gauge Modes</text>
+
+  <!-- Calibrated DH Output -->
+  <rect x="734" y="54" width="126" height="132" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="797" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827">Calibrated DH</text>
+  <text x="797" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">dtheta_2..6</text>
+  <text x="797" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">da_2, da_3, dd_5</text>
+  <text x="797" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">dalpha_1..3</text>
+  <text x="797" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">Plane (rx, ry, h)</text>
+  <text x="797" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#4b5563">0.541 mm 3D RMSE</text>
+
+  <!-- Closed-Loop Touch & Outlier Physical Model -->
+  <rect x="175" y="226" width="530" height="122" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="440" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7f1d1d">Physical Planar-Touch Constraint &amp; Noise / Outlier Rejection Loop</text>
+  <text x="440" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">1. Unknown Tilted Bench Plane: rx = +0.018 rad, ry = -0.014 rad, h = 22.0 mm (No External Tracker)</text>
+  <text x="440" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">2. Joint Encoder Noise (sigma = 0.10 mrad) + 4 Injected Microswitch-Bounce Outliers (12..18 mrad)</text>
+  <text x="440" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">3. Unweighted GN / L2-LM Distorts to 10.97 mm RMSE (-26.4%); Huber-IRLS Weights Down-Weight Outliers &lt; 0.35</text>
+  <text x="440" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#7f1d1d">4. Held-Out 200-Pose 3D Workspace Evaluation: 8.6765 mm Nominal -&gt; 0.5410 mm Calibrated (93.76% Reduction)</text>
+
+  <!-- Footer Summary Banner -->
+  <rect x="20" y="370" width="840" height="42" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1"/>
+  <text x="440" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1f2937">Verified 6-DOF Result: 93.76% 3D Workspace RMSE Reduction (8.677 -&gt; 0.541 mm) | Cond 122.75 | Tilt Err 0.0029 deg | 4 Outliers Rejected</text>
+
+  <!-- Arrows -->
+  <line x1="210" y1="120" x2="240" y2="120" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="448" y1="120" x2="478" y2="120" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <line x1="702" y1="120" x2="732" y2="120" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <path d="M 797 186 L 797 287 L 707 287" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 175 287 L 115 287 L 115 188" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <path d="M 345 186 L 345 204 L 591 204 L 591 188" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow-amber)"/>
+</svg>
