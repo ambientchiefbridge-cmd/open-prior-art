@@ -1,0 +1,21 @@
+{
+  "schema": "open-prior-art-rfc3161.v1",
+  "tsa_url": "http://timestamp.digicert.com",
+  "hash_algorithm": "sha256",
+  "payload_sha256": "505227c317f96570dcb33a5b779a6fbd86fc7f98de9a9d4263664d19e6f06a68",
+  "nonce_hex": "656489abdbf7bc5e",
+  "requested_at_utc": "2026-12-12T08:29:50Z",
+  "tsr_file": "timestamp.tsr",
+  "tsr_bytes": 6006,
+  "tsr_sha256": "09a1e8043614544515eafe76a50bc610056a6680d46844cbb5a5c7f2aad48ae8",
+  "included_files": {
+    "code/benchmark.py": "9624baeebbc37f7c2ade41276e97641c61ed37dc0a7e319618dc028132c6a413",
+    "code/test_thermal_cbf_controller.py": "7078b8d7a4a825322952abb93134c32649c8e2ab499cede811229c37f7101808",
+    "code/thermal_cbf_controller.py": "39b1090094e9eb3ab46a313ef6b1faebb1fc3f26d96af3d6a84d33a594823c30",
+    "diagrams/architecture.svg": "89cc01ca781e3fa37ac4d373ac843885319d6e760746923ed2f6e13cf1171b48",
+    "disclosure.md": "874e924d789b20718985ea3947863f9d0483a9eee009471c40e191d9568dbe7e",
+    "disclosure.pdf": "2938fab0238fc3bc68063103249f7002bef8dfac78de9e2d6819420b97112e49",
+    "prior_art_report.json": "68f14bccd0bb9b63b5361cd4ccabd69c6831d64222de4d8aed3ad43a959c7b58"
+  },
+  "openssl_reply_summary": "Status: Granted. | Hash Algorithm: sha256 | Message data: | Time stamp: Dec 12 08:29:51 2026 GMT"
+}

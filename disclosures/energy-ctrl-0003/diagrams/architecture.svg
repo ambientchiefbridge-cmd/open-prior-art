@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Thermal-Mass Pre-Cooling &amp; Dwell-Time DT-CBF Heat-Pump Controller</text>
+
+  <!-- Luenberger Observer -->
+  <rect x="20" y="54" width="190" height="132" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="115" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Luenberger Mass Observer</text>
+  <text x="115" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Meas: T_air + noise, T_out</text>
+  <text x="115" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Gains: L_a = 0.55, L_m = 0.16</text>
+  <text x="115" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Est: (T_air_hat, T_mass_hat)</text>
+  <text x="115" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Mass RMSE: 0.0355 C</text>
+  <text x="115" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Latent Structural Mass State</text>
+
+  <!-- Analytical-Adjoint TOU MPC -->
+  <rect x="242" y="54" width="212" height="132" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="348" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#78350f">Adjoint TOU Pre-Cool MPC</text>
+  <text x="348" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Horizon: 96 steps (8 h, 6-step blk)</text>
+  <text x="348" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Exact Linear (A_d, B_q) Rollout</text>
+  <text x="348" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">TOU: $0.12 / $0.22 / $0.48 kWh</text>
+  <text x="348" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Backward Adjoint Grad (28 iter)</text>
+  <text x="348" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Nominal Power Target q_plan</text>
+
+  <!-- Dwell-Time DT-CBF + Hysteresis -->
+  <rect x="486" y="54" width="222" height="132" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="597" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">Dwell-Time DT-CBF Filter</text>
+  <text x="597" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Guard Band: [20.75, 24.75] C</text>
+  <text x="597" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Disturbance Margin: +/- 0.55 kW</text>
+  <text x="597" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Clamp q_plan in [q_cbf_min, max]</text>
+  <text x="597" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">3-Step (15 min) Dwell Lookahead</text>
+  <text x="597" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Safe Switch (u_on, mod in [0.2,1])</text>
+
+  <!-- Heat Pump Actuator -->
+  <rect x="740" y="54" width="120" height="132" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="800" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827">Heat Pump</text>
+  <text x="800" y="102" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">P_max = 3.6 kW</text>
+  <text x="800" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">m in [0.20, 1.00]</text>
+  <text x="800" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">COP(T_out)</text>
+  <text x="800" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">Q_cool = P * COP</text>
+  <text x="800" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#4b5563">Zero Short-Cycle</text>
+
+  <!-- Two-Node RC Plant -->
+  <rect x="200" y="226" width="520" height="122" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="460" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7f1d1d">Two-Node RC Building Thermal Plant (4-Substep RK4, dt = 300 s)</text>
+  <text x="460" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Air Node (C_a = 2,400 kJ/K): Envelope G_ao = 0.16 kW/K + Solar f_a = 0.45 + Internal Gains - Q_cool</text>
+  <text x="460" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Coupling (G_am = 2.40 kW/K): Reversible Thermal Storage Exchange Between Indoor Air and Structural Mass</text>
+  <text x="460" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Mass Node (C_m = 30,000 kJ/K): Deep Envelope G_mo = 0.035 kW/K + Solar f_m = 0.55 (Pre-Cool Reservoir)</text>
+  <text x="460" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#7f1d1d">Hard Comfort Envelope: T_air in [20.5 C, 25.0 C] Across 7-Day Heatwave + Unmodeled Gains</text>
+
+  <!-- Footer Verification Banner -->
+  <rect x="20" y="370" width="840" height="42" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1"/>
+  <text x="440" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1f2937">7-Day Verified Profile: 76.53% Peak-Window kWh Reduction | 33.82% TOU Cost Reduction | 0 Comfort Violations | 0 Short-Cycle Violations</text>
+
+  <!-- Arrows -->
+  <line x1="210" y1="120" x2="240" y2="120" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="454" y1="120" x2="484" y2="120" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <line x1="708" y1="120" x2="738" y2="120" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <path d="M 800 186 L 800 287 L 722 287" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 200 287 L 115 287 L 115 188" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <path d="M 115 186 L 115 204 L 597 204 L 597 188" fill="none" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow-blue)"/>
+</svg>

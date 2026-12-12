@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "energy-ctrl-0003",
+  "track": "energy-ctrl",
+  "cpc": [
+    "F24F 11/64",
+    "G05B 13/02",
+    "Y02B 30/00"
+  ],
+  "title": "Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions",
+  "abstract": "Demand-response HVAC controllers frequently overshoot comfort limits or trigger compressor short-cycling during utility peak events. Coupling a two-node RC building thermal model with discrete control barrier functions and minimum-run-time hysteresis shifts peak load safely.",
+  "topic_score": 91,
+  "published_at_utc": "2026-12-12T08:29:55Z",
+  "published_at_ct": "2026-12-12T02:29:55-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "505227c317f96570dcb33a5b779a6fbd86fc7f98de9a9d4263664d19e6f06a68",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-12T08:29:50Z",
+  "files": [
+    {
+      "path": "disclosures/energy-ctrl-0003/code/benchmark.py",
+      "bytes": 2571,
+      "sha256": "9624baeebbc37f7c2ade41276e97641c61ed37dc0a7e319618dc028132c6a413"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0003/code/test_thermal_cbf_controller.py",
+      "bytes": 5532,
+      "sha256": "7078b8d7a4a825322952abb93134c32649c8e2ab499cede811229c37f7101808"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0003/code/thermal_cbf_controller.py",
+      "bytes": 28820,
+      "sha256": "39b1090094e9eb3ab46a313ef6b1faebb1fc3f26d96af3d6a84d33a594823c30"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0003/diagrams/architecture.svg",
+      "bytes": 7742,
+      "sha256": "89cc01ca781e3fa37ac4d373ac843885319d6e760746923ed2f6e13cf1171b48"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0003/disclosure.md",
+      "bytes": 20763,
+      "sha256": "874e924d789b20718985ea3947863f9d0483a9eee009471c40e191d9568dbe7e"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0003/disclosure.pdf",
+      "bytes": 412968,
+      "sha256": "2938fab0238fc3bc68063103249f7002bef8dfac78de9e2d6819420b97112e49"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0003/prior_art_report.json",
+      "bytes": 4472,
+      "sha256": "68f14bccd0bb9b63b5361cd4ccabd69c6831d64222de4d8aed3ad43a959c7b58"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0003/timestamp.tsr",
+      "bytes": 6006,
+      "sha256": "09a1e8043614544515eafe76a50bc610056a6680d46844cbb5a5c7f2aad48ae8"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0003/timestamp_proof.json",
+      "bytes": 1265,
+      "sha256": "b1ec289c997d350fd679763a83a35bfeab24d0c8ea8cc02bb5ae76f3ef52d8a1"
+    },
+    {
+      "path": "docs/disclosures/energy-ctrl-0003/index.html",
+      "bytes": 40572,
+      "sha256": "37dce0d00261e6f1a4e9804de72d864d8102af425efe1f10cb118092038ada7a"
+    }
+  ]
+}
