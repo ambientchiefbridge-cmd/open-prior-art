@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **18** | Open seed topics in backlog: **18**
+Published machine-verified defensive disclosures: **19** | Open seed topics in backlog: **17**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `ai-infra-0004` | `ai-infra` | `G06N 3/08, G06F 9/48` | 2026-12-13 | Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0004/) / [PDF](disclosures/ai-infra-0004/disclosure.pdf) |
 | `open-bio-0003` | `open-bio` | `G16B 20/20, G16B 40/20` | 2026-12-13 | Interval-Tree Structural Variant Breakpoint Reconciler Using Fuzzy Homology-Shift Clustering and Strand-Consistent Evidence Scoring | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0003/) / [PDF](disclosures/open-bio-0003/disclosure.pdf) |
 | `edge-hw-0003` | `edge-hw` | `B25J 9/16, G05B 19/401` | 2026-12-12 | Closed-Loop Kinematic Self-Calibration for Low-Cost Articulated Arms Using Planar-Touch Constraints and Levenberg-Marquardt DH Parameter Identification | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0003/) / [PDF](disclosures/edge-hw-0003/disclosure.pdf) |
 | `energy-ctrl-0003` | `energy-ctrl` | `F24F 11/64, G05B 13/02, Y02B 30/00` | 2026-12-12 | Thermal-Mass Pre-Cooling and Heat-Pump Load-Shifting Controller with Comfort-Envelope Barrier Functions | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0003/) / [PDF](disclosures/energy-ctrl-0003/disclosure.pdf) |
@@ -29,7 +30,6 @@ Published machine-verified defensive disclosures: **18** | Open seed topics in b
 
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
-| `ai-infra-0004` | `ai-infra` | 91 | `G06N 3/08, G06F 9/48` | Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals |
 | `crypto-verif-0004` | `crypto-verif` | 90 | `G06F 21/60, H04L 9/32` | Selective-Disclosure Redactable JSON Document Commitments Using Canonical Path-Keyed Salted Merkle Leaves |
 | `dist-data-0004` | `dist-data` | 90 | `G06F 16/2453, G06F 16/2458` | Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets |
 | `ai-infra-0005` | `ai-infra` | 89 | `G06F 9/455, G06F 21/53` | Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification |

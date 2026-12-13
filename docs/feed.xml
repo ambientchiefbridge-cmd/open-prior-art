@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-13T08:22:38Z</updated>
+  <updated>2026-12-13T08:27:04Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0004/</id>
+    <title>ai-infra-0004: Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0004/"/>
+    <updated>2026-12-13T08:26:12Z</updated>
+    <summary>Routing queries across small and large inference models relies on fragile fixed heuristics that violate latency or quality SLAs under distribution shift. An online conformal risk controller adjusts escalation thresholds dynamically from prefix entropy and verification feedback.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0003/</id>
     <title>open-bio-0003: Interval-Tree Structural Variant Breakpoint Reconciler Using Fuzzy Homology-Shift Clustering and Strand-Consistent Evidence Scoring</title>
