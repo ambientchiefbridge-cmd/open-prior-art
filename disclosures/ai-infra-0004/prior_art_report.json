@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "ai-infra-0004",
+  "track": "ai-infra",
+  "candidate_title": "Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals",
+  "scanned_at_utc": "2026-12-13T08:24:12Z",
+  "queries_run": [
+    "multi model cascade routing conformal risk control inference",
+    "dynamic LLM escalation threshold prefix entropy scheduling",
+    "cost aware model routing distribution shift SLA"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 24,
+  "max_overlap_score": 0.1242,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2607.25018v3",
+      "title": "Conformal Cascade: Distribution-Free Accuracy Guarantees for Multi-Tier LLM Inference",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2607.25018v3",
+      "snippet": "Large language model (LLM) cascades reduce inference cost by routing easy queries to a small model and deferring hard queries to a larger one. Production cascades govern this deferral through a confidence threshold, but LLM confidence scores are miscalibrated, the threshold must be tuned per model pair and per domain, and no setting yields a formal bound on cascade accuracy. We introduce \\textbf{C",
+      "overlap_score": 0.1242
+    },
+    {
+      "source": "arxiv",
+      "id": "2508.12491v3",
+      "title": "Cost-Aware Contrastive Routing for LLMs",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2508.12491v3",
+      "snippet": "We study cost-aware routing for large language models across diverse and dynamic pools of models. Existing approaches often overlook prompt-specific context, rely on expensive model profiling, assume a fixed set of experts, or use inefficient trial-and-error strategies. We introduce Cost-Spectrum Contrastive Routing (CSCR), a lightweight framework that maps both prompts and models into a shared em",
+      "overlap_score": 0.0944
+    },
+    {
+      "source": "arxiv",
+      "id": "2604.12262v1",
+      "title": "CascadeDebate: Multi-Agent Deliberation for Cost-Aware LLM Cascades",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2604.12262v1",
+      "snippet": "Cascaded LLM systems coordinate models of varying sizes with human experts to balance accuracy, cost, and abstention under uncertainty. However, single-model tiers at each stage often struggle with ambiguous queries, triggering premature escalations to costlier models or experts due to under-confidence and inefficient compute scaling. CascadeDebate addresses this gap by inserting multi-agent delib",
+      "overlap_score": 0.0807
+    },
+    {
+      "source": "arxiv",
+      "id": "2612.07500v1",
+      "title": "Three Types of Cost-Aware LLM Routing",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2612.07500v1",
+      "snippet": "Achieving comparable or higher levels of intelligence with fewer resources is a central goal of cost-aware artificial intelligence. Large language model (LLM) routing offers a simple and economical way to pursue this goal through dynamic model selection, exploiting heterogeneity in model capabilities and inference costs without modifying model parameters. However, existing cost-aware routing metho",
+      "overlap_score": 0.0723
+    },
+    {
+      "source": "arxiv",
+      "id": "2601.21380v1",
+      "title": "RerouteGuard: Understanding and Mitigating Adversarial Risks for LLM Routing",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2601.21380v1",
+      "snippet": "Recent advancements in multi-model AI systems have leveraged LLM routers to reduce computational cost while maintaining response quality by assigning queries to the most appropriate model. However, as classifiers, LLM routers are vulnerable to novel adversarial attacks in the form of LLM rerouting, where adversaries prepend specially crafted triggers to user queries to manipulate routing decisions",
+      "overlap_score": 0.0713
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

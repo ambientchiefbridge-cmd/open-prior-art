@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "ai-infra-0004",
+  "track": "ai-infra",
+  "cpc": [
+    "G06N 3/08",
+    "G06F 9/48"
+  ],
+  "title": "Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals",
+  "abstract": "Routing queries across small and large inference models relies on fragile fixed heuristics that violate latency or quality SLAs under distribution shift. An online conformal risk controller adjusts escalation thresholds dynamically from prefix entropy and verification feedback.",
+  "topic_score": 91,
+  "published_at_utc": "2026-12-13T08:26:12Z",
+  "published_at_ct": "2026-12-13T02:26:12-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "df298bbb1e96f35ab1813438cb748bc42a8d23d5e97e08091dc5cf2d6c57cac2",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-13T08:26:12Z",
+  "files": [
+    {
+      "path": "disclosures/ai-infra-0004/code/benchmark.py",
+      "bytes": 3121,
+      "sha256": "b433d59d578f857cdc285946d13d0421625609329994eb49b4ed9116065475c2"
+    },
+    {
+      "path": "disclosures/ai-infra-0004/code/conformal_cascade.py",
+      "bytes": 10637,
+      "sha256": "fc13f72e848eb4167c950f9c82e89272f91a4bc4339d8cbca1004047197b5eac"
+    },
+    {
+      "path": "disclosures/ai-infra-0004/code/test_conformal_cascade.py",
+      "bytes": 5635,
+      "sha256": "95b3b2d843464dd9525c3533c6e5041bd5374282a2431c6d47c826d93aeca257"
+    },
+    {
+      "path": "disclosures/ai-infra-0004/diagrams/architecture.svg",
+      "bytes": 7804,
+      "sha256": "ce8aed7847b64e85e1f6318cea2b836c5c5d05cab44c8459689701ce984c905a"
+    },
+    {
+      "path": "disclosures/ai-infra-0004/disclosure.md",
+      "bytes": 17897,
+      "sha256": "c3067288d47e4d7b23b5b6a53ef06e0416ad941e917477af8612c7ab300474da"
+    },
+    {
+      "path": "disclosures/ai-infra-0004/disclosure.pdf",
+      "bytes": 393978,
+      "sha256": "a87392982f15ef96a5685fbfa2b7bd45b1ffd408a7e680b8e30ce240e5314a0a"
+    },
+    {
+      "path": "disclosures/ai-infra-0004/prior_art_report.json",
+      "bytes": 4348,
+      "sha256": "3ac054e9392003f8906765860af0e2d616a728deedf9c4dbf9794c1695fa2488"
+    },
+    {
+      "path": "disclosures/ai-infra-0004/timestamp.tsr",
+      "bytes": 6006,
+      "sha256": "705ab7cb585c3c4f3c8288560b0afb061f9da2459416f0b3c8aac85a043b0798"
+    },
+    {
+      "path": "disclosures/ai-infra-0004/timestamp_proof.json",
+      "bytes": 1255,
+      "sha256": "9f8b865ed5a2d18afc351b9431fe839424f019acf82811f07275d1640d2bc785"
+    },
+    {
+      "path": "docs/disclosures/ai-infra-0004/index.html",
+      "bytes": 37401,
+      "sha256": "0ace3c7f49d41c5fe8d751cd0dde63d20918be096da35101ae73be78aa8166f2"
+    }
+  ]
+}
