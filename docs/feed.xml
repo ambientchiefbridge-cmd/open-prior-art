@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-12T08:40:27Z</updated>
+  <updated>2026-12-13T08:22:38Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0003/</id>
+    <title>open-bio-0003: Interval-Tree Structural Variant Breakpoint Reconciler Using Fuzzy Homology-Shift Clustering and Strand-Consistent Evidence Scoring</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0003/"/>
+    <updated>2026-12-13T08:21:33Z</updated>
+    <summary>Short- and long-read variant callers report identical deletions, duplications, and inversions at shifted coordinates across microhomology repeats, breaking cross-caller benchmarking and open population catalogs. A homology-aware interval clustering reconciler unifies duplicate calls deterministically.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0003/</id>
     <title>edge-hw-0003: Closed-Loop Kinematic Self-Calibration for Low-Cost Articulated Arms Using Planar-Touch Constraints and Levenberg-Marquardt DH Parameter Identification</title>
