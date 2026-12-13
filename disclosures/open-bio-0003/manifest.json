@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "open-bio-0003",
+  "track": "open-bio",
+  "cpc": [
+    "G16B 20/20",
+    "G16B 40/20"
+  ],
+  "title": "Interval-Tree Structural Variant Breakpoint Reconciler Using Fuzzy Homology-Shift Clustering and Strand-Consistent Evidence Scoring",
+  "abstract": "Short- and long-read variant callers report identical deletions, duplications, and inversions at shifted coordinates across microhomology repeats, breaking cross-caller benchmarking and open population catalogs. A homology-aware interval clustering reconciler unifies duplicate calls deterministically.",
+  "topic_score": 90,
+  "published_at_utc": "2026-12-13T08:21:33Z",
+  "published_at_ct": "2026-12-13T02:21:33-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "b1fe474ccea6e91443f17458b49bc28ef0d4d9681d3817f479bf8f79e7b57eb7",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-13T08:21:31Z",
+  "files": [
+    {
+      "path": "disclosures/open-bio-0003/code/benchmark.py",
+      "bytes": 14123,
+      "sha256": "db17bde666cd5ae8f5f6ae7114c854899ff9779947ac0e0656da9783962faa13"
+    },
+    {
+      "path": "disclosures/open-bio-0003/code/sv_reconciler.py",
+      "bytes": 18231,
+      "sha256": "f22d43ed21d840c52f7ba52b6690cb0385172a63426e93482eb53ee8292c254b"
+    },
+    {
+      "path": "disclosures/open-bio-0003/code/test_sv_reconciler.py",
+      "bytes": 5794,
+      "sha256": "8b9e89974615c9ee9b5e623def9c1e1efbaebd90debe78f2bfdf769d493e4411"
+    },
+    {
+      "path": "disclosures/open-bio-0003/diagrams/architecture.svg",
+      "bytes": 7785,
+      "sha256": "6c6f990a6938a03e1151e17787010fd75c7acc162114bff89ff9b7b9d43ffdf6"
+    },
+    {
+      "path": "disclosures/open-bio-0003/disclosure.md",
+      "bytes": 17663,
+      "sha256": "173485d856b535ad3f96d813eeac44f5ede1028de95e1f82e0b8ff283b8633f6"
+    },
+    {
+      "path": "disclosures/open-bio-0003/disclosure.pdf",
+      "bytes": 357283,
+      "sha256": "17730fdf1429667b4d821808c61307de426784beec3b44273091fc929c9d6694"
+    },
+    {
+      "path": "disclosures/open-bio-0003/prior_art_report.json",
+      "bytes": 4778,
+      "sha256": "0d79a3624f5240dcb9e355c626a79dc3e44f4acf109a897e5d594f0df35b928b"
+    },
+    {
+      "path": "disclosures/open-bio-0003/timestamp.tsr",
+      "bytes": 6006,
+      "sha256": "43ab0a710129f165ce9c36a7ecf5137162cb2d8d2ed397a7f60cd14d4fd8b0df"
+    },
+    {
+      "path": "disclosures/open-bio-0003/timestamp_proof.json",
+      "bytes": 1247,
+      "sha256": "a71b6c7abd633801e019a2bb4f465bb3b25f0c13a6be856a18860319ab43a26d"
+    },
+    {
+      "path": "docs/disclosures/open-bio-0003/index.html",
+      "bytes": 36467,
+      "sha256": "6c2784bd8663c328151d74f5906c1b73718f521806478c747781d4bc34250e66"
+    }
+  ]
+}

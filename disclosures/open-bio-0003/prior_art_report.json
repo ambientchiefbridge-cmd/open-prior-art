@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "open-bio-0003",
+  "track": "open-bio",
+  "candidate_title": "Interval-Tree Structural Variant Breakpoint Reconciler Using Fuzzy Homology-Shift Clustering and Strand-Consistent Evidence Scoring",
+  "scanned_at_utc": "2026-12-13T08:19:26Z",
+  "queries_run": [
+    "structural variant breakpoint merging microhomology shift interval clustering",
+    "cross caller SV reconciliation strand consistent fuzzy matching",
+    "deterministic structural variant deduplication algorithm"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 16,
+  "max_overlap_score": 0.0321,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "europepmc",
+      "id": "10.3390/genes17111428",
+      "title": "The Experimental Thermal Stability and Predicted Structural Effects of the HTATSF1 F298L Variant Previously Reported in Autism Spectrum Disorder",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/genes17111428",
+      "snippet": "<h4>Background/objectives</h4>Human immunodeficiency virus (HIV) Tat-specific factor 1 (HTATSF1) is a transcription and pre-mRNA splicing factor whose U2 auxiliary factor (U2AF) homology motif (UHM) mediates splicing factor 3B subunit 1 (SF3B1) recognition. F298L was previously reported in a male individual with autism spectrum disorder (ASD) and an unaffected hemizygous male sibling. We investiga",
+      "overlap_score": 0.0321
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1016/j.gpb.2021.03.007",
+      "title": "Mako: A Graph-based Pattern Growth Approach to Detect Complex Structural Variants",
+      "year": 2022,
+      "url": "https://doi.org/10.1016/j.gpb.2021.03.007",
+      "snippet": "Complex structural variants (CSVs) are genomic alterations that have more than two breakpoints and are considered as the simultaneous occurrence of simple structural variants. However, detecting the compounded mutational signals of CSVs is challenging through a commonly used model-match strategy. As a result, there has been limited progress for CSV discovery compared with simple structural variant",
+      "overlap_score": 0.0257
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3389/frai.2026.1895164",
+      "title": "A pan-cancer multi-omic &lt;i&gt;SuperLearner&lt;/i&gt; for regulated cell death survival topologies",
+      "year": 2026,
+      "url": "https://doi.org/10.3389/frai.2026.1895164",
+      "snippet": "<h4>Introduction</h4>Regulated cell death (RCD) pathways influence tumor progression and immune modulation. We previously constructed a signature database mapping 25 RCD forms across seven multi-omic layers and 33 tumor types (CancerRCDShiny). Despite their ability to identify risk populations, translating these signatures into personalized clinical workflows requires a shift from cohort stratific",
+      "overlap_score": 0.0212
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3389/fdgth.2026.1845955",
+      "title": "Deep DNA and protein level feature integration for robust clinical variant interpretation using probabilistic gradient boosting",
+      "year": 2026,
+      "url": "https://doi.org/10.3389/fdgth.2026.1845955",
+      "snippet": "A major challenge in clinical genomics is to classify genetic variations correctly, since it directly affects disease diagnosis and personal care. The existing methods tend to be based on the combination of different factors, such as protein structure, population frequencies, phenotypic annotations, and sequence conservation. Nevertheless, these methods often cannot be used to achieve the necessar",
+      "overlap_score": 0.0208
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1038/s41467-025-60446-5",
+      "title": "High-resolution detection of copy number alterations in single cells with HiScanner",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41467-025-60446-5",
+      "snippet": "Improvements in single-cell whole-genome sequencing (scWGS) assays have enabled detailed characterization of somatic copy number alterations (CNAs) at the single-cell level. Yet, current computational methods are mostly designed for detecting chromosome-scale changes in cancer samples with low sequencing coverage. Here, we introduce HiScanner (High-resolution Single-Cell Allelic copy Number callER",
+      "overlap_score": 0.011
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
