@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Cost-Aware Multi-Model Cascade Scheduler with Online Conformal Risk Control</text>
+
+  <!-- Prefix Difficulty Extractor -->
+  <rect x="20" y="54" width="194" height="132" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="117" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Small-Model Prefix Probe</text>
+  <text x="117" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Mean Prefix Entropy (0.40)</text>
+  <text x="117" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Logit Margin Deficit (0.25)</text>
+  <text x="117" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Peak Token Entropy (0.20)</text>
+  <text x="117" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">Verifier Anomaly (0.15)</text>
+  <text x="117" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Abort Cost 0.20 / Lat 12 ms</text>
+
+  <!-- Conformal Gate -->
+  <rect x="242" y="54" width="212" height="132" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="348" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#78350f">Online Conformal Gate</text>
+  <text x="348" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Compare s(x) vs tau_t</text>
+  <text x="348" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">s &lt; tau_t: Accept M_small (1.0)</text>
+  <text x="348" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">s &gt;= tau_t: Escalate M_large</text>
+  <text x="348" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Esc Cost 12.20 / Lat 332 ms</text>
+  <text x="348" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">Dynamic Threshold tau in [-0.1, 1.1]</text>
+
+  <!-- Verification & IPW Feedback -->
+  <rect x="482" y="54" width="212" height="132" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="588" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">IPW Audit &amp; Delay Queue</text>
+  <text x="588" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Exact Delayed Queue (D &gt;= 0)</text>
+  <text x="588" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Partial Label Sampling (p &lt;= 1)</text>
+  <text x="588" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">Horvitz-Thompson Estimator:</text>
+  <text x="588" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">loss_hat = L / p if audited else 0</text>
+  <text x="588" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">Unbiased Risk Expectation</text>
+
+  <!-- CUSUM Step Controller -->
+  <rect x="722" y="54" width="138" height="132" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="791" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827">CUSUM + CRC</text>
+  <text x="791" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">g += err - alpha - k</text>
+  <text x="791" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">Normal: eta = 0.035</text>
+  <text x="791" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">Shift: eta = 0.140</text>
+  <text x="791" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">tau -= eta*(err-alpha)</text>
+  <text x="791" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#4b5563">6 Shift Triggers</text>
+
+  <!-- Non-Stationary 4-Regime Telemetry -->
+  <rect x="175" y="226" width="530" height="122" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="440" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7f1d1d">4-Regime Distribution Shift &amp; Recovery Profile (2,400 Queries, Target alpha = 0.08)</text>
+  <text x="440" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Regime 1 Benign (5.17% err, 8.83% esc) -&gt; Regime 2 Hard Shift (Static 19.50% vs Proposed 9.00% err)</text>
+  <text x="440" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Regime 3 Miscalibrated OOD: Static Fails at 57.00% err; Proposed Drops tau via CUSUM to Hold 8.00% err</text>
+  <text x="440" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Regime 4 Benign Return: Conformal Drift Reclaims Cost (Escalation Drops to 2.33%, Cost 1.261/query)</text>
+  <text x="440" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#7f1d1d">Under 10-Step Feedback Delay &amp; 50% Audit Rate: 4.96% Error Rate, 6.46 Mean Cost (46.2% Below Large)</text>
+
+  <!-- Footer Summary Banner -->
+  <rect x="20" y="370" width="840" height="42" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1"/>
+  <text x="440" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1f2937">Verified 2,400-Query Benchmark: 6.67% Overall Error (&lt;= 8.0% SLA) | 50.83% Cost Savings vs Always-Large | Static Fails at 21.79%</text>
+
+  <!-- Arrows -->
+  <line x1="214" y1="120" x2="240" y2="120" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="454" y1="120" x2="480" y2="120" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <line x1="694" y1="120" x2="720" y2="120" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <path d="M 791 186 L 791 206 L 348 206 L 348 188" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow-slate)"/>
+  <path d="M 791 186 L 791 287 L 707 287" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 175 287 L 117 287 L 117 188" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+</svg>
