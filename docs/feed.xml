@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-13T08:27:04Z</updated>
+  <updated>2026-12-14T08:25:40Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0004/</id>
+    <title>crypto-verif-0004: Selective-Disclosure Redactable JSON Document Commitments Using Canonical Path-Keyed Salted Merkle Leaves</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0004/"/>
+    <updated>2026-12-14T08:24:34Z</updated>
+    <summary>Verifying a subset of fields in a signed JSON payload normally forces either full document disclosure or custom per-schema circuits. Canonical RFC-style path-keyed salted leaf commitments allow any verifier to validate arbitrary unredacted paths while proving schema-stable structural integrity.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0004/</id>
     <title>ai-infra-0004: Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals</title>
