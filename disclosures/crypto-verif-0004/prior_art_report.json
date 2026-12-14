@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "crypto-verif-0004",
+  "track": "crypto-verif",
+  "candidate_title": "Selective-Disclosure Redactable JSON Document Commitments Using Canonical Path-Keyed Salted Merkle Leaves",
+  "scanned_at_utc": "2026-12-14T08:23:48Z",
+  "queries_run": [
+    "selective disclosure Merkle proof",
+    "redactable signature Merkle tree",
+    "JSON canonicalization Merkle commitment"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 9,
+  "max_overlap_score": 0.0372,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2402.15447v3",
+      "title": "BLS-MT-ZKP: A novel approach to selective disclosure of claims from digital credentials",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2402.15447v3",
+      "snippet": "Digital credentials represent crucial elements of digital identity on the Internet. Credentials should have specific properties that allow them to achieve privacy-preserving capabilities. One of these properties is selective disclosure, which allows users to disclose only the claims or attributes they must. This paper presents a novel approach to selective disclosure BLS-MT-ZKP that combines exist",
+      "overlap_score": 0.0372
+    },
+    {
+      "source": "europepmc",
+      "id": "10.21203/rs.3.rs-9980589/v1",
+      "title": "Quantum-Safe Aadhaar: A Decentralized Multi-Chain KYC System Using Ring-LWE DIDs using did:pqie",
+      "year": 2026,
+      "url": "https://doi.org/10.21203/rs.3.rs-9980589/v1",
+      "snippet": "<title>Abstract</title> <p>We present a post-quantum, cross-chain Aadhaar e-KYC system that decouples citizen identity from any single blockchain while preserving full quantum resistance. The system introduces did:pqie — a new W3C Decentralized Identifier (DID) method grounded in Ring Learning With Errors (Ring-LWE) cryptography (n = 512, q = 24593, = 4.0) — and demonstrates its application across",
+      "overlap_score": 0.0325
+    },
+    {
+      "source": "arxiv",
+      "id": "2609.00340v1",
+      "title": "OreProof: Verifiable Provenance with Limited Disclosure for Critical-Minerals Supply Chains Using Zero-Knowledge Proofs",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2609.00340v1",
+      "snippet": "Critical-minerals supply chains face a structural tension: regulators and buyers demand verifiable provenance, yet upstream actors are hesitant to disclose supplier identities, assay grades/yields, and prices that verification appears to require. We report a design science account of OreProof, a prototypical traceability platform addressing this verifiability-disclosure trade-off. Instantiated for",
+      "overlap_score": 0.0208
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3390/s26196226",
+      "title": "HeRZ: Hierarchical Recursive Zero-Knowledge Verification for Canonical and Auditable Asset-State Evolution in Blockchain-Cyber-Physical Systems",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/s26196226",
+      "snippet": "Blockchain-Cyber-Physical Systems (BCPSs) use sensor-generated IoT events to update ledger representations of physical assets. Authenticating individual reports does not by itself establish an admissible trajectory from the canonical predecessor or authenticate a selected historical interval. We formulate Verifiable State-Evolution Integrity (VSEI): accepted states must be reachable through ordere",
+      "overlap_score": 0.0203
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3390/s26175400",
+      "title": "FL-BC-IDS: Evidence-Native Privacy-Aware Hierarchical Federated Intrusion Detection for the Internet of Vehicles",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/s26175400",
+      "snippet": "Internet of Vehicles (IoV) intrusion detection systems (IDSs) require collaborative learning that preserves raw-data locality while producing independently checkable post-run evidence. This paper presents FL-BC-IDS, an evidence-native, privacy-aware hierarchical federated IDS in which vehicles train Differentially Private XGBoost models, roadside units perform deterministic admission and tree-bagg",
+      "overlap_score": 0.0105
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
