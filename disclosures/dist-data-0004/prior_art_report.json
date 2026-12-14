@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "dist-data-0004",
+  "track": "dist-data",
+  "candidate_title": "Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets",
+  "scanned_at_utc": "2026-12-14T08:26:32Z",
+  "queries_run": [
+    "memory bounded streaming temporal window join adaptive watermark slack",
+    "out of order stream join spill sorted key range buckets",
+    "dynamic lateness quantile watermark streaming join"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 16,
+  "max_overlap_score": 0.0525,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2608.10949v1",
+      "title": "StreamFlow: Dynamic Memory Flows for Streaming Video Understanding",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2608.10949v1",
+      "snippet": "Streaming video understanding requires multimodal large language models (MLLMs) to preserve relevant evidence from continuously evolving streams under strict causality and bounded memory. Yet existing paradigms remain limited: model-based methods require intrusive backbone updates, while memory-based methods expend substantial visual-encoding computation on temporally redundant content and rely on",
+      "overlap_score": 0.0525
+    },
+    {
+      "source": "arxiv",
+      "id": "2603.04885v2",
+      "title": "Proactive Memory for Ad-Hoc Recall over Streaming Dialogues",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2603.04885v2",
+      "snippet": "Real-world dialogue usually unfolds as an infinite stream. It thus requires bounded-state memory mechanisms to operate within an infinite horizon. However, existing read-then-think memory is fundamentally misaligned with this setting, as it cannot support ad-hoc memory recall while streams unfold. To explore this challenge, we introduce \\textbf{STEM-Bench}, the first benchmark for \\textbf{ST}reami",
+      "overlap_score": 0.0522
+    },
+    {
+      "source": "arxiv",
+      "id": "2612.09179v2",
+      "title": "SLIM: Synthesizing Bespoke Streaming Jobs under Guarded Invariants",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2612.09179v2",
+      "snippet": "Continuous queries run for months, yet stream processors plan each one once, before any data arrive. The plan must therefore retain state for any possible input, in a generic keyed state backend behind generic operators. A job specialized to one query and the invariants of its data, such as unique keys or bounded out-of-order arrival, could keep far less state and run faster operators written for ",
+      "overlap_score": 0.0433
+    },
+    {
+      "source": "arxiv",
+      "id": "2607.13298v2",
+      "title": "FOLIO: Focused Semantic Memory for Streaming Video Understanding",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2607.13298v2",
+      "snippet": "In online streaming video understanding, a video stream continues to arrive and queries may be issued at any time. Because streaming frames grow without bound, the system must continuously compress and retain information from the observed video prefix while future frames and future queries remain unknown. The core challenge is deciding what information to retain and how to organize the maintained ",
+      "overlap_score": 0.0432
+    },
+    {
+      "source": "arxiv",
+      "id": "2405.07770v1",
+      "title": "Hype or Heuristic? Quantum Reinforcement Learning for Join Order Optimisation",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2405.07770v1",
+      "snippet": "Identifying optimal join orders (JOs) stands out as a key challenge in database research and engineering. Owing to the large search space, established classical methods rely on approximations and heuristics. Recent efforts have successfully explored reinforcement learning (RL) for JO. Likewise, quantum versions of RL have received considerable scientific attention. Yet, it is an open question if t",
+      "overlap_score": 0.0423
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

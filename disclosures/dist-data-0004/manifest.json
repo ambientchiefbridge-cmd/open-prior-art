@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "dist-data-0004",
+  "track": "dist-data",
+  "cpc": [
+    "G06F 16/2453",
+    "G06F 16/2458"
+  ],
+  "title": "Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets",
+  "abstract": "Out-of-order event streams cause hash-based window joins to exhaust RAM or drop late records silently. Dynamically adjusting watermark slack from observed empirical lateness quantiles while spilling cold key-range buckets in sorted runs bounds peak memory with quantifiable late-drop rates.",
+  "topic_score": 90,
+  "published_at_utc": "2026-12-14T08:28:40Z",
+  "published_at_ct": "2026-12-14T02:28:40-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "45b76557cc527a0581b52b0c7149957586665465e0285b68444a06278fee5b85",
+  "timestamp_tsa_url": "http://timestamp.digicert.com",
+  "timestamp_requested_at_utc": "2026-12-14T08:28:38Z",
+  "files": [
+    {
+      "path": "disclosures/dist-data-0004/code/benchmark.py",
+      "bytes": 6003,
+      "sha256": "8a7ef268c4acae891b5fc914111d1b3aab78fd09f02d179aba56ef7b4de03bd5"
+    },
+    {
+      "path": "disclosures/dist-data-0004/code/temporal_window_join.py",
+      "bytes": 15459,
+      "sha256": "a4a72201cf73d4fd7c1bc630940e76123300cf28a36017c37543bb93f22d08a1"
+    },
+    {
+      "path": "disclosures/dist-data-0004/code/test_temporal_window_join.py",
+      "bytes": 5943,
+      "sha256": "092fdc2743221f62bd85cd33f9fc4309f80ea37900319dfa946e4d930308b244"
+    },
+    {
+      "path": "disclosures/dist-data-0004/diagrams/architecture.svg",
+      "bytes": 7781,
+      "sha256": "ffc581929ec307f8908bfbb4d881206779ced80aff47648c3338d297a4253c92"
+    },
+    {
+      "path": "disclosures/dist-data-0004/disclosure.md",
+      "bytes": 17202,
+      "sha256": "27dda01c6d00d5aea0087d599f625f45bb94795953c92e952dc017e8162feb5a"
+    },
+    {
+      "path": "disclosures/dist-data-0004/disclosure.pdf",
+      "bytes": 384395,
+      "sha256": "2bd4590613eed1a8709a3c67b9ae5163ff2ebe8a1281324d2a85b524e80e4441"
+    },
+    {
+      "path": "disclosures/dist-data-0004/prior_art_report.json",
+      "bytes": 4395,
+      "sha256": "3d34ba0225b29323b6c2b0cc6c82f443abddbcf5f7bd7d4c296632f352291b8d"
+    },
+    {
+      "path": "disclosures/dist-data-0004/timestamp.tsr",
+      "bytes": 6007,
+      "sha256": "d05fa19e497d8a892ef920f8bbc38781e2c9049875b9b19f39bd9413bdaf0814"
+    },
+    {
+      "path": "disclosures/dist-data-0004/timestamp_proof.json",
+      "bytes": 1261,
+      "sha256": "c745f51d582eeffe8893928aa0d2750f252b4ef8976822143bc4d504a7eb5094"
+    },
+    {
+      "path": "docs/disclosures/dist-data-0004/index.html",
+      "bytes": 36315,
+      "sha256": "64e330a93afd44dde08465ee91e881ebcff413434868981cf8716f65c17f2079"
+    }
+  ]
+}
