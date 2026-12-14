@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **20** | Open seed topics in backlog: **16**
+Published machine-verified defensive disclosures: **21** | Open seed topics in backlog: **15**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `dist-data-0004` | `dist-data` | `G06F 16/2453, G06F 16/2458` | 2026-12-14 | Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0004/) / [PDF](disclosures/dist-data-0004/disclosure.pdf) |
 | `crypto-verif-0004` | `crypto-verif` | `G06F 21/60, H04L 9/32` | 2026-12-14 | Selective-Disclosure Redactable JSON Document Commitments Using Canonical Path-Keyed Salted Merkle Leaves | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0004/) / [PDF](disclosures/crypto-verif-0004/disclosure.pdf) |
 | `ai-infra-0004` | `ai-infra` | `G06N 3/08, G06F 9/48` | 2026-12-13 | Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0004/) / [PDF](disclosures/ai-infra-0004/disclosure.pdf) |
 | `open-bio-0003` | `open-bio` | `G16B 20/20, G16B 40/20` | 2026-12-13 | Interval-Tree Structural Variant Breakpoint Reconciler Using Fuzzy Homology-Shift Clustering and Strand-Consistent Evidence Scoring | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0003/) / [PDF](disclosures/open-bio-0003/disclosure.pdf) |
@@ -31,7 +32,6 @@ Published machine-verified defensive disclosures: **20** | Open seed topics in b
 
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
-| `dist-data-0004` | `dist-data` | 90 | `G06F 16/2453, G06F 16/2458` | Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets |
 | `ai-infra-0005` | `ai-infra` | 89 | `G06F 9/455, G06F 21/53` | Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification |
 | `edge-hw-0004` | `edge-hw` | 89 | `H02J 7/34, H04W 52/02, G06F 1/32` | Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing |
 | `energy-ctrl-0004` | `energy-ctrl` | 89 | `H02J 13/00, G05B 23/02, Y02E 60/00` | Decentralized Consensus Feeder Voltage Regulator Using Local Reactive-Power Sensitivity Estimation and Privacy-Preserving Neighbor Gossip |
