@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dist-data-0004 - Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets</title>
+<meta name="citation_title" content="Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-14">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0004/disclosure.pdf">
+<meta name="citation_keywords" content="dist-data, defensive publication, prior art, G06F 16/2453, G06F 16/2458">
+<meta name="DC.identifier" content="dist-data-0004">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Out-of-order event streams cause hash-based window joins to exhaust RAM or drop late records silently. Dynamically adjusting watermark slack from observed empirical lateness quantiles while spilling cold key-range buckets in sorted runs bounds peak memory with quantifiable late-drop rates.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "dist-data-0004", "headline": "Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets", "description": "Out-of-order event streams cause hash-based window joins to exhaust RAM or drop late records silently. Dynamically adjusting watermark slack from observed empirical lateness quantiles while spilling cold key-range buckets in sorted runs bounds peak memory with quantifiable late-drop rates.", "datePublished": "2026-12-14", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "dist-data, defensive publication, prior art, G06F 16/2453, G06F 16/2458", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0004/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0004/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>dist-data-0004</code></td><th>Publication Date (UTC)</th><td>2026-12-14</td></tr>
+    <tr><th>Domain Track</th><td><code>dist-data</code></td><th>CPC Classifications</th><td>G06F 16/2453, G06F 16/2458</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>77e0ac13d898155da729a6a97f11e8d190bc1770339662bef4b3337249876141</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets</h1>
+<p><strong>Disclosure ID:</strong> <code>dist-data-0004</code> <strong>Domain Track:</strong> <code>dist-data</code> <strong>CPC Classifications:</strong> <code>G06F 16/2453</code>, <code>G06F 16/2458</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Distributed telemetry pipelines, financial tick correlators, and microservice trace aggregators continuously execute temporal equi-joins between two event streams <code>L</code> and <code>R</code>: emitting every pair <code>(l, r)</code> sharing <code>l.key == r.key</code> whose event timestamps satisfy <code>l.event_ts - w_before &lt;= r.event_ts &lt;= l.event_ts + w_after</code>. Network congestion, mobile client buffering, and upstream retry queues cause events to arrive heavily out of order relative to wall-clock time, while hot-key traffic bursts concentrate <code>70%</code> of arrivals onto a narrow key subset.</p>
+<p>Conventional streaming temporal window join engines break down along a rigid three-way operational trade-off:</p>
+<ol><li><strong>Fixed Tight Watermark Slack Suffers Silent Data Loss During Delay Bursts:</strong> Choosing a small fixed slack (<code>2.0 s</code>) bounds in-memory state nicely during smooth operation, yet drops <code>&gt; 6%</code> of incoming events (<code>24%</code> missing join matches) whenever upstream transport delays expand into a <code>10</code> to <code>13 s</code> tail burst.</li><li><strong>Fixed Wide Watermark Slack Exhausts Resident Memory:</strong> Hard-coding a conservative <code>15.0 s</code> slack preserves completeness during bursts, yet retains every buffered record across quiescent and skewed phases alike (<code>881</code> peak buffered records even with periodic expiry, growing unboundedly under traffic spikes without external spill).</li><li><strong>Naive Spilling Breaks Exactly-Once Join Semantics:</strong> Offloading in-memory hash partitions to temporary disk files without strict cross-epoch invariants either drops pairs split between RAM and disk or emits duplicate pairs when flushed slices re-probe overlapping runs, while unlinking old disk runs before hot-RAM events flush creates subtle missing-pair bugs.</li></ol>
+<p>Published streaming and query-optimization literature explores multimodal video memory compression, streaming dialogue recall, static invariant-specialized operator synthesis, semantic video prefix compression, and quantum join-order heuristics without uniting empirical lateness-quantile adaptive watermark control (<code>ewma_up</code> / <code>ewma_down</code>), key-range bucket spilling with <code>O(1)</code>-RAM two-pointer run merges, and a provable epoch-disjoint hot-vs-spilled invariant guaranteeing zero missed or duplicated accepted pairs. <em>StreamFlow: Dynamic Memory Flows for Streaming Video Understanding</em> (2026, <a href="http://arxiv.org/abs/2608.10949v1">http://arxiv.org/abs/2608.10949v1</a>) compresses visual frame caches under fixed token budgets rather than executing exact relational temporal window joins with disk spill-merge equivalence. <em>Proactive Memory for Ad-Hoc Recall over Streaming Dialogues</em> (2026, <a href="http://arxiv.org/abs/2603.04885v2">http://arxiv.org/abs/2603.04885v2</a>) targets conversational LLM retrieval buffers rather than out-of-order relational event-time watermarks and sorted key-range runs. <em>SLIM: Synthesizing Bespoke Streaming Jobs under Guarded Invariants</em> (2026, <a href="http://arxiv.org/abs/2612.09179v2">http://arxiv.org/abs/2612.09179v2</a>) specializes continuous operator code under pre-declared static arrival invariants rather than dynamically resizing watermark slack from live empirical lateness quantiles and spilling hot-key buckets when RAM caps hit. <em>FOLIO: Focused Semantic Memory for Streaming Video Understanding</em> (2026, <a href="http://arxiv.org/abs/2607.13298v2">http://arxiv.org/abs/2607.13298v2</a>) curates semantic video keyframes rather than bounding exact sorted-run relational window joins. <em>Hype or Heuristic? Quantum Reinforcement Learning for Join Order Optimisation</em> (2024, <a href="http://arxiv.org/abs/2405.07770v1">http://arxiv.org/abs/2405.07770v1</a>) optimizes multi-table relational join trees statically rather than streaming bounded-RAM out-of-order temporal window joins.</p>
+<p>This disclosure specifies and enables <strong><code>SpillableTemporalWindowJoin</code></strong>, <strong><code>AdaptiveWatermarkController</code></strong>, and <strong><code>_merge_join_sorted_l_r</code></strong>, integrating four mechanisms: (1) an empirical <code>0.98</code>-quantile lateness tracker over a <code>256</code>-sample ring buffer smoothed with asymmetric EWMA gains (<code>ewma_up = 0.35</code>, <code>ewma_down = 0.08</code>) that expands watermark slack rapidly during delay bursts (<code>1.33 -&gt; 10.50 s</code>) and decays cleanly back (<code>2.30 s</code>) after recovery; (2) <code>16</code> contiguous key-range buckets partitioning hot in-memory slices (<code>hot_l</code>, <code>hot_r</code>) and immutable sorted on-disk TSV runs (<code>runs_l</code>, <code>runs_r</code>); (3) an <strong>Epoch-Disjoint Hot-vs-Spilled Invariant</strong> guaranteeing every accepted pair <code>(l, r)</code> executes once on arrival (<code>hot_l x hot_r</code>) or once on flush/eviction (<code>new_l x runs_r</code>, <code>new_r x runs_l</code>, never <code>new_l x new_r</code>), plus safe disk-run unlinking conditioned on both watermark expiry AND hot opposite-side timestamp clearance; and (4) a streaming two-pointer sliding-window run join consuming <code>O(1)</code> extra RAM per disk merge.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="880" height="430" fill="#ffffff"/>
+  <text x="440" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#111827">Memory-Bounded Streaming Temporal Window Join with Adaptive Slack &amp; Spill Buckets</text>
+
+  <!-- Adaptive Quantile Watermark -->
+  <rect x="20" y="54" width="198" height="132" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="119" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Adaptive Watermark</text>
+  <text x="119" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">256-Sample Lateness Ring</text>
+  <text x="119" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">q = 0.98 Quantile * 1.15</text>
+  <text x="119" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">EWMA: 0.35 Up / 0.08 Down</text>
+  <text x="119" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#1e40af">W = max(W, min_max - slack)</text>
+  <text x="119" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#1d4ed8">Slack: 1.33 -&gt; 10.5 -&gt; 2.3 s</text>
+
+  <!-- Key-Range Hot Buckets -->
+  <rect x="244" y="54" width="210" height="132" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="349" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#78350f">16 Key-Range Hot Buckets</text>
+  <text x="349" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Drop if event_ts &lt; W (0.70%)</text>
+  <text x="349" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Probe Opposite hot_L / hot_R</text>
+  <text x="349" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Append to Own Hot Slice</text>
+  <text x="349" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#92400e">Strict Cap &lt;= 301 Records</text>
+  <text x="349" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#b45309">O(1) Per-Arrival Hot Probe</text>
+
+  <!-- Sorted Spill & Epoch Merge -->
+  <rect x="480" y="54" width="218" height="132" rx="6" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="589" y="75" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#065f46">Spill-Sorted Run Engine</text>
+  <text x="589" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">1. Expire Hot (Join Runs First)</text>
+  <text x="589" y="114" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">2. Sort Oversized Bucket</text>
+  <text x="589" y="132" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">3. Join new_L x runs_R, new_R x runs_L</text>
+  <text x="589" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#047857">4. Write Sorted TSV &amp; Unlink Old</text>
+  <text x="589" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#047857">74 Runs Created / 74 Reclaimed</text>
+
+  <!-- Output Verification -->
+  <rect x="724" y="54" width="136" height="132" rx="6" fill="#f3f4f6" stroke="#374151" stroke-width="1.5"/>
+  <text x="792" y="78" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111827">Exact Output</text>
+  <text x="792" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">21,966 Pairs</text>
+  <text x="792" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">0 Duplicates</text>
+  <text x="792" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">Precision 1.0000</text>
+  <text x="792" y="154" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#374151">Recall 0.9765</text>
+  <text x="792" y="174" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#4b5563">Batch Exact Parity</text>
+
+  <!-- Epoch-Disjoint Invariant & Phase Comparison -->
+  <rect x="175" y="226" width="530" height="122" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="440" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7f1d1d">Epoch-Disjoint Hot-vs-Spilled Invariant &amp; Three-Phase Skew Stress Results</text>
+  <text x="440" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Invariant: Pairs Join Once on Arrival (hot_L x hot_R) OR Once on Flush (new_L x runs_R, new_R x runs_L)</text>
+  <text x="440" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Fixed 2s Slack: Drops 832 Late Events (6.93%, F1 = 0.8626) | Fixed 15s Slack: Swells to 881 RAM Records</text>
+  <text x="440" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#991b1b">Proposed Adaptive Spill (Cap 300): Peak 301 Records (65.83% RAM Saved vs 15s), 0.70% Drops, F1 = 0.9881</text>
+  <text x="440" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#7f1d1d">Safe Run Unlinking Only When min(hot_opp) &gt; run.max_ts + w Guarantees Zero Missed Cross-Epoch Pairs</text>
+
+  <!-- Footer Summary Banner -->
+  <rect x="20" y="370" width="840" height="42" rx="5" fill="#f9fafb" stroke="#9ca3af" stroke-width="1"/>
+  <text x="440" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1f2937">Verified 12,000-Event Benchmark: 65.83% RAM Reduction | F1 = 0.9881 vs 0.8626 | 0 Duplicates | Exact Batch Equivalence</text>
+
+  <!-- Arrows -->
+  <line x1="218" y1="120" x2="242" y2="120" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="454" y1="120" x2="478" y2="120" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <line x1="698" y1="120" x2="722" y2="120" stroke="#047857" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <path d="M 792 186 L 792 287 L 707 287" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <path d="M 175 287 L 119 287 L 119 188" fill="none" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <path d="M 589 186 L 589 206 L 349 206 L 349 188" fill="none" stroke="#047857" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrow-green)"/>
+</svg><figcaption>Memory-Bounded Streaming Temporal Window Join Architecture</figcaption></figure>
+<p>Incoming stream records pass through four deterministic coordination stages from arrival through final flush:</p>
+<ol><li><strong>Empirical Lateness-Quantile Watermark (<code>AdaptiveWatermarkController</code>):</strong> For each side (<code>L</code> and <code>R</code>), the controller tracks the maximum observed <code>event_ts</code> and logs arrival lateness <code>max(0, max_side_ts - event_ts)</code> into a fixed <code>256</code>-entry circular buffer. Whenever at least <code>16</code> observations accumulate, the controller evaluates the <code>0.98</code>-quantile scaled by <code>1.15</code> (<code>q_val</code>) and updates <code>current_slack</code> via asymmetric EWMA: rising sharply with <code>alpha = 0.35</code> when <code>q_val &gt; current_slack</code>, and decaying conservatively with <code>alpha = 0.08</code> when delays subside. The monotonic watermark advances as <code>W = max(W, min(max_ts_l, max_ts_r) - current_slack)</code>. Any arriving record strictly older than <code>W</code> increments <code>late_drops</code> and exits in <code>O(1)</code> time.</li><li><strong>Key-Range Hot Buckets (<code>hot_l[b]</code>, <code>hot_r[b]</code>):</strong> Accepted events hash deterministically into <code>16</code> ordered key-range buckets (<code>b = clamp((key * 16) // key_space, 0, 15)</code>). Upon arrival, each event probes ONLY the matching in-memory hot list on the opposite side (<code>hot_r[b]</code> or <code>hot_l[b]</code>), appends to its own hot list, and increments <code>in_mem_records</code>. Every <code>64</code> accepted events, <code>_reclaim_expired_hot_and_runs()</code> clears watermark-expired hot and disk state before triggering spills unnecessarily.</li><li><strong>Epoch-Disjoint Spill &amp; Merge Engine (<code>_spill_coldest_bucket</code>, <code>_merge_join_sorted_l_r</code>):</strong> Whenever <code>in_mem_records</code> exceeds <code>max_in_mem_records</code> (<code>300</code>), the engine first attempts watermark reclamation (<code>_reclaim_expired_hot_and_runs</code>). If RAM remains above budget, it selects the bucket with maximum hot occupancy (breaking ties toward lower activity), sorts <code>hot_l[b]</code> and <code>hot_r[b]</code> in place by <code>(key, event_ts, seq_id)</code>, and invokes <code>_join_slice_against_runs</code>: joining <code>hot_l[b]</code> against overlapping <code>runs_r[b]</code> and <code>hot_r[b]</code> against overlapping <code>runs_l[b]</code> via time-range pruning (<code>[run.min_ts, run.max_ts]</code>) and a streaming two-pointer sliding window (<code>deque</code> over matching key bounds <code>[l.ts - w_before, l.ts + w_after]</code>). It deliberately omits joining <code>hot_l[b]</code> with <code>hot_r[b]</code> because pairs co-resident in hot RAM already matched on arrival. Sorted slices write out to compact TSV run files, freeing hot RAM immediately back below <code>max_in_mem_records</code>.</li><li><strong>Safe Run Unlinking &amp; Finalization (<code>finalize</code>):</strong> Even after <code>W &gt; run_l.max_ts + w_after</code> guarantees no future arrival can match <code>run_l</code>, an older record <code>r</code> currently sitting in <code>hot_r[b]</code> might still predate <code>run_l.max_ts + w_after</code>. Consequently, <code>_reclaim_expired_hot_and_runs</code> unlinks <code>run_l</code> only when <code>min(r.event_ts for r in hot_r[b]) &gt; run_l.max_ts + w_after</code> (or <code>hot_r[b]</code> is empty). Symmetrically, before dropping any expired hot slice <code>exp_l</code> from RAM, it probes <code>exp_l</code> against overlapping <code>runs_r[b]</code>. On stream end, <code>finalize()</code> drains all remaining hot slices against disk runs and cleans up the temporary spill directory.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Epoch-Disjoint Hot/Spill Protocol &amp; Two-Pointer Run Merge</h3>
+<pre><code>On Event Arrival (ev):
+  W = wm.observe(ev.side, ev.event_ts)
+  if ev.event_ts &lt; W: late_drops += 1; return
+  b = bucket_for(ev.key)
+  emit_matches(ev, hot_opposite[b])          # Matches any pair co-resident in RAM once
+  hot_own[b].append(ev); in_mem_records += 1
+  if accepted_events % 64 == 0: reclaim_expired()
+  while in_mem_records &gt; max_in_mem_records:
+      reclaim_expired()
+      if in_mem_records &gt; max_in_mem_records:
+          b* = argmax_b (|hot_l[b]| + |hot_r[b]|, -activity[b])
+          sort hot_l[b*], hot_r[b*] by (key, event_ts, seq_id)
+          merge_join(hot_l[b*], runs_r[b*])  # Only cross-epoch pairs (hot_L vs old disk R)
+          merge_join(runs_l[b*], hot_r[b*])  # Only cross-epoch pairs (old disk L vs hot_R)
+          write_sorted_runs(hot_l[b*], hot_r[b*]); clear hot[b*]
+
+Safe Disk-Run Unlinking (Bucket b):
+  Unlink run_l iff (W &gt; run_l.max_ts + w_after) AND (hot_r[b] empty OR min_ts(hot_r[b]) &gt; run_l.max_ts + w_after)
+  Unlink run_r iff (W &gt; run_r.max_ts + w_before) AND (hot_l[b] empty OR min_ts(hot_l[b]) &gt; run_r.max_ts + w_before)</code></pre>
+<h3>Operating Parameters (<code>JoinConfig</code>)</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Reference Value</th><th>Streaming / Memory Role</th><th>Operating Range</th></tr></thead><tbody><tr><td><code>w_before_s</code> / <code>w_after_s</code></td><td><code>5.0 s</code> / <code>5.0 s</code></td><td>Asymmetric or symmetric inclusive temporal join bounds</td><td><code>0.5..60.0 s</code></td></tr><tr><td><code>max_in_mem_records</code></td><td><code>300</code> records</td><td>Strict hot-buffer ceiling triggering spill-sorted runs</td><td><code>64..10,000</code> records</td></tr><tr><td><code>num_buckets</code></td><td><code>16</code></td><td>Contiguous key-range partition count isolating hot keys</td><td><code>4..64</code> buckets</td></tr><tr><td><code>target_quantile</code> / <code>slack_margin</code></td><td><code>0.98</code> / <code>1.15</code></td><td>Empirical lateness tail target and safety slack multiplier</td><td><code>0.90..0.99</code>, <code>1.05..1.30</code></td></tr><tr><td><code>lateness_window</code></td><td><code>256</code> events</td><td>Bounded circular buffer storing recent per-side arrival lag</td><td><code>64..1,024</code> events</td></tr><tr><td><code>ewma_up</code> / <code>ewma_down</code></td><td><code>0.35</code> / <code>0.08</code></td><td>Fast burst rise vs smooth recovery watermark smoothing</td><td><code>0.20..0.50</code> / <code>0.03..0.15</code></td></tr><tr><td><code>min_slack_s</code> / <code>max_slack_s</code></td><td><code>0.5 s</code> / <code>35.0 s</code></td><td>Floor and ceiling clamping adaptive watermark slack</td><td><code>0.2..60.0 s</code></td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>The benchmark <code>code/benchmark.py</code> constructs a deterministic (<code>seed = 20261214</code>) three-phase <code>12,000</code>-event stream (<code>6,000</code> left and <code>6,000</code> right events spanning <code>[0, 300 s]</code>, <code>22,494</code> true batch join pairs across <code>200</code> keys with inclusive <code>[-5.0, +5.0] s</code> windows):</p>
+<ul><li><strong>Phase 1 (<code>0..100 s</code>, Mild Jitter):</strong> Uniform arrival delays (<code>0..1.4 s</code>) over uniform keys <code>0..199</code>.</li><li><strong>Phase 2 (<code>100..200 s</code>, Out-of-Order &amp; Hot-Key Burst):</strong> <code>45%</code> of arrivals suffer heavy-tail exponential delays up to <code>13.5 s</code>, while <code>70%</code> of traffic concentrates on hot keys <code>0..15</code>.</li><li><strong>Phase 3 (<code>200..300 s</code>, Recovery):</strong> Delays and key distributions revert to Phase 1 smoothness.</li></ul>
+<p>Three join configurations run identically with periodic <code>64</code>-event watermark reclamation enabled: <code>unbounded_fixed_slack_2s</code> (<code>allow_spill=False</code>), <code>unbounded_fixed_slack_15s</code> (<code>allow_spill=False</code>), and <code>proposed_adaptive_spill_join</code> (<code>max_in_mem_records = 300</code>, <code>adaptive_slack=True</code>, <code>allow_spill=True</code>). Executing <code>python -B benchmark.py</code> locally completes in <code>wall_clock_ms = 652.69 ms</code> with the following exact measured comparison:</p>
+<table class="body"><thead><tr><th>Join Configuration</th><th>Late Drops (<code>%</code>)</th><th>Peak RAM (<code>records</code>)</th><th>Spill Runs Created / Reclaimed</th><th>Emitted Pairs</th><th>Duplicate Pairs</th><th>Exact Match on Accepted Events</th><th>Precision</th><th>Recall</th><th>F1 Score</th><th>Mean Slack P1 / P2 / P3 (<code>s</code>)</th></tr></thead><tbody><tr><td><code>unbounded_fixed_slack_2s</code></td><td><code>832</code> (<code>6.93%</code>)</td><td><code>360</code></td><td><code>0 / 0</code></td><td><code>17,059</code></td><td><code>0</code></td><td><code>True</code></td><td><code>1.0000</code></td><td><code>0.7584</code></td><td><code>0.8626</code></td><td><code>2.00 / 2.00 / 2.00</code></td></tr><tr><td><code>unbounded_fixed_slack_15s</code></td><td><code>0</code> (<code>0.00%</code>)</td><td><code>881</code></td><td><code>0 / 0</code></td><td><code>22,494</code></td><td><code>0</code></td><td><code>True</code></td><td><code>1.0000</code></td><td><code>1.0000</code></td><td><code>1.0000</code></td><td><code>15.00 / 15.00 / 15.00</code></td></tr><tr><td><code>proposed_adaptive_spill_join</code></td><td><code>84</code> (<code>0.70%</code>)</td><td><code>301</code></td><td><code>74 / 74</code></td><td><code>21,966</code></td><td><code>0</code></td><td><code>True</code></td><td><code>1.0000</code></td><td><code>0.9765</code></td><td><code>0.9881</code></td><td><code>1.33 / 10.50 / 2.30</code></td></tr></tbody></table>
+<p>Against the wide <code>15 s</code> baseline (<code>881</code> peak in-memory records), <code>proposed_adaptive_spill_join</code> reduces peak RAM by <strong><code>65.83%</code></strong> down to <code>301</code> records—even lower than the tight <code>2 s</code> baseline (<code>360</code> records)—creating and cleanly reclaiming all <code>74</code> temporary sorted spill runs. Simultaneously, empirical quantile watermark expansion (<code>1.33 -&gt; 10.50 -&gt; 2.30 s</code>) slashes late drops by <code>9.9x</code> (<code>84</code> vs <code>832</code>, <code>0.70%</code> vs <code>6.93%</code>), lifting join recall from <code>0.7584</code> to <strong><code>0.9765</code></strong> (<code>F1 = 0.9881</code> vs <code>0.8626</code>) with <code>0</code> duplicate pairs and <code>100%</code> exact equivalence against <code>batch_reference_join</code> over all accepted events.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Cross-Epoch Missed Joins Before Disk-Run Unlinking:</strong> Even when <code>W &gt; run_l.max_ts + w_after</code> ensures future arrivals cannot match <code>run_l</code>, an older record <code>r</code> currently buffered in <code>hot_r[b]</code> could still fall inside <code>[run_l.min_ts, run_l.max_ts + w_after]</code>. Conditioning run deletion on <code>min(r.event_ts for r in hot_r[b]) &gt; run_l.max_ts + w_after</code> prevents premature unlinking while keeping <code>accepted_exact_match == True</code> across <code>74</code> disk spills.</li><li><strong>Duplicate Pairs When Flushing Left and Right Simultaneously:</strong> If <code>hot_l[b]</code> and <code>hot_r[b]</code> were joined against each other inside <code>_spill_coldest_bucket</code>, every pair co-resident in RAM would emit twice. Keeping arrival-time probing strictly hot-only (<code>hot_l x hot_r</code>) and spill-time merging strictly cross-epoch (<code>new_l x existing_runs_r</code>, <code>new_r x existing_runs_l</code>) enforces <code>duplicate_pairs == 0</code>.</li><li><strong>Expiring Hot Records While Opposite Runs Remain on Disk:</strong> Dropping a watermark-expired <code>exp_l</code> directly from <code>hot_l[b]</code> without checking <code>runs_r[b]</code> misses valid pairs if the matching right event was previously spilled to disk. <code>_reclaim_expired_hot_and_runs</code> joins <code>exp_l</code> against overlapping <code>runs_r[b]</code> prior to eviction.</li><li><strong>Hot-Key Skew Concentration (<code>70%</code> Traffic in <code>keys 0..15</code>):</strong> Under severe key skew, uniform LRU across keys still hits individual large buckets. Selecting <code>argmax_b (|hot_l[b]| + |hot_r[b]|, -activity[b])</code> guarantees RAM stays strictly bounded (<code>&lt;= 141</code> or <code>&lt;= 301</code> records) even when one key range dominates bursts.</li><li><strong>Exact Asymmetric Window Boundaries (<code>-2.0 s</code>, <code>+6.0 s</code>):</strong> Boundary checks <code>lo_ts &lt;= r.event_ts &lt;= hi_ts</code> match <code>batch_reference_join</code> inclusively at exact endpoints (<code>98.0</code> and <code>106.0</code> for <code>100.0</code>) while excluding <code>97.99</code> and <code>106.01</code> even under <code>max_in_mem_records = 2</code>.</li></ol>
+<h2>Verification Summary</h2>
+<p>All six deterministic unit tests in <code>code/test_temporal_window_join.py</code> passed locally after final edits via <code>python -B -m unittest discover -s . -p "test_*.py" -v</code> (<code>Ran 6 tests in 1.258s</code>, exit code <code>0</code>, <code>OK</code>):</p>
+<ul><li><code>test_exact_batch_equivalence_under_heavy_spilling</code>: forces heavy disk spilling (<code>max_in_mem_records = 64</code>, <code>&gt; 5</code> runs) across <code>1,000</code> shuffled events (<code>late_drops = 0</code>), proving bit-for-bit equality with <code>batch_reference_join</code> and <code>0</code> duplicates.</li><li><code>test_strict_memory_cap_enforcement_under_skew_burst</code>: runs a <code>3,600</code>-event skewed three-phase burst with <code>max_in_mem_records = 140</code>, asserting <code>peak_in_mem_records &lt;= 141</code>, <code>&gt;= 6</code> spill runs created, and reclaimed runs <code>&gt; 0</code>.</li><li><code>test_adaptive_watermark_slack_expands_and_recovers</code>: verifies mean adaptive slack rises by <code>&gt; 2.5 s</code> during Phase 2 out-of-order burst and decays by <code>&gt; 1.0 s</code> during Phase 3 recovery.</li><li><code>test_exact_accepted_event_equivalence_with_late_drops</code>: verifies <code>set(out) == batch_reference_join(accepted)</code> and <code>0</code> duplicate pairs when adaptive late drops occur alongside active spilling (<code>max_in_mem_records = 120</code>).</li><li><code>test_asymmetric_window_and_boundary_inclusivity</code>: checks asymmetric inclusive boundaries <code>[-2.0, +6.0] s</code> under extreme <code>max_in_mem_records = 2</code> spilling (<code>{(1, 2), (1, 3)}</code> exact match).</li><li><code>test_benchmark_determinism_and_dominance</code>: verifies bit-identical <code>run_benchmark(seed=20261214)</code> metrics across back-to-back runs, <code>accepted_exact_match == True</code>, <code>duplicate_pairs == 0</code>, <code>peak_in_mem_records &lt;= 601</code> (<code>301</code>), <code>&gt; 55%</code> RAM reduction vs wide fixed slack (<code>65.83%</code>), and <code>&gt; 0.10</code> recall gain over tight fixed slack (<code>0.9765</code> vs <code>0.7584</code>).</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Disclosure Specification and Diagrams (<code>disclosure.md</code>, <code>disclosure.pdf</code>, <code>diagrams/*.svg</code>):</strong> Dedicated to the public domain under <strong>CC0-1.0</strong> (Creative Commons Zero 1.0 Universal; see repository <code>LICENSE-DISCLOSURES</code>).</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under <strong>Apache-2.0</strong> (Apache License, Version 2.0, including Section 3 explicit patent license grant; see repository <code>LICENSE</code>).</li><li><strong>AI-Assistance Disclosure:</strong> This defensive prior-art specification, SVG architecture diagram, pure-Python empirical lateness-quantile watermark controller, epoch-disjoint spill-sorted temporal window join engine, reproducible benchmark, and deterministic unit test suite were drafted and machine-verified with AI assistance (<code>Gemini 4</code>) under the Open Prior Art Archive (<code>ambientchiefbridge-cmd</code>). All synthetic stream benchmarks and unit tests executed locally prior to publication, and the disclosure bundle is bound to an independent RFC 3161 timestamp (<code>timestamp.tsr</code>).</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0004/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0004/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0004/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/dist-data-0004/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
