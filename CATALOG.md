@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **21** | Open seed topics in backlog: **15**
+Published machine-verified defensive disclosures: **22** | Open seed topics in backlog: **14**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `edge-hw-0004` | `edge-hw` | `H02J 7/34, H04W 52/02, G06F 1/32` | 2026-12-15 | Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0004/) / [PDF](disclosures/edge-hw-0004/disclosure.pdf) |
 | `dist-data-0004` | `dist-data` | `G06F 16/2453, G06F 16/2458` | 2026-12-14 | Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0004/) / [PDF](disclosures/dist-data-0004/disclosure.pdf) |
 | `crypto-verif-0004` | `crypto-verif` | `G06F 21/60, H04L 9/32` | 2026-12-14 | Selective-Disclosure Redactable JSON Document Commitments Using Canonical Path-Keyed Salted Merkle Leaves | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0004/) / [PDF](disclosures/crypto-verif-0004/disclosure.pdf) |
 | `ai-infra-0004` | `ai-infra` | `G06N 3/08, G06F 9/48` | 2026-12-13 | Cost-Aware Multi-Model Cascade Scheduler Using Conformal Risk Control on Online Prefix Difficulty Signals | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0004/) / [PDF](disclosures/ai-infra-0004/disclosure.pdf) |
@@ -33,7 +34,6 @@ Published machine-verified defensive disclosures: **21** | Open seed topics in b
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
 | `ai-infra-0005` | `ai-infra` | 89 | `G06F 9/455, G06F 21/53` | Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification |
-| `edge-hw-0004` | `edge-hw` | 89 | `H02J 7/34, H04W 52/02, G06F 1/32` | Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing |
 | `energy-ctrl-0004` | `energy-ctrl` | 89 | `H02J 13/00, G05B 23/02, Y02E 60/00` | Decentralized Consensus Feeder Voltage Regulator Using Local Reactive-Power Sensitivity Estimation and Privacy-Preserving Neighbor Gossip |
 | `open-bio-0004` | `open-bio` | 89 | `G16C 20/40, G16C 20/70` | Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks |
 | `ai-infra-0006` | `ai-infra` | 88 | `G06N 3/04, G06F 40/20` | Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding |

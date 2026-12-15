@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-14T08:29:57Z</updated>
+  <updated>2026-12-15T08:25:02Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0004/</id>
+    <title>edge-hw-0004: Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0004/"/>
+    <updated>2026-12-15T08:23:53Z</updated>
+    <summary>Battery-free ambient energy-harvesting IoT nodes repeatedly brown out mid-transmission when solar or vibration intake drops unexpectedly. Scheduling radio and sensing bursts against a rolling harvest-floor estimate and dynamic checkpoint energy reserve prevents brownout thrashing.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0004/</id>
     <title>dist-data-0004: Memory-Bounded Streaming Temporal Window Join Using Adaptive Watermark Slack and Spill-Sorted Key-Range Buckets</title>
