@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>edge-hw-0004 - Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing</title>
+<meta name="citation_title" content="Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-15">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0004/disclosure.pdf">
+<meta name="citation_keywords" content="edge-hw, defensive publication, prior art, H02J 7/34, H04W 52/02, G06F 1/32">
+<meta name="DC.identifier" content="edge-hw-0004">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Battery-free ambient energy-harvesting IoT nodes repeatedly brown out mid-transmission when solar or vibration intake drops unexpectedly. Scheduling radio and sensing bursts against a rolling harvest-floor estimate and dynamic checkpoint energy reserve prevents brownout thrashing.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "edge-hw-0004", "headline": "Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing", "description": "Battery-free ambient energy-harvesting IoT nodes repeatedly brown out mid-transmission when solar or vibration intake drops unexpectedly. Scheduling radio and sensing bursts against a rolling harvest-floor estimate and dynamic checkpoint energy reserve prevents brownout thrashing.", "datePublished": "2026-12-15", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "edge-hw, defensive publication, prior art, H02J 7/34, H04W 52/02, G06F 1/32", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0004/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0004/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>edge-hw-0004</code></td><th>Publication Date (UTC)</th><td>2026-12-15</td></tr>
+    <tr><th>Domain Track</th><td><code>edge-hw</code></td><th>CPC Classifications</th><td>H02J 7/34, H04W 52/02, G06F 1/32</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>47f0a37e6f509d0b8044abf427b3bd02ad267abefb666606b21da8e915a1d9ca</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing</h1>
+<ul><li><strong>Disclosure ID:</strong> <code>edge-hw-0004</code></li><li><strong>Track:</strong> <code>edge-hw</code></li><li><strong>CPC Classifications:</strong> <code>H02J 7/34</code>, <code>H04W 52/02</code>, <code>G06F 1/32</code></li><li><strong>Status:</strong> Defensive Prior-Art Disclosure (Public Domain)</li><li><strong>Publication Date (UTC):</strong> <code>2026-12-15</code></li><li><strong>Licenses:</strong> <code>CC0-1.0</code> (Specification &amp; Diagram); <code>Apache-2.0</code> (Reference Code &amp; Tests)</li><li><strong>AI Assistance:</strong> Drafted and verified with <code>Gemini 4</code></li></ul>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Battery-free wireless sensor nodes powered by small supercapacitors suffer recurrent mid-transmission brownouts when indoor solar or mechanical vibration intake drops rapidly. A sub-GHz or BLE radio transmit burst demands roughly two orders of magnitude more regulated power than idle retention. If the scheduler begins a radio burst based only on instantaneous open-circuit voltage (<code>V_oc</code>) or a rigid periodic timer, a sudden 90 percent irradiance cliff or high equivalent series resistance (<code>R_esr</code>) drags terminal voltage (<code>V_term</code>) below the microcontroller brownout threshold (<code>V_brownout</code>). Every uncheckpointed brownout destroys buffered sensor readings in volatile SRAM, wastes the RF energy already expended in the partial frame, and triggers a cold-boot cycle that burns extra start-up energy before reaching <code>V_boot</code>.</p>
+<p>Conversely, overly conservative fixed duty cycles waste harvested energy whenever steady irradiance fills the supercapacitor to its clamp limit (<code>V_max</code>), forcing shunt regulators to dump incoming power. Reactive threshold schedulers that flush the entire SRAM array to non-volatile memory at a fixed low-voltage cutoff also pay unnecessary FRAM write energy during stable periods and can still brown out if dirty payload size or capacitor <code>R_esr</code> shifts operating headroom.</p>
+<p>Public indexed prior art establishes five related reference points screened in <code>prior_art_report.json</code>:</p>
+<ol><li><strong>Routing for Intermittently-Powered Sensing Systems</strong> (<code>arXiv:2305.12550v2</code>, 2023, <code>http://arxiv.org/abs/2305.12550v2</code>) focuses on multi-hop network routing across intermittently powered devices rather than single-node supercapacitor ESR droop prediction, harvest-floor quantile guarding, and dirty-byte-scaled atomic checkpoint admission.</li><li><strong>SecuCode: Intrinsic PUF Entangled Secure Wireless Code Dissemination for Computational RFID Devices</strong> (<code>arXiv:1807.10463v4</code>, 2018, <code>http://arxiv.org/abs/1807.10463v4</code>) addresses physically unclonable function code authentication over RF energy harvesting for CRFID tags, leaving local runtime energy-neutral duty scheduling and variable-length FRAM reserve sizing unaddressed.</li><li><strong>IRC: Cross-layer design exploration of Intermittent Robust Computation units for IoTs</strong> (<code>arXiv:1904.10564v1</code>, 2019, <code>http://arxiv.org/abs/1904.10564v1</code>) studies hardware microarchitecture and static checkpoint tradeoffs for intermittent compute units rather than combining an empirical negative-slew harvest floor with quadratic ESR terminal voltage admissibility.</li><li><strong>Towards Fast, Flexible and Sensor-Free Control of Standalone PVDG Systems</strong> (<code>arXiv:2007.05266v1</code>, 2020, <code>http://arxiv.org/abs/2007.05266v1</code>) examines DC microgrid photovoltaic conversion control rather than coin-cell/milliFarad edge supercapacitor brownout avoidance with volatile-to-FRAM state migration.</li><li><strong>Now or Never: Continuous Surveillance AIoT System for Ephemeral Events in Intermittent Sensor Networks</strong> (<code>arXiv:2512.24179v1</code>, 2025, <code>http://arxiv.org/abs/2512.24179v1</code>) studies event availability gaps and neural inference pipelines across intermittent nodes rather than closed-loop coupling of rolling lower-tail harvest guarding, exact <code>E_ckpt(dirty_bytes)</code> sizing, and pre-cliff power-off state transfer.</li></ol>
+<p>None of those references combines a rolling quantile-plus-negative-slew harvest-floor estimator (<code>HarvestFloorGuard</code>), an exact dirty-payload non-volatile commit sizer paired with quadratic ESR droop admissibility (<code>AtomicCheckpointSizer</code>), and opportunistic surplus packet coalescing that drains above upper voltage bands while flushing atomically to low-leakage retention ahead of dark intervals.</p>
+<h2>Detailed Technical Architecture</h2>
+<p>The mechanism couples four modules around a monitored storage supercapacitor: a physics-grounded capacitor charge monitor (<code>SupercapPlant</code>), the rolling harvest-floor estimator (<code>HarvestFloorGuard</code>), the dynamic atomic checkpoint and ESR gate (<code>AtomicCheckpointSizer</code>), and the admission scheduler (<code>PredictiveHarvestFloorScheduler</code>).</p>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <text x="480" y="34" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Harvest-Floor &amp; Atomic Checkpoint Sizing</text>
+
+  <!-- Left: Physical Power Plant -->
+  <rect x="30" y="65" width="230" height="90" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="145" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0e7490" text-anchor="middle">Ambient Energy Harvester</text>
+  <text x="145" y="114" font-family="monospace" font-size="12" fill="#164e63" text-anchor="middle">Solar / Piezo P_harv(t)</text>
+  <text x="145" y="135" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Cloud cliffs &amp; eclipses</text>
+
+  <rect x="30" y="195" width="230" height="145" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="145" y="220" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Supercapacitor Plant</text>
+  <text x="145" y="244" font-family="monospace" font-size="12" fill="#334155" text-anchor="middle">C_f = 47 mF, V_max = 3.30 V</text>
+  <text x="145" y="264" font-family="monospace" font-size="12" fill="#334155" text-anchor="middle">R_esr = 1.20 Ohm, V_bo = 1.80 V</text>
+  <text x="145" y="286" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">P_net = (V_oc - I_cap*R_esr)*I_cap</text>
+  <text x="145" y="308" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">DC-DC Reg eta(V_oc) + I_leak</text>
+  <text x="145" y="326" font-family="monospace" font-size="11" fill="#0369a1" text-anchor="middle">Measurements: V_oc, P_harv</text>
+
+  <!-- Center-Top: HarvestFloorGuard -->
+  <rect x="320" y="65" width="290" height="125" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="465" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">HarvestFloorGuard Estimator</text>
+  <text x="465" y="116" font-family="monospace" font-size="12" fill="#14532d" text-anchor="middle">Window W=18, Lower Quantile q=0.15</text>
+  <text x="465" y="138" font-family="monospace" font-size="12" fill="#14532d" text-anchor="middle">EWMA Negative-Slew Penalty</text>
+  <text x="465" y="160" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">P_floor = max(0, min(P_q, 0.9*P) - k*dP-)</text>
+  <text x="465" y="178" font-family="monospace" font-size="11" fill="#166534" text-anchor="middle">Rapid cliff collapse detection</text>
+
+  <!-- Center-Bottom: AtomicCheckpointSizer -->
+  <rect x="320" y="215" width="290" height="125" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="465" y="242" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">AtomicCheckpointSizer &amp; ESR Gate</text>
+  <text x="465" y="266" font-family="monospace" font-size="12" fill="#78350f" text-anchor="middle">E_ckpt(B_dirty) = (E_hdr + b*e_b + E_crc)/eta</text>
+  <text x="465" y="288" font-family="monospace" font-size="12" fill="#78350f" text-anchor="middle">V_req = V_bo + I_peak*R_esr + V_margin</text>
+  <text x="465" y="310" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">E_floor = 0.5 * C_f * V_req^2</text>
+  <text x="465" y="328" font-family="monospace" font-size="11" fill="#92400e" text-anchor="middle">Quadratic V_term admissibility check</text>
+
+  <!-- Right: Admission Controller -->
+  <rect x="665" y="125" width="265" height="165" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="797" y="152" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">Predictive Duty-Cycle Scheduler</text>
+  <text x="797" y="178" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">Admit task iff post-task reserve:</text>
+  <text x="797" y="198" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">E_int - E_net(P_floor) &gt;=</text>
+  <text x="797" y="216" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">E_floor + E_ckpt(B_after) + E_cush</text>
+  <text x="797" y="242" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">High surplus: rapid sense/TX batching</text>
+  <text x="797" y="262" font-family="monospace" font-size="11" fill="#b45309" text-anchor="middle">Low reserve / cliff: preemptive</text>
+  <text x="797" y="278" font-family="monospace" font-size="11" fill="#b45309" text-anchor="middle">atomic commit &amp; power-off sleep</text>
+
+  <!-- Bottom Execution Targets -->
+  <rect x="60" y="400" width="200" height="95" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="160" y="426" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Volatile SRAM Ring</text>
+  <text x="160" y="448" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Sense burst: 96 B/sample</text>
+  <text x="160" y="468" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Tracks dirty_bytes B</text>
+  <text x="160" y="485" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Zero standby NVM wear</text>
+
+  <rect x="315" y="400" width="225" height="95" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="427" y="426" font-family="sans-serif" font-size="13" font-weight="bold" fill="#991b1b" text-anchor="middle">Coalesced Radio TX Burst</text>
+  <text x="427" y="448" font-family="monospace" font-size="11" fill="#7f1d1d" text-anchor="middle">Up to 3 samples / frame</text>
+  <text x="427" y="468" font-family="monospace" font-size="11" fill="#7f1d1d" text-anchor="middle">98 mW peak rail draw</text>
+  <text x="427" y="485" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Drains early at V_oc &gt;= 3.05 V</text>
+
+  <rect x="595" y="400" width="295" height="95" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="742" y="426" font-family="sans-serif" font-size="13" font-weight="bold" fill="#854d0e" text-anchor="middle">Dual-Bank FRAM Atomic Commit</text>
+  <text x="742" y="448" font-family="monospace" font-size="11" fill="#713f12" text-anchor="middle">Page A/B + CRC32 + commit flag</text>
+  <text x="742" y="468" font-family="monospace" font-size="11" fill="#713f12" text-anchor="middle">Flushes dirty_bytes -&gt; 0</text>
+  <text x="742" y="485" font-family="monospace" font-size="11" fill="#166534" text-anchor="middle">Enters 18 uW power-off retention</text>
+
+  <!-- Arrows -->
+  <line x1="145" y1="155" x2="145" y2="195" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 260 225 L 290 225 L 290 125 L 320 125" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="260" y1="275" x2="320" y2="275" stroke="#0369a1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <path d="M 610 125 L 640 125 L 640 185 L 665 185" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 610 275 L 640 275 L 640 225 L 665 225" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Dispatch arrows down to execution blocks -->
+  <path d="M 797 290 L 797 365 L 160 365 L 160 400" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 427 365 L 427 400" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 742 365 L 742 400" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+
+  <!-- Feedback from SRAM dirty_bytes to CheckpointSizer -->
+  <path d="M 260 445 L 295 445 L 295 315 L 320 315" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+  <text x="292" y="388" font-family="monospace" font-size="10" fill="#92400e" text-anchor="middle">dirty_bytes</text>
+</svg><figcaption>Architecture of the predictive harvest-floor supercapacitor duty-cycle scheduler with dynamic atomic checkpoint sizing</figcaption></figure>
+<p>Incoming ambient power <code>P_harv(t)</code> charges a supercapacitor of capacitance <code>C_f</code> (<code>0.047 F</code>), internal equivalent series resistance <code>R_esr</code> (<code>1.20 Ohm</code>), maximum clamp voltage <code>V_max</code> (<code>3.30 V</code>), brownout limit <code>V_brownout</code> (<code>1.80 V</code>), and cold-start threshold <code>V_boot</code> (<code>2.35 V</code>). When regulated rail load <code>P_rail</code> runs through a DC-DC buck/boost converter of efficiency <code>eta(V_oc)</code>, capacitor terminal demand is <code>P_term = P_rail / eta(V_oc)</code> plus voltage-dependent parallel leakage <code>P_leak</code>. Terminal current <code>I_cap</code> satisfies the quadratic relation <code>(V_oc - I_cap * R_esr) * I_cap = P_term - P_harv</code>, yielding terminal voltage <code>V_term = V_oc - I_cap * R_esr</code> and instantaneous internal Joule balance <code>dE_int/dt = P_harv_eff - P_term - I_cap^2 * R_esr - P_leak</code>.</p>
+<p>The microcontroller runs two power-retention states:</p>
+<ul><li><strong>Powered volatile SRAM mode (<code>powered = True</code>)</strong>: Keeps dirty sensor records buffered in SRAM (<code>96</code> bytes per sample, up to <code>8</code> samples) at a retention rail draw of <code>320 uW</code>, avoiding redundant non-volatile writes when energy is healthy.</li><li><strong>FRAM-backed power-off mode (<code>powered = False</code>)</strong>: Entered only after flushing all <code>dirty_bytes</code> into a dual-bank atomic FRAM buffer (page A / page B + CRC32 + atomic commit flag flip), cutting off SRAM bias so sleep rail draw falls 17.8x to <code>18 uW</code>.</li></ul>
+<p>Whenever <code>PredictiveHarvestFloorScheduler</code> evaluates a <code>sense</code> or coalesced <code>tx</code> burst, it first updates <code>P_floor</code> from <code>HarvestFloorGuard</code>. It next computes the exact energy required to safely commit any dirty bytes remaining <em>after</em> the candidate task (<code>E_ckpt(B_after)</code>), adds the quadratic ESR-droop floor energy <code>E_floor(I_peak)</code>, and checks both terminal voltage under peak current and post-task stored energy under <code>P_floor</code>. If stored headroom enters the shutdown band or a sustained harvest cliff collapses <code>P_floor</code>, the scheduler commits <code>dirty_bytes</code> proportionally into FRAM and powers off SRAM before reaching <code>V_brownout</code>.</p>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Harvest-Floor Quantile and Negative-Slew Estimator</h3>
+<p><code>HarvestFloorGuard</code> maintains a circular deque of the last <code>W = 18</code> one-second harvest samples and an exponential moving average <code>P_ewma</code> (<code>alpha = 0.45</code>). At tick <code>t</code>:</p>
+<ol><li>Insert clamped intake <code>p = max(0.0, P_harv(t))</code> into <code>window</code>.</li><li>Update <code>P_ewma_t = alpha * p + (1 - alpha) * P_ewma_{t-1}</code> and compute negative slew <code>dp_neg = max(0.0, P_ewma_{t-1} - P_ewma_t) + 0.5 * max(0.0, p_{t-1} - p)</code>.</li><li>Sort <code>window</code> and pick empirical quantile <code>P_q</code> at <code>quantile = 0.15</code>.</li><li>Output <code>P_floor = max(0.0, min(P_q, 0.90 * p) - k_slew * dp_neg)</code> with <code>k_slew = 0.85</code>.</li></ol>
+<p>Taking <code>min(P_q, 0.90 * p)</code> minus the negative-slew penalty forces <code>P_floor</code> downward within a single tick when a sharp cloud shadow or machine shutdown begins, yet avoids slow zero-floor stalls during normal cyclical modulation.</p>
+<h3>Dynamic Atomic Checkpoint Sizing and Quadratic ESR Gate</h3>
+<p><code>AtomicCheckpointSizer</code> eliminates both static full-SRAM over-allocation and low-voltage terminal collapse:</p>
+<ul><li><strong>Proportional checkpoint reserve (<code>checkpoint_energy_j</code>)</strong>: For <code>B</code> dirty bytes (<code>B = 0</code> yields <code>0.0 J</code>), <code>E_ckpt(B) = 1.08 * (E_hdr + B * e_byte + E_crc) / eta(V_oc)</code>, where <code>E_hdr = 0.28 mJ</code>, <code>e_byte = 4.2 uJ/B</code>, and <code>E_crc = 0.12 mJ</code>. The <code>1.08</code> factor covers voltage decay across the write duration (<code>12 ms + 35 us/B</code>).</li><li><strong>ESR droop energy floor (<code>esr_floor_energy_j</code>)</strong>: Given peak commit or task current <code>I_peak</code>, the open-circuit voltage needed so <code>V_term</code> never drops below <code>V_brownout</code> plus <code>V_margin = 0.06 V</code> is <code>V_req = V_brownout + I_peak * R_esr + V_margin</code>, giving <code>E_floor = 0.5 * C_f * V_req^2</code>.</li><li><strong>Admissibility (<code>_can_admit</code>)</strong>: Before launching <code>sense</code> (<code>0.14 s</code>, <code>22 mW</code> rail) or coalesced <code>tx</code> (<code>0.24 s</code>, <code>98 mW</code> base rail + <code>1.2 mJ/sample</code> up to <code>3</code> samples/packet), verify that the quadratic current solver at <code>P_harv = P_floor</code> yields a positive discriminant (<code>V_oc^2 - 4 * R_esr * P_net &gt;= 0</code>), terminal voltage satisfies <code>V_term &gt;= V_brownout + 0.06 V</code> for both the task and a follow-on checkpoint, and worst-case net post-task energy leaves <code>E_int - E_task_net &gt;= E_floor + E_ckpt(B_after) + 4.0 mJ</code>.</li></ul>
+<h3>Operating Parameters Table</h3>
+<table class="body"><thead><tr><th>Component</th><th>Parameter</th><th>Value</th><th>Purpose</th></tr></thead><tbody><tr><td>Supercapacitor</td><td><code>capacitance_f</code> / <code>r_esr_ohm</code></td><td><code>0.047 F</code> / <code>1.20 Ohm</code></td><td>Primary storage element and series ESR</td></tr><tr><td>Voltage Rails</td><td><code>v_brownout</code> / <code>v_boot</code> / <code>v_max</code></td><td><code>1.80 V</code> / <code>2.35 V</code> / <code>3.30 V</code></td><td>Hardware cutoff, cold boot, and shunt limit</td></tr><tr><td>Standby Modes</td><td><code>p_retention_rail_w</code> / <code>p_off_rail_w</code></td><td><code>320 uW</code> / <code>18 uW</code></td><td>SRAM-on sleep vs FRAM-backed power-off</td></tr><tr><td>Harvest Guard</td><td><code>window_size</code> / <code>quantile</code> / <code>slew_gain</code></td><td><code>18</code> / <code>0.15</code> / <code>0.85</code></td><td>Lower-tail + cliff slew-rate prediction</td></tr><tr><td>Sense Task</td><td><code>t_sense_s</code> / <code>p_sense_rail_w</code> / <code>bytes</code></td><td><code>0.14 s</code> / <code>22 mW</code> / <code>96 B</code></td><td>Acquire reading into volatile SRAM ring</td></tr><tr><td>Radio TX</td><td><code>t_tx_s</code> / <code>p_tx_rail_w</code> / <code>batch_max</code></td><td><code>0.24 s</code> / <code>98 mW</code> / <code>3</code></td><td>Coalesced multi-sample packet transmission</td></tr><tr><td>FRAM Commit</td><td><code>e_ckpt_header_j</code> / <code>e_ckpt_per_byte_j</code></td><td><code>0.28 mJ</code> / <code>4.2 uJ/B</code></td><td>Proportional dual-bank atomic checkpoint</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>Consider a node in <code>deep_eclipse_mixed</code> holding <code>2</code> buffered dirty readings (<code>B = 192 B</code>) at <code>V_oc = 2.40 V</code> (<code>E_int = 135.36 mJ</code>) right as a <code>0 mW</code> eclipse begins. Within two <code>1 s</code> ticks, <code>HarvestFloorGuard</code> drives <code>P_floor</code> below <code>1.2 mW</code> (<code>low_floor_streak</code> advances). Under <code>P_floor = 0 mW</code>, the TX admission gate rejects a <code>98 mW</code> radio burst (<code>E_task_net ~ 28.4 mJ</code>, <code>I_cap ~ 0.056 A</code>) because post-TX energy plus ESR droop cushion would narrow margin below <code>E_floor + 12 mJ</code> retention cushion. Instead, <code>_needs_preemptive_checkpoint</code> sizes the atomic write to <code>B = 192 B</code>: <code>e_rail = 0.28 + 192 * 0.0042 + 0.12 = 1.206 mJ</code> (<code>~1.57 mJ</code> from capacitor including <code>1.08 / eta</code>), flushes both samples safely to FRAM (<code>atomic_checkpoints += 1</code>), sets <code>dirty_bytes = 0</code>, and cuts SRAM bias to <code>18 uW</code>. Across a <code>100 s</code> <code>0 mW</code> eclipse, <code>V_oc</code> decays only minimally (<code>MinVt = 1.9414 V</code>), preserving both samples for transmission after sunlight returns.</p>
+<p>Running <code>python -B benchmark.py</code> across three deterministic <code>1200 s</code> scenarios (<code>seed = 20261215</code>, <code>dt = 1.0 s</code>) compares <code>fixed_duty_cycle</code> (<code>T = 8 s</code>), <code>reactive_voltage_threshold</code> (<code>V_on = 2.15 V</code>, <code>V_tx = 2.22 V</code>, static full-SRAM checkpoint at <code>V_ckpt = 1.92 V</code>), and <code>proposed_harvest_floor_atomic_ckpt</code>:</p>
+<table class="body"><thead><tr><th>Scenario</th><th>Scheduler</th><th>Packets</th><th>Samples</th><th>Unckpt Browns</th><th>Lost Samples</th><th>Min <code>V_term</code> (V)</th><th>Atomic Ckpts</th><th>Harvest Util (%)</th><th>Balance Res (mJ)</th></tr></thead><tbody><tr><td><code>solar_cloud_cliff</code></td><td><code>fixed_duty_cycle</code></td><td>128</td><td>128</td><td>3</td><td>2</td><td>1.7559</td><td>0</td><td>32.43</td><td>-0.000000</td></tr><tr><td><code>solar_cloud_cliff</code></td><td><code>reactive_voltage_threshold</code></td><td>228</td><td>459</td><td>0</td><td>0</td><td>1.8355</td><td>0</td><td>62.85</td><td>-0.000000</td></tr><tr><td><code>solar_cloud_cliff</code></td><td><code>proposed_harvest_floor_atomic_ckpt</code></td><td>359</td><td>740</td><td>0</td><td>0</td><td>1.9398</td><td>9</td><td>100.00</td><td>0.000000</td></tr><tr><td><code>vibration_bursty</code></td><td><code>fixed_duty_cycle</code></td><td>96</td><td>96</td><td>8</td><td>8</td><td>1.7739</td><td>0</td><td>48.09</td><td>0.000000</td></tr><tr><td><code>vibration_bursty</code></td><td><code>reactive_voltage_threshold</code></td><td>137</td><td>277</td><td>0</td><td>0</td><td>1.7994</td><td>5</td><td>75.19</td><td>-0.000000</td></tr><tr><td><code>vibration_bursty</code></td><td><code>proposed_harvest_floor_atomic_ckpt</code></td><td>183</td><td>380</td><td>0</td><td>0</td><td>1.9441</td><td>33</td><td>100.00</td><td>0.000000</td></tr><tr><td><code>deep_eclipse_mixed</code></td><td><code>fixed_duty_cycle</code></td><td>122</td><td>122</td><td>3</td><td>3</td><td>1.7466</td><td>0</td><td>34.94</td><td>-0.000000</td></tr><tr><td><code>deep_eclipse_mixed</code></td><td><code>reactive_voltage_threshold</code></td><td>230</td><td>460</td><td>0</td><td>0</td><td>1.7791</td><td>1</td><td>70.55</td><td>-0.000000</td></tr><tr><td><code>deep_eclipse_mixed</code></td><td><code>proposed_harvest_floor_atomic_ckpt</code></td><td>329</td><td>633</td><td>0</td><td>0</td><td>1.9414</td><td>5</td><td>100.00</td><td>0.000000</td></tr></tbody></table>
+<p>Across all three environments (<code>14,427.063 mJ</code>, <code>7,493.277 mJ</code>, and <code>12,861.421 mJ</code> gross ambient input), the proposed scheduler eliminates every uncheckpointed brownout and lost sample, holds terminal voltage strictly at or above <code>1.9398 V</code> (well clear of <code>1.80 V</code>, whereas both baselines dip below <code>1.78 V</code> under vibration or eclipse runs), captures <code>100.00%</code> of usable harvest without shunt curtailment, and increases completed packets by <code>180.5%</code> on <code>solar_cloud_cliff</code>, <code>90.6%</code> on <code>vibration_bursty</code>, and <code>169.7%</code> on <code>deep_eclipse_mixed</code> relative to fixed duty cycling (<code>+57.5%</code>, <code>+33.6%</code>, and <code>+43.0%</code> over reactive thresholding).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Capacitor Aging and ESR Growth (<code>R_esr</code> Drift):</strong> Electrochemical aging raises <code>R_esr</code> over operating temperature extremes, shrinking the quadratic discriminant <code>V_oc^2 - 4 * R_esr * P_net</code>. Because <code>esr_floor_energy_j</code> and <code>predict_terminal_voltage</code> take live or calibrated <code>R_esr</code> directly as an input, aged cells (<code>3.20 Ohm</code> verified in tests) raise <code>E_floor</code> automatically and block high-current RF TX bursts before terminal collapse occurs.</li><li><strong>Power Loss During Atomic Pointer Flip:</strong> An unexpected mechanical disconnect mid-checkpoint could corrupt a single in-place metadata sector. Dual-bank (ping-pong) FRAM allocation writes payload and CRC32 into the inactive slot first and switches an atomic generation word last; any incomplete write reverts to the prior committed bank on reboot.</li><li><strong>Extended Multi-Hour Zero-Harvest Eclipse:</strong> After <code>enter_controlled_sleep()</code> sets <code>dirty_bytes = 0</code> and powers down SRAM, prolonged self-discharge (<code>18 uW</code> + <code>I_leak</code>) can still lower <code>V_oc</code> below <code>1.80 V</code> after many minutes. Because all queued records already reside safely in FRAM (<code>dirty_bytes == 0</code>, <code>powered == False</code>), cold shutdown incurs zero sample loss and zero brownout thrashing; the node restarts directly into <code>V_boot</code> when harvest resumes.</li><li><strong>High-Irradiance Shunt Saturation (<code>V_oc -&gt; V_max</code>):</strong> Fixed-period and static-threshold schedulers saturate <code>3.30 V</code> for long intervals, wasting <code>3,787</code> to <code>9,748 mJ</code> of ambient harvest. Lowering batch trigger to <code>1</code> sample and cadence to <code>1 s</code> when <code>V_oc &gt;= 2.85 V</code> drains surplus energy into delivered telemetry packets rather than shunt heat.</li><li><strong>Rapid Positive/Negative Oscillation (Flicker Harvest):</strong> High-frequency indoor lighting or machine chatter can bias mean estimators upward. Using a lower <code>0.15</code> empirical quantile paired with a negative-slew guard ensures single downward excursions pull <code>P_floor</code> down immediately without waiting for the entire <code>18</code>-sample buffer to flush.</li></ol>
+<h2>Verification Summary</h2>
+<p>All verification commands ran locally after final edits using <code>python -B</code>:</p>
+<ul><li><strong>Benchmark command:</strong> <code>python -B disclosures/edge-hw-0004/code/benchmark.py</code> (exit <code>0</code>; exact Joule conservation residual <code>0.000000 mJ</code> across all 9 scenario runs).</li><li><strong>Test suite command:</strong> <code>python -B -m unittest discover -s disclosures/edge-hw-0004/code -p "test_*.py" -v</code> (<code>Ran 7 tests in 0.590s</code>, <code>OK</code>):</li><li><code>test_zero_uncheckpointed_brownouts_across_all_scenarios</code>: Confirms <code>0</code> brownouts, <code>0</code> lost samples, and <code>MinVt &gt;= 1.80 V</code> across all three intermittent traces.</li><li><code>test_higher_completed_packet_yield_than_fixed_duty_cycle</code>: Confirms higher completed packets and delivered samples than fixed duty cycling while confirming the baseline hits repeated brownouts.</li><li><code>test_checkpoint_energy_scales_monotonically_with_dirty_bytes</code>: Confirms exact monotonic scaling (<code>0 &lt; E(96B) &lt; E(384B) &lt; E(768B)</code>).</li><li><code>test_esr_droop_gate_blocks_unsafe_peak_tx_on_aged_capacitor</code>: Confirms admission gate rejects unsafe peak TX at <code>R_esr = 3.20 Ohm</code> and low <code>V_oc = 2.38 V</code>.</li><li><code>test_harvest_floor_collapses_rapidly_on_sudden_cliff</code>: Confirms <code>P_floor</code> drops from <code>&gt; 16 mW</code> to <code>&lt; 1 mW</code> on the first sample of a cliff.</li><li><code>test_atomic_checkpoint_preserves_dirty_data_across_total_eclipse</code>: Confirms non-zero atomic commits (<code>atomic_checkpoints &gt; 0</code>), clean power-off sleep (<code>power_off_sleeps &gt; 0</code>), and <code>0</code> lost records across a <code>140 s</code> zero-harvest eclipse.</li><li><code>test_deterministic_replay_and_exact_joule_balance</code>: Confirms bitwise identical metric replay and conservation error <code>&lt; 1e-4 mJ</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Specification and Diagram License:</strong> All text in this disclosure document and the accompanying vector diagram (<code>diagrams/architecture.svg</code>) are dedicated to the public domain under <strong>Creative Commons Zero 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Software Implementation License:</strong> All reference source files, benchmarks, and unit tests under <code>disclosures/edge-hw-0004/code/</code> are licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent license grant.</li><li><strong>AI-Assistance Disclosure:</strong> This specification, executable capacitor simulation, benchmark harness, vector architecture diagram, and test suite were drafted and verified using <code>Gemini 4</code> against local Python execution and public prior-art search results retrieved in <code>prior_art_report.json</code>.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0004/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0004/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0004/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/edge-hw-0004/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
