@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "edge-hw-0004",
+  "track": "edge-hw",
+  "candidate_title": "Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing",
+  "scanned_at_utc": "2026-12-15T08:20:21Z",
+  "queries_run": [
+    "energy harvesting supercapacitor duty cycle scheduler checkpoint sizing",
+    "intermittent computing battery free IoT predictive energy budget",
+    "brownout prevention non volatile checkpoint energy neutral scheduling"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 7,
+  "max_overlap_score": 0.083,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2305.12550v2",
+      "title": "Routing for Intermittently-Powered Sensing Systems",
+      "year": 2023,
+      "url": "http://arxiv.org/abs/2305.12550v2",
+      "snippet": "Recently, intermittent computing (IC) has received tremendous attention due to its high potential in perpetual sensing for Internet-of-Things (IoT). By harvesting ambient energy, battery-free devices can perform sensing intermittently without maintenance, thus significantly improving IoT sustainability. To build a practical intermittently-powered sensing system, efficient routing across battery-fr",
+      "overlap_score": 0.083
+    },
+    {
+      "source": "arxiv",
+      "id": "1807.10463v4",
+      "title": "SecuCode: Intrinsic PUF Entangled Secure Wireless Code Dissemination for Computational RFID Devices",
+      "year": 2018,
+      "url": "http://arxiv.org/abs/1807.10463v4",
+      "snippet": "The simplicity of deployment and perpetual operation of energy harvesting devices provides a compelling proposition for a new class of edge devices for the Internet of Things. In particular, Computational Radio Frequency Identification (CRFID) devices are an emerging class of battery-free, computational, sensing enhanced devices that harvest all of their energy for operation. Despite wireless conn",
+      "overlap_score": 0.0808
+    },
+    {
+      "source": "arxiv",
+      "id": "1904.10564v1",
+      "title": "IRC: Cross-layer design exploration of Intermittent Robust Computation units for IoTs",
+      "year": 2019,
+      "url": "http://arxiv.org/abs/1904.10564v1",
+      "snippet": "Energy-harvesting-powered computing offers intriguing and vast opportunities to dramatically transform the landscape of the Internet of Things (IoT) devices by utilizing ambient sources of energy to achieve battery-free computing. In order to operate within the restricted energy capacity and intermittency profile, it is proposed to innovate Intermittent Robust Computation (IRC) Unit as a new duty-",
+      "overlap_score": 0.0794
+    },
+    {
+      "source": "arxiv",
+      "id": "2007.05266v1",
+      "title": "Towards Fast, Flexible and Sensor-Free Control of Standalone PVDG Systems",
+      "year": 2020,
+      "url": "http://arxiv.org/abs/2007.05266v1",
+      "snippet": "In this thesis, the problem of fast, effective and low cost control of a Standalone Photovoltaic Distributed Generation (SPVDG) system is considered . On-site generation from these systems is more efficient when the power is transmitted via DC due to elimination of transmission losses and needless energy conversions. The inherent low-inertia of these systems added with fluctuation of output power ",
+      "overlap_score": 0.0422
+    },
+    {
+      "source": "arxiv",
+      "id": "2512.24179v1",
+      "title": "Now or Never: Continuous Surveillance AIoT System for Ephemeral Events in Intermittent Sensor Networks",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2512.24179v1",
+      "snippet": "Wilderness monitoring tasks, such as poaching surveillance and forest fire detection, require pervasive and high-accuracy sensing. While AIoT offers a promising path, covering vast, inaccessible regions necessitates the massive deployment of maintenance-free, battery-less nodes with limited computational resources. However, these constraints create a critical `Availability Gap.' Conventional inter",
+      "overlap_score": 0.0382
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "edge-hw-0004",
+  "track": "edge-hw",
+  "cpc": [
+    "H02J 7/34",
+    "H04W 52/02",
+    "G06F 1/32"
+  ],
+  "title": "Energy-Neutral Supercapacitor Duty-Cycle Scheduler with Predictive Harvest-Floor Guarding and Atomic Non-Volatile Checkpoint Sizing",
+  "abstract": "Battery-free ambient energy-harvesting IoT nodes repeatedly brown out mid-transmission when solar or vibration intake drops unexpectedly. Scheduling radio and sensing bursts against a rolling harvest-floor estimate and dynamic checkpoint energy reserve prevents brownout thrashing.",
+  "topic_score": 89,
+  "published_at_utc": "2026-12-15T08:23:53Z",
+  "published_at_ct": "2026-12-15T02:23:53-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "4b3f1f780c49246ac9638b08cc2d6c6ec387177f2281219c59b90a40fd403c1d",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-15T08:23:52Z",
+  "files": [
+    {
+      "path": "disclosures/edge-hw-0004/code/benchmark.py",
+      "bytes": 2181,
+      "sha256": "dbef19b287fa9298df6b20b9585863639bea8f36ca5d173d42ddb1e7790b98c7"
+    },
+    {
+      "path": "disclosures/edge-hw-0004/code/supercap_scheduler.py",
+      "bytes": 25986,
+      "sha256": "0591d19e16e39412900de897584e29f6de8f2e68bef935635b6647f6549485a5"
+    },
+    {
+      "path": "disclosures/edge-hw-0004/code/test_supercap_scheduler.py",
+      "bytes": 5085,
+      "sha256": "aa9e6539d71420af4f569354da9e89ba569babdffb4218dc483da5fae97cd964"
+    },
+    {
+      "path": "disclosures/edge-hw-0004/diagrams/architecture.svg",
+      "bytes": 8717,
+      "sha256": "5bf9e1523d5424fe5876daf2f5357f595dd31d993f130579c8608358ec728438"
+    },
+    {
+      "path": "disclosures/edge-hw-0004/disclosure.md",
+      "bytes": 17398,
+      "sha256": "188610a8572b469367ba41a1ff0aba95814ff7247c54031dc5da961f89db9ad0"
+    },
+    {
+      "path": "disclosures/edge-hw-0004/disclosure.pdf",
+      "bytes": 357539,
+      "sha256": "c908a93b8d5bcc116ed582729615e96983bdeb510d8d94a26c678137a44e2ae6"
+    },
+    {
+      "path": "disclosures/edge-hw-0004/prior_art_report.json",
+      "bytes": 4535,
+      "sha256": "149b9501dbdb12e61025352ae9bd03dd57dab08b02047ce699094df8dff83f85"
+    },
+    {
+      "path": "disclosures/edge-hw-0004/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "d687fccd29a033783f038700f125adff0fce85a3ea67c39296ac95f98600e0fc"
+    },
+    {
+      "path": "disclosures/edge-hw-0004/timestamp_proof.json",
+      "bytes": 1255,
+      "sha256": "57e91eb90713de7c0ca3de469e8853215ae2f14ff83de714f3687c85689590bf"
+    },
+    {
+      "path": "docs/disclosures/edge-hw-0004/index.html",
+      "bytes": 37464,
+      "sha256": "015bf17dfe7072710cb613dea42d7bc0cc0f08e97f7a5658ebc56944e35e9476"
+    }
+  ]
+}
