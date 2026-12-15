@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "energy-ctrl-0004",
+  "track": "energy-ctrl",
+  "cpc": [
+    "H02J 13/00",
+    "G05B 23/02",
+    "Y02E 60/00"
+  ],
+  "title": "Decentralized Consensus Feeder Voltage Regulator Using Local Reactive-Power Sensitivity Estimation and Privacy-Preserving Neighbor Gossip",
+  "abstract": "Distributed solar rooftops cause mid-feeder overvoltage where centralized SCADA telemetry is unavailable or slow. A gossip-based reactive-power dispatch loop using recursive local voltage-sensitivity estimates mitigates overvoltage with bounded communication.",
+  "topic_score": 89,
+  "published_at_utc": "2026-12-15T08:37:34Z",
+  "published_at_ct": "2026-12-15T02:37:34-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "b09394f751ae3d7bde861380ee97032a343b707e2ae44c5c2b8a80bec2c7c32e",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-15T08:37:33Z",
+  "files": [
+    {
+      "path": "disclosures/energy-ctrl-0004/code/benchmark.py",
+      "bytes": 2465,
+      "sha256": "931f2bf395b01e9a0cc1f9b9902bf5df52c1b7221f11b9419cb3238b0a9a460a"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0004/code/feeder_volt_var.py",
+      "bytes": 26742,
+      "sha256": "cc3295e5e42d92671e7319c1fa06073ad801c4f09b0b1c72efb903d85845723b"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0004/code/test_feeder_volt_var.py",
+      "bytes": 5806,
+      "sha256": "b466958d64b70a8d58efc38970b53d415ffab1ec3f4f13710f0972afed0656c9"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0004/diagrams/architecture.svg",
+      "bytes": 8322,
+      "sha256": "d02c6ff274ed964254b3fc404f741ca24ac2ef5ae2bd805d6e41e1823c50662e"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0004/disclosure.md",
+      "bytes": 17242,
+      "sha256": "3cabad251d2d75bf73104886119a12ef7e767dd158023c53323528af0f1edb35"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0004/disclosure.pdf",
+      "bytes": 336161,
+      "sha256": "745ed96771f24587dd58bf7ef44545cf7e4ac0ebf8e0a0afefc0fa46990ce6e8"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0004/prior_art_report.json",
+      "bytes": 4533,
+      "sha256": "d049345e5f7f0c2e5f5338d02d9a3234447aba19454b629ef17b6a2460cc138d"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0004/timestamp.tsr",
+      "bytes": 4661,
+      "sha256": "d678bb9ab6ad3b63ce57656f633cca68cf55dcead9835dd2e284ed94cd5c32e2"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0004/timestamp_proof.json",
+      "bytes": 1249,
+      "sha256": "5ebffa72e72eee3b6d881d92ec55a15b2139c71e1a60c0b37f7f2edac5993373"
+    },
+    {
+      "path": "docs/disclosures/energy-ctrl-0004/index.html",
+      "bytes": 36666,
+      "sha256": "bb59bb3f32f695215a7253ed1d225c7e432fefe01df4ad8109d502845c0f17e3"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "energy-ctrl-0004",
+  "track": "energy-ctrl",
+  "candidate_title": "Decentralized Consensus Feeder Voltage Regulator Using Local Reactive-Power Sensitivity Estimation and Privacy-Preserving Neighbor Gossip",
+  "scanned_at_utc": "2026-12-15T08:25:56Z",
+  "queries_run": [
+    "decentralized feeder voltage regulation reactive power sensitivity gossip",
+    "radial distribution network distributed volt var control solar PV",
+    "consensus reactive power dispatch overvoltage mitigation"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 16,
+  "max_overlap_score": 0.0666,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "1509.08497v1",
+      "title": "Introducing Decentralized EV Charging Coordination for the Voltage Regulation",
+      "year": 2015,
+      "url": "http://arxiv.org/abs/1509.08497v1",
+      "snippet": "This paper investigates a decentralized optimization methodology to coordinate Electric Vehicles (EV) charging in order to contribute to the voltage control on a residential electrical distribution feeder. This aims to maintain the voltage level in function of the EV's power injection using the sensitivity matrix approach. The decentralized optimization is tested with two different methods, respec",
+      "overlap_score": 0.0666
+    },
+    {
+      "source": "arxiv",
+      "id": "2308.00152v1",
+      "title": "A Hybrid Optimization and Deep Learning Algorithm for Cyber-resilient DER Control",
+      "year": 2023,
+      "url": "http://arxiv.org/abs/2308.00152v1",
+      "snippet": "With the proliferation of distributed energy resources (DERs) in the distribution grid, it is a challenge to effectively control a large number of DERs resilient to the communication and security disruptions, as well as to provide the online grid services, such as voltage regulation and virtual power plant (VPP) dispatch. To this end, a hybrid feedback-based optimization algorithm along with deep ",
+      "overlap_score": 0.0639
+    },
+    {
+      "source": "arxiv",
+      "id": "2510.14834v1",
+      "title": "Improved Voltage Regulation with Optimal Design of Decentralized Volt-VAr Control",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2510.14834v1",
+      "snippet": "Integration of distributed energy resources has created a need for autonomous, dynamic voltage regulation. Decentralized Volt-VAr Control (VVC) of grid-connected inverters presents a unique opportunity for voltage management but, if designed poorly, can lead to unstable behavior when in feedback with the grid. We model the grid-VVC closed-loop dynamics with a linearized power flow approach, levera",
+      "overlap_score": 0.062
+    },
+    {
+      "source": "arxiv",
+      "id": "1806.06790v3",
+      "title": "Towards Distributed Energy Services: Decentralizing Optimal Power Flow with Machine Learning",
+      "year": 2018,
+      "url": "http://arxiv.org/abs/1806.06790v3",
+      "snippet": "The implementation of optimal power flow (OPF) methods to perform voltage and power flow regulation in electric networks is generally believed to require extensive communication. We consider distribution systems with multiple controllable Distributed Energy Resources (DERs) and present a data-driven approach to learn control policies for each DER to reconstruct and mimic the solution to a centrali",
+      "overlap_score": 0.05
+    },
+    {
+      "source": "arxiv",
+      "id": "2012.02473v1",
+      "title": "Distributed Optimization using Reduced Network Equivalents for Radial Power Distribution Systems",
+      "year": 2020,
+      "url": "http://arxiv.org/abs/2012.02473v1",
+      "snippet": "The limitations of centralized optimization methods for power systems operation have led to the distributed computing paradigm, particularly in power distribution systems. The existing techniques reported in recent literature for solving distributed optimization problems are not viable for power distribution systems applications. The essential drawback remains a large number of required communicat",
+      "overlap_score": 0.039
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <text x="480" y="34" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">Decentralized Consensus Feeder Voltage Regulator with Sensitivity Estimation &amp; Masked Gossip</text>
+
+  <!-- Top Left: Radial Feeder Plant -->
+  <rect x="30" y="65" width="270" height="175" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="165" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">12-Bus Radial Feeder Plant</text>
+  <text x="165" y="114" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Slack Bus 0 (1.00 pu) -> Main 1..10</text>
+  <text x="165" y="134" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Lateral Branch at Bus 5 -> 11, 12</text>
+  <text x="165" y="156" font-family="monospace" font-size="11" fill="#0369a1" text-anchor="middle">Inverters on Buses 3..12</text>
+  <text x="165" y="178" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Complex Backward-Forward Sweep</text>
+  <text x="165" y="198" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Tol &lt; 1e-10 pu | KCL Res ~ 1e-11</text>
+  <text x="165" y="220" font-family="monospace" font-size="11" fill="#15803d" text-anchor="middle">ANSI Band: [0.95, 1.05] pu</text>
+
+  <!-- Center-Top: Harmonic Lock-In Huber-RLS -->
+  <rect x="355" y="65" width="275" height="175" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="492" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0e7490" text-anchor="middle">Harmonic Lock-In Huber-RLS</text>
+  <text x="492" y="116" font-family="monospace" font-size="11" fill="#164e63" text-anchor="middle">Bus-unique DFT freq k in {2..11}</text>
+  <text x="492" y="138" font-family="monospace" font-size="11" fill="#164e63" text-anchor="middle">N=24 block quadrature projection</text>
+  <text x="492" y="160" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">2nd finite diff (ddV_i, ddQ_i)</text>
+  <text x="492" y="182" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Saturation &amp; ramp-spike gating</text>
+  <text x="492" y="204" font-family="monospace" font-size="11" fill="#0e7490" text-anchor="middle">Forgetting 0.985 + Huber weights</text>
+  <text x="492" y="224" font-family="monospace" font-size="11" fill="#0f172a" text-anchor="middle">Outputs online dV_i/dQ_i (s_hat_i)</text>
+
+  <!-- Right-Top: Masked Neighbor Gossip -->
+  <rect x="675" y="65" width="255" height="175" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="802" y="92" font-family="sans-serif" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">Masked Neighbor Gossip</text>
+  <text x="802" y="116" font-family="monospace" font-size="11" fill="#14532d" text-anchor="middle">1-to-2 hop local overlay edges</text>
+  <text x="802" y="138" font-family="monospace" font-size="11" fill="#14532d" text-anchor="middle">Payload: (sender_id, tick, u_mask)</text>
+  <text x="802" y="160" font-family="monospace" font-size="11" fill="#b91c1c" text-anchor="middle">Zero raw P_load, P_pv, S_max, V</text>
+  <text x="802" y="182" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Correlated noise: w(t) - 0.85w(t-1)</text>
+  <text x="802" y="204" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Row-stochastic Rx-only averaging</text>
+  <text x="802" y="224" font-family="monospace" font-size="11" fill="#15803d" text-anchor="middle">Resilient to 25-30% packet loss</text>
+
+  <!-- Bottom Left: Local Voltage Conditioning & PI Loop -->
+  <rect x="30" y="305" width="350" height="190" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="205" y="332" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">Sensitivity-Normalized Local Loop</text>
+  <text x="205" y="356" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">Probe-band smoother (|dv| &lt; 0.0045)</text>
+  <text x="205" y="378" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">Inner deadband: [0.980, 1.018] pu</text>
+  <text x="205" y="400" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Gain scaled by 1 / (s_hat_i * Q_cap_i)</text>
+  <text x="205" y="422" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Anti-windup sign reset on cloud drop</text>
+  <text x="205" y="446" font-family="monospace" font-size="11" fill="#1d4ed8" text-anchor="middle">Produces anchored local demand u_local</text>
+  <text x="205" y="472" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Prevents idle upstream neighbors from</text>
+  <text x="205" y="486" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">pulling congested tail buses downward</text>
+
+  <!-- Bottom Right: Consensus Blend & Capability Projection -->
+  <rect x="440" y="305" width="490" height="190" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="685" y="332" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">Headroom-Sharing Consensus &amp; PQ Projection</text>
+  <text x="685" y="356" font-family="monospace" font-size="11" fill="#78350f" text-anchor="middle">2 fast gossip sub-rounds reconcile local &amp; upstream headroom</text>
+  <text x="685" y="378" font-family="monospace" font-size="11" fill="#78350f" text-anchor="middle">Boundary envelope guard scales u_coop near opposite ANSI rail</text>
+  <text x="685" y="400" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Superpose orthogonal DFT carrier probe A_probe * cos(omega_k * t)</text>
+  <text x="685" y="422" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Ramp slew clamp: |dQ| &lt;= 0.095 pu/tick</text>
+  <text x="685" y="446" font-family="monospace" font-size="11" fill="#b45309" text-anchor="middle">Capability circle clamp: |Q_i| &lt;= sqrt(S_max^2 - P_pv^2)</text>
+  <text x="685" y="474" font-family="monospace" font-size="11" fill="#15803d" text-anchor="middle">Dispatches Q_inv[3..12] into Feeder Plant</text>
+
+  <!-- Arrows -->
+  <line x1="300" y1="150" x2="355" y2="150" stroke="#0369a1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="165" y1="240" x2="165" y2="305" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 492 240 L 492 272 L 265 272 L 265 305" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="380" y="266" font-family="monospace" font-size="11" fill="#0369a1" text-anchor="middle">s_hat_i</text>
+
+  <line x1="380" y1="400" x2="440" y2="400" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="410" y="390" font-family="monospace" font-size="11" fill="#1e40af" text-anchor="middle">u_loc</text>
+
+  <path d="M 802 240 L 802 305" fill="none" stroke="#15803d" stroke-width="2" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+  <text x="862" y="276" font-family="monospace" font-size="11" fill="#166534" text-anchor="middle">u_mask gossip</text>
+
+  <!-- Feedback from Q dispatch back to plant -->
+  <path d="M 685 495 L 685 522 L 15 522 L 15 150 L 30 150" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="350" y="514" font-family="monospace" font-size="11" fill="#0f172a" text-anchor="middle">Q_inv[3..12] closed-loop reactive injection</text>
+</svg>
