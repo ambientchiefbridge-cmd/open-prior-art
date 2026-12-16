@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <text x="480" y="34" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">Scaffold-Aware Bemis-Murcko Stratified CV Splitter with Tanimoto Leakage Auditing</text>
+
+  <!-- Left Input -->
+  <rect x="28" y="140" width="205" height="175" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="130" y="168" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Molecular Benchmark Input</text>
+  <text x="130" y="194" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Sort canonically by mol_id</text>
+  <text x="130" y="216" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Pure-Python SMILES Parser</text>
+  <text x="130" y="238" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Elements, bonds, aromatic,</text>
+  <text x="130" y="256" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">branches, ring closures</text>
+  <text x="130" y="284" font-family="monospace" font-size="11" fill="#0f766e" text-anchor="middle">Order-invariant graph IR</text>
+  <text x="130" y="302" font-family="monospace" font-size="11" fill="#0f766e" text-anchor="middle">Binary endpoint y in {0,1}</text>
+
+  <!-- Dual Feature Extraction Branch -->
+  <rect x="285" y="68" width="290" height="142" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="430" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0e7490" text-anchor="middle">Stage 1: Bemis-Murcko Canonicalizer</text>
+  <text x="430" y="119" font-family="monospace" font-size="11" fill="#164e63" text-anchor="middle">Tarjan biconnected components</text>
+  <text x="430" y="139" font-family="monospace" font-size="11" fill="#164e63" text-anchor="middle">Prune non-ring deg-1 terminals</text>
+  <text x="430" y="159" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Retains rings + inter-ring linkers</text>
+  <text x="430" y="179" font-family="monospace" font-size="11" fill="#0f766e" text-anchor="middle">4-round 1-WL SHA-256 scaffold key</text>
+  <text x="430" y="198" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Acyclic fallback: ACYCLIC:&lt;1-WL&gt;</text>
+
+  <rect x="285" y="242" width="290" height="142" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="430" y="269" font-family="sans-serif" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">Circular Morgan Bitset Fingerprints</text>
+  <text x="430" y="293" font-family="monospace" font-size="11" fill="#14532d" text-anchor="middle">Radius r=2 circular environments</text>
+  <text x="430" y="313" font-family="monospace" font-size="11" fill="#14532d" text-anchor="middle">Fixed 1024-bit integer mask</text>
+  <text x="430" y="333" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Catches bioisostere ring-hop pairs</text>
+  <text x="430" y="353" font-family="monospace" font-size="11" fill="#15803d" text-anchor="middle">Exact bit_count() Tanimoto sim</text>
+  <text x="430" y="372" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Zero Python salted hash() usage</text>
+
+  <!-- Stage 2: Tanimoto Closure -->
+  <rect x="630" y="68" width="300" height="175" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="780" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">Stage 2: Tanimoto Closure &amp; Guard</text>
+  <text x="780" y="119" font-family="monospace" font-size="11" fill="#78350f" text-anchor="middle">Build cross-scaffold similarity graph</text>
+  <text x="780" y="139" font-family="monospace" font-size="11" fill="#78350f" text-anchor="middle">Edge (G_a, G_b) iff max Tan &gt;= tau_max</text>
+  <text x="780" y="160" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Sorted deterministic Union-Find</text>
+  <text x="780" y="180" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Produces leakage-closed super-clusters</text>
+  <text x="780" y="204" font-family="monospace" font-size="11" fill="#b45309" text-anchor="middle">Percolation check: flag giant cluster</text>
+  <text x="780" y="224" font-family="monospace" font-size="11" fill="#b91c1c" text-anchor="middle">iff max_cluster_frac &gt; 1.5 / K</text>
+
+  <!-- Stage 3: Stratified Bin Packer -->
+  <rect x="630" y="268" width="300" height="126" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="780" y="295" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">Stage 3: Label-Stratified Packer</text>
+  <text x="780" y="319" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">Sort clusters (-size, -|dev|, mol_id)</text>
+  <text x="780" y="339" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">Minimize incremental objective:</text>
+  <text x="780" y="359" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">w_size * delta_size + w_label * delta_lbl</text>
+  <text x="780" y="381" font-family="monospace" font-size="11" fill="#1d4ed8" text-anchor="middle">Balanced K folds without leakage</text>
+
+  <!-- Bottom: Stage 4 Audit Certificate -->
+  <rect x="28" y="424" width="902" height="88" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="479" y="449" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Stage 4: Deterministic Leakage Audit Certificate (SplitAuditReport)</text>
+  <text x="479" y="473" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Verifies: exact_scaffold_overlaps == 0 | max_cross_fold_tanimoto &lt; tau_max | pct_test_ge_tau == 0.0%</text>
+  <text x="479" y="495" font-family="monospace" font-size="11" fill="#0f766e" text-anchor="middle">Reports fold_size_std, label_rate_max_dev, 3-NN CV accuracy, and split_manifest_sha256</text>
+
+  <!-- Arrows -->
+  <path d="M 233 190 L 260 190 L 260 135 L 285 135" fill="none" stroke="#0891b2" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M 233 265 L 260 265 L 260 315 L 285 315" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M 575 135 L 630 135" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <path d="M 575 315 L 605 315 L 605 185 L 630 185" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <line x1="780" y1="243" x2="780" y2="268" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="780" y1="394" x2="780" y2="424" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

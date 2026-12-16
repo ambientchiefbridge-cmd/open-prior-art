@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "open-bio-0004",
+  "track": "open-bio",
+  "cpc": [
+    "G16C 20/40",
+    "G16C 20/70"
+  ],
+  "title": "Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks",
+  "abstract": "Random splits in open molecular property modeling leak congeneric analogs across train and test sets, producing inflated benchmark scores. A deterministic graph-scaffold and Tanimoto-neighborhood splitter audits and bounds maximum train-test similarity explicitly.",
+  "topic_score": 89,
+  "published_at_utc": "2026-12-16T08:22:22Z",
+  "published_at_ct": "2026-12-16T02:22:22-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "f15a53b0096e93a7658239c46223834cd28a762ca746715f744ac425282f15eb",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-16T08:22:20Z",
+  "files": [
+    {
+      "path": "disclosures/open-bio-0004/code/benchmark.py",
+      "bytes": 1990,
+      "sha256": "64db3a0020286f009e4807201386b8ac0b14042bfc8f296c08b15fdaa8b6747d"
+    },
+    {
+      "path": "disclosures/open-bio-0004/code/scaffold_splitter.py",
+      "bytes": 32672,
+      "sha256": "8703fc566aa1652107d44d992998647da481874492c9b4db0a1a4793bc1b92c3"
+    },
+    {
+      "path": "disclosures/open-bio-0004/code/test_scaffold_splitter.py",
+      "bytes": 5136,
+      "sha256": "f574c9a948f5dd6b84ec504bd9c13e2e8b79262f09cf99213f0f11f554384f81"
+    },
+    {
+      "path": "disclosures/open-bio-0004/diagrams/architecture.svg",
+      "bytes": 7520,
+      "sha256": "e90401e0f6e8035ece6bc341d74d8811049896615a0b6777ced1afcc8b2b083c"
+    },
+    {
+      "path": "disclosures/open-bio-0004/disclosure.md",
+      "bytes": 16934,
+      "sha256": "2bb84d37426320bd4aeb74a6750303432654e2efbafc6d32fe447355185c40ad"
+    },
+    {
+      "path": "disclosures/open-bio-0004/disclosure.pdf",
+      "bytes": 298476,
+      "sha256": "322e239f968feaf7c82c57e8e81e5d744f6d4d49514cc38de5937d98d0dcb41d"
+    },
+    {
+      "path": "disclosures/open-bio-0004/prior_art_report.json",
+      "bytes": 4778,
+      "sha256": "92213113e91961355240d392b3a0739fc1eec6ce0804906110ea0d92d71837e7"
+    },
+    {
+      "path": "disclosures/open-bio-0004/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "0b2e31c428129c17061d6f3239a4b83fecf2a54b1230736829f95b1f12eb25d6"
+    },
+    {
+      "path": "disclosures/open-bio-0004/timestamp_proof.json",
+      "bytes": 1253,
+      "sha256": "e84fb8e53bb1b2e22e124fb4ee148c066b69a45b8fcc41906d40e177fc9217cf"
+    },
+    {
+      "path": "docs/disclosures/open-bio-0004/index.html",
+      "bytes": 34617,
+      "sha256": "16d3e555c916fd97e15ad7e78f64e182d804f5898d3461156d34175d60e29158"
+    }
+  ]
+}
