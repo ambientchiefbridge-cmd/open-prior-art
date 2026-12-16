@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "ai-infra-0005",
+  "track": "ai-infra",
+  "cpc": [
+    "G06F 9/455",
+    "G06F 21/53"
+  ],
+  "title": "Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification",
+  "abstract": "Running untrusted or agent-generated patches sequentially wastes startup time while shared workspaces leak filesystem mutations. A content-addressed overlay manifest with deterministic digest-keyed warm snapshots isolates runs and detects undeclared file side effects.",
+  "topic_score": 89,
+  "published_at_utc": "2026-12-16T08:30:00Z",
+  "published_at_ct": "2026-12-16T02:30:00-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "8e256144922006ae95cad848dce8f9718e133e68f4bfabe2e8f56b5741265054",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-16T08:29:53Z",
+  "files": [
+    {
+      "path": "disclosures/ai-infra-0005/code/benchmark.py",
+      "bytes": 1707,
+      "sha256": "a02bb7e4db19b718a8f59d620f02c63068fcf2ee449ae90feebb8354d60dccbb"
+    },
+    {
+      "path": "disclosures/ai-infra-0005/code/sandbox_pool.py",
+      "bytes": 30247,
+      "sha256": "5178bee2c1ba014f8eb56bcfe891ced5d8951b6bda645c555f2f76d3aa83acbc"
+    },
+    {
+      "path": "disclosures/ai-infra-0005/code/test_sandbox_pool.py",
+      "bytes": 7654,
+      "sha256": "baf6f8710c82bfe275cee5dd5b099b4df1a88e9ed6bed9f35504d6ba65f28802"
+    },
+    {
+      "path": "disclosures/ai-infra-0005/diagrams/architecture.svg",
+      "bytes": 8871,
+      "sha256": "24bf11fd42a848c3dc84543b8707e32490a50ffc0c5fcb31b44870617cb73de3"
+    },
+    {
+      "path": "disclosures/ai-infra-0005/disclosure.md",
+      "bytes": 15659,
+      "sha256": "af0898b6a8d4966943a5d1d9c5dee5c044f8ce8ea3e40f848e7b9e328ddde5f9"
+    },
+    {
+      "path": "disclosures/ai-infra-0005/disclosure.pdf",
+      "bytes": 315613,
+      "sha256": "5a50bb14bd7e3635a4d9b26f51f3fb7483b427047e4d6d50241a2ba2058f63cd"
+    },
+    {
+      "path": "disclosures/ai-infra-0005/prior_art_report.json",
+      "bytes": 4454,
+      "sha256": "5a3867013db51de213f770b5308abd495b29c0b2ca95848e53034716a56f8568"
+    },
+    {
+      "path": "disclosures/ai-infra-0005/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "033e047d0a81ed43b7827d8b7eaee81bab485e73f34507a2e80d550d1c10e520"
+    },
+    {
+      "path": "disclosures/ai-infra-0005/timestamp_proof.json",
+      "bytes": 1243,
+      "sha256": "2a005105063309c7449cb394c0cd5eab6a538dc88c51444f51be1ad691cb0d32"
+    },
+    {
+      "path": "docs/disclosures/ai-infra-0005/index.html",
+      "bytes": 34869,
+      "sha256": "21c4e2a783f11a3854fdd4930d3285893c712bfaae006a576d1dda885f578340"
+    }
+  ]
+}
