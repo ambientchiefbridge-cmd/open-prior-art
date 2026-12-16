@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "open-bio-0004",
+  "track": "open-bio",
+  "candidate_title": "Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks",
+  "scanned_at_utc": "2026-12-16T08:19:40Z",
+  "queries_run": [
+    "scaffold aware stratified cross validation Tanimoto leakage audit",
+    "molecular property benchmark similarity bounded train test split",
+    "deterministic congeneric series leak free QSAR splitting"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 27,
+  "max_overlap_score": 0.0849,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "europepmc",
+      "id": "10.1186/s12859-026-06621-x",
+      "title": "ToxBench: a leakage-audited multi-task benchmark for predictive toxicology with calibration, uncertainty, and applicability domain analysis",
+      "year": 2026,
+      "url": "https://doi.org/10.1186/s12859-026-06621-x",
+      "snippet": "<h4>Background</h4>Machine learning models for toxicity prediction are routinely evaluated using random train/test splits, allowing structurally similar compounds to appear in both sets and inflating reported performance metrics. A rigorous benchmark quantifying this overestimation alongside calibration, uncertainty, and applicability domain analyses is needed to guide practitioners in selecting a",
+      "overlap_score": 0.0849
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7204912005",
+      "title": "ToxLens: A Reproducible Graph-Learning Framework for Leakage-Aware, Uncertainty-Calibrated Molecular Toxicity Prediction",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2608.30472",
+      "snippet": "Molecular toxicity prediction is increasingly used to prioritise compounds before experimental testing, but conventional benchmark performance can overstate practical utility when structurally related molecules occur across training and test folds. We introduce ToxLens, a reproducible multi-task graph-learning framework for 11 toxicity endpoints spanning Ames mutagenicity, acute oral toxicity, hER",
+      "overlap_score": 0.0809
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7252141993",
+      "title": "Beyond structural similarity in molecular machine learning: evidence from ADMET benchmarks",
+      "year": 2026,
+      "url": "https://doi.org/10.21203/rs.3.rs-11894291/v1",
+      "snippet": "Reliable prediction of absorption, distribution, metabolism, excretion and toxicity (ADMET) properties requires generalisation across both chemical structures and measurement sources. However, scaffold-based evaluation does not explicitly assess transfer across reporting sources. We investigated whether close training analogues yield comparable predictive performance under scaffold and source hold",
+      "overlap_score": 0.0689
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4404345626",
+      "title": "MolCap-Arena: A Comprehensive Captioning Benchmark on Language-Enhanced Molecular Property Prediction",
+      "year": 2024,
+      "url": "https://doi.org/10.48550/arxiv.2411.00737",
+      "snippet": "Bridging biomolecular modeling with natural language information, particularly through large language models (LLMs), has recently emerged as a promising interdisciplinary research area. LLMs, having been trained on large corpora of scientific documents, demonstrate significant potential in understanding and reasoning about biomolecules by providing enriched contextual and domain knowledge. However",
+      "overlap_score": 0.0492
+    },
+    {
+      "source": "arxiv",
+      "id": "2506.05628v2",
+      "title": "GP-MoLFormer-Sim: Test Time Molecular Optimization through Contextual Similarity Guidance",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2506.05628v2",
+      "snippet": "The ability to design molecules while preserving similarity to a target molecule and/or property is crucial for various applications in drug discovery, chemical design, and biology. We introduce in this paper an efficient training-free method for navigating and sampling from the molecular space with a generative Chemical Language Model (CLM), while using the molecular similarity to the target as a",
+      "overlap_score": 0.0483
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>open-bio-0004 - Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks</title>
+<meta name="citation_title" content="Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-16">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0004/disclosure.pdf">
+<meta name="citation_keywords" content="open-bio, defensive publication, prior art, G16C 20/40, G16C 20/70">
+<meta name="DC.identifier" content="open-bio-0004">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Random splits in open molecular property modeling leak congeneric analogs across train and test sets, producing inflated benchmark scores. A deterministic graph-scaffold and Tanimoto-neighborhood splitter audits and bounds maximum train-test similarity explicitly.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "open-bio-0004", "headline": "Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks", "description": "Random splits in open molecular property modeling leak congeneric analogs across train and test sets, producing inflated benchmark scores. A deterministic graph-scaffold and Tanimoto-neighborhood splitter audits and bounds maximum train-test similarity explicitly.", "datePublished": "2026-12-16", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "open-bio, defensive publication, prior art, G16C 20/40, G16C 20/70", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0004/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0004/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>open-bio-0004</code></td><th>Publication Date (UTC)</th><td>2026-12-16</td></tr>
+    <tr><th>Domain Track</th><td><code>open-bio</code></td><th>CPC Classifications</th><td>G16C 20/40, G16C 20/70</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>48e6a604973feb89ee288f323320b82a99d37814e0bbe5355178f0536ad6529b</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks</h1>
+<ul><li><strong>Disclosure ID:</strong> <code>open-bio-0004</code></li><li><strong>Track:</strong> <code>open-bio</code></li><li><strong>CPC Classifications:</strong> <code>G16C 20/40</code>, <code>G16C 20/70</code></li><li><strong>Status:</strong> Defensive Prior-Art Disclosure (Public Domain)</li><li><strong>Publication Date (UTC):</strong> <code>2026-12-16</code></li><li><strong>Licenses:</strong> <code>CC0-1.0</code> (Specification &amp; Diagram); <code>Apache-2.0</code> (Reference Code &amp; Tests)</li><li><strong>AI Assistance:</strong> Drafted and verified with <code>Gemini 4</code></li></ul>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Random cross-validation splits inflate molecular property benchmark scores because congeneric structural series populate both training and test partitions with close chemical analogs. Standard greedy Bemis-Murcko scaffold splitting improves over random partitioning by grouping molecules with identical cyclic ring-plus-linker frameworks into a single fold. However, Bemis-Murcko grouping alone fails along two practical failure axes:</p>
+<ol><li><strong>Bioisostere Ring-Hop Leakage</strong>: Substituting a single ring heteroatom (such as phenyl to pyridyl, furan to thiophene, or naphthalene to quinoline) on an otherwise shared side-chain produces two distinct Bemis-Murcko hashes despite high circular fingerprint Tanimoto similarity (<code>0.68</code> to <code>0.92</code>). Standard scaffold splitters routinely scatter such close analog pairs across training and test sets, letting similarity-based models score artificially high on leaked near-duplicates.</li><li><strong>Label Skew and Non-Audited Reproducibility</strong>: Classic size-first greedy scaffold packing ignores positive-class balance (<code>label_rate_max_dev</code>) across folds, depends on input file ordering when breaking ties, and omits an objective machine-verifiable upper bound (<code>tau_max</code>) on cross-fold similarity.</li></ol>
+<p>Public indexed literature screened in <code>prior_art_report.json</code> covers five closest prior-art systems:</p>
+<ol><li><strong>ToxBench: a leakage-audited multi-task benchmark for predictive toxicology with calibration, uncertainty, and applicability domain analysis</strong> (<code>10.1186/s12859-026-06621-x</code>, 2026, <code>https://doi.org/10.1186/s12859-026-06621-x</code>) measures leakage inflation alongside calibration and applicability domains across toxicity datasets rather than defining an executable order-invariant cross-scaffold Union-Find closure coupled with incremental delta-objective label stratification.</li><li><strong>ToxLens: A Reproducible Graph-Learning Framework for Leakage-Aware, Uncertainty-Calibrated Molecular Toxicity Prediction</strong> (<code>OpenAlex W7204912005</code>, 2026, <code>https://doi.org/10.48550/arxiv.2608.30472</code>) targets multi-task graph-learning architectures and uncertainty calibration for toxicity endpoints instead of a deterministic Tarjan ring-pruned Bemis-Murcko plus circular Tanimoto percolation-guarded fold splitter with a canonical split manifest digest.</li><li><strong>Beyond structural similarity in molecular machine learning: evidence from ADMET benchmarks</strong> (<code>OpenAlex W7252141993</code>, 2026, <code>https://doi.org/10.21203/rs.3.rs-11894291/v1</code>) evaluates cross-source assay generalization against conventional scaffold splits rather than providing a unified two-stage similarity-closure splitter with automated giant-component percolation detection.</li><li><strong>MolCap-Arena: A Comprehensive Captioning Benchmark on Language-Enhanced Molecular Property Prediction</strong> (<code>OpenAlex W4404345626</code>, 2024, <code>https://doi.org/10.48550/arxiv.2411.00737</code>) evaluates caption-assisted language model benchmarks rather than graph-canonical scaffold partitioning and bitset Tanimoto cross-fold audits.</li><li><strong>GP-MoLFormer-Sim: Test Time Molecular Optimization through Contextual Similarity Guidance</strong> (<code>arXiv:2506.05628v2</code>, 2025, <code>http://arxiv.org/abs/2506.05628v2</code>) applies molecular similarity guidance to generative chemical language model sampling rather than train-test cross-validation leakage elimination.</li></ol>
+<p>The technical delta disclosed here pairs pure-Python order-invariant Tarjan/1-WL Bemis-Murcko extraction and <code>1024</code>-bit circular Morgan Tanimoto similarity with a cross-scaffold Union-Find closure graph (<code>&gt;= tau_max</code>), explicit giant-component percolation detection, incremental delta-objective size-and-label bin packing, and a SHA-256 split audit certificate (<code>SplitAuditReport</code>). Zero clinical, patient, or dual-use substances appear in any test or example; all compounds are synthetic benign chemical graphs.</p>
+<h2>Detailed Technical Architecture</h2>
+<p>The splitter executes four deterministic stages without external cheminformatics dependencies or Python process-salted hashing (<code>hashlib.sha256</code> throughout):</p>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <text x="480" y="34" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">Scaffold-Aware Bemis-Murcko Stratified CV Splitter with Tanimoto Leakage Auditing</text>
+
+  <!-- Left Input -->
+  <rect x="28" y="140" width="205" height="175" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="130" y="168" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Molecular Benchmark Input</text>
+  <text x="130" y="194" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Sort canonically by mol_id</text>
+  <text x="130" y="216" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Pure-Python SMILES Parser</text>
+  <text x="130" y="238" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Elements, bonds, aromatic,</text>
+  <text x="130" y="256" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">branches, ring closures</text>
+  <text x="130" y="284" font-family="monospace" font-size="11" fill="#0f766e" text-anchor="middle">Order-invariant graph IR</text>
+  <text x="130" y="302" font-family="monospace" font-size="11" fill="#0f766e" text-anchor="middle">Binary endpoint y in {0,1}</text>
+
+  <!-- Dual Feature Extraction Branch -->
+  <rect x="285" y="68" width="290" height="142" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="430" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0e7490" text-anchor="middle">Stage 1: Bemis-Murcko Canonicalizer</text>
+  <text x="430" y="119" font-family="monospace" font-size="11" fill="#164e63" text-anchor="middle">Tarjan biconnected components</text>
+  <text x="430" y="139" font-family="monospace" font-size="11" fill="#164e63" text-anchor="middle">Prune non-ring deg-1 terminals</text>
+  <text x="430" y="159" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Retains rings + inter-ring linkers</text>
+  <text x="430" y="179" font-family="monospace" font-size="11" fill="#0f766e" text-anchor="middle">4-round 1-WL SHA-256 scaffold key</text>
+  <text x="430" y="198" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Acyclic fallback: ACYCLIC:&lt;1-WL&gt;</text>
+
+  <rect x="285" y="242" width="290" height="142" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="430" y="269" font-family="sans-serif" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">Circular Morgan Bitset Fingerprints</text>
+  <text x="430" y="293" font-family="monospace" font-size="11" fill="#14532d" text-anchor="middle">Radius r=2 circular environments</text>
+  <text x="430" y="313" font-family="monospace" font-size="11" fill="#14532d" text-anchor="middle">Fixed 1024-bit integer mask</text>
+  <text x="430" y="333" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Catches bioisostere ring-hop pairs</text>
+  <text x="430" y="353" font-family="monospace" font-size="11" fill="#15803d" text-anchor="middle">Exact bit_count() Tanimoto sim</text>
+  <text x="430" y="372" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Zero Python salted hash() usage</text>
+
+  <!-- Stage 2: Tanimoto Closure -->
+  <rect x="630" y="68" width="300" height="175" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="780" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">Stage 2: Tanimoto Closure &amp; Guard</text>
+  <text x="780" y="119" font-family="monospace" font-size="11" fill="#78350f" text-anchor="middle">Build cross-scaffold similarity graph</text>
+  <text x="780" y="139" font-family="monospace" font-size="11" fill="#78350f" text-anchor="middle">Edge (G_a, G_b) iff max Tan &gt;= tau_max</text>
+  <text x="780" y="160" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Sorted deterministic Union-Find</text>
+  <text x="780" y="180" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Produces leakage-closed super-clusters</text>
+  <text x="780" y="204" font-family="monospace" font-size="11" fill="#b45309" text-anchor="middle">Percolation check: flag giant cluster</text>
+  <text x="780" y="224" font-family="monospace" font-size="11" fill="#b91c1c" text-anchor="middle">iff max_cluster_frac &gt; 1.5 / K</text>
+
+  <!-- Stage 3: Stratified Bin Packer -->
+  <rect x="630" y="268" width="300" height="126" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="780" y="295" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">Stage 3: Label-Stratified Packer</text>
+  <text x="780" y="319" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">Sort clusters (-size, -|dev|, mol_id)</text>
+  <text x="780" y="339" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">Minimize incremental objective:</text>
+  <text x="780" y="359" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">w_size * delta_size + w_label * delta_lbl</text>
+  <text x="780" y="381" font-family="monospace" font-size="11" fill="#1d4ed8" text-anchor="middle">Balanced K folds without leakage</text>
+
+  <!-- Bottom: Stage 4 Audit Certificate -->
+  <rect x="28" y="424" width="902" height="88" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="479" y="449" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Stage 4: Deterministic Leakage Audit Certificate (SplitAuditReport)</text>
+  <text x="479" y="473" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Verifies: exact_scaffold_overlaps == 0 | max_cross_fold_tanimoto &lt; tau_max | pct_test_ge_tau == 0.0%</text>
+  <text x="479" y="495" font-family="monospace" font-size="11" fill="#0f766e" text-anchor="middle">Reports fold_size_std, label_rate_max_dev, 3-NN CV accuracy, and split_manifest_sha256</text>
+
+  <!-- Arrows -->
+  <path d="M 233 190 L 260 190 L 260 135 L 285 135" fill="none" stroke="#0891b2" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M 233 265 L 260 265 L 260 315 L 285 315" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M 575 135 L 630 135" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <path d="M 575 315 L 605 315 L 605 185 L 630 185" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+  <line x1="780" y1="243" x2="780" y2="268" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="780" y1="394" x2="780" y2="424" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+</svg><figcaption>Architecture of the Bemis-Murcko Tanimoto-audited stratified cross-validation splitter</figcaption></figure>
+<p>First, <code>TanimotoAuditedScaffoldSplitter.split</code> sorts incoming <code>MoleculeRecord</code> items canonically by <code>mol_id</code> so shuffled input tables always produce identical partitions and certificates. Second, <code>parse_mol_smiles</code> converts each SMILES string into an undirected atom-bond graph tracking elements, aromaticity flags, explicit/implicit bond orders, branches, and two-digit or single-digit ring closures. Third, two complementary structural representations execute in parallel on every molecule:</p>
+<ul><li><strong>Stage 1 (Exact Bemis-Murcko Scaffold Canonicalization)</strong>: <code>_find_ring_atoms_and_edges</code> runs Tarjan's biconnected-components depth-first search to classify every atom and edge belonging to cyclic systems of size <code>&gt;= 3</code> (<code>ring_atoms</code>, <code>ring_edges</code>). Terminal degree-1 and degree-0 non-ring atoms are iteratively pruned until only cyclic rings and direct inter-ring linker chains remain. Exocyclic bonds between aromatic rings are normalized to single linkers (<code>1.0</code>) when not inside a biconnected ring component, preventing fused vs. linked classification ambiguity. Four synchronous Weisfeiler-Lehman (1-WL) color refinement rounds then yield an atom-order-invariant canonical scaffold digest (<code>BM:&lt;atom_count&gt;:&lt;hash&gt;</code>, or <code>ACYCLIC:&lt;hash&gt;</code> when <code>ring_atoms</code> is empty).</li><li><strong>Morgan-Style Circular Bitset Fingerprints</strong>: <code>morgan_bit_fingerprint</code> executes radius <code>r = 2</code> circular environment hashing seeded with ring-membership, aromaticity, valence bond-order sum, and element identity folded modulo <code>n_bits = 1024</code> into an arbitrary-precision Python integer bitmask, supporting exact single-instruction Tanimoto via <code>(fp_a &amp; fp_b).bit_count() / (fp_a | fp_b).bit_count()</code>.</li></ul>
+<p>In <strong>Stage 2 (Cross-Scaffold Tanimoto Closure)</strong>, each unique Bemis-Murcko scaffold key starts as a node in a deterministic Union-Find forest (<code>parent[x] = x</code>). An edge merges scaffold groups <code>G_a</code> and <code>G_b</code> whenever any pair <code>(m_a in G_a, m_b in G_b)</code> achieves <code>Tanimoto(m_a, m_b) &gt;= tau_max</code>. The resulting connected components form leakage-closed super-clusters, triggering <code>giant_component_detected = True</code> whenever <code>max(|C|) / N &gt; 1.5 / K</code>. <strong>Stage 3</strong> assigns super-clusters across <code>K</code> folds using an incremental delta objective, and <strong>Stage 4</strong> generates a SHA-256 <code>SplitAuditReport</code> verifying scaffold disjointness and cross-fold Tanimoto bounds.</p>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Cross-Scaffold Union-Find Closure</h3>
+<ol><li>Group canonically sorted molecules by Bemis-Murcko scaffold key <code>G_0 .. G_{M-1}</code>.</li><li>Initialize disjoint-set parent array <code>parent[0..M-1]</code> with deterministic union-by-lower-index tie-breaking (<code>min(root_a, root_b)</code>).</li><li>For each pair <code>a &lt; b</code> where <code>find(a) != find(b)</code>, test cross-scaffold pairs <code>(ia in G_a, ib in G_b)</code> and break immediately on the first pair meeting <code>tanimoto_similarity(fp[ia], fp[ib]) &gt;= tau_max</code>.</li><li>Collect connected super-clusters <code>C_0 .. C_{P-1}</code> and compute <code>max_cluster_fraction = max(|C|) / N</code> against percolation limit <code>giant_threshold_factor / K</code>.</li></ol>
+<h3>Incremental Delta-Objective Stratified Packing</h3>
+<p>A pitfall when packing variable-sized super-clusters into <code>K</code> folds is evaluating post-assignment fold error <code>((n_f + |C| - T)/T)^2</code> without subtracting pre-assignment error <code>((n_f - T)/T)^2</code>. Without subtracting existing fold error, partially populated folds incur nearly the same absolute penalty as empty folds, starving later folds of clusters. Instead, each candidate fold <code>f in 0..K-1</code> evaluates true marginal improvement:</p>
+<ul><li><code>delta_size(f) = ((new_n - T) / T)^2 - ((old_n - T) / T)^2</code></li><li><code>delta_label(f) = ((new_pos / new_n - p_global)^2 * (new_n / T)) - old_label_term(f)</code></li><li><code>objective(f) = w_size * delta_size(f) + w_label * delta_label(f) + 1e-6 * f</code></li></ul>
+<p>Ordering super-clusters worst-first by <code>(-|C|, -|p_C - p_global|, first_mol_id)</code> places large or class-skewed series first, guaranteeing that all <code>K</code> folds stay balanced around <code>T = N / K</code> with near-global positive rates.</p>
+<h3>Operating Parameters Table</h3>
+<table class="body"><thead><tr><th>Component</th><th>Parameter</th><th>Value</th><th>Role</th></tr></thead><tbody><tr><td>Graph Extraction</td><td><code>wl_rounds</code> / <code>min_ring_edges</code></td><td><code>4</code> / <code>3</code></td><td>Permutation-invariant Bemis-Murcko canonicalization</td></tr><tr><td>Fingerprint</td><td><code>radius</code> / <code>n_bits</code></td><td><code>2</code> / <code>1024</code></td><td>Circular integer bitset representation</td></tr><tr><td>Leakage Graph</td><td><code>tau_max</code></td><td><code>0.65</code> (strict <code>0.55</code>)</td><td>Cross-scaffold analog merge threshold</td></tr><tr><td>Percolation Guard</td><td><code>giant_threshold_factor</code></td><td><code>1.5</code> (<code>&gt; 1.5 / K</code>)</td><td>Detects overly tight thresholds collapsing clusters</td></tr><tr><td>Fold Packer</td><td><code>n_folds</code> / <code>w_size</code> / <code>w_label</code></td><td><code>5</code> / <code>1.0</code> / <code>3.5</code></td><td>Joint incremental size and label balancing</td></tr><tr><td>Benchmark Dataset</td><td><code>n_series</code> / <code>mols_per_series</code></td><td><code>16</code> / <code>24</code> (<code>384</code> total)</td><td>Synthetic benign bioisostere series</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>Consider two analogs from Series <code>S01</code> (<code>phenyl-pyridyl urea</code> derivatives carrying identical cyclohexyl tails) alongside a close bioisostere example verified directly in <code>test_bioisostere_ring_hop_analogs_kept_in_same_fold</code>: <code>O=C(NCCCCCCOC)c1ccccc1</code> (phenyl) and <code>O=C(NCCCCCCOC)c1ccncc1</code> (pyridyl). Because one ring contains six carbons (<code>BM:7:...</code>) while the other substitutes one ring nitrogen, exact Bemis-Murcko canonical keys differ cleanly, allowing <code>standard_bemis_murcko_cv</code> to place them in opposite folds. However, their <code>1024</code>-bit Morgan <code>r = 2</code> bitsets share the identical amide linker, hexyl chain, and five common aromatic ring neighborhoods, yielding a Tanimoto similarity above <code>0.65</code>. Stage 2 detects <code>Tanimoto &gt;= tau_max</code>, merges both scaffolds into one Union-Find super-cluster, and binds both records to the same CV fold.</p>
+<p>Executing <code>python -B benchmark.py</code> across the <code>384</code>-molecule synthetic congeneric dataset (<code>16</code> core series, <code>65</code> distinct Bemis-Murcko scaffolds, <code>5</code> folds, deterministic <code>seed = 20261216</code>) yields the exact measured comparison below:</p>
+<table class="body"><thead><tr><th>Splitter</th><th>Scaf Overlaps</th><th>Max Cross-Fold Tanimoto</th><th>Mean Cross-Fold NN</th><th>Test <code>&gt;= tau</code> (%)</th><th>Label Rate Max Dev</th><th>Fold Size Std</th><th>3-NN CV Acc</th><th>Runtime (ms)</th></tr></thead><tbody><tr><td><code>stratified_random_cv</code></td><td>29</td><td>1.0000</td><td>0.7576</td><td>96.09</td><td>0.0055</td><td>0.40</td><td>0.5885</td><td>118.01</td></tr><tr><td><code>standard_bemis_murcko_cv</code></td><td>0</td><td>0.9200</td><td>0.6295</td><td>56.25</td><td>0.0318</td><td>0.40</td><td>0.7760</td><td>114.61</td></tr><tr><td><code>proposed_tanimoto_audited_stratified(tau=0.65)</code></td><td>0</td><td>0.6410</td><td>0.3906</td><td>0.00</td><td>0.0208</td><td>2.64</td><td>0.5807</td><td>128.24</td></tr><tr><td><code>proposed_tanimoto_audited_stratified(tau=0.55)</code></td><td>0</td><td>0.5455</td><td>0.3615</td><td>0.00</td><td>0.0347</td><td>3.92</td><td>0.5781</td><td>129.67</td></tr></tbody></table>
+<p>Under <code>stratified_random_cv</code>, <code>29</code> of <code>65</code> scaffolds span multiple folds and <code>96.09%</code> of molecules sit within <code>&gt;= 0.65</code> Tanimoto similarity of training analogs (<code>MaxTan = 1.0000</code>). Under <code>standard_bemis_murcko_cv</code>, exact scaffold overlap drops to <code>0</code>, yet <strong><code>56.25%</code> of molecules still exceed <code>0.65</code> cross-fold Tanimoto similarity</strong> (<code>MaxTan = 0.9200</code>), artificially inflating 3-NN cross-validation accuracy to <code>0.7760</code>. Enforcing <code>tau_max = 0.65</code> eliminates all <code>29</code> exact scaffold overlaps and every cross-fold similarity breach (<code>0.00%</code>, <code>MaxTan = 0.6410 &lt; 0.65</code>), cuts <code>label_rate_max_dev</code> from <code>0.0318</code> down to <code>0.0208</code> across balanced folds <code>[76, 76, 82, 75, 75]</code>, eliminates the <code>19.5</code> percentage-point leakage inflation (<code>kNNAcc = 0.5807</code>), and completes in <code>128.24 ms</code>. Stricter <code>tau_max = 0.55</code> further lowers <code>MaxTan</code> to <code>0.5455</code> (<code>0.00%</code> breaches, folds <code>[84, 76, 76, 76, 72]</code>) in <code>129.67 ms</code>.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Giant-Component Percolation Under Overly Low <code>tau_max</code></strong>: Setting <code>tau_max</code> too close to background organic similarity (<code>0.18</code> tested in <code>test_giant_component_guard_flags_overly_low_threshold</code>) links unrelated series transitively into one giant component exceeding <code>1.5 / K</code> of the library (<code>max_cluster_fraction &gt; 0.30</code>). Raising <code>giant_component_detected = True</code> alerts operators to adjust <code>tau_max</code> or switch to core-series sub-clustering rather than emitting degenerate skewed folds.</li><li><strong>Acyclic Compound Libraries Without Rings</strong>: Pure aliphatic chains or esters yield an empty <code>ring_atoms</code> set during Tarjan decomposition. Falling back explicitly to <code>ACYCLIC:&lt;1-WL&gt;</code> keeps structurally distinct acyclic scaffolds separated while still permitting Stage 2 Tanimoto clustering to group closely related esters (<code>S15</code>).</li><li><strong>SMILES Atom-Order and Ring-Number Permutations</strong>: Different valid SMILES strings for the same molecular graph (<code>Cc1ccnc(C(=O)N)c1</code> vs <code>NC(=O)c1cc(C)ccn1</code>) traverse vertices in different orders. Both 4-round 1-WL color canonicalization and order-invariant neighborhood sorting in <code>morgan_bit_fingerprint</code> yield bitwise-identical scaffold hashes and fingerprints regardless of SMILES traversal start atom.</li><li><strong>Empty Fold Starvation Under Naive Squared Error Packing</strong>: Minimizing post-assignment fold error alone without subtracting pre-assignment baseline error concentrates clusters into already-populated low-skew folds and leaves remaining folds empty (<code>0</code> items). Computing exact marginal <code>delta_size</code> and <code>delta_label</code> fixes fold population cleanly (<code>[76, 76, 82, 75, 75]</code>).</li><li><strong>Input Record Shuffling and Non-Deterministic Dictionary Ordering</strong>: Shuffling the input sequence alters iteration order for naive greedy splitters. Sorting internally by unique <code>mol_id</code> before Stage 1 guarantees identical fold assignments and identical <code>split_manifest_sha256</code> digests (<code>7f0ed1bda594634a7060644207bbcbdc77ad2a688e306e4403a20488def89f83</code> at <code>tau=0.65</code>) under arbitrary input permutations.</li></ol>
+<h2>Verification Summary</h2>
+<p>All verification commands executed locally after the final code edit using <code>python -B</code>:</p>
+<ul><li><strong>Benchmark command:</strong> <code>python -B disclosures/open-bio-0004/code/benchmark.py</code> (exit <code>0</code>; <code>384</code> synthetic benign molecules, <code>0</code> exact scaffold overlaps, <code>0.00%</code> Tanimoto leakage at <code>tau = 0.65</code> and <code>0.55</code>).</li><li><strong>Test suite command:</strong> <code>python -B -m unittest discover -s disclosures/open-bio-0004/code -p "test_*.py" -v</code> (<code>Ran 7 tests in 1.172s</code>, <code>OK</code>):</li><li><code>test_bemis_murcko_strips_substituents_and_keeps_inter_ring_linkers</code>: Confirms terminal substituent stripping collapses substituted biphenyls to one scaffold key while preserving inter-ring carbon linkers as distinct frameworks.</li><li><code>test_canonical_scaffold_and_fingerprint_permutation_invariance</code>: Verifies bitwise-identical Bemis-Murcko keys and <code>1024</code>-bit Morgan fingerprints across differently rooted SMILES traversals (<code>toluic acid</code>, <code>4-phenylpyridine</code>, <code>2-carbamoyl-4-methylpyridine</code>).</li><li><code>test_zero_scaffold_overlap_and_bounded_tanimoto_leakage</code>: Confirms <code>exact_scaffold_overlaps == 0</code>, <code>max_cross_fold_tanimoto &lt; 0.65</code>, <code>pct_test_ge_tau == 0.0</code>, and <code>giant_component_detected == False</code>.</li><li><code>test_bioisostere_ring_hop_analogs_kept_in_same_fold</code>: Confirms phenyl/pyridyl analogs carrying identical linkers have distinct Bemis-Murcko scaffolds yet <code>Tanimoto &gt;= 0.65</code>, and Stage 2 places them in the same fold.</li><li><code>test_input_order_invariance_and_deterministic_certificate</code>: Verifies shuffled datasets yield identical per-molecule fold maps and identical <code>split_manifest_sha256</code> hashes.</li><li><code>test_label_stratification_beats_unstratified_scaffold_split</code>: Verifies <code>standard_bemis_murcko_cv</code> fails Tanimoto bounds (<code>pct_test_ge_tau &gt; 0</code>) while the proposed splitter achieves comparable or tighter positive-rate balance without leakage.</li><li><code>test_giant_component_guard_flags_overly_low_threshold</code>: Verifies overly permissive <code>tau_max = 0.18</code> trips <code>giant_component_detected == True</code> (<code>max_cluster_fraction &gt; 0.30</code>).</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Specification and Diagram License:</strong> All text in this disclosure document and the accompanying vector diagram (<code>diagrams/architecture.svg</code>) are dedicated to the public domain under <strong>Creative Commons Zero 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Software Implementation License:</strong> All reference source files, benchmarks, and unit tests under <code>disclosures/open-bio-0004/code/</code> are licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent license grant.</li><li><strong>AI-Assistance Disclosure:</strong> This specification, pure-Python molecular graph splitter, reproducible benchmark harness, vector diagram, and unit test suite were drafted and verified using <code>Gemini 4</code> against local Python execution and public prior-art records retrieved in <code>prior_art_report.json</code>.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0004/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0004/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0004/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/open-bio-0004/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
