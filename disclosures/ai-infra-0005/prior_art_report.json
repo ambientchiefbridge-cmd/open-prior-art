@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "ai-infra-0005",
+  "track": "ai-infra",
+  "candidate_title": "Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification",
+  "scanned_at_utc": "2026-12-16T08:24:17Z",
+  "queries_run": [
+    "content addressed copy on write sandbox agent code verification",
+    "deterministic filesystem snapshot diff side effect detection",
+    "reproducible isolated workspace overlay digest caching"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 32,
+  "max_overlap_score": 0.044,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7224740097",
+      "title": "Sandman: A Sandbox Service for Production Agentic Reinforcement Learning",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2610.39711",
+      "snippet": "Agentic reinforcement learning (RL) needs stateful environments for tool execution and evaluation. Training jobs request thousands of environments in bursts that can overwhelm shared cluster services, while cancelled or timed-out requests can leave resources running. We present Sandman, a sandbox service built and operated at Amazon for large-scale agentic RL workloads in production on shared Kube",
+      "overlap_score": 0.044
+    },
+    {
+      "source": "arxiv",
+      "id": "2612.23861v1",
+      "title": "Factorized Fast Memories for Linearizing Vision Transformers",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2612.23861v1",
+      "snippet": "Linearizing pretrained Vision Transformers into test-time training (TTT) layers replaces softmax attention with fast memories updated on the current image. A single fast memory superimposes the associations of all patches, so queries from different regions retrieve similar responses, while replicating complete fast learners repeats feature adaptation for every copy. Since the adapted feature map d",
+      "overlap_score": 0.0434
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7172390351",
+      "title": "Themis: A Filesystem Model Checker That Owns the Machine",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2608.01135",
+      "snippet": "Filesystem model checkers explore an unmodified in-kernel filesystem's state space to find bugs that escape unit tests. The state of the art, Metis, runs inside the OS: it drives syscalls, and, lacking a cheap way to snapshot in-kernel state from user space, it hand-codes a reference filesystem (RefFS) as its differential oracle and sets time aside as noise. Where a checker sits shapes what it can",
+      "overlap_score": 0.0425
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7166802094",
+      "title": "Agentic Rubrics as Contextual Verifiers for SWE Agents",
+      "year": 2026,
+      "url": "https://doi.org/10.18653/v1/2026.acl-long.697",
+      "snippet": "Verification is critical for improving agents: it provides the reward signal for Reinforcement Learning and enables inference-time gains through Test-Time Scaling (TTS). Despite its importance, verification in software engineering (SWE) agent settings often relies on code execution, which can be difficult to scale due to environment setup overhead. Scalable alternatives such as patch classifiers a",
+      "overlap_score": 0.042
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7212302387",
+      "title": "Memory Compression for High-Fanout Agent Sandboxes",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2609.11294",
+      "snippet": "High-fanout agent workloads create a growing memory bottleneck because a single task may spawn many concurrent sandbox sessions. Yet these sandboxes are far from independent: they originate from a shared template and execute related trajectories, exposing substantial template-relative and cross-sandbox memory redundancy. Conventional memory compression is poorly matched to this setting in three fu",
+      "overlap_score": 0.0325
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

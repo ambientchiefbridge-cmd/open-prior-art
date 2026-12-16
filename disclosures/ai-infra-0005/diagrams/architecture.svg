@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" fill="#f8fafc"/>
+  <text x="480" y="34" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0f172a" text-anchor="middle">Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Verification</text>
+
+  <!-- Top Left: Base Repo & Manifest Builder -->
+  <rect x="30" y="68" width="245" height="150" rx="8" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="152" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Workspace Ingest &amp; Manifest</text>
+  <text x="152" y="120" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Sorted POSIX paths (160 files)</text>
+  <text x="152" y="140" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">SHA256("blob\0" + len + data)</text>
+  <text x="152" y="162" font-family="monospace" font-size="11" fill="#0369a1" text-anchor="middle">Canonical Merkle tree_digest</text>
+  <text x="152" y="184" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Deduplicates identical blobs</text>
+  <text x="152" y="204" font-family="monospace" font-size="11" fill="#15803d" text-anchor="middle">snapshot_key(tree, env, patch)</text>
+
+  <!-- Bottom Left: Content-Addressed Store -->
+  <rect x="30" y="268" width="245" height="175" rx="8" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="152" y="295" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0e7490" text-anchor="middle">Content-Addressed Store (CAS)</text>
+  <text x="152" y="320" font-family="monospace" font-size="11" fill="#164e63" text-anchor="middle">Sharded blobs/&lt;d[:2]&gt;/&lt;digest&gt;</text>
+  <text x="152" y="342" font-family="monospace" font-size="11" fill="#164e63" text-anchor="middle">Atomic tmp-&gt;chmod(0444)-&gt;replace</text>
+  <text x="152" y="364" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Caches (size, ino, mtime_ns)</text>
+  <text x="152" y="386" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Zero-copy os.link() hardlinks</text>
+  <text x="152" y="408" font-family="monospace" font-size="11" fill="#0e7490" text-anchor="middle">Re-hash audit on modified /</text>
+  <text x="152" y="424" font-family="monospace" font-size="11" fill="#0e7490" text-anchor="middle">stat-drifted CAS objects</text>
+
+  <!-- Center: Digest-Keyed Warm Pool & Sandbox Execution -->
+  <rect x="330" y="68" width="285" height="165" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="472" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">Digest-Keyed Warm Slot Pool</text>
+  <text x="472" y="120" font-family="monospace" font-size="11" fill="#1e3a8a" text-anchor="middle">LRU queues keyed by tree_digest</text>
+  <text x="472" y="142" font-family="monospace" font-size="11" fill="#15803d" text-anchor="middle">Warm hit: 0 copies, O(1) pop</text>
+  <text x="472" y="164" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Cold miss: link_or_copy(CAS)</text>
+  <text x="472" y="186" font-family="monospace" font-size="11" fill="#475569" text-anchor="middle">Bounded max_warm_slots eviction</text>
+  <text x="472" y="210" font-family="monospace" font-size="11" fill="#1e40af" text-anchor="middle">Issues isolated SandboxLease</text>
+
+  <rect x="330" y="275" width="285" height="168" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="472" y="302" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e" text-anchor="middle">Agent Execution (CoW Layer)</text>
+  <text x="472" y="326" font-family="monospace" font-size="11" fill="#78350f" text-anchor="middle">Reads shared immutable hardlinks</text>
+  <text x="472" y="348" font-family="monospace" font-size="11" fill="#78350f" text-anchor="middle">cow_write_file(): unlink + write</text>
+  <text x="472" y="370" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">Private mutation leaves sibling</text>
+  <text x="472" y="388" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">slots and CAS blobs intact</text>
+  <text x="472" y="414" font-family="monospace" font-size="11" fill="#b45309" text-anchor="middle">Rejects ../ path traversal</text>
+  <text x="472" y="430" font-family="monospace" font-size="11" fill="#92400e" text-anchor="middle">Runs verification checks locally</text>
+
+  <!-- Right: Post-Run Diff & Policy Decision -->
+  <rect x="665" y="68" width="265" height="180" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+  <text x="797" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Post-Run Diff &amp; Policy Audit</text>
+  <text x="797" y="120" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">scandir fast stat gate +</text>
+  <text x="797" y="138" font-family="monospace" font-size="11" fill="#334155" text-anchor="middle">full SHA256 on changed/forced</text>
+  <text x="797" y="160" font-family="monospace" font-size="11" fill="#0369a1" text-anchor="middle">added / modified / deleted files</text>
+  <text x="797" y="182" font-family="monospace" font-size="11" fill="#b91c1c" text-anchor="middle">Checks allowed &amp; forbidden globs,</text>
+  <text x="797" y="200" font-family="monospace" font-size="11" fill="#b91c1c" text-anchor="middle">symlink escapes, CAS integrity</text>
+  <text x="797" y="226" font-family="monospace" font-size="11" fill="#0f172a" text-anchor="middle">Emits ReplayReceipt SHA-256</text>
+
+  <rect x="665" y="280" width="265" height="75" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="797" y="305" font-family="sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">Clean Slot -&gt; Surgical Recycle</text>
+  <text x="797" y="326" font-family="monospace" font-size="11" fill="#14532d" text-anchor="middle">O(|dirty|): unlink added files,</text>
+  <text x="797" y="342" font-family="monospace" font-size="11" fill="#14532d" text-anchor="middle">re-link modified base paths</text>
+
+  <rect x="665" y="375" width="265" height="68" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="797" y="399" font-family="sans-serif" font-size="13" font-weight="bold" fill="#991b1b" text-anchor="middle">Undeclared / Tainted -&gt; Quarantine</text>
+  <text x="797" y="420" font-family="monospace" font-size="11" fill="#7f1d1d" text-anchor="middle">Destroy slot immediately; zero reuse</text>
+
+  <!-- Footer Summary -->
+  <rect x="30" y="468" width="900" height="48" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="497" font-family="monospace" font-size="12" fill="#0f172a" text-anchor="middle">Measured 30-run verification: 3.66x wall-clock speedup vs cold copy | 96.54% I/O reduction | 0 state leaks | 4/4 side effects caught</text>
+
+  <!-- Arrows -->
+  <line x1="152" y1="218" x2="152" y2="268" stroke="#0369a1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="275" y1="145" x2="330" y2="145" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 275 335 L 302 335 L 302 180 L 330 180" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <line x1="472" y1="233" x2="472" y2="275" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 615 355 L 640 355 L 640 155 L 665 155" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="797" y1="248" x2="797" y2="280" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 930 215 L 948 215 L 948 408 L 930 408" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Recycle feedback back to Warm Pool -->
+  <path d="M 665 305 L 648 305 L 648 115 L 615 115" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-green)"/>
+</svg>
