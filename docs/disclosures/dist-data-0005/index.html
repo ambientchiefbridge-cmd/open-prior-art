@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dist-data-0005 - Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion</title>
+<meta name="citation_title" content="Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-17">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0005/disclosure.pdf">
+<meta name="citation_keywords" content="dist-data, defensive publication, prior art, G06F 8/44, G06F 9/30">
+<meta name="DC.identifier" content="dist-data-0005">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Equality saturation via e-graphs hits exponential blowup on deep operator DAGs unless guided by cost and structural limits. A budgeted extraction scheduler prioritizing rewrite rules by observed operator-fusion gain produces deterministic fused plans within strict compile-time caps.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "dist-data-0005", "headline": "Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion", "description": "Equality saturation via e-graphs hits exponential blowup on deep operator DAGs unless guided by cost and structural limits. A budgeted extraction scheduler prioritizing rewrite rules by observed operator-fusion gain produces deterministic fused plans within strict compile-time caps.", "datePublished": "2026-12-17", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "dist-data, defensive publication, prior art, G06F 8/44, G06F 9/30", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0005/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0005/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>dist-data-0005</code></td><th>Publication Date (UTC)</th><td>2026-12-17</td></tr>
+    <tr><th>Domain Track</th><td><code>dist-data</code></td><th>CPC Classifications</th><td>G06F 8/44, G06F 9/30</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>4d7a08e9c602c80c5a0a8909cb22436542ea69501beae2ed21f1d0ccaf1ef093</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion</h1>
+<p><strong>Disclosure ID:</strong> <code>dist-data-0005</code> <strong>Domain Track:</strong> <code>dist-data</code> <strong>CPC Classifications:</strong> <code>G06F 8/44</code>, <code>G06F 9/30</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Equality saturation over equivalence graphs (e-graphs) eliminates classical compiler phase-ordering conflicts by encoding multiple algebraically equivalent rewrites compactly in one congruence-closed graph and deferring operator selection to a global cost extractor. When applied to deep domain-specific operator DAGs spanning neural-network tensor pipelines and multi-stage SQL analytical queries, unguided equality saturation quickly exhausts node and compile-time budgets before productive kernel fusions complete. Structural axioms such as associativity, commutativity, and distributivity generate combinatorially many equivalent parenthesizations whose e-node count grows exponentially with expression depth while contributing zero immediate reduction in extracted execution cost.</p>
+<p>Under strict production compiler limits on total e-nodes (<code>max_enodes</code>), rule applications (<code>max_rule_apps</code>), and scheduler iterations (<code>max_iters</code>), naive round-robin rule saturation fails across three dimensions:</p>
+<ol><li><strong>Structural-Rule Node Starvation:</strong> Giving associative and distributive rules the same execution cadence as fusion rules consumes nearly the entire e-node budget on shallow algebraic permutations during early iterations, leaving late fusion sites downstream unvisited.</li><li><strong>All-or-Nothing Rule Locking Risk:</strong> Completely disabling structural rules avoids bloat yet blocks legitimate fusions that require an enabling permutation step—for example commuting <code>add(bias, mul(alpha, x))</code> into <code>add(mul(alpha, x), bias)</code> before emitting fused multiply-add (<code>fma</code>), or refactoring a SQL <code>filter(filter(scan, p1), p2)</code> chain hidden below <code>project</code>.</li><li><strong>Non-Deterministic Tie-Breaking and Extraction Cycles:</strong> Hash-set iteration order or pointer-based union-find leaders introduce cross-run plan drift, and introducing simplifying rewrites (<code>x + 0 &lt;-&gt; x</code> or distribution pairs) forms cycles inside the e-graph that trap naive recursive extractors.</li></ol>
+<p>Published compiler literature investigates Monte Carlo tree search over e-graphs, Julia compiler IR equality saturation, canonical term-rewriting verification, CUDA second-order optimizer fusion, and persistent compiler e-graph abstractions without specifying a deterministic pure-budget online cost-drop-per-node utility estimator coupled with binary exponential cooldown on expansive axioms and phase-order-invariant SQL/tensor kernel fusion. <em>Optimizing Tensor Computation Graphs with Equality Saturation and Monte Carlo Tree Search</em> (arXiv, 2024, <a href="http://arxiv.org/abs/2410.05534v1">http://arxiv.org/abs/2410.05534v1</a>) explores stochastic Monte Carlo tree search over e-graph action trajectories rather than a deterministic non-random online gain-per-allocated-node scheduler with strict <code>max_enodes</code> gating and multiplicative structural backoff. <em>Equality Saturation for Optimizing High-Level Julia IR</em> (OpenAlex, 2026, <a href="https://doi.org/10.1145/3795883">https://doi.org/10.1145/3795883</a>) embeds equality saturation into dynamic Julia IR passes without budgeted per-rule cost-drop-per-node utility ranking across mixed tensor-arithmetic and relational filter-project operators. <em>Caviar: an e-graph based TRS for automatic code optimization</em> (OpenAlex, 2022, <a href="https://doi.org/10.1145/3497776.3517781">https://doi.org/10.1145/3497776.3517781</a>) investigates e-graphs for algebraic simplification verification rather than tight node-budgeted compiler kernel fusion scheduling. <em>CAFIN: CUDA-accelerated Adaptive Fisher Information Matrix Network Optimization via GPU-Native Kernel Fusion</em> (OpenAlex, 2026, <a href="https://doi.org/10.48550/arxiv.2611.14589">https://doi.org/10.48550/arxiv.2611.14589</a>) implements domain-specific GPU kernels for Fisher matrix approximations rather than general equality-saturation budget scheduling. <em>E-Graphs as a Persistent Compiler Abstraction</em> (arXiv, 2026, <a href="https://arxiv.org/abs/2602.16707v2">https://arxiv.org/abs/2602.16707v2</a>) designs persistent in-compiler e-graph IR storage without online rule utility feedback or exponential zero-gain throttling under tight e-node caps.</p>
+<p>This disclosure provides and benchmarks a complete pure-Python engine comprising <code>EGraph</code>, <code>CostModel</code>, <code>extract_best</code>, <code>ProfileGuidedScheduler</code>, and comparative baseline <code>NaiveRoundRobinScheduler</code>, demonstrating deterministic semantic-preserving optimization across tensor (<code>matmul+bias+relu</code>, <code>fma</code>, algebraic factoring) and SQL (<code>filter</code> merge + <code>fused_filter_project</code>) workloads.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Profile-Guided E-Graph Rewrite Budget Scheduler for Tensor &amp; SQL Fusion</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: dist-data-0005 | Deterministic Budgeted Equality Saturation</text>
+
+  <!-- Input IR Box -->
+  <rect x="28" y="84" width="230" height="175" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="143" y="108" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">1. Input Domain IR DAG</text>
+  <rect x="42" y="122" width="202" height="56" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="143" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Tensor / Arithmetic Ops</text>
+  <text x="143" y="159" text-anchor="middle" font-size="10.5" fill="#334155">matmul, add, mul, relu, fma</text>
+  <rect x="42" y="190" width="202" height="56" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="143" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">SQL Relational Pipelines</text>
+  <text x="143" y="227" text-anchor="middle" font-size="10.5" fill="#334155">scan, filter, and_pred, project</text>
+
+  <!-- Core E-Graph Engine -->
+  <rect x="28" y="294" width="230" height="214" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="143" y="318" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#14532d">2. Canonical E-Graph Core</text>
+  <rect x="42" y="334" width="202" height="50" rx="5" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="143" y="353" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Smaller-ID Union-Find</text>
+  <text x="143" y="370" text-anchor="middle" font-size="10.5" fill="#334155">Deterministic canonical leader</text>
+  <rect x="42" y="394" width="202" height="48" rx="5" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="143" y="413" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Hash-Cons Memo &amp; Node Cap</text>
+  <text x="143" y="429" text-anchor="middle" font-size="10.5" fill="#334155">Dedup + enforce enodes &lt;= max</text>
+  <rect x="42" y="452" width="202" height="44" rx="5" fill="#ffffff" stroke="#86efac" stroke-width="1.2" />
+  <text x="143" y="470" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Congruence Closure rebuild()</text>
+  <text x="143" y="486" text-anchor="middle" font-size="10.5" fill="#334155">Worklist repair until fixpoint</text>
+
+  <!-- Center/Right: Profile-Guided Rewrite Budget Scheduler -->
+  <rect x="300" y="84" width="652" height="310" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <text x="626" y="109" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">3. ProfileGuidedScheduler (Strict Compile-Time &amp; Memory Cap Loop)</text>
+
+  <!-- Scheduler Stage A -->
+  <rect x="322" y="126" width="290" height="114" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+  <text x="467" y="147" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#92400e">Per-Rule Utility Ranker</text>
+  <text x="467" y="167" text-anchor="middle" font-size="10.5" fill="#1e293b">u(r) = (prior + sum_cost_drop) / (p_n + nodes)</text>
+  <text x="467" y="185" text-anchor="middle" font-size="10.5" fill="#1e293b">- 0.25 * zero_gain_streak (expansive)</text>
+  <text x="467" y="203" text-anchor="middle" font-size="10.5" fill="#1e293b">Filter cooled rules: iter &gt;= next_eligible</text>
+  <text x="467" y="221" text-anchor="middle" font-size="10.5" fill="#1e293b">Sort deterministically by (-u(r), r.name)</text>
+
+  <!-- Scheduler Stage B -->
+  <rect x="640" y="126" width="290" height="114" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="785" y="147" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">Exponential Backoff &amp; Batch Gate</text>
+  <text x="785" y="167" text-anchor="middle" font-size="10.5" fill="#1e293b">Read-only match snapshot -&gt; gated union</text>
+  <text x="785" y="185" text-anchor="middle" font-size="10.5" fill="#1e293b">Stop at max_enodes or max_rule_apps</text>
+  <text x="785" y="203" text-anchor="middle" font-size="10.5" fill="#1e293b">If drop &gt; 0: reset stride = 1</text>
+  <text x="785" y="221" text-anchor="middle" font-size="10.5" fill="#1e293b">If zero gain: stride = min(max, stride * 2)</text>
+
+  <!-- Rule Suites Strip -->
+  <rect x="322" y="258" width="290" height="116" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="467" y="279" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">High-Utility Fusion &amp; Simplify Rules</text>
+  <text x="467" y="298" text-anchor="middle" font-size="10.5" fill="#1e293b">matmul_bias_relu_fuse (-7 cost)</text>
+  <text x="467" y="315" text-anchor="middle" font-size="10.5" fill="#1e293b">mul_add_to_fma (-3), dist_factor_mul (-4)</text>
+  <text x="467" y="332" text-anchor="middle" font-size="10.5" fill="#1e293b">filter_merge + filter_project_fuse (-4..-5)</text>
+  <text x="467" y="349" text-anchor="middle" font-size="10.5" fill="#1e293b">const_fold &amp; +0 / *1 / *0 elimination</text>
+
+  <rect x="640" y="258" width="290" height="116" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+  <text x="785" y="279" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">Throttled Structural Rules</text>
+  <text x="785" y="298" text-anchor="middle" font-size="10.5" fill="#1e293b">add_comm, mul_comm (batch &lt;= 4)</text>
+  <text x="785" y="315" text-anchor="middle" font-size="10.5" fill="#1e293b">add_assoc_lr/rl, mul_assoc_lr/rl (batch &lt;= 2)</text>
+  <text x="785" y="332" text-anchor="middle" font-size="10.5" fill="#1e293b">dist_expand (batch &lt;= 2)</text>
+  <text x="785" y="349" text-anchor="middle" font-size="10.5" fill="#1e293b">Periodic wakeups expose comm-gated FMA</text>
+
+  <!-- Bottom Right: Fixed-Point Extractor -->
+  <rect x="300" y="416" width="652" height="92" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+  <text x="626" y="441" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">4. Positive-Cost Fixed-Point Extractor (extract_best)</text>
+  <text x="626" y="462" text-anchor="middle" font-size="11" fill="#1e293b">Bellman-Ford over sorted classes using strictly positive op costs (&gt;= 1) + tie-break (cost, op, value, children)</text>
+  <text x="626" y="482" text-anchor="middle" font-size="11" fill="#15803d">Guaranteed cycle-free deterministic fused Expr plan (semantic parity verified vs original DAG)</text>
+
+  <!-- Arrows -->
+  <line x1="143" y1="259" x2="143" y2="292" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="258" y1="350" x2="320" y2="190" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="612" y1="183" x2="638" y2="183" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <line x1="785" y1="240" x2="785" y2="256" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="467" y1="240" x2="467" y2="256" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="467" y1="374" x2="467" y2="414" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="258" y1="462" x2="298" y2="462" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+</svg><figcaption>Profile-Guided E-Graph Rewrite Budget Scheduler Architecture</figcaption></figure>
+<p>Optimization executes cleanly across four deterministic stages:</p>
+<ol><li><strong>Unified Algebraic Tensor &amp; Relational IR (<code>Expr</code>, <code>eval_expr</code>):</strong> Immutable <code>Expr</code> trees represent both scalar/vector/matrix tensor computations (<code>var</code>, <code>const</code>, <code>add</code>, <code>sub</code>, <code>mul</code>, <code>relu</code>, <code>matmul</code>, <code>fma</code>, <code>fused_matmul_bias_relu</code>) and relational query pipelines (<code>scan</code>, <code>pred</code>, <code>and_pred</code>, <code>filter</code>, <code>project</code>, <code>fused_filter_project</code>). Exact reference evaluator <code>eval_expr(expr, env)</code> computes deterministic outputs over nested matrix/vector/scalar inputs and tuple-backed database rows, verifying equivalence directly without symbolic proxies.</li><li><strong>Deterministic Hash-Consed E-Graph (<code>EGraph</code>):</strong> Equivalence classes assign canonical leaders deterministically via union-find taking the numerically smaller e-class ID (<code>rb &lt; ra -&gt; parent[rb] = ra</code>) rather than rank heuristics or pointer addresses. All <code>add_enode</code> allocations hash-cons against <code>self.memo</code> first and stop cleanly before creating any fresh node once <code>enode_count() &gt;= max_enodes</code>, while unioning two already existing e-classes remains free (<code>0</code> allocated nodes). Worklist congruence closure (<code>rebuild()</code>) repairs parent indices until fixpoint and refreshes canonical node sets deterministically.</li><li><strong>Two-Phase Match-then-Apply Rewrite Scheduler (<code>ProfileGuidedScheduler</code>):</strong> Every rewrite rule performs read-only sorted pattern scanning across e-classes first and mutates the graph in a separate pass bounded by <code>(max_enodes, rule.batch_limit, max_rule_apps)</code>. Separating read and write phases prevents iterator aliasing during mid-rule unions. When a rule produces matches (<code>applied &gt; 0</code>), the scheduler rebuilds congruence closure, runs bottom-up cost extraction, attributes observed root-cost improvement <code>cost_drop = max(0, cur_cost - new_cost)</code> to that rule, updates its Bayesian utility estimate, and applies binary exponential cooldown whenever an expansive rule allocates nodes without cost progress.</li><li><strong>Positive-Cost Fixed-Point Cost Extractor (<code>CostModel</code>, <code>extract_best</code>):</strong> Operator costs are strictly positive (<code>&gt;= 1</code>, modeling compute latency plus intermediate buffer materialization), ensuring optimal substructures satisfy <code>best_cost(parent) &gt; best_cost(child)</code> across all extracted choices. Bellman-Ford sweeps over sorted canonical class IDs with deterministic lexicographic tie-breaking <code>(cost, op, value, children)</code> converge without extraction cycles and materialize the final bit-identical fused <code>Expr</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Online Utility Scoring and Exponential Cooldown Schedule</h3>
+<p>Let <code>RuleStats(r)</code> track cumulative applications <code>apps(r)</code>, newly allocated e-nodes <code>nodes_added(r)</code>, cumulative root cost reduction <code>cost_drop_total(r)</code>, and zero-gain streak <code>zero_gain_streak(r)</code>. Before each iteration <code>it</code>, any rule whose <code>it &lt; next_eligible_iter(r)</code> is skipped (<code>skipped_backoff += 1</code>), except in the fallback case where all rules are simultaneously cooled down and global application budget remains. Eligible rules are sorted by descending utility <code>(-u(r), r.name)</code>:</p>
+<pre><code>prior_gain(r)  = r.prior_bonus            if not r.is_expansive
+               = 0.1 + 0.1 * r.prior_bonus  otherwise
+prior_nodes(r) = 1.0                      if not r.is_expansive
+               = 4.0                      otherwise
+
+utility(r) = (prior_gain(r) + cost_drop_total(r)) / (prior_nodes(r) + nodes_added(r))
+             - (0.25 * zero_gain_streak(r) if r.is_expansive else 0.0)</code></pre>
+<p>After running <code>applied = r.apply_fn(eg, max_enodes, cap)</code> where <code>cap = min(rem_apps, r.batch_limit, apps_per_rule_cap)</code>:</p>
+<pre><code>if applied &gt; 0:
+    eg.rebuild()
+    new_cost = extract_best(eg, root_id, cost_model)
+    cost_drop = max(0, cur_cost - new_cost)
+    if cost_drop &gt; 0:
+        zero_gain_streak = 0
+        cooldown_stride = 1
+        next_eligible_iter = it + 1
+    elif r.is_expansive or delta_nodes &gt; 0:
+        zero_gain_streak += 1
+        cooldown_stride = min(max_backoff_stride, max(2, cooldown_stride * 2))
+        next_eligible_iter = it + cooldown_stride</code></pre>
+<p>High-gain rules (<code>matmul_bias_relu_fuse</code>, <code>mul_add_to_fma</code>, <code>filter_project_fuse</code>, <code>filter_merge</code>, <code>dist_factor_mul</code>, <code>algebraic_simplify</code>) immediately boost their denominator-normalized score whenever they reduce root cost, jumping ahead of zero-gain axioms, while expansive rules (<code>add_comm</code>: <code>batch_limit=4</code>; <code>assoc</code>/<code>dist_expand</code>: <code>batch_limit=2</code>) still wake periodically on strides <code>2 -&gt; 4 -&gt; 8</code> so enabling permutations (such as commuting operands before <code>fma</code>) remain reachable under larger budgets without starving downstream fusions.</p>
+<h3>Operator Cost Parameters and Phase-Order-Invariant Fusion Rules</h3>
+<table class="body"><thead><tr><th>Operator / Rule</th><th>Kind</th><th>Operator Cost</th><th>Cost Delta / Mechanics</th></tr></thead><tbody><tr><td><code>var</code>, <code>const</code>, <code>pred</code></td><td>Leaf</td><td><code>1</code></td><td>Base leaf inputs and scalar literals</td></tr><tr><td><code>scan</code>, <code>and_pred</code></td><td>SQL Leaf / Pred</td><td><code>2</code></td><td>Base relation scan and fused conjunction</td></tr><tr><td><code>add</code>, <code>sub</code>, <code>relu</code></td><td>Arithmetic</td><td><code>4</code></td><td>Element-wise launch + materialized output buffer</td></tr><tr><td><code>mul</code>, <code>project</code></td><td>Multiply / Project</td><td><code>5</code></td><td>Scalar/tensor multiply or standalone column slice</td></tr><tr><td><code>filter</code>, <code>fma</code></td><td>Filter / Fused FMA</td><td><code>6</code> / <code>6</code></td><td><code>fma</code> saves <code>3</code> vs <code>mul(5) + add(4) = 9</code></td></tr><tr><td><code>fused_filter_project</code></td><td>SQL Fused Kernel</td><td><code>7</code></td><td>Saves <code>4</code> vs <code>project(5) + filter(6) = 11</code></td></tr><tr><td><code>matmul</code></td><td>Matrix Kernel</td><td><code>12</code></td><td>Standalone GEMM launch with output write</td></tr><tr><td><code>fused_matmul_bias_relu</code></td><td>Fused MLP Kernel</td><td><code>13</code></td><td>Saves <code>7</code> vs <code>matmul(12) + add(4) + relu(4) = 20</code></td></tr></tbody></table>
+<p>Note that <code>_rule_filter_merge</code> handles both <code>filter(filter(r, p1), p2)</code> and <code>fused_filter_project(filter(r, p1), p2, cols) -&gt; fused_filter_project(r, and_pred(p1, p2), cols)</code>. Supporting predicate absorption directly inside an existing <code>fused_filter_project</code> eliminates any ordering dependence between predicate merging and filter-projection fusion.</p>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<h3>Worked Example (<code>commuted_fma_tensor_graph</code>)</h3>
+<p>Consider <code>commuted_fma_tensor_graph</code> (<code>initial_cost = 125</code>): a four-term reduction <code>acc = ((a0 + a1) + (a2 + a3))</code> feeding <code>block1 = relu(add(matmul(A1, acc), c1))</code>, wrapped inside a commuted affine stage <code>block2 = add(bias_tail, mul(alpha, block1))</code>, replicated inside factorable branches <code>add(mul(p, block2), mul(q, block2))</code>, and summed with dead expression <code>mul(const(0), dead_branch)</code>.</p>
+<ol><li><strong>Iteration 0:</strong> <code>ProfileGuidedScheduler</code> executes highest-prior productive rules first: <code>matmul_bias_relu_fuse</code> turns <code>block1</code> into <code>fused_matmul_bias_relu</code> (<code>cost</code> drops by <code>7</code>), <code>dist_factor_mul</code> factors <code>add(mul(p, block2), mul(q, block2))</code> into <code>mul(add(p, q), block2)</code> (<code>cost</code> drops by <code>4</code>), and <code>algebraic_simplify</code> eliminates <code>mul(0, dead_branch)</code> + <code>add(..., 0)</code> (<code>cost</code> drops substantially). Structural rules then run once under strict batch limits: <code>add_comm</code> swaps up to <code>4</code> <code>add</code> nodes—exposing <code>add(mul(alpha, block1), bias_tail)</code> inside <code>block2</code>—while <code>add_assoc</code> and <code>dist_expand</code> record zero root cost drop and back off to <code>cooldown_stride = 2</code>.</li><li><strong>Iteration 1 (Tight Budget <code>max_enodes = 50</code>):</strong> Cooled-down associativity/expansion rules are skipped entirely (<code>skipped_backoff</code>), preserving remaining node slots so <code>mul_add_to_fma</code> converts swapped <code>block2</code> into <code>fma(alpha, block1, bias_tail)</code> cleanly within the <code>50</code>-node budget. By contrast, <code>NaiveRoundRobinScheduler</code> spends iteration-0 nodes on associative re-parenthesizations of <code>acc</code> first, hitting <code>max_enodes = 50</code> at cost <code>125</code> with zero kernel fusions (<code>fused = 0</code>).</li></ol>
+<h3>Measured Benchmark Across Tight, Medium, and Wide Budgets (<code>benchmark.py</code>)</h3>
+<p>Running <code>python -B disclosures/dist-data-0005/code/benchmark.py</code> evaluates three workloads (<code>tensor_mlp_pipeline</code>, <code>commuted_fma_tensor_graph</code>, <code>sql_analytics_pipeline</code>) across budgets <code>tight_50</code> (<code>max_enodes=50, max_apps=90</code>), <code>medium_90</code> (<code>90, 160</code>), and <code>wide_180</code> (<code>180, 280</code>). Every extracted plan passed exact numerical (<code>1e-9</code>) and relational row-tuple equality checks (<code>Semantic equivalence failures: 0</code>).</p>
+<table class="body"><thead><tr><th>Budget Tier</th><th>Workload</th><th>Initial Cost</th><th>Naive Cost (Nodes, Fused, Time)</th><th>Profile-Guided Cost (Nodes, Fused, Time)</th><th>Cost Delta vs Naive</th></tr></thead><tbody><tr><td><code>tight_50</code></td><td><code>tensor_mlp_pipeline</code></td><td><code>169</code></td><td><code>169</code> (<code>50</code>, <code>0</code>, <code>0.69 ms</code>)</td><td><strong><code>65</code></strong> (<code>50</code>, <code>3</code>, <code>1.40 ms</code>)</td><td><strong><code>-61.54%</code></strong></td></tr><tr><td><code>tight_50</code></td><td><code>commuted_fma_tensor_graph</code></td><td><code>125</code></td><td><code>125</code> (<code>50</code>, <code>0</code>, <code>0.59 ms</code>)</td><td><strong><code>58</code></strong> (<code>50</code>, <code>1</code>, <code>1.47 ms</code>)</td><td><strong><code>-53.60%</code></strong></td></tr><tr><td><code>tight_50</code></td><td><code>sql_analytics_pipeline</code></td><td><code>28</code></td><td><code>16</code> (<code>20</code>, <code>3</code>, <code>0.47 ms</code>)</td><td><code>16</code> (<code>20</code>, <code>3</code>, <code>0.46 ms</code>)</td><td><code>0.00%</code></td></tr><tr><td><code>medium_90</code></td><td><code>tensor_mlp_pipeline</code></td><td><code>169</code></td><td><code>65</code> (<code>90</code>, <code>3</code>, <code>1.35 ms</code>)</td><td><code>65</code> (<code>90</code>, <code>3</code>, <code>4.90 ms</code>)</td><td><code>0.00%</code></td></tr><tr><td><code>medium_90</code></td><td><code>commuted_fma_tensor_graph</code></td><td><code>125</code></td><td><code>55</code> (<code>90</code>, <code>2</code>, <code>1.29 ms</code>)</td><td><strong><code>53</code></strong> (<code>90</code>, <code>1</code>, <code>5.94 ms</code>)</td><td><strong><code>-3.64%</code></strong></td></tr><tr><td><code>medium_90</code></td><td><code>sql_analytics_pipeline</code></td><td><code>28</code></td><td><code>16</code> (<code>20</code>, <code>3</code>, <code>0.46 ms</code>)</td><td><code>16</code> (<code>20</code>, <code>3</code>, <code>0.46 ms</code>)</td><td><code>0.00%</code></td></tr><tr><td><code>wide_180</code></td><td><code>tensor_mlp_pipeline</code></td><td><code>169</code></td><td><code>65</code> (<code>180</code>, <code>3</code>, <code>4.88 ms</code>)</td><td><code>65</code> (<code>180</code>, <code>3</code>, <code>25.89 ms</code>)</td><td><code>0.00%</code></td></tr><tr><td><code>wide_180</code></td><td><code>commuted_fma_tensor_graph</code></td><td><code>125</code></td><td><code>50</code> (<code>180</code>, <code>2</code>, <code>3.97 ms</code>)</td><td><code>50</code> (<code>177</code>, <code>2</code>, <code>23.55 ms</code>)</td><td><code>0.00%</code> (fewer nodes)</td></tr><tr><td><code>wide_180</code></td><td><code>sql_analytics_pipeline</code></td><td><code>28</code></td><td><code>16</code> (<code>20</code>, <code>3</code>, <code>0.46 ms</code>)</td><td><code>16</code> (<code>20</code>, <code>3</code>, <code>0.45 ms</code>)</td><td><code>0.00%</code></td></tr></tbody></table>
+<p>Aggregate totals across <code>tight_50</code> confirm initial cost <code>322</code>, naive cost <code>310</code>, and profile-guided cost <strong><code>139</code></strong> (<strong><code>55.16%</code> lower cost than naive equality saturation</strong> and <strong><code>56.83%</code> below unoptimized IR</strong>). Across all nine benchmark pairs, profile-guided aggregate cost totals <strong><code>404</code></strong> vs <strong><code>577</code></strong> for naive (<strong><code>-29.98%</code></strong>) and <code>966</code> unoptimized (<strong><code>-58.18%</code></strong>). Note the measured compile-time cost of per-rule Bellman-Ford telemetry: on <code>wide_180</code> tensor graphs (<code>180</code> nodes), <code>ProfileGuidedScheduler</code> takes <code>23.55–25.89 ms</code> vs <code>3.97–4.88 ms</code> for blind round-robin, reflecting repeated re-extraction only when an applied rule mutates the graph.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Zero-Cost Operators Inducing Extraction Cycles:</strong> If an operator cost were allowed to be <code>&lt;= 0</code>, an e-class containing a self-referential equivalence cycle (<code>add(x, const(0)) == x</code>) could settle on cyclic child pointers during Bellman-Ford extraction. <code>CostModel.cost_of</code> rejects any operator cost <code>&lt; 1</code> up front, proving strictly decreasing child costs along every extracted subtree path so <code>extract_best</code> terminates in an acyclic AST.</li><li><strong>All Rules Simultaneously Cooled Down While Global Budget Remains:</strong> If aggressive zero-gain bursts push every eligible rule into future iterations before <code>max_iters</code> or <code>max_rule_apps</code> expires, restricting strictly to <code>eligible</code> could prematurely halt with unused node capacity. Whenever <code>eligible</code> is empty, <code>ProfileGuidedScheduler</code> wakes <code>self.rules</code> deterministically on the next iteration while keeping <code>cost_drop_total</code>-sorted ordering intact.</li><li><strong>Enabling Structural Rule Masked Behind Larger DAG Prefix:</strong> When an expression has more commutative <code>add</code>/<code>mul</code> nodes than <code>batch_limit = 4</code>, the first pass swaps the four lowest-ID classes only and backs off once. Subsequent wakeup strides (<code>2, 4, 8</code>) revisit remaining classes gradually, preventing associative explosions while preserving reachability on larger graphs.</li><li><strong>Budget Exhaustion Mid-Rule During Multi-Node Expansions:</strong> Rules like <code>dist_expand</code> allocate up to three fresh e-nodes (<code>ac</code>, <code>bc</code>, <code>add</code>). Passing <code>max_enodes</code> cleanly into every <code>add_enode</code> call aborts partially constructed expansions before creating the parent <code>union</code>, guaranteeing <code>enode_count() &lt;= max_enodes</code> holds as a hard invariant.</li><li><strong>Cross-Run Non-Determinism from Python Set Iteration:</strong> Iterating raw Python <code>set</code>s of e-nodes or e-class IDs varies across process hash seeds (<code>PYTHONHASHSEED</code>). Sorting <code>sorted(eg.classes)</code>, <code>sorted(nodes, key=_sort_enode_key)</code>, and taking deterministic smaller-ID union-find roots ensures bit-exact plans, costs, and telemetry histories across executions.</li></ol>
+<h2>Verification Summary</h2>
+<p>All core e-graph invariants, algebraic/relational semantics, strict node/application limits, cooldown throttling, and deterministic reproducibility were verified locally on Python <code>3.12</code>:</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/dist-data-0005/code -v</code>: <strong><code>Ran 7 tests in 0.013s — OK</code></strong>, covering smaller-ID union-find + congruence closure repair, tensor/arithmetic algebraic equivalence across 20 test points within <code>1e-9</code>, nested SQL <code>filter</code>+<code>project</code> fusion row-tuple equality, hard <code>max_enodes=40</code> / <code>max_rule_apps=35</code> cap enforcement on an associative chain, tight-budget victory over <code>NaiveRoundRobinScheduler</code>, exact cross-run bit-level plan &amp; telemetry determinism, and confirmed backoff skipping of zero-gain <code>add_assoc_lr</code> while preserving <code>fused_matmul_bias_relu</code>.</li><li><code>python -B disclosures/dist-data-0005/code/benchmark.py</code>: verified <code>0</code> semantic equivalence failures across all 9 benchmark cells and recorded <code>55.16%</code> tight-budget cost improvement (<code>139</code> vs <code>310</code> naive).</li><li><code>tools/safety_and_redact.py</code>: confirmed zero redaction or policy hits (<code>[]</code>).</li><li><code>tools/desk.py render</code>, <code>tools/desk.py timestamp</code> (RFC 3161 TSA via <code>https://freetsa.org/tsr</code>), <code>tools/desk.py manifest</code>, and <code>tools/desk.py check</code> validate the PDF, timestamp binding, and SHA-256 checksums before pull-request submission.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>), with all unit assertions, equivalence checks, benchmark latencies, and verification outputs directly measured against the committed code.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0005/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0005/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0005/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/dist-data-0005/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

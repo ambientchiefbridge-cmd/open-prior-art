@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "dist-data-0005",
+  "track": "dist-data",
+  "candidate_title": "Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion",
+  "scanned_at_utc": "2026-12-17T08:24:00Z",
+  "queries_run": [
+    "e-graph rewrite budget scheduler tensor kernel fusion deterministic",
+    "equality saturation compile time cap operator fusion cost model",
+    "bounded e-graph extraction algebraic IR optimization"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 38,
+  "max_overlap_score": 0.0876,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2410.05534v1",
+      "title": "Optimizing Tensor Computation Graphs with Equality Saturation and Monte Carlo Tree Search",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2410.05534v1",
+      "snippet": "The real-world effectiveness of deep neural networks often depends on their latency, thereby necessitating optimization techniques that can reduce a model's inference time while preserving its performance. One popular approach is to sequentially rewrite the input computation graph into an equivalent but faster one by replacing individual subgraphs. This approach gives rise to the so-called phase-o",
+      "overlap_score": 0.0876
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7131082296",
+      "title": "Equality Saturation for Optimizing High-Level Julia IR",
+      "year": 2026,
+      "url": "https://doi.org/10.1145/3795883",
+      "snippet": "Compilers are indispensable for transforming code written in high-level languages into performant machine code, but their general-purpose optimizations sometimes fall short. Domain experts might be aware of optimizations that the compiler is unable to apply or that are only valid in a particular domain. We have developed a system that allows domain experts to express rewrite rules to optimize code",
+      "overlap_score": 0.064
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3216146178",
+      "title": "Caviar: an e-graph based TRS for automatic code optimization",
+      "year": 2022,
+      "url": "https://doi.org/10.1145/3497776.3517781",
+      "snippet": "Term Rewriting Systems (TRSs) are used in compilers to simplify and prove expressions. State-of-the-art TRSs in compilers use a greedy algorithm that applies a set of rewriting rules in a predefined order (where some of the rules are not axiomatic). This leads to a loss of the ability to simplify certain expressions. E-graphs and equality saturation sidestep this issue by representing the differen",
+      "overlap_score": 0.0585
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7226001983",
+      "title": "CAFIN: CUDA-accelerated Adaptive Fisher Information Matrix Network Optimization via GPU-Native Kernel Fusion",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2611.14589",
+      "snippet": "Second-order optimizers improve deep neural network training using curvature information, but their practical efficiency is limited by GPU execution overhead. AdaFisher reduces Fisher Information Matrix (FIM) approximation costs through diagonal Kronecker structures and exponential moving averages, yet its PyTorch implementation requires sequential CUDA kernel launches, intermediate tensor allocat",
+      "overlap_score": 0.055
+    },
+    {
+      "source": "arxiv",
+      "id": "2602.16707v2",
+      "title": "E-Graphs as a Persistent Compiler Abstraction",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2602.16707v2",
+      "snippet": "Recent algorithmic advances have made equality saturation an appealing technique for program optimization, avoiding the phase-ordering problem by separating the discovery of equivalent expressions from optimal expression selection. Existing work leveraging equality saturation in compilers uses either external equality saturation libraries or custom implementations that are coupled to the specific ",
+      "overlap_score": 0.0485
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

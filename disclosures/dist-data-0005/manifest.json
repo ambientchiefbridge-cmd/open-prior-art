@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "dist-data-0005",
+  "track": "dist-data",
+  "cpc": [
+    "G06F 8/44",
+    "G06F 9/30"
+  ],
+  "title": "Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion",
+  "abstract": "Equality saturation via e-graphs hits exponential blowup on deep operator DAGs unless guided by cost and structural limits. A budgeted extraction scheduler prioritizing rewrite rules by observed operator-fusion gain produces deterministic fused plans within strict compile-time caps.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-17T08:28:09Z",
+  "published_at_ct": "2026-12-17T02:28:09-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "55378af8b6a80c6a6704939333b07aae28d278d734bab718be12eefad8d783fa",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-17T08:28:08Z",
+  "files": [
+    {
+      "path": "disclosures/dist-data-0005/code/benchmark.py",
+      "bytes": 7898,
+      "sha256": "d325c834a722dd12936d007449cc4b6c85f60c96fd32db4cfad223eeb2dfc13a"
+    },
+    {
+      "path": "disclosures/dist-data-0005/code/egraph_scheduler.py",
+      "bytes": 37680,
+      "sha256": "3d15f6edc03396ee7344f9729d13e112e7e5cdd31b9525922ab1a492fae4c382"
+    },
+    {
+      "path": "disclosures/dist-data-0005/code/test_egraph_scheduler.py",
+      "bytes": 5848,
+      "sha256": "18341a4b42b4d9eda40fff53bba39f5e4db6693dccf4eefdede913e37606e985"
+    },
+    {
+      "path": "disclosures/dist-data-0005/diagrams/architecture.svg",
+      "bytes": 8280,
+      "sha256": "abe3b5e1accf1ce7b3a6bb57d3302e5d476a41c1351b053bcfb8a355f4c1c5a1"
+    },
+    {
+      "path": "disclosures/dist-data-0005/disclosure.md",
+      "bytes": 18617,
+      "sha256": "7b0f1b609cfecd091a6e62d7b70d1dc9d1b66c64804bb2e4c08ad5aec6732bee"
+    },
+    {
+      "path": "disclosures/dist-data-0005/disclosure.pdf",
+      "bytes": 407932,
+      "sha256": "dbabb9452c4fce95d16c057cc2c84a4bdc03e2b76f181384a052f877b30f9f2d"
+    },
+    {
+      "path": "disclosures/dist-data-0005/prior_art_report.json",
+      "bytes": 4489,
+      "sha256": "3fe855ecf0e4cedc04c3d104a7808bdff6ed9904028f2642e54a45e8b62abf4c"
+    },
+    {
+      "path": "disclosures/dist-data-0005/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "6e11c003b4f2cab2f59afca3b3d118fd1815a6bb36a5b9812bae0be76b75ccde"
+    },
+    {
+      "path": "disclosures/dist-data-0005/timestamp_proof.json",
+      "bytes": 1251,
+      "sha256": "cc4b9e913ccf1a02df9fb1a2c323ea7552c827c9fd10061b0a8adfab7d93c517"
+    },
+    {
+      "path": "docs/disclosures/dist-data-0005/index.html",
+      "bytes": 39002,
+      "sha256": "e7e56979e8df117e355719f01c562b6d04a2768a59e903a40045e53788a1ce02"
+    }
+  ]
+}
