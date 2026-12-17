@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-17T08:23:09Z</updated>
+  <updated>2026-12-17T08:29:17Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0005/</id>
+    <title>dist-data-0005: Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0005/"/>
+    <updated>2026-12-17T08:28:09Z</updated>
+    <summary>Equality saturation via e-graphs hits exponential blowup on deep operator DAGs unless guided by cost and structural limits. A budgeted extraction scheduler prioritizing rewrite rules by observed operator-fusion gain produces deterministic fused plans within strict compile-time caps.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0005/</id>
     <title>crypto-verif-0005: Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace</title>
