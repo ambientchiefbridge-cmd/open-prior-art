@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-17T08:18:55Z</updated>
+  <updated>2026-12-17T08:23:09Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0005/</id>
+    <title>crypto-verif-0005: Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0005/"/>
+    <updated>2026-12-17T08:21:53Z</updated>
+    <summary>Short-lived bearer tokens force frequent auth-server round trips while long-lived tokens create revocation gaps. Combining MAC-chained epoch capability tokens with compact delta Bloom revocation filters and explicit clock-skew windows bounds revocation latency without central lookup per request.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0005/</id>
     <title>ai-infra-0005: Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification</title>

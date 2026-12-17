@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **25** | Open seed topics in backlog: **13**
+Published machine-verified defensive disclosures: **26** | Open seed topics in backlog: **12**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `crypto-verif-0005` | `crypto-verif` | `H04L 9/32, G06F 21/31` | 2026-12-17 | Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0005/) / [PDF](disclosures/crypto-verif-0005/disclosure.pdf) |
 | `ai-infra-0005` | `ai-infra` | `G06F 9/455, G06F 21/53` | 2026-12-16 | Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0005/) / [PDF](disclosures/ai-infra-0005/disclosure.pdf) |
 | `open-bio-0004` | `open-bio` | `G16C 20/40, G16C 20/70` | 2026-12-16 | Scaffold-Aware Bemis-Murcko Stratified Cross-Validation Splitter with Deterministic Tanimoto Leakage Auditing for Open Molecular Property Benchmarks | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0004/) / [PDF](disclosures/open-bio-0004/disclosure.pdf) |
 | `energy-ctrl-0004` | `energy-ctrl` | `H02J 13/00, G05B 23/02, Y02E 60/00` | 2026-12-15 | Decentralized Consensus Feeder Voltage Regulator Using Local Reactive-Power Sensitivity Estimation and Privacy-Preserving Neighbor Gossip | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0004/) / [PDF](disclosures/energy-ctrl-0004/disclosure.pdf) |
@@ -38,7 +39,6 @@ Published machine-verified defensive disclosures: **25** | Open seed topics in b
 | --- | --- | --- | --- | --- |
 | `ai-infra-0006` | `ai-infra` | 88 | `G06N 3/04, G06F 40/20` | Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding |
 | `ai-infra-0007` | `ai-infra` | 88 | `G06N 3/045, G06F 9/50` | Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting |
-| `crypto-verif-0005` | `crypto-verif` | 88 | `H04L 9/32, G06F 21/31` | Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace |
 | `dist-data-0005` | `dist-data` | 88 | `G06F 8/44, G06F 9/30` | Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion |
 | `energy-ctrl-0005` | `energy-ctrl` | 88 | `H02J 7/00, B60L 53/63, Y02T 10/70` | Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation |
 | `open-bio-0005` | `open-bio` | 88 | `G16B 45/00, B01L 3/02, G05B 19/418` | Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints |
