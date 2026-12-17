@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "crypto-verif-0005",
+  "track": "crypto-verif",
+  "cpc": [
+    "H04L 9/32",
+    "G06F 21/31"
+  ],
+  "title": "Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace",
+  "abstract": "Short-lived bearer tokens force frequent auth-server round trips while long-lived tokens create revocation gaps. Combining MAC-chained epoch capability tokens with compact delta Bloom revocation filters and explicit clock-skew windows bounds revocation latency without central lookup per request.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-17T08:21:53Z",
+  "published_at_ct": "2026-12-17T02:21:53-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "78fe729ff736f0bf73557d050595bf05ef8b4572c7c4c90fea996099f34838ff",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-17T08:21:52Z",
+  "files": [
+    {
+      "path": "disclosures/crypto-verif-0005/code/benchmark.py",
+      "bytes": 12318,
+      "sha256": "ae190e32c006bc8da64ba58cad5488428a8419ce1a877ffdcf82f121b05add81"
+    },
+    {
+      "path": "disclosures/crypto-verif-0005/code/capability_tokens.py",
+      "bytes": 20742,
+      "sha256": "12a5e3304df951354baceda7de41bd940b907716f7986ae4c31e77eb68e1810f"
+    },
+    {
+      "path": "disclosures/crypto-verif-0005/code/test_capability_tokens.py",
+      "bytes": 9665,
+      "sha256": "bc51bc1624a7d14248a1dfeb6691c71954049d47cc9218ba08ae7abddbe5e1e2"
+    },
+    {
+      "path": "disclosures/crypto-verif-0005/diagrams/architecture.svg",
+      "bytes": 8080,
+      "sha256": "3b113cb60d30de91295cffcceb2df37853304a9fd3a14b2dcea69bf598356722"
+    },
+    {
+      "path": "disclosures/crypto-verif-0005/disclosure.md",
+      "bytes": 18637,
+      "sha256": "c5dfc7340aef8a6c62af2aa3198e3c424db2ae7f182a98892f4bbe7690113273"
+    },
+    {
+      "path": "disclosures/crypto-verif-0005/disclosure.pdf",
+      "bytes": 387481,
+      "sha256": "4c72cb5b3a31dc793d60039f2149fea6396832a29d6e8d7d7b97c0968b5b1656"
+    },
+    {
+      "path": "disclosures/crypto-verif-0005/prior_art_report.json",
+      "bytes": 4563,
+      "sha256": "e562937bc378b559fd5f04209dfb9a08e6b0e57e389f92e26afcd289238b2d47"
+    },
+    {
+      "path": "disclosures/crypto-verif-0005/timestamp.tsr",
+      "bytes": 4663,
+      "sha256": "7927b8ca78f0f7ad4a7c59ccd7a463ea52a1c8329583fac197909d747f4f0999"
+    },
+    {
+      "path": "disclosures/crypto-verif-0005/timestamp_proof.json",
+      "bytes": 1253,
+      "sha256": "88b864e68bec7fce384d8e3f4e9eb4313a8db454568ccd12fe621b08e1ebaa75"
+    },
+    {
+      "path": "docs/disclosures/crypto-verif-0005/index.html",
+      "bytes": 38014,
+      "sha256": "68014b9649a27c89c9aed8aa93d6062a2d94cf7cc1aab3523975ba605c6b41a3"
+    }
+  ]
+}

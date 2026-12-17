@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>crypto-verif-0005 - Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace</title>
+<meta name="citation_title" content="Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-17">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0005/disclosure.pdf">
+<meta name="citation_keywords" content="crypto-verif, defensive publication, prior art, H04L 9/32, G06F 21/31">
+<meta name="DC.identifier" content="crypto-verif-0005">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Short-lived bearer tokens force frequent auth-server round trips while long-lived tokens create revocation gaps. Combining MAC-chained epoch capability tokens with compact delta Bloom revocation filters and explicit clock-skew windows bounds revocation latency without central lookup per request.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "crypto-verif-0005", "headline": "Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace", "description": "Short-lived bearer tokens force frequent auth-server round trips while long-lived tokens create revocation gaps. Combining MAC-chained epoch capability tokens with compact delta Bloom revocation filters and explicit clock-skew windows bounds revocation latency without central lookup per request.", "datePublished": "2026-12-17", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "crypto-verif, defensive publication, prior art, H04L 9/32, G06F 21/31", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0005/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0005/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>crypto-verif-0005</code></td><th>Publication Date (UTC)</th><td>2026-12-17</td></tr>
+    <tr><th>Domain Track</th><td><code>crypto-verif</code></td><th>CPC Classifications</th><td>H04L 9/32, G06F 21/31</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>6787819a19ce37e61309a73000ca2dedce0316a5cb1af02145d58d2ecab4bd1c</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace</h1>
+<p><strong>Disclosure ID:</strong> <code>crypto-verif-0005</code> <strong>Domain Track:</strong> <code>crypto-verif</code> <strong>CPC Classifications:</strong> <code>H04L 9/32</code>, <code>G06F 21/31</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Distributed service meshes, edge gateways, and microservice control planes rely on bearer capability tokens to authorize requests locally without contacting an identity database on every call. That design forces an architectural dilemma between operational latency and revocation exposure. Very short-lived bearer tokens (for example, 10 to 30 seconds) limit the window during which a revoked token stays valid, yet require frequent token-refresh round trips against the central issuer and break under transient edge-to-control-plane partitions. Longer-lived stateless tokens eliminate refresh traffic, yet leave compromised callers authorized until scheduled expiration unless verifiers invoke a synchronous central revocation lookup or replicate an unbounded raw list of revoked token identifiers across every node.</p>
+<p>Naive hybrid combinations introduce three concrete failure modes when deployed across distributed verifiers whose clocks drift relative to one another:</p>
+<ol><li><strong>Epoch-Boundary Rejection Storms and Overlapping Skew Windows:</strong> If tokens are signed with discrete epoch keys without a formal transition grace window, legitimate callers whose requests cross an epoch boundary by even one second fail authentication abruptly. Conversely, accepting adjacent epoch keys unconditionally throughout an entire epoch doubles revocation retention memory and weakens key isolation.</li><li><strong>Unbounded Revocation State Growth:</strong> Flat Bloom filters covering all unexpired or multi-day tokens accumulate entries steadily across epochs, forcing either excessive bitset sizes to stay below a target false-positive rate or complete filter resets that silently resurrect recently revoked tokens.</li><li><strong>Framing Ambiguity and Non-Associative Delta Distribution:</strong> Pushing unframed delimiter-joined tokens permits field-injection tampering when identifiers contain delimiters, and transmitting raw identifier lists wastes control-plane fanout bandwidth across hundreds of edge verifiers compared to bitwise-mergeable Bloom revocation deltas.</li></ol>
+<p>Existing published approaches address fragments of this problem without uniting epoch-ratcheted HMAC key windows, disjoint bounded clock-skew grace rules, associative per-epoch Bloom revocation deltas with automatic expired-epoch garbage collection, and canonical length-prefixed HMAC capability framing. <em>Lightweight HMAC-Based Anti-Linkability Authentication Scheme with Bloom Filter Token Revocation for V2I Network</em> (OpenAlex, 2025, <a href="https://doi.org/10.31449/inf.v49i20.11302">https://doi.org/10.31449/inf.v49i20.11302</a>) designs a four-phase V2I session protocol for unlinkable roadside vehicle authentication with Bloom-filter revocation rather than epoch-ratcheted stateless microservice capability tokens governed by disjoint <code>cur_epoch ± 1</code> skew-grace boundaries and epoch-scoped garbage collection. <em>Bounding Revocation Latency in Redelegation Chains</em> (OpenAlex, 2026, <a href="https://doi.org/10.5281/zenodo.20575117">https://doi.org/10.5281/zenodo.20575117</a>) targets smart-contract ERC-7710 multi-hop agent delegation chains rather than off-chain pure-HMAC stateless capability verification with compressed Bloom deltas. <em>Heartbeat-Bound Hierarchical Credentials: Cryptographic Revocation for AI Agent Swarms</em> (OpenAlex, 2026, <a href="https://doi.org/10.48550/arxiv.2605.20704">https://doi.org/10.48550/arxiv.2605.20704</a>) couples agent validity to continuous signed heartbeat assertions rather than compact asynchronous Bloom revocation bitsets tolerating bounded backward/forward clock skew across epoch rollovers. <em>OAuth 2.0 Authorization using Blockchain-based Tokens</em> (OpenAlex, 2020, <a href="https://doi.org/10.14722/diss.2020.23002">https://doi.org/10.14722/diss.2020.23002</a>) externalizes token status to distributed ledger state with consensus latency rather than sub-10-microsecond local bitset probes. <em>Security and Privacy Challenges in Content-Centric Networks</em> (OpenAlex, 2017, <a href="https://escholarship.org/uc/item/3741h60n">https://escholarship.org/uc/item/3741h60n</a>) analyzes named-data content signing and forwarding privacy rather than revocable epoch-bound API capability verification.</p>
+<p>This disclosure provides and benchmarks <code>EpochKeySchedule</code>, <code>CapabilityIssuer</code>, <code>CapabilityToken</code>, <code>DeltaBloomFilter</code>, <code>RevocationWindowStore</code>, and <code>EpochCapabilityVerifier</code> in pure Python standard library (<code>hmac</code>, <code>hashlib</code>, <code>struct</code>), bounding revocation memory and fanout traffic while achieving zero central RPC round trips during normal request verification.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Epoch-Rotated Capability Tokens with Delta Bloom Revocation &amp; Skew Grace</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: crypto-verif-0005 | Zero-Lookup Stateless Edge Verification</text>
+
+  <!-- Left Column: Issuer & Epoch Key Schedule -->
+  <rect x="28" y="80" width="245" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="150" y="104" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">CapabilityIssuer &amp; Key Ratchet</text>
+  <rect x="44" y="118" width="213" height="54" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="150" y="138" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">EpochKeySchedule</text>
+  <text x="150" y="156" text-anchor="middle" font-size="10.5" fill="#334155">K_e = HMAC(K_{e-1}, "RATCHET|e")</text>
+  <rect x="44" y="184" width="213" height="72" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="150" y="203" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Canonical CapabilityToken</text>
+  <text x="150" y="220" text-anchor="middle" font-size="10.5" fill="#334155">epoch_id | token_id | subject | scopes</text>
+  <text x="150" y="236" text-anchor="middle" font-size="10.5" fill="#334155">issued_at | expires_at | 128b HMAC</text>
+
+  <!-- Bottom Left: Revocation Plane -->
+  <rect x="28" y="305" width="245" height="205" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <text x="150" y="329" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">Delta Bloom Revocation Plane</text>
+  <rect x="44" y="344" width="213" height="68" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="150" y="364" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">DeltaBloomFilter (per epoch e)</text>
+  <text x="150" y="381" text-anchor="middle" font-size="10.5" fill="#334155">SHA-256 double hash: k probes / m bits</text>
+  <text x="150" y="397" text-anchor="middle" font-size="10.5" fill="#334155">Associative OR merge: delta_A | delta_B</text>
+  <rect x="44" y="424" width="213" height="72" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="150" y="444" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">RevocationWindowStore + GC</text>
+  <text x="150" y="461" text-anchor="middle" font-size="10.5" fill="#334155">Retain only epochs >= cur_epoch - 1</text>
+  <text x="150" y="477" text-anchor="middle" font-size="10.5" fill="#334155">Drop expired epochs (bounded RAM)</text>
+
+  <!-- Center/Right Box: EpochCapabilityVerifier Pipeline -->
+  <rect x="330" y="80" width="622" height="430" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <text x="641" y="106" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">EpochCapabilityVerifier (Stateless Edge Node — Zero RPC per Request)</text>
+
+  <!-- Key Window Strip -->
+  <rect x="355" y="122" width="572" height="52" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="641" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">VerifierKeyWindow: Sliding 3-Epoch Keys { K_{e-1}, K_e, K_{e+1} }</text>
+  <text x="641" y="161" text-anchor="middle" font-size="11" fill="#334155">Old keys pruned after (e-1) grace closes; compromise cannot forge closed past epochs</text>
+
+  <!-- Stage 1 -->
+  <rect x="355" y="196" width="265" height="92" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="487" y="217" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">1. Epoch &amp; Bounded Skew Gate</text>
+  <text x="487" y="236" text-anchor="middle" font-size="10.5" fill="#1e293b">cur = now // L; off = now % L</text>
+  <text x="487" y="253" text-anchor="middle" font-size="10.5" fill="#1e293b">e == cur: accept | e == cur-1: off &lt;= G</text>
+  <text x="487" y="270" text-anchor="middle" font-size="10.5" fill="#1e293b">e == cur+1: (L - off) &lt;= G (G &lt; L/2)</text>
+
+  <!-- Stage 2 -->
+  <rect x="662" y="196" width="265" height="92" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="794" y="217" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">2. TTL &amp; Scope Validation</text>
+  <text x="794" y="236" text-anchor="middle" font-size="10.5" fill="#1e293b">issued // L == token.epoch_id</text>
+  <text x="794" y="253" text-anchor="middle" font-size="10.5" fill="#1e293b">issued - G &lt;= now &lt;= expires + G</text>
+  <text x="794" y="270" text-anchor="middle" font-size="10.5" fill="#1e293b">required_scope in token.scopes</text>
+
+  <!-- Stage 3 -->
+  <rect x="355" y="318" width="265" height="86" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" />
+  <text x="487" y="340" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#713f12">3. Constant-Time HMAC Check</text>
+  <text x="487" y="359" text-anchor="middle" font-size="10.5" fill="#1e293b">Lookup K_e in VerifierKeyWindow</text>
+  <text x="487" y="376" text-anchor="middle" font-size="10.5" fill="#1e293b">tag' = HMAC-SHA256(K_e, preimage)[:16B]</text>
+  <text x="487" y="393" text-anchor="middle" font-size="10.5" fill="#1e293b">hmac.compare_digest(tag', mac_hex)</text>
+
+  <!-- Stage 4 -->
+  <rect x="662" y="318" width="265" height="86" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="794" y="340" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">4. Epoch Delta Bloom Check</text>
+  <text x="794" y="359" text-anchor="middle" font-size="10.5" fill="#1e293b">Select filter for token.epoch_id</text>
+  <text x="794" y="376" text-anchor="middle" font-size="10.5" fill="#1e293b">Probe k bit indices (zero FN guarantee)</text>
+  <text x="794" y="393" text-anchor="middle" font-size="10.5" fill="#1e293b">Hit -> reject "revoked_in_bloom"</text>
+
+  <!-- Output Decision Banner -->
+  <rect x="355" y="428" width="572" height="62" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+  <text x="641" y="452" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">Output: VerificationResult(ok, reason, epoch_relation)</text>
+  <text x="641" y="472" text-anchor="middle" font-size="11" fill="#334155">Pass -&gt; ("ok", current | prev_grace | next_grace)  |  Fail -&gt; deterministic reject code</text>
+
+  <!-- Connecting Arrows -->
+  <line x1="273" y1="145" x2="353" y2="145" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="273" y1="224" x2="353" y2="240" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="273" y1="455" x2="660" y2="364" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)" />
+  <line x1="620" y1="242" x2="660" y2="242" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 794 288 L 794 303 L 487 303 L 487 316" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="620" y1="361" x2="660" y2="361" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="794" y1="404" x2="794" y2="426" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+</svg><figcaption>Epoch-Rotated Capability Token and Delta Bloom Revocation Architecture</figcaption></figure>
+<p>The system separates token minting, compact revocation delta fanout, and stateless edge verification across four coordinated planes:</p>
+<ol><li><strong>Issuer Key Ratchet and Sliding Verifier Key Window (<code>EpochKeySchedule</code>, <code>VerifierKeyWindow</code>):</strong> Wall-clock Unix seconds partition into discrete epochs of fixed length <code>L = epoch_len_s</code> (<code>epoch_id = t // L</code>). In <code>"ratchet"</code> mode, the central issuer derives an initial anchor key <code>K_{base} = HMAC-SHA256(root_material, "OPA-CAP-RATCHET-INIT-V1|" || u64(base))</code> and steps forward monotonically through one-way compression <code>K_e = HMAC-SHA256(K_{e-1}, "OPA-CAP-RATCHET-STEP-V1|" || u64(e))</code> (an optional <code>"direct_kdf"</code> mode derives epochs independently from root material when random access is needed). Instead of distributing the root seed to edge verifiers, the control plane exports <code>VerifierKeyWindow</code> holding only the active three-epoch window <code>{K_{e-1}, K_e, K_{e+1}}</code> and calls <code>prune_before</code> / <code>gc_before</code> as closed epochs age past the grace boundary. Even complete memory disclosure of an edge verifier exposes keys only for the active window, preventing retroactive forgery of archived epochs.</li><li><strong>Length-Prefixed Canonical Capability Tokens (<code>CapabilityToken</code>, <code>CapabilityIssuer</code>):</strong> Tokens carry version <code>1</code>, <code>epoch_id</code>, 16-hex-char <code>token_id</code>, validated <code>subject_id</code>, canonically sorted unique <code>scopes</code>, integer timestamps <code>(issued_at_s, expires_at_s)</code> anchored so <code>issued_at_s // L == epoch_id</code>, and a 128-bit truncated tag (<code>32</code> hex characters) computed over a binary length-prefixed preimage (<code>OPA-CAP-TOKEN-V1\x00 || u8(version) || u64(epoch_id) || len32+bytes(...)</code>). Using explicit 32-bit length prefixes inside the HMAC input closes any separator-shifting ambiguity across variable-length subjects and scope sets.</li><li><strong>Associative Epoch-Scoped Delta Bloom Plane (<code>DeltaBloomFilter</code>, <code>RevocationWindowStore</code>):</strong> Each epoch <code>e</code> owns an independent Bloom filter parameterized for <code>expected_revocations = n</code> and target false-positive bound <code>p_fp</code>, keyed with domain-separated SHA-256 double hashing bound to <code>(epoch_id, token_id)</code>. Because the hash domain includes <code>epoch_id</code>, revoking <code>token_id</code> in epoch <code>e</code> never causes cross-epoch false positives if an identifier collides or repeats in epoch <code>e + 1</code>. Multiple control-plane shards emit independent partial deltas for the same epoch that merge associatively and commutatively via bitwise <code>OR</code> (<code>delta_A.merge(delta_B)</code>). Every edge node stores incoming deltas inside <code>RevocationWindowStore</code> and calls <code>gc_expired(cur_epoch, max_retained_back=1)</code> on rollover so resident RAM stays bounded to at most two epoch filters regardless of total uptime.</li><li><strong>Stateless Edge Verification Gate (<code>EpochCapabilityVerifier</code>):</strong> Each incoming request passes five deterministic local stages: (a) disjoint epoch + clock-skew grace classification, (b) epoch-to-issuance alignment (<code>issued_at_s // L == epoch_id</code>), (c) skew-adjusted validity bounds (<code>issued_at_s - G &lt;= now_s &lt;= expires_at_s + G</code>) and required scope membership, (d) constant-time HMAC tag verification (<code>hmac.compare_digest</code>), and (e) <code>DeltaBloomFilter.contains(token_id)</code> lookup returning structured <code>VerificationResult(ok, reason, epoch_relation)</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Disjoint Skew-Grace Invariant and Key Lifecycle</h3>
+<p>To tolerate clock offset up to <code>±G</code> (<code>skew_grace_s</code>) across issuers and verifiers without allowing a stale epoch key to remain active throughout epoch <code>cur</code>, the verifier enforces <code>0 &lt;= G &lt; L // 2</code>. Strict inequality guarantees that the trailing backward grace interval <code>[0, G]</code> and leading forward grace interval <code>[L - G, L - 1]</code> inside every epoch <code>cur</code> are mathematically disjoint:</p>
+<pre><code>Given wall clock now_s, epoch length L &gt; 0, skew grace 0 &lt;= G &lt; L // 2:
+  cur_epoch = now_s // L
+  offset    = now_s % L
+
+  classify_epoch(token_epoch, now_s):
+    if token_epoch == cur_epoch:
+        return (ACCEPT, "current")
+    if token_epoch == cur_epoch - 1 and offset &lt;= G:
+        return (ACCEPT, "prev_grace")
+    if token_epoch == cur_epoch + 1 and (L - offset) &lt;= G:
+        return (ACCEPT, "next_grace")
+    return (REJECT, "epoch_outside_grace")</code></pre>
+<p>Because <code>token_epoch == cur_epoch - 1</code> is accepted only for <code>offset &lt;= G</code>, every token minted during epoch <code>e</code> becomes unconditionally unverifiable at wall-clock time <code>(e + 1) * L + G + 1</code> even if its nominal <code>expires_at_s</code> was longer, capping worst-case uncollected exposure and enabling deterministic deletion of <code>K_e</code> and epoch <code>e</code>'s <code>DeltaBloomFilter</code> immediately once <code>cur_epoch &gt;= e + 2</code> (or right after <code>offset &gt; G</code> in epoch <code>e + 1</code>).</p>
+<h3>Bloom Sizing, Kirsch-Mitzenmacher Double Hashing, and Wire Header</h3>
+<p>Given design revocation capacity <code>n</code> per epoch and target false-positive probability <code>p in (0, 1)</code>, filter bit count <code>m</code> (rounded up to whole octets) and hash count <code>k</code> follow classic optimal sizing:</p>
+<pre><code>m_bits = ceil( -n * ln(p) / (ln(2)^2) ) rounded up to a multiple of 8
+k      = max(1, round((m_bits / n) * ln(2)))</code></pre>
+<p>For each probe index <code>i in 0 .. k - 1</code>, <code>DeltaBloomFilter</code> computes one SHA-256 digest <code>d = SHA256("OPA-CAP-BLOOM-V1|" || u64(epoch_id) || "|" || token_id)</code>, unpacks two 64-bit unsigned words <code>(h1, h2) = unpack("&gt;QQ", d[:16])</code>, forces <code>h2 |= 1</code> whenever <code>h2 % m_bits == 0</code> to prevent zero stride, and probes <code>pos_i = (h1 + i * h2 + i * i) % m_bits</code>. Adding quadratic term <code>i * i</code> avoids secondary clustering when <code>m_bits</code> shares small factors with <code>h2</code>. Theoretical false-positive probability after <code>n</code> insertions is <code>(1 - exp(-k * n / m_bits)) ** k</code>. Wire frames prepend a fixed 20-byte big-endian header <code>OBLF (4B) || epoch_id (8B) || num_bits (4B) || num_hashes (4B) || inserted_count (4B)</code> (note: total 24-byte header <code>&gt;4sQIII</code>: 4 + 8 + 4 + 4 + 4 = 24 bytes) before <code>m_bits // 8</code> raw bitset bytes.</p>
+<table class="body"><thead><tr><th>Operating Parameter</th><th>Reference Default</th><th>Constraint / Rationale</th></tr></thead><tbody><tr><td><code>epoch_len_s</code> (<code>L</code>)</td><td><code>300</code> s (5 min)</td><td>Balances epoch key rotation frequency vs revocation window size</td></tr><tr><td><code>skew_grace_s</code> (<code>G</code>)</td><td><code>15</code> s</td><td>Strictly <code>&lt; L // 2</code>; tolerates NTP/chrony drift across edge boundary</td></tr><tr><td><code>target_fp</code> (<code>p</code>)</td><td><code>0.005</code> (0.5%)</td><td><code>11,032</code> bits (<code>k = 8</code>, <code>1,403</code> B wire) at <code>n = 1,000</code> revocations</td></tr><tr><td><code>mac_hex</code> truncation</td><td><code>128</code> bits (<code>32</code> hex)</td><td>Truncated HMAC-SHA256 over canonical length-prefixed binary preimage</td></tr><tr><td><code>max_retained_back</code></td><td><code>1</code> previous epoch</td><td>Bounds <code>RevocationWindowStore</code> memory to <code>&lt;= 2</code> active epoch filters</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<h3>Epoch Rollover Trace (<code>L = 300</code>, <code>G = 15</code>)</h3>
+<p>Suppose the cluster operates at epoch <code>11</code> (<code>t = 3300..3599</code>) followed by epoch <code>12</code> (<code>t = 3600..3899</code>). At <code>t = 3580</code>, <code>CapabilityIssuer</code> mints token <code>aaaabbbbccccdddd</code> for <code>edge-sensor-1</code> (<code>ttl_s = 60</code>, expiring at <code>t = 3640</code>) tagged with <code>epoch_id = 3580 // 300 = 11</code> and authenticated under <code>K_11</code>. At <code>t = 3615</code>, clock <code>now_s</code> sits at <code>cur_epoch = 12</code> and <code>offset = 15 &lt;= G</code>: the verifier classifies epoch <code>11</code> as <code>prev_grace</code>, validates <code>K_11</code> inside <code>VerifierKeyWindow</code>, verifies absence in epoch <code>11</code>'s <code>DeltaBloomFilter</code>, and accepts. One second later at <code>t = 3616</code> (<code>offset = 16 &gt; G</code>), the verifier immediately rejects the exact same token with <code>epoch_outside_grace</code>, enabling deterministic retirement of <code>K_11</code> and epoch <code>11</code> revocation state. Conversely, a sibling issuer whose clock runs 10 seconds fast mints a <code>token_id</code> in epoch <code>13</code> (<code>t_issued = 3900</code>); when received at <code>t_now = 3885</code> (<code>L - offset = 15 &lt;= G</code>), the verifier accepts via <code>next_grace</code> once <code>K_13</code> is pre-staged in <code>VerifierKeyWindow</code>, rejecting earlier than <code>t = 3884</code> (<code>epoch_outside_grace</code>).</p>
+<h3>Measured Benchmark Comparison (<code>benchmark.py</code>, Seed <code>20261217</code>)</h3>
+<p>Running <code>python -B disclosures/crypto-verif-0005/code/benchmark.py</code> executes <code>10,000</code> token verifications (<code>9,000</code> valid including 5% cross-epoch boundary probes and <code>1,000</code> revoked probes) across <code>10</code> epochs (<code>n = 1,000</code> revocations per epoch, <code>target_fp = 0.005</code>, <code>16,000</code> B raw 16-char ID list vs <code>1,403</code> B Bloom wire frame, <code>2.5 ms</code> modeled central revocation RPC round trip):</p>
+<table class="body"><thead><tr><th>Architecture</th><th>Revoked Catch Rate</th><th>Empirical FPR</th><th>Effective Latency (us/op)</th><th>Throughput (ops/s)</th><th>Revocation Wire Size (B/epoch)</th><th>Peak Edge Store RAM (B)</th></tr></thead><tbody><tr><td>Proposed Epoch + Delta Bloom</td><td><code>100.00%</code> (<code>1000/1000</code>)</td><td><code>0.6111%</code> (<code>55/9000</code>)</td><td><code>4.72</code></td><td><code>211,797</code></td><td><code>1,403</code> (<code>11.40x</code> smaller)</td><td><code>2,758</code> (GC bounded)</td></tr><tr><td>Central Lookup (<code>2.5 ms</code> RTT)</td><td><code>100.00%</code> (<code>1000/1000</code>)</td><td><code>0.0000%</code></td><td><code>2,502.60</code> (<code>2.60</code> CPU)</td><td><code>400</code></td><td><code>16,000</code> (<code>1.00x</code>)</td><td><code>N/A</code> (central DB)</td></tr><tr><td>Unrevoked Stateless Bearer</td><td><code>0.00%</code> (<code>0/1000</code>)</td><td><code>0.0000%</code></td><td><code>2.57</code></td><td><code>389,783</code></td><td><code>0</code></td><td><code>0</code></td></tr></tbody></table>
+<p>Relative to the central revocation lookup baseline, the proposed scheme lowers per-request verification latency by <strong><code>530x</code></strong> (<code>2,502.60 us</code> to <code>4.72 us</code>) and compresses per-epoch revocation fanout by <strong><code>11.40x</code></strong> against 16-byte IDs (<code>5.70x</code> against 64-bit integer IDs, <code>8,000 B</code>), while retaining <strong><code>5.0x</code> lower peak edge RAM</strong> (<code>2,758 B</code> vs <code>13,790 B</code>) via epoch garbage collection.</p>
+<h3>Delta Bloom Capacity/False-Positive Sweep (<code>n = 1,000</code>, <code>10,000</code> Clean Probes)</h3>
+<table class="body"><thead><tr><th>Target <code>p_fp</code></th><th>Allocated Bits (<code>m</code>)</th><th>Hash Count (<code>k</code>)</th><th>Wire Frame Bytes</th><th>Compression vs <code>16,000</code> B Raw</th><th>Theoretical FPR</th><th>Measured Empirical FPR</th></tr></thead><tbody><tr><td><code>0.020</code></td><td><code>8,144</code></td><td><code>6</code></td><td><code>1,042</code></td><td><code>15.36x</code></td><td><code>2.0075%</code></td><td><code>2.2400%</code></td></tr><tr><td><code>0.010</code></td><td><code>9,592</code></td><td><code>7</code></td><td><code>1,223</code></td><td><code>13.08x</code></td><td><code>1.0005%</code></td><td><code>1.0400%</code></td></tr><tr><td><code>0.005</code></td><td><code>11,032</code></td><td><code>8</code></td><td><code>1,403</code></td><td><code>11.40x</code></td><td><code>0.5007%</code></td><td><code>0.5800%</code></td></tr><tr><td><code>0.001</code></td><td><code>14,384</code></td><td><code>10</code></td><td><code>1,822</code></td><td><code>8.78x</code></td><td><code>0.0997%</code></td><td><code>0.0700%</code></td></tr></tbody></table>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Issuer or Verifier Clock Drift Exceeding <code>skew_grace_s</code>:</strong> If a host clock jumps backward or forward past <code>G</code> seconds due to broken time sync, legitimate boundary tokens fail cleanly with <code>epoch_outside_grace</code> rather than expanding the active key window. Callers recover deterministically by re-minting under the active epoch (<code>now_s // L</code>), preventing unbounded replay windows. Raising <code>G</code> past <code>L // 2 - 1</code> is explicitly forbidden in <code>EpochCapabilityVerifier.__init__</code> so two adjacent epochs can never claim the same instant simultaneously.</li><li><strong>Bloom Filter Saturation During Mass-Revocation Spikes:</strong> If revocations inside a single epoch spike unexpectedly above design capacity <code>n</code>, <code>DeltaBloomFilter.estimated_unique_count()</code> detects bitset saturation (<code>fill_ratio</code> approaching <code>50%+</code>) and rising <code>theoretical_fp_rate()</code>. Callers or gateways receiving <code>"revoked_in_bloom"</code> on an urgent request (false positive at ~0.5%) may either fall back to central introspection as a rare slow path (<code>&lt; 1%</code> traffic, preserving <code>&gt; 99%</code> central load offload) or rotate immediately into a forced sub-epoch via key re-generation.</li><li><strong>Control-Plane Fanout Lag Across Epoch Boundaries:</strong> If an edge verifier misses <code>VerifierKeyWindow</code> pre-staging for <code>cur_epoch + 1</code> while an aggressive issuer clock jumps into <code>next_grace</code>, verification fails deterministically with <code>missing_epoch_key</code> (never degrading into signature bypass). Pre-pushing <code>{cur_epoch, cur_epoch + 1}</code> ahead of boundary rollover eliminates transition misses.</li><li><strong>Partial Sharded Delta Delivery Ordering:</strong> Different control-plane issuers or revocation collectors may publish partial deltas out of order for the same <code>epoch_id</code>. Because <code>DeltaBloomFilter.merge</code> performs bitwise <code>OR</code> over fixed <code>(epoch_id, m, k)</code> filters, delivery order never changes the final bitset, eliminating vector-clock reconciliation.</li><li><strong>Delimiter Injection or Token Preimage Tampering:</strong> Attempts to pass empty fields, <code>|</code> or <code>,</code> characters inside <code>subject_id</code> or <code>scopes</code>, mismatched <code>epoch_id != issued_at_s // L</code>, or truncated/modified hex tags fail validation before MAC comparison or during <code>hmac.compare_digest</code> with distinct failure codes (<code>malformed_token</code>, <code>epoch_mismatch</code>, <code>invalid_mac</code>).</li></ol>
+<h2>Verification Summary</h2>
+<p>All functional invariants, boundary transitions, Bloom false-positive bounds, and associative merge/GC behaviors were verified locally in pure Python (<code>3.12</code>) with zero external dependencies:</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/crypto-verif-0005/code -v</code>: <strong><code>Ran 7 tests in 0.016s — OK</code></strong> covering tamper rejection (<code>invalid_mac</code>), exact boundary transitions at <code>skew_grace_s</code> and <code>skew_grace_s + 1</code> for both <code>prev_grace</code> and <code>next_grace</code>, zero false negatives across <code>500</code> revoked tokens, empirical FPR bound verification (<code>&lt; 2.5%</code> on <code>target_fp = 0.01</code> over <code>5,000</code> trials), bitwise-OR merge commutativity + <code>from_bytes</code> round-trip + <code>gc_expired</code> memory release, scope/TTL enforcement, and cross-epoch isolation of shared <code>token_id</code> values.</li><li><code>python -B disclosures/crypto-verif-0005/code/benchmark.py</code>: produced exact measured throughput, effective latency, wire compression, GC memory ceiling, and <code>target_fp</code> sweep metrics reported in Section 4.</li><li><code>tools/safety_and_redact.py</code>: confirmed zero confidentiality, credential, or dual-use findings (<code>[]</code>).</li><li><code>tools/desk.py render</code>, <code>tools/desk.py timestamp</code> (RFC 3161 TSA at <code>https://freetsa.org/tsr</code>), <code>tools/desk.py manifest</code>, and <code>tools/desk.py check</code> validate multi-page PDF structure, canonical payload SHA-256 digest binding, and full bundle integrity prior to merge.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>), with all executable assertions, prior-art citations, benchmark timings, and cryptographic integrity checks verified deterministically against the committed files.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0005/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0005/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0005/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/crypto-verif-0005/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

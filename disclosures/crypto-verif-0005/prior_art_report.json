@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "crypto-verif-0005",
+  "track": "crypto-verif",
+  "candidate_title": "Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace",
+  "scanned_at_utc": "2026-12-17T08:19:44Z",
+  "queries_run": [
+    "stateless capability token epoch rotation Bloom filter revocation",
+    "compact delta revocation filter bounded clock skew authentication",
+    "offline verifiable bearer token fast revocation"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 14,
+  "max_overlap_score": 0.0361,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7124459550",
+      "title": "Lightweight HMAC-Based Anti-Linkability Authentication Scheme with Bloom Filter Token Revocation for V2I Network",
+      "year": 2025,
+      "url": "https://doi.org/10.31449/inf.v49i20.11302",
+      "snippet": "In this paper, we present a lightweight privacy-preserving authentication scheme for vehicle-toinfrastructure (V2I) communications with the following features: (1) resistance against linkability and (2) forward secrecy. The suggested solution is designed as a 4-phase protocol: pseudonym set-up, token-based authentication, session concealment and pseudonym-token refresh. Using symmetric HMAC operat",
+      "overlap_score": 0.0361
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7163751185",
+      "title": "Bounding Revocation Latency in Redelegation Chains",
+      "year": 2026,
+      "url": "https://doi.org/10.5281/zenodo.20575117",
+      "snippet": "ERC-7710 lets an agent redelegate scoped authority across multiple hops, but the gap between when a user revokes a delegation and when every downstream link stops honoring it is an open window for unauthorized spending, and a compromised intermediate can refuse to propagate the revocation entirely. No deployed mechanism gives a measurable, bounded revocation-to-enforcement latency for multi-hop ag",
+      "overlap_score": 0.0347
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7162023451",
+      "title": "Heartbeat-Bound Hierarchical Credentials: Cryptographic Revocation for AI Agent Swarms",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2605.20704",
+      "snippet": "Autonomous AI agents that spawn sub-agent swarms create a safety gap: existing credential revocation mechanisms, OAuth~2.0 introspection, OCSP, and W3C Status Lists, require network connectivity to a central authority, leaving ``zombie agents'' executing privileged operations for minutes to hours after operator shutdown. We present Heartbeat-Bound Hierarchical Credentials (HBHC), a cryptographic p",
+      "overlap_score": 0.0317
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3003399610",
+      "title": "OAuth 2.0 Authorization using Blockchain-based Tokens",
+      "year": 2020,
+      "url": "https://doi.org/10.14722/diss.2020.23002",
+      "snippet": "OAuth 2.0 is the industry-standard protocol for authorization. It facilitates secure service provisioning, as well as secure interoperability among diverse stakeholders. All OAuth 2.0 protocol flows result in the creation of an access token, which is then used by a user to request access to a protected resource. Nevertheless, the definition of access tokens is transparent to the OAuth 2.0 protocol",
+      "overlap_score": 0.0224
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W2802233879",
+      "title": "Security and Privacy Challenges in Content-Centric Networks",
+      "year": 2017,
+      "url": "https://escholarship.org/uc/item/3741h60n",
+      "snippet": "Today's Internet is aging. Connections are point-to-point and increasinglyprotected by end-to-end encryption. This reduces security to data transportinstead of data itself. Content-Centric Networking (CCN) is a paradigmshift away from this host- and channel-based design. CCN is anarchitecture for naming, securing, and transferring named data fromproducers to consumers upon request. Consumers issue",
+      "overlap_score": 0.0108
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
