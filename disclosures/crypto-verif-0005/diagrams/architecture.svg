@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Epoch-Rotated Capability Tokens with Delta Bloom Revocation &amp; Skew Grace</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: crypto-verif-0005 | Zero-Lookup Stateless Edge Verification</text>
+
+  <!-- Left Column: Issuer & Epoch Key Schedule -->
+  <rect x="28" y="80" width="245" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="150" y="104" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e3a8a">CapabilityIssuer &amp; Key Ratchet</text>
+  <rect x="44" y="118" width="213" height="54" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="150" y="138" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">EpochKeySchedule</text>
+  <text x="150" y="156" text-anchor="middle" font-size="10.5" fill="#334155">K_e = HMAC(K_{e-1}, "RATCHET|e")</text>
+  <rect x="44" y="184" width="213" height="72" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="150" y="203" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Canonical CapabilityToken</text>
+  <text x="150" y="220" text-anchor="middle" font-size="10.5" fill="#334155">epoch_id | token_id | subject | scopes</text>
+  <text x="150" y="236" text-anchor="middle" font-size="10.5" fill="#334155">issued_at | expires_at | 128b HMAC</text>
+
+  <!-- Bottom Left: Revocation Plane -->
+  <rect x="28" y="305" width="245" height="205" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <text x="150" y="329" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b">Delta Bloom Revocation Plane</text>
+  <rect x="44" y="344" width="213" height="68" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="150" y="364" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">DeltaBloomFilter (per epoch e)</text>
+  <text x="150" y="381" text-anchor="middle" font-size="10.5" fill="#334155">SHA-256 double hash: k probes / m bits</text>
+  <text x="150" y="397" text-anchor="middle" font-size="10.5" fill="#334155">Associative OR merge: delta_A | delta_B</text>
+  <rect x="44" y="424" width="213" height="72" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="150" y="444" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">RevocationWindowStore + GC</text>
+  <text x="150" y="461" text-anchor="middle" font-size="10.5" fill="#334155">Retain only epochs >= cur_epoch - 1</text>
+  <text x="150" y="477" text-anchor="middle" font-size="10.5" fill="#334155">Drop expired epochs (bounded RAM)</text>
+
+  <!-- Center/Right Box: EpochCapabilityVerifier Pipeline -->
+  <rect x="330" y="80" width="622" height="430" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <text x="641" y="106" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">EpochCapabilityVerifier (Stateless Edge Node — Zero RPC per Request)</text>
+
+  <!-- Key Window Strip -->
+  <rect x="355" y="122" width="572" height="52" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="641" y="143" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">VerifierKeyWindow: Sliding 3-Epoch Keys { K_{e-1}, K_e, K_{e+1} }</text>
+  <text x="641" y="161" text-anchor="middle" font-size="11" fill="#334155">Old keys pruned after (e-1) grace closes; compromise cannot forge closed past epochs</text>
+
+  <!-- Stage 1 -->
+  <rect x="355" y="196" width="265" height="92" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="487" y="217" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">1. Epoch &amp; Bounded Skew Gate</text>
+  <text x="487" y="236" text-anchor="middle" font-size="10.5" fill="#1e293b">cur = now // L; off = now % L</text>
+  <text x="487" y="253" text-anchor="middle" font-size="10.5" fill="#1e293b">e == cur: accept | e == cur-1: off &lt;= G</text>
+  <text x="487" y="270" text-anchor="middle" font-size="10.5" fill="#1e293b">e == cur+1: (L - off) &lt;= G (G &lt; L/2)</text>
+
+  <!-- Stage 2 -->
+  <rect x="662" y="196" width="265" height="92" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="794" y="217" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">2. TTL &amp; Scope Validation</text>
+  <text x="794" y="236" text-anchor="middle" font-size="10.5" fill="#1e293b">issued // L == token.epoch_id</text>
+  <text x="794" y="253" text-anchor="middle" font-size="10.5" fill="#1e293b">issued - G &lt;= now &lt;= expires + G</text>
+  <text x="794" y="270" text-anchor="middle" font-size="10.5" fill="#1e293b">required_scope in token.scopes</text>
+
+  <!-- Stage 3 -->
+  <rect x="355" y="318" width="265" height="86" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" />
+  <text x="487" y="340" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#713f12">3. Constant-Time HMAC Check</text>
+  <text x="487" y="359" text-anchor="middle" font-size="10.5" fill="#1e293b">Lookup K_e in VerifierKeyWindow</text>
+  <text x="487" y="376" text-anchor="middle" font-size="10.5" fill="#1e293b">tag' = HMAC-SHA256(K_e, preimage)[:16B]</text>
+  <text x="487" y="393" text-anchor="middle" font-size="10.5" fill="#1e293b">hmac.compare_digest(tag', mac_hex)</text>
+
+  <!-- Stage 4 -->
+  <rect x="662" y="318" width="265" height="86" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="794" y="340" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">4. Epoch Delta Bloom Check</text>
+  <text x="794" y="359" text-anchor="middle" font-size="10.5" fill="#1e293b">Select filter for token.epoch_id</text>
+  <text x="794" y="376" text-anchor="middle" font-size="10.5" fill="#1e293b">Probe k bit indices (zero FN guarantee)</text>
+  <text x="794" y="393" text-anchor="middle" font-size="10.5" fill="#1e293b">Hit -> reject "revoked_in_bloom"</text>
+
+  <!-- Output Decision Banner -->
+  <rect x="355" y="428" width="572" height="62" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+  <text x="641" y="452" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">Output: VerificationResult(ok, reason, epoch_relation)</text>
+  <text x="641" y="472" text-anchor="middle" font-size="11" fill="#334155">Pass -&gt; ("ok", current | prev_grace | next_grace)  |  Fail -&gt; deterministic reject code</text>
+
+  <!-- Connecting Arrows -->
+  <line x1="273" y1="145" x2="353" y2="145" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="273" y1="224" x2="353" y2="240" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="273" y1="455" x2="660" y2="364" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)" />
+  <line x1="620" y1="242" x2="660" y2="242" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 794 288 L 794 303 L 487 303 L 487 316" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="620" y1="361" x2="660" y2="361" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="794" y1="404" x2="794" y2="426" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+</svg>
