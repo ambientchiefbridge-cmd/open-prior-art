@@ -1,6 +1,6 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **25** | Open seed topics in backlog: **11**
+Published machine-verified defensive disclosures: **25** | Open seed topics in backlog: **13**
 
 ## Published Disclosures
 
@@ -37,10 +37,12 @@ Published machine-verified defensive disclosures: **25** | Open seed topics in b
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
 | `ai-infra-0006` | `ai-infra` | 88 | `G06N 3/04, G06F 40/20` | Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding |
+| `ai-infra-0007` | `ai-infra` | 88 | `G06N 3/045, G06F 9/50` | Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting |
 | `crypto-verif-0005` | `crypto-verif` | 88 | `H04L 9/32, G06F 21/31` | Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace |
 | `dist-data-0005` | `dist-data` | 88 | `G06F 8/44, G06F 9/30` | Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion |
 | `energy-ctrl-0005` | `energy-ctrl` | 88 | `H02J 7/00, B60L 53/63, Y02T 10/70` | Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation |
 | `open-bio-0005` | `open-bio` | 88 | `G16B 45/00, B01L 3/02, G05B 19/418` | Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints |
+| `ai-infra-0008` | `ai-infra` | 87 | `G06N 20/00, G06F 16/903` | Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs |
 | `edge-hw-0005` | `edge-hw` | 87 | `H02P 21/18, H02P 6/18, B25J 9/16` | Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery |
 | `crypto-verif-0006` | `crypto-verif` | 86 | `G06F 21/64, H04L 9/06` | Streaming Verifiable Chunked Archive Format with Incremental Root-Hash Resumption and Bit-Rot Localization |
 | `dist-data-0006` | `dist-data` | 86 | `G06F 16/22, H04L 67/568` | Adaptive TinyLFU-Clock Hybrid Cache with Scan-Resistant Admission Sketch and Zero-Lock Sharded Promotion |
