@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>energy-ctrl-0005 - Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation</title>
+<meta name="citation_title" content="Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-18">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0005/disclosure.pdf">
+<meta name="citation_keywords" content="energy-ctrl, defensive publication, prior art, H02J 7/00, B60L 53/63, Y02T 10/70">
+<meta name="DC.identifier" content="energy-ctrl-0005">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Unsynchronized workplace and depot EV charging overheats distribution transformers while naive round-robin throttling misses early-departure deadlines. Coupling an IEEE-style top-oil thermal ceiling model with deadline-laxity proportional current allocation protects transformers while maximizing on-">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "energy-ctrl-0005", "headline": "Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation", "description": "Unsynchronized workplace and depot EV charging overheats distribution transformers while naive round-robin throttling misses early-departure deadlines. Coupling an IEEE-style top-oil thermal ceiling model with deadline-laxity proportional current allocation protects transformers while maximizing on-time charge completion.", "datePublished": "2026-12-18", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "energy-ctrl, defensive publication, prior art, H02J 7/00, B60L 53/63, Y02T 10/70", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0005/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0005/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>energy-ctrl-0005</code></td><th>Publication Date (UTC)</th><td>2026-12-18</td></tr>
+    <tr><th>Domain Track</th><td><code>energy-ctrl</code></td><th>CPC Classifications</th><td>H02J 7/00, B60L 53/63, Y02T 10/70</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>c32029b3fbea4c346bbf13ea92ce44c2de69b811d297fe0701d2ccb47729fe45</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation</h1>
+<p><strong>Disclosure ID:</strong> <code>energy-ctrl-0005</code> <strong>Domain Track:</strong> <code>energy-ctrl</code> <strong>CPC Classifications:</strong> <code>H02J 7/00</code>, <code>B60L 53/63</code>, <code>Y02T 10/70</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Workplace parking lots, parcel-delivery depots, and municipal transit yards frequently connect dozens of AC Level-2 electric vehicle supply equipment (EVSE) chargers behind a shared building service transformer rated near <code>100–250 kVA</code>. When multiple vehicles arrive across overlapping morning and midday shifts while building base demand and ambient outdoor temperature peak, unsynchronized full-rate charging pushes transformer winding hot-spot temperatures well beyond insulation design limits (<code>110 C</code>), accelerating thermal aging exponentially or tripping upstream protective breakers.</p>
+<p>Simple fixed-power throttling and naive fair-share schedulers fail across distinct failure modes under mixed departure schedules:</p>
+<ol><li><strong>Thermal Overshoot Under Uncontrolled or Static-kW Charging:</strong> Assigning a static current ceiling ignores transformer thermal time constants (long oil thermal inertia around 2 hours versus fast winding hot-spot response around 10 minutes), under-utilizing safe cool morning headroom while still overheating oil-immersed windings during afternoon ambient heatwaves when peak base load coincides with high solar irradiance.</li><li><strong>Equal Round-Robin Deadline Misses:</strong> Dividing safe transformer power equally across every connected charger starves early-departing courier vans whose remaining dwell time matches their minimum charge duration, while pouring excess current into full-shift vehicles parked for eight hours that could easily finish later at lower ambient temperatures.</li><li><strong>Naive Least-Laxity-First (LLF) Domino Collapse:</strong> Strictly allocating full budget to vehicles with negative laxity—vehicles that can no longer reach <code>100%</code> state of charge even at continuous <code>p_max</code> before departure—starves borderline feasible vehicles behind them, cascading into widespread missed departures under congested depot shifts.</li></ol>
+<p>Published energy-control literature investigates bi-level DSO aggregator flexibility bids, monetary delay-incentive vehicle routing, graph reinforcement-learning safety filters, multi-period AC optimal power flow simulations, and agrochemical actuator reviews without uniting a discrete IEEE C57.91-style two-state top-oil/hot-spot thermal-ceiling lookahead bisection solver with three-tier feasible-first deadline-laxity water-filling. <em>Coordinated Deliverable Energy Flexibility from EV Aggregators in Distribution Networks</em> (arXiv, 2025, <a href="http://arxiv.org/abs/2501.06679v1">http://arxiv.org/abs/2501.06679v1</a>) formulates a DSO flexibility-market optimization model rather than an online per-step transformer hot-spot lookahead bisection guard coupled with feasible-first EVSE water-filling. <em>Incentive-aware Electric Vehicle Routing Problem: a Bi-level Model and a Joint Solution Algorithm</em> (arXiv, 2021, <a href="http://arxiv.org/abs/2110.06441v2">http://arxiv.org/abs/2110.06441v2</a>) optimizes freight vehicle dispatch routing with customer compensation incentives rather than shared feeder-transformer winding thermal ceilings. <em>HetGPS: Scalable Graph Multi-Agent Reinforcement Learning with Physics-Anchored Adaptive Safety for EV Charging</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2608.00679v1">http://arxiv.org/abs/2608.00679v1</a>) trains learned graph policies paired with corrective intervention layers rather than a closed-form zero-training C57.91 thermal bisection controller and deterministic tiered laxity allocator. <em>BATTPOWER Application: Large-Scale Integration of EVs in an Active Distribution Grid -- A Norwegian Case Study</em> (arXiv, 2021, <a href="http://arxiv.org/abs/2102.02677v2">http://arxiv.org/abs/2102.02677v2</a>) runs offline multi-period AC OPF simulations over transmission/distribution networks rather than real-time depot EVSE pilot allocation under strict hot-spot temperature ceilings. <em>Intelligent Perception, Decision-Making and Actuation Technologies for Precision Agrochemical Spraying: Current Advances and Future Perspectives</em> (EuropePMC, 2026, <a href="https://doi.org/10.3390/s26175403">https://doi.org/10.3390/s26175403</a>) reviews agricultural spraying actuation outside EV grid control.</p>
+<p>This disclosure specifies and benchmarks <code>TransformerThermalModel</code>, <code>compute_safe_ev_power_cap</code>, <code>waterfill_weighted</code>, <code>allocate_laxity_proportional</code>, and <code>simulate_fleet</code> in pure Python, achieving strict zero-violation transformer thermal safety alongside substantially higher on-time charge completion than equal round-robin sharing.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Transformer-Thermal-Ceiling EV Fleet Scheduler with Laxity Allocation</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: energy-ctrl-0005 | IEEE C57.91 Thermal Guard &amp; Three-Tier Water-Filling</text>
+
+  <!-- Left: Grid & Telemetry Inputs -->
+  <rect x="28" y="84" width="235" height="175" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="145" y="108" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">1. Plant &amp; Fleet Telemetry</text>
+  <rect x="42" y="122" width="207" height="56" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Feeder &amp; Ambient State</text>
+  <text x="145" y="159" text-anchor="middle" font-size="10.5" fill="#334155">P_base(t), theta_amb(t), Q_ratio</text>
+  <rect x="42" y="190" width="207" height="56" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Active EV Sessions</text>
+  <text x="145" y="227" text-anchor="middle" font-size="10.5" fill="#334155">rem_kwh, dep_step, P_max, eta</text>
+
+  <!-- Bottom Left: Transformer Plant -->
+  <rect x="28" y="294" width="235" height="214" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <text x="145" y="318" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#991b1b">2. Transformer Thermal Model</text>
+  <rect x="42" y="334" width="207" height="58" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="145" y="354" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Two-State C57.91 Observer</text>
+  <text x="145" y="371" text-anchor="middle" font-size="10" fill="#334155">delta_oil (tau=120m) + delta_hs (10m)</text>
+  <rect x="42" y="404" width="207" height="88" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="145" y="424" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Sub-Stepped Integration &amp; F_AA</text>
+  <text x="145" y="441" text-anchor="middle" font-size="10" fill="#334155">K = S_tot(P_base + P_ev) / S_rated</text>
+  <text x="145" y="457" text-anchor="middle" font-size="10" fill="#334155">T_hs = T_amb + delta_oil + delta_hs</text>
+  <text x="145" y="474" text-anchor="middle" font-size="10" fill="#991b1b">Hard Guard: T_hs &lt;= 105.0 C</text>
+
+  <!-- Center/Right Top: Thermal Ceiling Solver -->
+  <rect x="305" y="84" width="647" height="145" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="628" y="109" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#92400e">3. Monotonic Lookahead Bisection Cap Solver (compute_safe_ev_power_cap)</text>
+  <rect x="328" y="124" width="286" height="88" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="471" y="145" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Instantaneous Interlock &amp; Horizon</text>
+  <text x="471" y="164" text-anchor="middle" font-size="10.5" fill="#334155">If T_hs &gt;= (ceiling - margin): cap = 0</text>
+  <text x="471" y="182" text-anchor="middle" font-size="10.5" fill="#334155">Hi = max(0, site_kw_limit - P_base)</text>
+  <text x="471" y="199" text-anchor="middle" font-size="10.5" fill="#334155">Simulate g = 2 lookahead steps per probe</text>
+  <rect x="642" y="124" width="286" height="88" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="785" y="145" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">42-Step Monotonic Bisection</text>
+  <text x="785" y="164" text-anchor="middle" font-size="10.5" fill="#334155">Solve max P_ev in [0, Hi] such that</text>
+  <text x="785" y="182" text-anchor="middle" font-size="10.5" fill="#334155">peak(T_hs(1..g)) &lt;= 104.5 C</text>
+  <text x="785" y="199" text-anchor="middle" font-size="10.5" fill="#15803d">Output: Safe Thermal Budget P_cap (kW)</text>
+
+  <!-- Center/Right Bottom: Three-Tier Laxity Allocator -->
+  <rect x="305" y="254" width="647" height="254" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="628" y="279" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#14532d">4. Three-Tier Feasible-First Laxity Water-Filling Allocator</text>
+
+  <rect x="326" y="296" width="194" height="122" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="423" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">Tier 1: Urgent Feasible</text>
+  <text x="423" y="336" text-anchor="middle" font-size="10" fill="#1e293b">0 &lt;= laxity &lt;= 0.50 h</text>
+  <text x="423" y="354" text-anchor="middle" font-size="10" fill="#1e293b">w = r_req / (lax + 0.05)</text>
+  <text x="423" y="372" text-anchor="middle" font-size="10" fill="#334155">Water-fill up to P_cap</text>
+  <text x="423" y="390" text-anchor="middle" font-size="10" fill="#334155">Prevents missed tight</text>
+  <text x="423" y="405" text-anchor="middle" font-size="10" fill="#334155">departure deadlines</text>
+
+  <rect x="532" y="296" width="194" height="122" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="629" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">Tier 2: Normal Feasible</text>
+  <text x="629" y="336" text-anchor="middle" font-size="10" fill="#1e293b">laxity &gt; 0.50 h</text>
+  <text x="629" y="354" text-anchor="middle" font-size="10" fill="#1e293b">w = r_req / (lax + 0.15)</text>
+  <text x="629" y="372" text-anchor="middle" font-size="10" fill="#334155">Water-fill remaining P_cap</text>
+  <text x="629" y="390" text-anchor="middle" font-size="10" fill="#334155">Proportional headroom</text>
+  <text x="629" y="405" text-anchor="middle" font-size="10" fill="#334155">for shift flexibility</text>
+
+  <rect x="738" y="296" width="194" height="122" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="835" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">Tier 3: Late Overflow</text>
+  <text x="835" y="336" text-anchor="middle" font-size="10" fill="#1e293b">laxity &lt; 0 (infeasible)</text>
+  <text x="835" y="354" text-anchor="middle" font-size="10" fill="#1e293b">w = r_req (spillover)</text>
+  <text x="835" y="372" text-anchor="middle" font-size="10" fill="#334155">Uses leftover P_cap only;</text>
+  <text x="835" y="390" text-anchor="middle" font-size="10" fill="#334155">avoids domino-starving</text>
+  <text x="835" y="405" text-anchor="middle" font-size="10" fill="#334155">achievable vehicles</text>
+
+  <rect x="326" y="434" width="606" height="58" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
+  <text x="629" y="456" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Per-EVSE Dispatch Setpoints {P_ev_i(t)} -&gt; Sum &lt;= P_cap &amp; Energy Conservation</text>
+  <text x="629" y="476" text-anchor="middle" font-size="10.5" fill="#334155">Exact O(n^2) active-set water-filling clamps each EV to min(P_max_i, rem_kwh / (eta * dt))</text>
+
+  <!-- Arrows -->
+  <line x1="263" y1="150" x2="303" y2="150" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="263" y1="220" x2="303" y2="340" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="263" y1="362" x2="303" y2="195" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)" />
+  <line x1="628" y1="229" x2="628" y2="252" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <path d="M 326 463 L 265 463" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+</svg><figcaption>Transformer-Thermal-Ceiling EV Fleet Scheduler Architecture</figcaption></figure>
+<p>Closed-loop depot dispatch runs identically at every discrete control interval <code>dt_min</code> (reference default <code>5.0</code> minutes) through four deterministic stages:</p>
+<ol><li><strong>Two-State IEEE C57.91-Style Thermal Observer (<code>TransformerThermalModel</code>, <code>ThermalState</code>):</strong> Tracks instantaneous top-oil temperature rise <code>delta_theta_oil_c</code> (time constant <code>tau_oil_min = 120.0</code> min) and winding hottest-spot gradient rise <code>delta_theta_hs_c</code> (time constant <code>tau_w_min = 10.0</code> min) over measured building base active load <code>p_base_kw</code>, aggregate EV active power <code>p_ev_kw</code>, reactive components (<code>base_q_kvar_ratio = 0.30</code>, EV power factor <code>0.98</code>), and outdoor ambient temperature <code>theta_amb_c</code>. Apparent load <code>S_tot</code> scales normalized per-unit load <code>K = S_tot / S_rated</code> into nonlinear ultimate steady-state oil rise (<code>n_oil = 0.8</code>, loss ratio <code>R = 5.0</code>) and winding rise (<code>m_w = 0.8</code>). Exact exponential integration across <code>substeps = 5</code> sub-intervals per <code>dt_min</code> avoids Euler instability across steep load steps, while <code>aging_factor_faa()</code> records relative Arrhenius thermal aging against IEEE <code>110 C</code> reference insulation life (<code>exp(15000/383 - 15000/(T_hs + 273))</code>).</li><li><strong>Instantaneous Safety Interlock and Multi-Step Lookahead Bisection (<code>compute_safe_ev_power_cap</code>):</strong> Before dispatching any EV power, the solver checks whether current <code>state.hot_spot_c()</code> already equals or exceeds <code>target_c = theta_hs_ceiling_c - safety_margin_c</code> (<code>105.0 - 0.5 = 104.5 C</code>). If breached, EV allocation drops immediately to <code>0.0 kW</code> until the transformer cools back strictly below <code>target_c</code>. Otherwise, monotonic 42-step bisection searches <code>P_ev in [0, site_kw_limit - p_base_kw]</code> to identify the maximum constant EV load whose predicted peak hot-spot across <code>guard_steps = 2</code> consecutive lookahead intervals (<code>10</code> minutes ahead) never exceeds <code>target_c</code>. Multi-step lookahead catches winding-inertia overshoot that single-step caps miss right before rapid ambient warming.</li><li><strong>Three-Tier Feasible-First Laxity Water-Filling Allocator (<code>allocate_laxity_proportional</code>):</strong> Active vehicles (<code>arrival_step &lt;= t &lt; departure_step</code>, <code>rem_kwh &gt; 0</code>) compute remaining time <code>tau_rem_h</code>, minimum full-power completion time <code>t_need_h</code>, required average rate <code>r_req_kw = rem_kwh / (eta * tau_rem_h)</code>, and laxity <code>laxity_h = tau_rem_h - t_need_h</code>. Eligible vehicles partition into Tier 1 (urgent feasible: <code>-1e-6 &lt;= laxity_h &lt;= 0.50 h</code>), Tier 2 (positive normal laxity: <code>laxity_h &gt; 0.50 h</code>), and Tier 3 (strictly infeasible late arrivals: <code>laxity_h &lt; -1e-6</code>). Exact active-set water-filling allocates available <code>p_cap_kw</code> greedily across tiers in strict priority order while respecting individual vehicle ceilings <code>min(p_max_kw, rem_kwh / (eta * dt_h))</code>.</li><li><strong>Closed-Loop Feedback Verification (<code>simulate_fleet</code>):</strong> Applied setpoints drive the sub-stepped plant observer forward, logging per-step <code>T_hs(t)</code>, EV load trace, Arrhenius insulation aging <code>F_AA</code>, on-time completions (remaining shortfall <code>&lt;= 0.05 kWh</code> at departure), and total fleet energy shortfall.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Thermal State Equations and Safe Headroom Bisection</h3>
+<p>At interval <code>t</code>, total apparent kVA combines building real/reactive power with EV charging real/reactive demand at fixed displacement power factor <code>pf = 0.98</code>:</p>
+<pre><code>S_tot = hypot(P_base + P_ev, P_base * q_ratio + P_ev * tan(acos(pf)))
+K     = S_tot / S_rated
+d_oil_u = delta_oil_r * (((K^2 * R + 1) / (R + 1)) ^ n_oil)
+d_hs_u  = delta_hs_r  * (K ^ (2 * m_w))
+T_hs(t) = theta_amb(t) + delta_oil(t) + delta_hs(t)</code></pre>
+<p>Because <code>d_oil_u</code> and <code>d_hs_u</code> are strictly monotonically increasing in <code>K &gt;= 0</code>, and <code>S_tot</code> is strictly monotonically increasing in <code>P_ev &gt;= 0</code> for non-negative loads, multi-step predicted <code>peak_{s=1..g} T_hs(t + s)</code> is strictly monotonic in <code>P_ev</code>. Hence <code>42</code> iterations of bisection converge unconditionally to within <code>1e-10 kW</code> of the exact safe thermal ceiling cap.</p>
+<h3>Exact <code>O(n^2)</code> Active-Set Weighted Water-Filling</h3>
+<p>Given tier vehicle power caps <code>c_i</code>, positive urgency weights <code>w_i</code>, and remaining transformer power budget <code>B</code>, <code>waterfill_weighted</code> determines multiplier <code>lambda</code> satisfying <code>sum_i min(c_i, lambda * w_i) = min(B, sum_i c_i)</code>:</p>
+<pre><code>if sum(c) &lt;= B: return c
+active = [0 .. n-1]
+rem = B
+while active and rem &gt; 0:
+    scale = rem / sum(w[i] for i in active)
+    saturated = [i for i in active if scale * w[i] &gt;= c[i]]
+    if not saturated:
+        for i in active: alloc[i] = scale * w[i]
+        break
+    for i in saturated:
+        alloc[i] = c[i]
+        rem -= c[i]
+    active = [i for i in active if i not in saturated]</code></pre>
+<p>Weight expressions balance urgency against required power magnitude: Tier 1 applies <code>w_i = r_req_i / (max(laxity_i, 0) + 0.05 h)</code>, strongly boosting nearly-zero-laxity EVs without starving simultaneous urgent peers; Tier 2 applies <code>w_i = r_req_i / (laxity_i + 0.15 h)</code>; Tier 3 absorbs leftover thermal headroom only after all feasible vehicles are satisfied, preventing domino failure of achievable deadlines during heavy fleet overload.</p>
+<table class="body"><thead><tr><th>Parameter</th><th>Value</th><th>Description / Rationale</th></tr></thead><tbody><tr><td><code>s_rated_kva</code></td><td><code>150.0</code> kVA</td><td>Shared workplace/depot oil-immersed transformer rating</td></tr><tr><td><code>theta_hs_ceiling_c</code> / guard</td><td><code>105.0</code> C / <code>0.5</code> C</td><td>Conservative insulation ceiling (<code>104.5</code> C target cap) vs IEEE <code>110</code> C limit</td></tr><tr><td><code>tau_oil_min</code> / <code>tau_w_min</code></td><td><code>120.0</code> / <code>10.0</code> min</td><td>Top-oil vs fast copper winding thermal time constants</td></tr><tr><td><code>dt_min</code> / <code>guard_steps</code></td><td><code>5.0</code> min / <code>2</code> (<code>10</code> min)</td><td>Dispatch period and lookahead horizon preventing inertia overshoot</td></tr><tr><td><code>urgent_band_h</code> / <code>eps_lax_h</code></td><td><code>0.50</code> h / <code>0.15</code> h</td><td>Tier 1 deadline urgency band and Tier 2 weight smoothing</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<h3>Baseline 12-Hour Workplace/Depot Evaluation (<code>benchmark.py</code>, Seed <code>20261218</code>)</h3>
+<p>Running <code>python -B disclosures/energy-ctrl-0005/code/benchmark.py</code> simulates <code>144</code> five-minute intervals (<code>12</code> hours) on a <code>150 kVA</code> transformer serving peaking building load (<code>~85 kW</code> mid-day) and diurnal outdoor temperature peaking at <code>35.0 C</code> across <code>N = 28</code> mixed-shift EVs (<code>1/3</code> urgent courier vans dwelling <code>1.67–2.67</code> h at <code>11.5 kW</code>, <code>1/3</code> medium midday shift dwelling <code>3.67–5.67</code> h at <code>11.5 kW</code>, <code>1/3</code> full-shift vehicles dwelling <code>6.0–8.67</code> h at <code>7.7 kW</code>, charging efficiency <code>eta = 0.92</code>):</p>
+<table class="body"><thead><tr><th>Policy</th><th>Peak Hot-Spot (C)</th><th>Ceiling Violations (<code>&gt; 105 C</code>)</th><th>Mean Aging (<code>F_AA</code>)</th><th>Completed On Time (<code>&lt;= 0.05 kWh</code> gap)</th><th>Total Shortfall (kWh)</th><th>Energy Delivered (kWh)</th><th>Sim Runtime (ms)</th></tr></thead><tbody><tr><td><code>uncontrolled_asap</code></td><td><code>209.56</code></td><td><code>64 / 144</code></td><td><code>248.36x</code></td><td><code>23 / 28</code> (<code>82.1%</code>)</td><td><code>10.91</code></td><td><code>780.4</code></td><td><code>0.67</code></td></tr><tr><td><code>thermal_round_robin</code></td><td><code>104.50</code></td><td><code>0</code></td><td><code>0.31x</code></td><td><code>7 / 28</code> (<code>25.0%</code>)</td><td><code>223.86</code></td><td><code>567.4</code></td><td><code>8.96</code></td></tr><tr><td><code>thermal_laxity_proportional</code></td><td><code>104.50</code></td><td><code>0</code></td><td><code>0.33x</code></td><td><strong><code>12 / 28</code> (<code>42.9%</code>)</strong></td><td><strong><code>196.65</code></strong></td><td><strong><code>594.6</code></strong></td><td><code>9.95</code></td></tr></tbody></table>
+<p>Uncoordinated full-rate charging (<code>239.10 kW</code> peak EV load) drives winding temperature to catastrophic failure (<code>209.56 C</code>, <code>248.36x</code> insulation aging acceleration). Both thermal-capped controllers hold peak winding temperature strictly at <code>104.50 C</code> (<code>0</code> violations, cutting insulation aging by <strong><code>753x–801x</code></strong>). Using tiered urgency allocation, <code>thermal_laxity_proportional</code> raises on-time charge completion from <strong><code>25.0%</code> to <code>42.9%</code></strong> (<code>+71.4%</code> more vehicles meeting departure targets) and delivers <code>+27.2 kWh</code> additional total energy (<code>594.6</code> vs <code>567.4 kWh</code>) in <code>9.95 ms</code> total simulation time (<code>~69 us</code> per control interval) by dispatching power to urgent vehicles before mid-day stalls go idle.</p>
+<h3>Fleet-Density Sweep (<code>peak_amb = 35.0 C</code>) and Heatwave Sweep (<code>N = 28</code>)</h3>
+<table class="body"><thead><tr><th>Scenario Sweep</th><th>Round-Robin Completion (Shortfall)</th><th>Proposed Laxity Completion (Shortfall)</th><th>Max Hot-Spot (Violations)</th></tr></thead><tbody><tr><td>Density <code>N = 20</code></td><td><code>8 / 20</code> (<code>40.0%</code>, <code>94.28 kWh</code>)</td><td><strong><code>15 / 20</code> (<code>75.0%</code>, <code>91.10 kWh</code>)</strong></td><td><code>104.50 C</code> (<code>0</code>)</td></tr><tr><td>Density <code>N = 28</code></td><td><code>7 / 28</code> (<code>25.0%</code>, <code>223.86 kWh</code>)</td><td><strong><code>12 / 28</code> (<code>42.9%</code>, <code>196.65 kWh</code>)</strong></td><td><code>104.50 C</code> (<code>0</code>)</td></tr><tr><td>Density <code>N = 36</code></td><td><code>3 / 36</code> (<code>8.3%</code>, <code>394.04 kWh</code>)</td><td><strong><code>8 / 36</code> (<code>22.2%</code>, <code>400.10 kWh</code>)</strong></td><td><code>104.50 C</code> (<code>0</code>)</td></tr><tr><td>Density <code>N = 44</code></td><td><code>3 / 44</code> (<code>6.8%</code>, <code>572.59 kWh</code>)</td><td><strong><code>12 / 44</code> (<code>27.3%</code>, <code>607.08 kWh</code>)</strong></td><td><code>104.50 C</code> (<code>0</code>)</td></tr><tr><td>Ambient <code>peak = 28.0 C</code></td><td><code>35.7%</code> (<code>186.96 kWh</code>)</td><td><strong><code>53.6%</code> (<code>148.49 kWh</code>)</strong></td><td><code>104.50 C</code> (<code>0</code>)</td></tr><tr><td>Ambient <code>peak = 35.0 C</code></td><td><code>25.0%</code> (<code>223.86 kWh</code>)</td><td><strong><code>42.9%</code> (<code>196.65 kWh</code>)</strong></td><td><code>104.50 C</code> (<code>0</code>)</td></tr><tr><td>Ambient <code>peak = 40.0 C</code></td><td><code>14.3%</code> (<code>260.29 kWh</code>)</td><td><strong><code>25.0%</code> (<code>266.04 kWh</code>)</strong></td><td><code>104.50 C</code> (<code>0</code>)</td></tr></tbody></table>
+<p>Under severe grid capacity deficits (<code>N = 36</code> or <code>44</code> vehicles, or <code>40 C</code> heatwave with <code>N = 28</code>), total fleet demand exceeds the safe <code>kWh</code> throughput of a <code>150 kVA</code> transformer: <code>thermal_laxity_proportional</code> concentrates scarce energy onto achievable vehicles (<code>27.3%</code> vs <code>6.8%</code> completion at <code>N = 44</code>), leaving slightly larger unserved remainders on infeasible late arrivals (<code>607.08</code> vs <code>572.59 kWh</code>) rather than spreading small fractional charges across all EVs so nearly every vehicle misses its target.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Instantaneous Winding Overshoot From Sudden Ambient or Base-Load Spikes:</strong> If outdoor ambient temperature jumps or base building load spikes so <code>state.hot_spot_c()</code> reaches or exceeds <code>theta_hs_ceiling_c - safety_margin_c</code>, a one-step decay calculation could superficially permit small positive charging while cooling slightly. The explicit entry guard (<code>if state.hot_spot_c() &gt;= target_c: return 0.0</code>) forces zero EV power until the winding physically cools strictly below <code>target_c</code>.</li><li><strong>Infeasible Tight-Arrival Vehicles Causing Domino Starvation:</strong> Without Tier 3 separation, a single late vehicle arriving with <code>20 kWh</code> requested and <code>25</code> minutes left (<code>laxity_h &lt; 0</code>) would hold near-zero/negative laxity and command top priority until departure while failing its own deadline anyway. Routing <code>laxity_h &lt; -1e-6</code> exclusively into Tier 3 protects Tier 1 achievable deadlines unconditionally.</li><li><strong>Residual Power Conservation Near Rounding Boundaries:</strong> Fixed-weight proportional clamps without water-filling waste thermal headroom whenever urgent chargers saturate at <code>p_max_kw</code>. Active-set water-filling redistributes saturated excess up to <code>sum(caps)</code> exactly within machine precision (<code>1e-12 kW</code>).</li><li><strong>Steep Current Ramp Instabilities in Discrete Timesteps:</strong> Integrating <code>tau_w_min = 10</code> minutes with single-step Euler differences risks oscillatory drift across <code>dt_min = 5</code> minutes. Sub-stepping analytical exponential decay across five 1-minute slices preserves exact first-order response regardless of load jump amplitude.</li><li><strong>High-Reactive Base Load Distorting Power Limits:</strong> Treating feeder limits purely in active kW overlooks apparent kVA copper heating (<code>I^2 R</code>). Including both base reactive load and EV displacement power factor inside <code>S_tot</code> prevents apparent current overload.</li></ol>
+<h2>Verification Summary</h2>
+<p>All thermal ceiling invariants, power-conservation bounds, staggered-deadline dominance, heatwave interlocks, and deterministic traces passed local verification on Python <code>3.12</code> using standard library modules only:</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/energy-ctrl-0005/code -v</code>: <strong><code>Ran 7 tests in 0.030s — OK</code></strong>, confirming strict thermal monotonicity, zero ceiling breaches under sustained heavy load, exact <code>1e-9</code> water-filling conservation and EVSE clamping, urgency ranking vs high-laxity sessions, higher on-time completion and lower total shortfall than <code>thermal_round_robin</code>, zero-charge heatwave interlock at <code>42 C</code>, and trace determinism across repeated runs.</li><li><code>python -B disclosures/energy-ctrl-0005/code/benchmark.py</code>: produced all baseline and sweep metrics documented in Section 4 (<code>0</code> ceiling violations across every density and ambient test point).</li><li><code>tools/safety_and_redact.py</code>: confirmed zero redaction or policy findings (<code>[]</code>).</li><li><code>tools/desk.py render</code>, <code>tools/desk.py timestamp</code> (RFC 3161 TSA via <code>https://freetsa.org/tsr</code>), <code>tools/desk.py manifest</code>, and <code>tools/desk.py check</code> validate multi-page PDF structure, canonical payload SHA-256 binding, and full bundle integrity prior to merge.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>), with all thermal equations, unit tests, benchmark timings, and safety gates executed and verified against the committed code.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0005/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0005/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0005/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/energy-ctrl-0005/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

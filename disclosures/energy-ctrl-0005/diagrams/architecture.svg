@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Transformer-Thermal-Ceiling EV Fleet Scheduler with Laxity Allocation</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: energy-ctrl-0005 | IEEE C57.91 Thermal Guard &amp; Three-Tier Water-Filling</text>
+
+  <!-- Left: Grid & Telemetry Inputs -->
+  <rect x="28" y="84" width="235" height="175" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="145" y="108" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">1. Plant &amp; Fleet Telemetry</text>
+  <rect x="42" y="122" width="207" height="56" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Feeder &amp; Ambient State</text>
+  <text x="145" y="159" text-anchor="middle" font-size="10.5" fill="#334155">P_base(t), theta_amb(t), Q_ratio</text>
+  <rect x="42" y="190" width="207" height="56" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Active EV Sessions</text>
+  <text x="145" y="227" text-anchor="middle" font-size="10.5" fill="#334155">rem_kwh, dep_step, P_max, eta</text>
+
+  <!-- Bottom Left: Transformer Plant -->
+  <rect x="28" y="294" width="235" height="214" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <text x="145" y="318" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#991b1b">2. Transformer Thermal Model</text>
+  <rect x="42" y="334" width="207" height="58" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="145" y="354" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Two-State C57.91 Observer</text>
+  <text x="145" y="371" text-anchor="middle" font-size="10" fill="#334155">delta_oil (tau=120m) + delta_hs (10m)</text>
+  <rect x="42" y="404" width="207" height="88" rx="5" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="145" y="424" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Sub-Stepped Integration &amp; F_AA</text>
+  <text x="145" y="441" text-anchor="middle" font-size="10" fill="#334155">K = S_tot(P_base + P_ev) / S_rated</text>
+  <text x="145" y="457" text-anchor="middle" font-size="10" fill="#334155">T_hs = T_amb + delta_oil + delta_hs</text>
+  <text x="145" y="474" text-anchor="middle" font-size="10" fill="#991b1b">Hard Guard: T_hs &lt;= 105.0 C</text>
+
+  <!-- Center/Right Top: Thermal Ceiling Solver -->
+  <rect x="305" y="84" width="647" height="145" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="628" y="109" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#92400e">3. Monotonic Lookahead Bisection Cap Solver (compute_safe_ev_power_cap)</text>
+  <rect x="328" y="124" width="286" height="88" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="471" y="145" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Instantaneous Interlock &amp; Horizon</text>
+  <text x="471" y="164" text-anchor="middle" font-size="10.5" fill="#334155">If T_hs &gt;= (ceiling - margin): cap = 0</text>
+  <text x="471" y="182" text-anchor="middle" font-size="10.5" fill="#334155">Hi = max(0, site_kw_limit - P_base)</text>
+  <text x="471" y="199" text-anchor="middle" font-size="10.5" fill="#334155">Simulate g = 2 lookahead steps per probe</text>
+  <rect x="642" y="124" width="286" height="88" rx="6" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="785" y="145" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">42-Step Monotonic Bisection</text>
+  <text x="785" y="164" text-anchor="middle" font-size="10.5" fill="#334155">Solve max P_ev in [0, Hi] such that</text>
+  <text x="785" y="182" text-anchor="middle" font-size="10.5" fill="#334155">peak(T_hs(1..g)) &lt;= 104.5 C</text>
+  <text x="785" y="199" text-anchor="middle" font-size="10.5" fill="#15803d">Output: Safe Thermal Budget P_cap (kW)</text>
+
+  <!-- Center/Right Bottom: Three-Tier Laxity Allocator -->
+  <rect x="305" y="254" width="647" height="254" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="628" y="279" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#14532d">4. Three-Tier Feasible-First Laxity Water-Filling Allocator</text>
+
+  <rect x="326" y="296" width="194" height="122" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="423" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#991b1b">Tier 1: Urgent Feasible</text>
+  <text x="423" y="336" text-anchor="middle" font-size="10" fill="#1e293b">0 &lt;= laxity &lt;= 0.50 h</text>
+  <text x="423" y="354" text-anchor="middle" font-size="10" fill="#1e293b">w = r_req / (lax + 0.05)</text>
+  <text x="423" y="372" text-anchor="middle" font-size="10" fill="#334155">Water-fill up to P_cap</text>
+  <text x="423" y="390" text-anchor="middle" font-size="10" fill="#334155">Prevents missed tight</text>
+  <text x="423" y="405" text-anchor="middle" font-size="10" fill="#334155">departure deadlines</text>
+
+  <rect x="532" y="296" width="194" height="122" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="629" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">Tier 2: Normal Feasible</text>
+  <text x="629" y="336" text-anchor="middle" font-size="10" fill="#1e293b">laxity &gt; 0.50 h</text>
+  <text x="629" y="354" text-anchor="middle" font-size="10" fill="#1e293b">w = r_req / (lax + 0.15)</text>
+  <text x="629" y="372" text-anchor="middle" font-size="10" fill="#334155">Water-fill remaining P_cap</text>
+  <text x="629" y="390" text-anchor="middle" font-size="10" fill="#334155">Proportional headroom</text>
+  <text x="629" y="405" text-anchor="middle" font-size="10" fill="#334155">for shift flexibility</text>
+
+  <rect x="738" y="296" width="194" height="122" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="835" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#475569">Tier 3: Late Overflow</text>
+  <text x="835" y="336" text-anchor="middle" font-size="10" fill="#1e293b">laxity &lt; 0 (infeasible)</text>
+  <text x="835" y="354" text-anchor="middle" font-size="10" fill="#1e293b">w = r_req (spillover)</text>
+  <text x="835" y="372" text-anchor="middle" font-size="10" fill="#334155">Uses leftover P_cap only;</text>
+  <text x="835" y="390" text-anchor="middle" font-size="10" fill="#334155">avoids domino-starving</text>
+  <text x="835" y="405" text-anchor="middle" font-size="10" fill="#334155">achievable vehicles</text>
+
+  <rect x="326" y="434" width="606" height="58" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" />
+  <text x="629" y="456" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Per-EVSE Dispatch Setpoints {P_ev_i(t)} -&gt; Sum &lt;= P_cap &amp; Energy Conservation</text>
+  <text x="629" y="476" text-anchor="middle" font-size="10.5" fill="#334155">Exact O(n^2) active-set water-filling clamps each EV to min(P_max_i, rem_kwh / (eta * dt))</text>
+
+  <!-- Arrows -->
+  <line x1="263" y1="150" x2="303" y2="150" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="263" y1="220" x2="303" y2="340" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="263" y1="362" x2="303" y2="195" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)" />
+  <line x1="628" y1="229" x2="628" y2="252" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <path d="M 326 463 L 265 463" fill="none" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+</svg>

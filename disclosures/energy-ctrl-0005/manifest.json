@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "energy-ctrl-0005",
+  "track": "energy-ctrl",
+  "cpc": [
+    "H02J 7/00",
+    "B60L 53/63",
+    "Y02T 10/70"
+  ],
+  "title": "Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation",
+  "abstract": "Unsynchronized workplace and depot EV charging overheats distribution transformers while naive round-robin throttling misses early-departure deadlines. Coupling an IEEE-style top-oil thermal ceiling model with deadline-laxity proportional current allocation protects transformers while maximizing on-time charge completion.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-18T08:21:15Z",
+  "published_at_ct": "2026-12-18T02:21:15-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "6b8c8d02749fec345aa582a34d5af9d5bca2964a3519a8a41cc54958451c5d81",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-18T08:21:14Z",
+  "files": [
+    {
+      "path": "disclosures/energy-ctrl-0005/code/benchmark.py",
+      "bytes": 5486,
+      "sha256": "5b8dbb95ff0d6e641c875c4581972281c7987044c0155143f1f4a7a42f233bde"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0005/code/ev_thermal_scheduler.py",
+      "bytes": 13552,
+      "sha256": "4d3c8fa02cd159e0c4cf3743a2243126088ae3d461860953554dcf7ef74aebd0"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0005/code/test_ev_thermal_scheduler.py",
+      "bytes": 5760,
+      "sha256": "37e9ddb346c4dcc59b0b5fbf1e8a6c4160fab8abab5409c3d72dbb5683fa631f"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0005/diagrams/architecture.svg",
+      "bytes": 8576,
+      "sha256": "1e714086820857f8663c63859ffe683968d1c45a13e7803b2d0b243365d06f5d"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0005/disclosure.md",
+      "bytes": 17458,
+      "sha256": "f903380b17cd9a054794415a1166fb6970c1fdd5f025f5f7097d0510961d7a23"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0005/disclosure.pdf",
+      "bytes": 380236,
+      "sha256": "63651f9f780c807b2c80220f09be71ad43fe31d42ce601e0f7978429d00fb874"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0005/prior_art_report.json",
+      "bytes": 4671,
+      "sha256": "af2681cb7629074a02ce935eaf6d302319eb4c416e59a608e379323230f5c392"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0005/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "a2fe8a4297bca2bc80e9d767c1187fd6d06593dd9190b368a628f431fc220999"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0005/timestamp_proof.json",
+      "bytes": 1259,
+      "sha256": "c7973dfb28fd5101a30347b9d8f7403157bb840c30aa81c2ebf0da0259b9a4a3"
+    },
+    {
+      "path": "docs/disclosures/energy-ctrl-0005/index.html",
+      "bytes": 37231,
+      "sha256": "0e90fc65529a504b9d0469d9b114460e5277cdb8cf799e385d68ca11a1cf8de0"
+    }
+  ]
+}

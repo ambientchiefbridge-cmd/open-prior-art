@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "energy-ctrl-0005",
+  "track": "energy-ctrl",
+  "candidate_title": "Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation",
+  "scanned_at_utc": "2026-12-18T08:19:12Z",
+  "queries_run": [
+    "EV fleet charging scheduler transformer thermal ceiling deadline laxity",
+    "top oil temperature constrained electric vehicle charging allocation",
+    "least laxity proportional charging depot transformer protection"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 11,
+  "max_overlap_score": 0.0351,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2501.06679v1",
+      "title": "Coordinated Deliverable Energy Flexibility from EV Aggregators in Distribution Networks",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2501.06679v1",
+      "snippet": "This paper presents a coordinated framework to optimize electric vehicle (EV) charging considering grid constraints and system uncertainties. The proposed framework consists of two optimization models. In particular, the distribution system operator (DSO) solves the first model to optimize the amount of deliverable energy flexibility that can be obtained from EV aggregators. To address the uncerta",
+      "overlap_score": 0.0351
+    },
+    {
+      "source": "arxiv",
+      "id": "2110.06441v2",
+      "title": "Incentive-aware Electric Vehicle Routing Problem: a Bi-level Model and a Joint Solution Algorithm",
+      "year": 2021,
+      "url": "http://arxiv.org/abs/2110.06441v2",
+      "snippet": "Fixed pickup and delivery times can strongly limit the performance of freight transportation. Against this backdrop, fleet operators can use compensation mechanisms such as monetary incentives to buy delay time from their customers, in order to improve the fleet efficiency and ultimately minimize the costs of operation. To make the most of such an operational model, the fleet activities and the in",
+      "overlap_score": 0.0321
+    },
+    {
+      "source": "arxiv",
+      "id": "2608.00679v1",
+      "title": "HetGPS: Scalable Graph Multi-Agent Reinforcement Learning with Physics-Anchored Adaptive Safety for EV Charging",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2608.00679v1",
+      "snippet": "Safety interventions for large populations of network-coupled agents must protect shared constraints without unnecessarily overriding task-oriented policy decisions. We present HetGPS, a hybrid graph-control framework synergizing learned graph risk with physics-anchored correction by separating intervention magnitude from corrective direction. An action-conditioned graph residual model schedules s",
+      "overlap_score": 0.0214
+    },
+    {
+      "source": "arxiv",
+      "id": "2102.02677v2",
+      "title": "BATTPOWER Application: Large-Scale Integration of EVs in an Active Distribution Grid -- A Norwegian Case Study",
+      "year": 2021,
+      "url": "http://arxiv.org/abs/2102.02677v2",
+      "snippet": "In this paper, we introduce an application of a high-performance MultiPeriod AC Optimal Power Flow (MPOPF) solver, called \"BATTPOWER\", to simulate active distribution grids for a near-future scenario. A large-scale Norwegian distribution grid along with a large population of Electric Vehicles (EV) are here taken as the case-study. We suggest and analyse three operational strategies (in terms of co",
+      "overlap_score": 0.0111
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3390/s26175403",
+      "title": "Intelligent Perception, Decision-Making and Actuation Technologies for Precision Agrochemical Spraying: Current Advances and Future Perspectives",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/s26175403",
+      "snippet": "This review summarizes recent advances in intelligent spraying systems for precision agriculture. It focuses on the three interconnected components of perception, decision-making, and actuation, and compares the sensing characteristics of 2D planar field crops and three-dimensional orchard canopies. Particular emphasis is placed on evaluating the target recognition capabilities and physical limita",
+      "overlap_score": 0.011
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
