@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "open-bio-0005",
+  "track": "open-bio",
+  "cpc": [
+    "G16B 45/00",
+    "B01L 3/02",
+    "G05B 19/418"
+  ],
+  "title": "Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints",
+  "abstract": "Open-source benchtop pipetting robots waste plastic tips and expensive reagents when aspiration/dispense transfers are executed in naive row order. Modeling reagent compatibility as a directed contamination graph and solving tip-batching with dead-volume pooling cuts reagent waste safely.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-18T08:26:57Z",
+  "published_at_ct": "2026-12-18T02:26:57-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "59c0f861eba8c41b6084674ecff3d443092625b17d638af487283b873e9a2661",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-18T08:26:57Z",
+  "files": [
+    {
+      "path": "disclosures/open-bio-0005/code/benchmark.py",
+      "bytes": 6326,
+      "sha256": "ef57d10e803bab5a10db735fbb2dbd45cd80894fb16f410ecee5f878e7593a3c"
+    },
+    {
+      "path": "disclosures/open-bio-0005/code/plate_scheduler.py",
+      "bytes": 21695,
+      "sha256": "cc6bb0cce0973720eff07d5cb5eed8064ce08b096d25bb02b268788c92ea22f7"
+    },
+    {
+      "path": "disclosures/open-bio-0005/code/test_plate_scheduler.py",
+      "bytes": 7463,
+      "sha256": "139a6d50ac44250f45cb17962ca35a27f2987c470845748e5fa5ce4777d07621"
+    },
+    {
+      "path": "disclosures/open-bio-0005/diagrams/architecture.svg",
+      "bytes": 7835,
+      "sha256": "b5f06f3f50a37c51e6999e42efa4d74bfa3018231e67e3c289e08980e66db703"
+    },
+    {
+      "path": "disclosures/open-bio-0005/disclosure.md",
+      "bytes": 17397,
+      "sha256": "38d4f96076581f8413e7f29cffc867b54305e126953bddbe5f6396da0e7846a3"
+    },
+    {
+      "path": "disclosures/open-bio-0005/disclosure.pdf",
+      "bytes": 375514,
+      "sha256": "0188cda8d6ee3ac365fb7b79e80c135acc647ff2803de99ed27d87162c844b16"
+    },
+    {
+      "path": "disclosures/open-bio-0005/prior_art_report.json",
+      "bytes": 4650,
+      "sha256": "b93f16f21aea14ae351a032ffac271c488b246090ed7ce64247735980a5a2323"
+    },
+    {
+      "path": "disclosures/open-bio-0005/timestamp.tsr",
+      "bytes": 4661,
+      "sha256": "66c45cd8abdb9eeb5b404099eb7422175b6d36c8de0432a56ccc7f04da5eca25"
+    },
+    {
+      "path": "disclosures/open-bio-0005/timestamp_proof.json",
+      "bytes": 1249,
+      "sha256": "300adc0d0c926a1f6a9813946084427e138b5535ee1a50297db3533b83886978"
+    },
+    {
+      "path": "docs/disclosures/open-bio-0005/index.html",
+      "bytes": 36592,
+      "sha256": "166fa4fc8cf3f33c620e0e91349cd7f03051b94ec18a72d0a3deb36c00fdd463"
+    }
+  ]
+}

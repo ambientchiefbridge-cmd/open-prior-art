@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>open-bio-0005 - Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints</title>
+<meta name="citation_title" content="Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-18">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0005/disclosure.pdf">
+<meta name="citation_keywords" content="open-bio, defensive publication, prior art, G16B 45/00, B01L 3/02, G05B 19/418">
+<meta name="DC.identifier" content="open-bio-0005">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Open-source benchtop pipetting robots waste plastic tips and expensive reagents when aspiration/dispense transfers are executed in naive row order. Modeling reagent compatibility as a directed contamination graph and solving tip-batching with dead-volume pooling cuts reagent waste safely.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "open-bio-0005", "headline": "Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints", "description": "Open-source benchtop pipetting robots waste plastic tips and expensive reagents when aspiration/dispense transfers are executed in naive row order. Modeling reagent compatibility as a directed contamination graph and solving tip-batching with dead-volume pooling cuts reagent waste safely.", "datePublished": "2026-12-18", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "open-bio, defensive publication, prior art, G16B 45/00, B01L 3/02, G05B 19/418", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0005/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0005/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>open-bio-0005</code></td><th>Publication Date (UTC)</th><td>2026-12-18</td></tr>
+    <tr><th>Domain Track</th><td><code>open-bio</code></td><th>CPC Classifications</th><td>G16B 45/00, B01L 3/02, G05B 19/418</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>cf08faeec6029514848d13cd6d918de3e9817548cd1a73d98e82335bc5f5badd</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints</h1>
+<p><strong>Disclosure ID:</strong> <code>open-bio-0005</code> <strong>Domain Track:</strong> <code>open-bio</code> <strong>CPC Classifications:</strong> <code>G16B 45/00</code>, <code>B01L 3/02</code>, <code>G05B 19/418</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Benchtop open-source automated pipetting robots execute microplate calibration curves, combinatorial buffer titrations, and screening transfers across <code>96</code>-well and <code>384</code>-well formats. When a user supplies an ungrouped CSV or JSON transfer table and executes instructions sequentially in input row order, two distinct consumables inefficiencies compound quickly:</p>
+<ol><li><strong>Unbounded Plastic Tip Consumption Under Naive and Greedy Grouping:</strong> Picking a fresh disposable filter tip for every single transfer wastes hundreds of sterile tips on one calibration plate (<code>288</code> or <code>416</code> tips), driving hardware stoppages to swap tip racks mid-protocol and generating unnecessary single-use laboratory waste.</li><li><strong>Compounded Multi-Aspiration Dead-Volume Reagent Loss:</strong> Simply grouping transfers by reagent onto one reused tip saves tips yet still loses massive reagent volume if the scheduler performs separate individual aspirations (<code>volume_i + dead_vol_ul</code> cushion) for every destination well. Each standalone aspiration requires a trailing blow-out cushion (<code>10–25 uL</code>) inside the tip cone to maintain volumetric precision, wasting more reagent in blowout residue across <code>48–96</code> wells than is dispensed into wells. Worse, naive cross-reagent tip reuse risks invisible backflow or source-stock dilution whenever tips contact wetted assay wells or step backwards down dilution gradients.</li></ol>
+<p>Published laboratory automation literature examines multi-axis imaging-integrated hardware platforms, protein condensation protocols, depth-filter mAb purification mimics, experimental data provenance chains, and automated nanoscale chemistry without specifying an exact combination of transitive-ancestor-guarded directed contamination graph constraints, air-dispense vs wet-contact partition ordering, First-Fit Decreasing (FFD) multi-dispense dead-volume pooling, Kuhn bipartite-matching minimum DAG path-cover tip chaining, and an independent replay invariant checker in open standard-library Python. <em>An integrated platform for liquid handling and cell imaging in life science applications</em> (EuropePMC, 2025, <a href="https://doi.org/10.1038/s41467-025-66269-8">https://doi.org/10.1038/s41467-025-66269-8</a>) presents a physical five-axis robot uniting pipetting and microscopy rather than a formal DAG path-cover and FFD multi-dispense scheduler with independent invariant verification. <em>Small-angle X-ray scattering experiments of monodisperse intrinsically disordered protein samples close to the solubility limit</em> (EuropePMC, 2021, <a href="https://doi.org/10.1016/bs.mie.2020.07.002">https://doi.org/10.1016/bs.mie.2020.07.002</a>) describes biomolecular sample preparation outside algorithmic tip-reuse scheduling. <em>Automation of an integrated micro-scale platform for monoclonal antibody process development by incorporation of a depth filter mimic</em> (EuropePMC, 2026, <a href="https://doi.org/10.1002/btpr.70077">https://doi.org/10.1002/btpr.70077</a>) addresses robotic filtration chromatography workflow integration rather than multi-dispense cushion pooling across directed reagent ladders. <em>Full-process optimization of high-throughput experimental data quality</em> (EuropePMC, 2026, <a href="https://doi.org/10.1039/d6sc06731j">https://doi.org/10.1039/d6sc06731j</a>) studies experiment metadata traceability pipelines rather than dead-volume combinatorial optimization. <em>Nanoscale Direct-to-Biology Optimization of Cdk2 Inhibitors</em> (EuropePMC, 2026, <a href="https://doi.org/10.1021/acs.jmedchem.5c03614">https://doi.org/10.1021/acs.jmedchem.5c03614</a>) investigates acoustic and miniaturized synthesis assays rather than contamination-graph-constrained tip-sharing schedulers for air-displacement pipettes.</p>
+<p>This disclosure specifies and verifies <code>ContaminationGraph</code>, <code>schedule_dag_pooled</code>, baseline comparators <code>schedule_naive_row_order</code> and <code>schedule_reagent_grouped_unpooled</code>, and independent instruction auditor <code>verify_plan_invariants</code>, achieving exact mass balance, zero contamination violations, <code>82%–86%</code> dead-volume reagent savings, and <code>91%–99%</code> plastic tip savings across representative microplate layouts.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Dead-Volume-Minimizing Plate Scheduler with DAG Tip-Reuse Constraints</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: open-bio-0005 | FFD Dead-Volume Pooling &amp; Exact Kuhn Path Cover</text>
+
+  <!-- Left: Inputs -->
+  <rect x="28" y="84" width="235" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="145" y="108" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">1. Transfer &amp; Graph Inputs</text>
+  <rect x="42" y="122" width="207" height="62" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Plate TransferSpecs</text>
+  <text x="145" y="159" text-anchor="middle" font-size="10.5" fill="#334155">reagent, well, volume_ul,</text>
+  <text x="145" y="175" text-anchor="middle" font-size="10.5" fill="#334155">contact_dispense flag</text>
+  <rect x="42" y="196" width="207" height="64" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="216" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">ContaminationGraph</text>
+  <text x="145" y="233" text-anchor="middle" font-size="10.5" fill="#334155">Directed ladders (u -&gt; v) &amp;</text>
+  <text x="145" y="249" text-anchor="middle" font-size="10.5" fill="#334155">protected sterile stock set</text>
+
+  <!-- Bottom Left: Partition & Oversized Split -->
+  <rect x="28" y="305" width="235" height="203" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="145" y="329" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#92400e">2. Chunking &amp; Isolation</text>
+  <rect x="42" y="344" width="207" height="68" rx="5" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="145" y="364" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Capacity-Safe Splitting</text>
+  <text x="145" y="381" text-anchor="middle" font-size="10" fill="#334155">usable = tip_cap - dead_vol</text>
+  <text x="145" y="397" text-anchor="middle" font-size="10" fill="#334155">Split transfers &gt; usable cap</text>
+  <rect x="42" y="424" width="207" height="70" rx="5" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="145" y="444" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Air vs Wet-Contact Split</text>
+  <text x="145" y="461" text-anchor="middle" font-size="10" fill="#334155">Non-contact batched first;</text>
+  <text x="145" y="477" text-anchor="middle" font-size="10" fill="#334155">wet contacts isolated last</text>
+
+  <!-- Center/Right Top: FFD Pooling + DAG Path Cover -->
+  <rect x="305" y="84" width="647" height="256" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="628" y="109" text-anchor="middle" font-size="15" font-weight="bold" fill="#14532d">3. Two-Stage Optimization Pipeline (schedule_dag_pooled)</text>
+
+  <rect x="328" y="126" width="286" height="118" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="471" y="148" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Stage A: FFD Multi-Dispense Pooling</text>
+  <text x="471" y="168" text-anchor="middle" font-size="10.5" fill="#1e293b">Group clean transfers by reagent</text>
+  <text x="471" y="185" text-anchor="middle" font-size="10.5" fill="#1e293b">First-Fit Decreasing bins &lt;= usable_cap</text>
+  <text x="471" y="202" text-anchor="middle" font-size="10.5" fill="#1e293b">1 aspiration sum(vol)+dead_vol per pool</text>
+  <text x="471" y="222" text-anchor="middle" font-size="10.5" fill="#15803d">Cuts dead-vol waste &gt;82% vs unpooled</text>
+
+  <rect x="642" y="126" width="286" height="118" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="785" y="148" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Stage B: DAG Kuhn Path Cover</text>
+  <text x="785" y="168" text-anchor="middle" font-size="10.5" fill="#1e293b">Kahn topo rank over allowed_edges</text>
+  <text x="785" y="185" text-anchor="middle" font-size="10.5" fill="#1e293b">Transitive ancestor closure guard</text>
+  <text x="785" y="202" text-anchor="middle" font-size="10.5" fill="#1e293b">Exact Kuhn bipartite max matching</text>
+  <text x="785" y="222" text-anchor="middle" font-size="10.5" fill="#15803d">Min tip chains + BLOWOUT_WASTE sync</text>
+
+  <rect x="328" y="260" width="600" height="64" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.2" />
+  <text x="628" y="284" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">Emitted Deck Instruction Stream (LiquidCommand)</text>
+  <text x="628" y="305" text-anchor="middle" font-size="10.5" fill="#334155">PICK_TIP -&gt; [ASPIRATE -&gt; DISPENSE* -&gt; BLOWOUT_WASTE]* -&gt; DROP_TIP (clean chains then wet tips)</text>
+
+  <!-- Bottom Right: Independent Safety Replay Verifier -->
+  <rect x="305" y="366" width="647" height="142" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+  <text x="628" y="391" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#991b1b">4. Independent Invariant Replay Verifier (verify_plan_invariants)</text>
+  <rect x="328" y="408" width="286" height="84" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="471" y="428" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Contamination &amp; Reservoir Gate</text>
+  <text x="471" y="446" text-anchor="middle" font-size="10" fill="#334155">Tracks cumulative history H_tip</text>
+  <text x="471" y="463" text-anchor="middle" font-size="10" fill="#334155">Enforces protected_sources &amp; edges</text>
+  <text x="471" y="480" text-anchor="middle" font-size="10" fill="#334155">Wet contact absorbs well reagents</text>
+  <rect x="642" y="408" width="286" height="84" rx="6" fill="#ffffff" stroke="#fca5a5" stroke-width="1.2" />
+  <text x="785" y="428" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Physical Volume &amp; Mass Balance</text>
+  <text x="785" y="446" text-anchor="middle" font-size="10" fill="#334155">Cushion residual &gt;= dead_vol_ul</text>
+  <text x="785" y="463" text-anchor="middle" font-size="10" fill="#334155">Tip load &lt;= tip_capacity_ul</text>
+  <text x="785" y="480" text-anchor="middle" font-size="10" fill="#15803d">Exact per-(well, reagent) uL audit</text>
+
+  <!-- Arrows -->
+  <line x1="145" y1="274" x2="145" y2="303" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="263" y1="395" x2="326" y2="200" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="614" y1="185" x2="640" y2="185" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="628" y1="244" x2="628" y2="258" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="628" y1="324" x2="628" y2="364" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)" />
+</svg><figcaption>Dead-Volume-Minimizing Plate Scheduler Architecture</figcaption></figure>
+<p>Scheduling and verification execute sequentially across four decoupled stages operating purely on abstract well/reagent transfer graphs:</p>
+<ol><li><strong>Directed Contamination Model &amp; Protected Sources (<code>ContaminationGraph</code>):</strong> Liquid compatibility follows a strict default-deny directed graph over reagent names (<code>u -&gt; v</code> in <code>allowed_edges</code> permits a tip holding trace residue of <code>u</code> to subsequently touch or aspirate <code>v</code>), augmented with <code>protected_sources</code> (master reservoirs such as <code>"water"</code> or <code>"tris_buffer"</code> that block any tip carrying prior foreign history even if downstream dilutions exist) and optional <code>forbid_same_reagent_reuse</code>. Helper <code>ContaminationGraph.from_ladders(...)</code> constructs safe transitive closures along ordered concentration ladders (<code>water -&gt; pbs_buffer -&gt; calibrant_1 -&gt; calibrant_2 -&gt; calibrant_3</code>) without blending separate branches.</li><li><strong>Oversized Splitting &amp; Air/Contact Partitioning (<code>_split_oversized</code>):</strong> Every requested <code>TransferSpec</code> exceeding single-stroke usable tip capacity <code>usable_cap = tip_capacity_ul - dead_vol_ul</code> is deterministically split into valid strokes <code>&lt;= usable_cap</code>. Remaining strokes partition strictly into non-contact blowout dispenses (<code>contact_dispense = False</code>) scheduled first and wet immersion dispenses (<code>contact_dispense = True</code>) isolated last onto dedicated single-use tips. Ordering clean multi-dispenses ahead of wet-well immersions guarantees tips serving source reservoirs never pick up pooled well mixtures.</li><li><strong>FFD Dead-Volume Pooling &amp; Exact DAG Tip Path Cover (<code>schedule_dag_pooled</code>):</strong> Within each clean reagent ordered by Kahn topological rank <code>ranks[r]</code>, transfers sort deterministically by <code>(-volume_ul, dest_well, transfer_id)</code> and pack into multi-dispense pools via First-Fit Decreasing (FFD) up to <code>usable_cap</code>. Instead of charging <code>dead_vol_ul</code> per transfer, each pooled batch performs one <code>ASPIRATE(sum(batch) + dead_vol_ul)</code> followed by sequential <code>DISPENSE</code> commands. Next, Stage B constructs a DAG across sorted clean pools adding edge <code>pool_i -&gt; pool_j</code> whenever <code>(i &lt; j)</code> passes <code>forbid_same_reagent_reuse</code>, <code>protected_sources</code>, and full transitive ancestor closure <code>all(a == reg_j or (a, reg_j) in allowed_edges for a in reagent_ancestors[reg_i])</code>. Exact Kuhn maximum bipartite matching (<code>_kuhn_min_path_cover</code>) collapses pools into the minimum number of physical plastic tip chains, emitting explicit <code>BLOWOUT_WASTE</code> resets between consecutive pools on a shared tip.</li><li><strong>Independent Replay Audit Gate (<code>verify_plan_invariants</code>):</strong> Before any command sequence is accepted, a stateless interpreter replays every <code>PICK_TIP</code>, <code>ASPIRATE</code>, <code>DISPENSE</code>, <code>BLOWOUT_WASTE</code>, and <code>DROP_TIP</code> command step-by-step against the input transfer table, independently auditing cumulative tip exposure set <code>history</code>, source/well compatibility, cushion floor <code>tip_vol &gt;= dead_vol_ul</code>, tip capacity bounds, tip retirement completeness, and exact <code>(well, reagent)</code> volume conservation within <code>1e-6 uL</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Minimum Path Cover via Kuhn Bipartite Matching Under Transitive Safety</h3>
+<p>Because pooled clean batches are ordered first by deterministic Kahn topological depth <code>(ranks[reg], pool_idx)</code> over compatible transitions (<code>u -&gt; v</code>), every feasible reuse transition moves strictly forward (<code>i &lt; j</code>), guaranteeing an acyclic DAG over vertices <code>V = {0 .. M - 1}</code>. By Dilworth and König-Hall's theorem on DAGs, a matching of size <code>K</code> in the derived bipartite graph <code>V_out x V_in</code> yields a partition of all <code>M</code> pools into <code>M - K</code> vertex-disjoint directed paths—which equals the exact minimum number of disposable tips:</p>
+<pre><code>Reagent ancestor closure:
+  for r sorted by topological rank:
+      Anc[r] = {r} union Union_{p : (p, r) in allowed_edges} Anc[p]
+
+Pool DAG edge rule (i &lt; j):
+  permit edge (i -&gt; j) iff:
+    (reg_i == reg_j and reg_i not in forbid_same_reagent_reuse)
+    OR (ranks[reg_i] &lt; ranks[reg_j]
+        and reg_j not in protected_sources
+        and all(a == reg_j or (a, reg_j) in allowed_edges for a in Anc[reg_i]))
+
+Exact tip count = |chains| = M - size(Kuhn_Max_Bipartite_Matching(V, E))</code></pre>
+<p>Precomputing <code>Anc[reg_i]</code> closes an otherwise subtle multi-hop safety gap: even if <code>(u -&gt; v)</code> and <code>(v -&gt; w)</code> are individually declared edges, a three-step chain <code>u -&gt; v -&gt; w</code> would violate strict pairwise compatibility unless <code>(u -&gt; w)</code> also holds. Checking <code>Anc[reg_i]</code> prevents hidden indirect leakage across branching ladders.</p>
+<h3>Wet-Well Contact Immersion Rule vs Air Dispense</h3>
+<p>In <code>verify_plan_invariants</code>, liquid-contact contamination tracking separates two physical regimes:</p>
+<pre><code>On DISPENSE(tip, reagent=r, well=w, vol, contact):
+  require tip_vol - vol &gt;= dead_vol_ul - 1e-6
+  if contact and well_contents[w] non-empty:
+      foreign = tip.history - {r}
+      require for every h in foreign:
+          h in well_contents[w] or all((h, existing) in allowed_edges for existing in well_contents[w])
+      tip.history = tip.history union keys(well_contents[w])</code></pre>
+<p>When a dedicated single-reagent tip holds <code>history == {r}</code>, <code>foreign</code> is empty so dipping into intended assay wells adds zero foreign contamination—yet <code>tip.history</code> immediately absorbs all contents of well <code>w</code>. Any later attempt to re-aspirate clean <code>r</code> or reuse that tip in another well triggers a deterministic <code>contamination violation</code>.</p>
+<table class="body"><thead><tr><th>Operating Parameter</th><th>Reference Default</th><th>Constraint / Physical Role</th></tr></thead><tbody><tr><td><code>tip_capacity_ul</code></td><td><code>200.0</code> uL</td><td>Nominal disposable pipette tip maximum aspirate volume</td></tr><tr><td><code>dead_vol_ul</code></td><td><code>15.0</code> uL</td><td>Trailing precision cushion retained after final pooled dispense</td></tr><tr><td><code>usable_cap</code></td><td><code>185.0</code> uL</td><td><code>tip_capacity_ul - dead_vol_ul</code>; governs oversized splitting &amp; FFD bins</td></tr><tr><td><code>volume_tolerance_ul</code></td><td><code>1e-6</code> uL</td><td>Maximum allowed <code>(well, reagent)</code> mass-balance discrepancy</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<h3>Worked Example (<code>pbs_buffer -&gt; calibrant_1 -&gt; calibrant_2 -&gt; calibrant_3</code>)</h3>
+<p>Suppose a calibration protocol requests <code>16</code> clean dispenses of <code>pbs_buffer</code> (<code>20 uL</code> each, total <code>320 uL</code>) plus <code>40 uL</code> each of <code>calibrant_1</code>, <code>calibrant_2</code>, and <code>calibrant_3</code> along an ascending concentration ladder under <code>tip_capacity_ul = 200 uL</code> and <code>dead_vol_ul = 15 uL</code> (<code>usable_cap = 185 uL</code>):</p>
+<ol><li><strong>Row-Order Baseline (<code>schedule_naive_row_order</code>):</strong> Executes <code>19</code> fresh tips and <code>19</code> individual aspirations (<code>35 uL</code> or <code>55 uL</code> each), discarding <code>19 * 15 = 285 uL</code> dead-volume reagent.</li><li><strong>Reagent-Grouped Baseline (<code>schedule_reagent_grouped_unpooled</code>):</strong> Drops tip count to <code>4</code> tips (<code>1</code> per reagent) via intra-reagent blowout reuse, yet still executes <code>19</code> separate aspirations wasting exact <code>285 uL</code> reagent cushion (<code>0%</code> reagent savings).</li><li><strong>Proposed (<code>schedule_dag_pooled</code>):</strong> FFD packs <code>16 * 20 uL = 320 uL</code> of <code>pbs_buffer</code> cleanly into <strong><code>2</code> multi-dispense pools</strong> (<code>9 * 20 = 180 uL</code> + <code>7 * 20 = 140 uL</code>), reducing <code>pbs_buffer</code> aspirations from <code>16</code> down to <code>2</code> (<code>30 uL</code> wasted instead of <code>240 uL</code>). Next, Kuhn matching links all five pools <code>(pbs_0 -&gt; pbs_1 -&gt; cal1 -&gt; cal2 -&gt; cal3)</code> into <strong><code>1</code> single contamination-safe DAG tip chain</strong> (confirmed explicitly by <code>test_dag_bipartite_chaining_reduces_tip_count_safely</code> where four ladder pools execute on <code>tips_used = 1</code> with <code>0</code> violations).</li></ol>
+<h3>Measured Benchmark Comparison (<code>benchmark.py</code>, 96-Well &amp; 384-Well Assays)</h3>
+<p>Running <code>python -B disclosures/open-bio-0005/code/benchmark.py</code> audits all three schedulers against <code>verify_plan_invariants</code> (<code>0</code> violations across every scenario):</p>
+<table class="body"><thead><tr><th>Benchmark Scenario</th><th>Scheduler</th><th>Invariant Violations</th><th>Tips Used (vs Naive)</th><th>Aspirations</th><th>Dead-Volume Wasted (vs Naive)</th><th>Total Dispensed</th><th>Schedule Time</th></tr></thead><tbody><tr><td><code>96well_calibration</code> (<code>288</code> xfers)</td><td><code>naive_row_order</code></td><td><code>0</code></td><td><code>288</code> (<code>0.0%</code>)</td><td><code>288</code></td><td><code>4,320.0 uL</code> (<code>0.0%</code>)</td><td><code>6,900.0 uL</code></td><td><code>0.50 ms</code></td></tr><tr><td><code>96well_calibration</code> (<code>288</code> xfers)</td><td><code>grouped_unpooled</code></td><td><code>0</code></td><td><code>6</code> (<code>-97.92%</code>)</td><td><code>288</code></td><td><code>4,320.0 uL</code> (<code>0.0%</code>)</td><td><code>6,900.0 uL</code></td><td><code>0.37 ms</code></td></tr><tr><td><code>96well_calibration</code> (<code>288</code> xfers)</td><td><strong><code>proposed_dag_pooled</code></strong></td><td><strong><code>0</code></strong></td><td><strong><code>3</code> (<code>-98.96%</code>)</strong></td><td><strong><code>42</code></strong></td><td><strong><code>630.0 uL</code> (<code>-85.42%</code>)</strong></td><td><code>6,900.0 uL</code></td><td><code>0.56 ms</code></td></tr><tr><td><code>384well_mixed_screen</code> (<code>416</code> xfers)</td><td><code>naive_row_order</code></td><td><code>0</code></td><td><code>416</code> (<code>0.0%</code>)</td><td><code>416</code></td><td><code>6,240.0 uL</code> (<code>0.0%</code>)</td><td><code>7,422.0 uL</code></td><td><code>0.64 ms</code></td></tr><tr><td><code>384well_mixed_screen</code> (<code>416</code> xfers)</td><td><code>grouped_unpooled</code></td><td><code>0</code></td><td><code>39</code> (<code>-90.63%</code>)</td><td><code>416</code></td><td><code>6,240.0 uL</code> (<code>0.0%</code>)</td><td><code>7,422.0 uL</code></td><td><code>0.56 ms</code></td></tr><tr><td><code>384well_mixed_screen</code> (<code>416</code> xfers)</td><td><strong><code>proposed_dag_pooled</code></strong></td><td><strong><code>0</code></strong></td><td><strong><code>34</code> (<code>-91.83%</code>)</strong></td><td><strong><code>74</code></strong></td><td><strong><code>1,110.0 uL</code> (<code>-82.21%</code>)</strong></td><td><code>7,422.0 uL</code></td><td><code>0.68 ms</code></td></tr></tbody></table>
+<h3>Dead-Volume Cushion Sensitivity Sweep (<code>96well_calibration</code>, <code>tip_capacity = 200 uL</code>)</h3>
+<table class="body"><thead><tr><th>Trailing Dead Cushion</th><th>Naive Tips / Waste</th><th>Grouped Unpooled Tips / Waste</th><th>Proposed DAG Pooled Tips / Waste (Savings)</th></tr></thead><tbody><tr><td><code>10.0 uL</code></td><td><code>288</code> tips / <code>2,880 uL</code></td><td><code>6</code> tips / <code>2,880 uL</code></td><td><strong><code>3</code> tips / <code>390 uL</code> (<code>-86.46%</code>)</strong></td></tr><tr><td><code>15.0 uL</code></td><td><code>288</code> tips / <code>4,320 uL</code></td><td><code>6</code> tips / <code>4,320 uL</code></td><td><strong><code>3</code> tips / <code>630 uL</code> (<code>-85.42%</code>)</strong></td></tr><tr><td><code>25.0 uL</code></td><td><code>288</code> tips / <code>7,200 uL</code></td><td><code>6</code> tips / <code>7,200 uL</code></td><td><strong><code>3</code> tips / <code>1,100 uL</code> (<code>-84.72%</code>)</strong></td></tr></tbody></table>
+<p>Reagent savings hold robustly from <code>-84.72%</code> to <code>-86.46%</code> even when cushion drops or climbs across pipette tip geometries, while computing the complete optimal schedule in under <code>0.7 ms</code>.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Protected Stock Sources Amid Ascending Ladders:</strong> Even when <code>(water -&gt; pbs_buffer)</code> allows a wet <code>water</code> tip to switch safely into <code>pbs_buffer</code> aliquots, marking <code>"water"</code> in <code>protected_sources</code> forbids any downstream reagent (<code>calibrant_1</code>) or soiled tip from re-entering <code>"water"</code> stock, even if reverse reuse rules are relaxed elsewhere.</li><li><strong>Oversized Transfers Exceeding Pipette Usable Stroke:</strong> A requested volume (such as <code>430 uL</code> into a <code>200 uL</code> tip with <code>15 uL</code> cushion, usable <code>185 uL</code>) cannot fit inside a single pool bin. Pre-splitting in <code>_split_oversized</code> decomposes it into <code>[185, 185, 60]</code> strokes before FFD packing while <code>verify_plan_invariants</code> confirms exact total mass balance (<code>430.0000 uL</code>).</li><li><strong>Wet Contact Dispense Followed by Clean Source Access:</strong> If well <code>D01</code> already contains <code>dye_blue</code> and receives a <code>contact_dispense=True</code> transfer of <code>water</code>, touching <code>D01</code> contaminates that tip's history with <code>dye_blue</code>. Executing clean dispenses first and isolating every <code>contact_dispense=True</code> transfer onto its own trailing tip guarantees zero contaminated reservoir re-entry.</li><li><strong>Cushion Violation in Pooled Blowout Dispensing:</strong> Stopping multi-dispense pooling strictly at <code>sum(batch) &lt;= tip_capacity_ul - dead_vol_ul</code> guarantees <code>tip_vol &gt;= dead_vol_ul</code> after the final transfer of every batch, preventing air aspiration bubbles on the last destination well.</li><li><strong>Cycles in User-Supplied Allowed Edges:</strong> If an external assay definition mistakenly includes bidirectional compatibility <code>(A -&gt; B)</code> and <code>(B -&gt; A)</code>, strict edge orientation <code>ranks[reg_i] &lt; ranks[reg_j]</code> (with alphabetical fallback) and pool index ordering <code>(i &lt; j)</code> keep the Kuhn matching graph strictly acyclic, preventing infinite tip loops while allowing zero-cycle optimization.</li></ol>
+<h2>Verification Summary</h2>
+<p>All graph invariants, contamination rejections, dead-volume pooling reductions, bipartite path-cover optimality, oversized splitting, wet-well isolation, and schedule determinism passed local testing on Python <code>3.12</code>:</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/open-bio-0005/code -v</code>: <strong><code>Ran 7 tests in 0.001s — OK</code></strong>, confirming zero contamination across 96-well plates, negative detection of reverse ladder dilution (<code>calibrant_3 -&gt; calibrant_1</code>), lower dead-volume waste than row-order execution, optimal single-tip ladder cover (<code>tips_used = 1</code> over 4 sequential reagents), exact <code>430.0 uL</code> split conservation, rejection of wet-well source re-entry, and identical deterministic schedules across repeated calls.</li><li><code>python -B disclosures/open-bio-0005/code/benchmark.py</code>: verified <code>0</code> invariant violations across all 96-well, 384-well, and dead-cushion sweep runs reported in Section 4.</li><li><code>tools/safety_and_redact.py</code>: confirmed zero confidentiality, clinical/PHI, or dual-use findings (<code>[]</code>).</li><li><code>tools/desk.py render</code>, <code>tools/desk.py timestamp</code> (RFC 3161 TSA via <code>https://freetsa.org/tsr</code>), <code>tools/desk.py manifest</code>, and <code>tools/desk.py check</code> verify multi-page PDF structure, canonical payload SHA-256 binding, and full bundle integrity prior to merge.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>), with all graph algorithms, invariant verifier tests, benchmark waste calculations, and verification checks verified deterministically against the committed files.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0005/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0005/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0005/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/open-bio-0005/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
