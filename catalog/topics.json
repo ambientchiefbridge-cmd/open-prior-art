@@ -661,6 +661,74 @@
         "near duplicate query embedding reuse bounded cosine error"
       ],
       "score": 87
+    },
+    {
+      "id": "crypto-verif-0007",
+      "track": "crypto-verif",
+      "cpc": [
+        "H04L 9/32",
+        "G06F 21/64"
+      ],
+      "title": "Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching",
+      "problem_summary": "Compaction in verifiable key-value stores invalidates prior range proofs or forces full tree rebuilds when merging SSTables. Using canonical prefix-preserving Merkle-radix subtrees with boundary stitch digests lets verifiers validate cross-generation state equivalence in logarithmic proof size.",
+      "required_proof": "Pure-Python verifiable SSTable compaction and Merkle-radix range-proof engine proving exact key-value preservation across compaction levels, tamper detection, and proof-size versus full-rebuild latency benchmark.",
+      "search_queries": [
+        "verifiable key value store compaction Merkle radix commitment",
+        "SSTable compaction equivalence proof logarithmic stitch digest",
+        "prefix preserving Merkle tree authenticated storage compaction"
+      ],
+      "score": 88
+    },
+    {
+      "id": "crypto-verif-0008",
+      "track": "crypto-verif",
+      "cpc": [
+        "H04L 9/08",
+        "H04L 9/32"
+      ],
+      "title": "Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts",
+      "problem_summary": "Multi-signer release and oracle quorums risk silent capture when one operator controls multiple keys or signs conflicting roots across partitions. Enforcing per-domain weight caps during deterministic quorum aggregation and emitting compact dual-root equivocation receipts proves Byzantine double-signing offline.",
+      "required_proof": "Pure-Python weighted threshold quorum verifier and equivocation-receipt engine with domain-cap tests, double-sign detection tests, and verification latency benchmark across synthetic validator sets.",
+      "search_queries": [
+        "threshold quorum attestation weighted stake cap equivocation receipt",
+        "multi signer release quorum double sign proof offline",
+        "Byzantine equivocation evidence receipt weighted attestation"
+      ],
+      "score": 87
+    },
+    {
+      "id": "dist-data-0007",
+      "track": "dist-data",
+      "cpc": [
+        "G06F 16/22",
+        "G06F 16/245"
+      ],
+      "title": "Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild",
+      "problem_summary": "Static Bloom filters cannot prune range predicates on LSM-tree levels while learned range filters degrade under key distribution drift. Pairing piecewise-linear CDF range bins with a sliding empirical false-positive drift monitor and atomic shadow filter swaps keeps range-query I/O bounded.",
+      "required_proof": "Pure-Python LSM range-filter simulator comparing Bloom, prefix-Bloom, and drift-guarded piecewise CDF range filters across stationary and shifted range workloads, verifying zero false negatives and bounded FPR.",
+      "search_queries": [
+        "learned range filter LSM tree false positive drift guard",
+        "piecewise CDF range query filter zero false negative",
+        "adaptive range filter shadow rebuild key distribution shift"
+      ],
+      "score": 88
+    },
+    {
+      "id": "dist-data-0008",
+      "track": "dist-data",
+      "cpc": [
+        "G06F 9/50",
+        "H04L 67/1008"
+      ],
+      "title": "Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis",
+      "problem_summary": "Adding or draining storage nodes in consistent-hashing rings triggers cascade key migrations that saturate disk and network bandwidth during traffic peaks. Bounding per-epoch virtual-node transfer budgets with load-variance hysteresis smooths rebalancing while preserving bounded key imbalance.",
+      "required_proof": "Pure-Python consistent-hash ring simulator measuring key movement, peak shard skew, and migration-bandwidth ceiling during node churn versus standard Ketama and unconstrained bounded-load hashing.",
+      "search_queries": [
+        "consistent hashing virtual node migration quota bounded load",
+        "partition rebalancer hysteresis tail latency storage ring",
+        "rate limited consistent hash rebalancing shard skew"
+      ],
+      "score": 87
     }
   ]
 }
