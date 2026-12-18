@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-18T08:22:30Z</updated>
+  <updated>2026-12-18T08:27:59Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0005/</id>
+    <title>open-bio-0005: Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0005/"/>
+    <updated>2026-12-18T08:26:57Z</updated>
+    <summary>Open-source benchtop pipetting robots waste plastic tips and expensive reagents when aspiration/dispense transfers are executed in naive row order. Modeling reagent compatibility as a directed contamination graph and solving tip-batching with dead-volume pooling cuts reagent waste safely.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0005/</id>
     <title>energy-ctrl-0005: Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation</title>
