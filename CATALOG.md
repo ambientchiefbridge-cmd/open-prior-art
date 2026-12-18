@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **27** | Open seed topics in backlog: **15**
+Published machine-verified defensive disclosures: **28** | Open seed topics in backlog: **14**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `energy-ctrl-0005` | `energy-ctrl` | `H02J 7/00, B60L 53/63, Y02T 10/70` | 2026-12-18 | Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0005/) / [PDF](disclosures/energy-ctrl-0005/disclosure.pdf) |
 | `dist-data-0005` | `dist-data` | `G06F 8/44, G06F 9/30` | 2026-12-17 | Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0005/) / [PDF](disclosures/dist-data-0005/disclosure.pdf) |
 | `crypto-verif-0005` | `crypto-verif` | `H04L 9/32, G06F 21/31` | 2026-12-17 | Stateless Epoch-Rotated Capability Tokens with Bloom-Filter Revocation Deltas and Bounded Clock-Skew Grace | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0005/) / [PDF](disclosures/crypto-verif-0005/disclosure.pdf) |
 | `ai-infra-0005` | `ai-infra` | `G06F 9/455, G06F 21/53` | 2026-12-16 | Content-Addressed Copy-on-Write Sandbox Snapshot Pool for Reproducible Multi-Agent Code Verification | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0005/) / [PDF](disclosures/ai-infra-0005/disclosure.pdf) |
@@ -42,7 +43,6 @@ Published machine-verified defensive disclosures: **27** | Open seed topics in b
 | `ai-infra-0007` | `ai-infra` | 88 | `G06N 3/045, G06F 9/50` | Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting |
 | `crypto-verif-0007` | `crypto-verif` | 88 | `H04L 9/32, G06F 21/64` | Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching |
 | `dist-data-0007` | `dist-data` | 88 | `G06F 16/22, G06F 16/245` | Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild |
-| `energy-ctrl-0005` | `energy-ctrl` | 88 | `H02J 7/00, B60L 53/63, Y02T 10/70` | Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation |
 | `open-bio-0005` | `open-bio` | 88 | `G16B 45/00, B01L 3/02, G05B 19/418` | Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints |
 | `ai-infra-0008` | `ai-infra` | 87 | `G06N 20/00, G06F 16/903` | Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs |
 | `crypto-verif-0008` | `crypto-verif` | 87 | `H04L 9/08, H04L 9/32` | Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts |
