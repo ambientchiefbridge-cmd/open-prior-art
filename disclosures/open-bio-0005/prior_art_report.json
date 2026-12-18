@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "open-bio-0005",
+  "track": "open-bio",
+  "candidate_title": "Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints",
+  "scanned_at_utc": "2026-12-18T08:24:28Z",
+  "queries_run": [
+    "liquid handling plate scheduler tip reuse contamination graph",
+    "pipetting robot dead volume minimization transfer optimization",
+    "open lab automation microplate dispense scheduling"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 12,
+  "max_overlap_score": 0.0266,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "europepmc",
+      "id": "10.1038/s41467-025-66269-8",
+      "title": "An integrated platform for liquid handling and cell imaging in life science applications",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41467-025-66269-8",
+      "snippet": "The increasing complexity of life science research requires laboratory tools that combine precision, automation, and accessibility. Conventional liquid handling and imaging systems are either separated or integrated at high cost, limiting their adoption in small-scale laboratories. Here we show that G-Bot, a compact five-axis platform, integrates automated liquid handling, live-cell imaging, and r",
+      "overlap_score": 0.0266
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1016/bs.mie.2020.07.002",
+      "title": "Small-angle X-ray scattering experiments of monodisperse intrinsically disordered protein samples close to the solubility limit",
+      "year": 2021,
+      "url": "https://doi.org/10.1016/bs.mie.2020.07.002",
+      "snippet": "The condensation of biomolecules into biomolecular condensates via liquid-liquid phase separation (LLPS) is a ubiquitous mechanism that drives cellular organization. To enable these functions, biomolecules have evolved to drive LLPS and facilitate partitioning into biomolecular condensates. Determining the molecular features of proteins that encode LLPS will provide critical insights into a pletho",
+      "overlap_score": 0.0108
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1002/btpr.70077",
+      "title": "Automation of an integrated micro-scale platform for monoclonal antibody process development by incorporation of a depth filter mimic",
+      "year": 2026,
+      "url": "https://doi.org/10.1002/btpr.70077",
+      "snippet": "High throughput process development (HTPD) has been widely adopted for efficient development and optimization of chromatographic operations in monoclonal antibody (mAb) purification. However, the integration of non-chromatographic unit operations, particularly depth filtration following protein A chromatography, which is essential for the removal of process- and product-related impurities prior to",
+      "overlap_score": 0.0
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1039/d6sc06731j",
+      "title": "Full-process optimization of high-throughput experimental data quality",
+      "year": 2026,
+      "url": "https://doi.org/10.1039/d6sc06731j",
+      "snippet": "High-throughput experimentation (HTE) is transforming chemical research by enabling rapid exploration of multidimensional reaction spaces. However, its value is determined not by the number of experiments, but by whether those experiments generate reliable, traceable, and machine-readable data. This review examines HTE as an integrated data production chain connecting reactors, analysis, data mana",
+      "overlap_score": 0.0
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1021/acs.jmedchem.5c03614",
+      "title": "Nanoscale Direct-to-Biology Optimization of Cdk2 Inhibitors",
+      "year": 2026,
+      "url": "https://doi.org/10.1021/acs.jmedchem.5c03614",
+      "snippet": "Modern hit-to-lead optimization winnows down vast chemical spaces of virtual compounds into a selection of potent and selective compounds that can be further profiled with <i>in vitro</i> assays. Today, miniaturized chemical synthesis can be performed in high-throughput, shifting the bottleneck to compound purification. Direct-to-biology (D2B) approaches seek to overcome this hurdle by omitting th",
+      "overlap_score": 0.0
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
