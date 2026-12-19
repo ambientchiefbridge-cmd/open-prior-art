@@ -729,6 +729,76 @@
         "rate limited consistent hash rebalancing shard skew"
       ],
       "score": 87
+    },
+    {
+      "id": "energy-ctrl-0007",
+      "track": "energy-ctrl",
+      "cpc": [
+        "H02J 3/38",
+        "G05B 13/04",
+        "Y02E 10/56"
+      ],
+      "title": "Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping",
+      "problem_summary": "Fast passing clouds cause steep PV inverter export ramps that trigger distribution voltage flicker while static battery ramp filters saturate at empty or full charge. Coupling a deadband ramp-rate limiter with adaptive ultracapacitor state-of-charge recentering prevents saturation and enforces utility ramp ceilings.",
+      "required_proof": "Executable discrete-time PV irradiance cloud-transient and ultracapacitor energy-balance simulation verifying strict ramp-rate compliance and lower saturation downtime than fixed high-pass filtering.",
+      "search_queries": [
+        "solar PV ramp rate limiter ultracapacitor state of charge centering",
+        "cloud transient inverter ramp control energy storage recentering",
+        "distribution grid flicker mitigation dynamic ramp rate filter"
+      ],
+      "score": 88
+    },
+    {
+      "id": "energy-ctrl-0008",
+      "track": "energy-ctrl",
+      "cpc": [
+        "H02J 3/14",
+        "F25B 49/02",
+        "Y02B 70/30"
+      ],
+      "title": "Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers",
+      "problem_summary": "Refrigerated warehouses can shift peak electricity demand by pre-cooling during low-tariff windows, yet aggressive load shedding risks product-core temperature excursions or overlapping evaporator defrost spikes. Combining a coupled air-and-product RC thermal barrier with staggered defrost-cycle mutual exclusion shifts peak load safely.",
+      "required_proof": "Executable multi-zone cold-storage RC thermal simulation with time-of-use tariffs verifying zero product-core temperature violations, zero concurrent defrost power spikes, and lower peak-kW and electricity cost than thermostatic bang-bang control.",
+      "search_queries": [
+        "cold storage warehouse thermal inertia demand response defrost interlock",
+        "refrigerated warehouse pre cooling product core temperature barrier",
+        "evaporator defrost staggering peak demand refrigeration control"
+      ],
+      "score": 87
+    },
+    {
+      "id": "open-bio-0007",
+      "track": "open-bio",
+      "cpc": [
+        "G16B 30/20",
+        "G16B 40/00"
+      ],
+      "title": "Streaming De Bruijn Graph Unitig Compactor with Bloom-Filter False-Edge Pruning for Low-Memory Reference-Free Read Assembly",
+      "problem_summary": "Assembling long sequencing datasets into unitigs exhausts workstation RAM when full hash-table De Bruijn graphs store low-abundance sequencing errors. Pairing a counting Bloom pre-filter with deterministic two-pass branching-node verification and false-positive edge pruning reconstructs exact solid unitigs in bounded memory.",
+      "required_proof": "Pure-Python streaming k-mer unitig builder tested on synthetic noisy DNA reads (zero PHI) proving exact unitig equivalence against an exact hash-table graph and lower peak memory footprint.",
+      "search_queries": [
+        "streaming De Bruijn graph unitig compaction Bloom filter false edge pruning",
+        "low memory reference free assembly counting Bloom k-mer graph",
+        "deterministic solid k-mer unitig reconstruction bounded memory"
+      ],
+      "score": 88
+    },
+    {
+      "id": "open-bio-0008",
+      "track": "open-bio",
+      "cpc": [
+        "G16B 25/10",
+        "G16B 40/10"
+      ],
+      "title": "Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases",
+      "problem_summary": "Integrating multi-laboratory single-cell expression matrices blurs rare biological cell states when naive mean-centering removes real compositional differences. Anchoring shared gene programs through orthogonal non-negative reference projections separates technical batch offsets from preserved factor structure.",
+      "required_proof": "Pure-Python synthetic multi-batch count-matrix NMF integration benchmark (strictly synthetic matrices, zero PHI) verifying higher cluster silhouette separation and lower batch mixing error than unaligned NMF and global z-scoring.",
+      "search_queries": [
+        "batch effect aware non negative matrix factorization single cell alignment",
+        "orthogonal reference anchor NMF expression matrix integration",
+        "multi batch count matrix factorization technical offset removal"
+      ],
+      "score": 87
     }
   ]
 }
