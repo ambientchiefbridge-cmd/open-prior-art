@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-19T08:17:49Z</updated>
+  <updated>2026-12-19T08:22:29Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0005/</id>
+    <title>edge-hw-0005: Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0005/"/>
+    <updated>2026-12-19T08:21:28Z</updated>
+    <summary>Low-cost brushless actuators omit optical encoders to cut BOM cost, yet conventional sliding-mode observers chatter at low speed and lose lock during sudden load stalls. Replacing the hard signum switching law with an adaptive-gain sigmoid boundary layer and current-ripple stall detector stabilizes rotor tracking.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0005/</id>
     <title>open-bio-0005: Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints</title>

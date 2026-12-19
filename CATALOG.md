@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **29** | Open seed topics in backlog: **17**
+Published machine-verified defensive disclosures: **30** | Open seed topics in backlog: **16**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `edge-hw-0005` | `edge-hw` | `H02P 21/18, H02P 6/18, B25J 9/16` | 2026-12-19 | Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0005/) / [PDF](disclosures/edge-hw-0005/disclosure.pdf) |
 | `open-bio-0005` | `open-bio` | `G16B 45/00, B01L 3/02, G05B 19/418` | 2026-12-18 | Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0005/) / [PDF](disclosures/open-bio-0005/disclosure.pdf) |
 | `energy-ctrl-0005` | `energy-ctrl` | `H02J 7/00, B60L 53/63, Y02T 10/70` | 2026-12-18 | Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0005/) / [PDF](disclosures/energy-ctrl-0005/disclosure.pdf) |
 | `dist-data-0005` | `dist-data` | `G06F 8/44, G06F 9/30` | 2026-12-17 | Profile-Guided E-Graph Rewrite Budget Scheduler for Deterministic Domain-Specific Tensor and SQL Kernel Fusion | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0005/) / [PDF](disclosures/dist-data-0005/disclosure.pdf) |
@@ -49,7 +50,6 @@ Published machine-verified defensive disclosures: **29** | Open seed topics in b
 | `ai-infra-0008` | `ai-infra` | 87 | `G06N 20/00, G06F 16/903` | Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs |
 | `crypto-verif-0008` | `crypto-verif` | 87 | `H04L 9/08, H04L 9/32` | Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts |
 | `dist-data-0008` | `dist-data` | 87 | `G06F 9/50, H04L 67/1008` | Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis |
-| `edge-hw-0005` | `edge-hw` | 87 | `H02P 21/18, H02P 6/18, B25J 9/16` | Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery |
 | `energy-ctrl-0008` | `energy-ctrl` | 87 | `H02J 3/14, F25B 49/02, Y02B 70/30` | Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers |
 | `open-bio-0008` | `open-bio` | 87 | `G16B 25/10, G16B 40/10` | Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases |
 | `crypto-verif-0006` | `crypto-verif` | 86 | `G06F 21/64, H04L 9/06` | Streaming Verifiable Chunked Archive Format with Incremental Root-Hash Resumption and Bit-Rot Localization |
