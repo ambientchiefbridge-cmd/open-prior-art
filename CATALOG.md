@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **30** | Open seed topics in backlog: **16**
+Published machine-verified defensive disclosures: **31** | Open seed topics in backlog: **15**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `ai-infra-0006` | `ai-infra` | `G06N 3/04, G06F 40/20` | 2026-12-19 | Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0006/) / [PDF](disclosures/ai-infra-0006/disclosure.pdf) |
 | `edge-hw-0005` | `edge-hw` | `H02P 21/18, H02P 6/18, B25J 9/16` | 2026-12-19 | Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0005/) / [PDF](disclosures/edge-hw-0005/disclosure.pdf) |
 | `open-bio-0005` | `open-bio` | `G16B 45/00, B01L 3/02, G05B 19/418` | 2026-12-18 | Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0005/) / [PDF](disclosures/open-bio-0005/disclosure.pdf) |
 | `energy-ctrl-0005` | `energy-ctrl` | `H02J 7/00, B60L 53/63, Y02T 10/70` | 2026-12-18 | Transformer-Thermal-Ceiling EV Fleet Charging Scheduler Using Online Deadline-Laxity Proportional Allocation | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0005/) / [PDF](disclosures/energy-ctrl-0005/disclosure.pdf) |
@@ -41,7 +42,6 @@ Published machine-verified defensive disclosures: **30** | Open seed topics in b
 
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
-| `ai-infra-0006` | `ai-infra` | 88 | `G06N 3/04, G06F 40/20` | Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding |
 | `ai-infra-0007` | `ai-infra` | 88 | `G06N 3/045, G06F 9/50` | Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting |
 | `crypto-verif-0007` | `crypto-verif` | 88 | `H04L 9/32, G06F 21/64` | Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching |
 | `dist-data-0007` | `dist-data` | 88 | `G06F 16/22, G06F 16/245` | Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild |

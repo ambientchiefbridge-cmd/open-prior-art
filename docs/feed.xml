@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-19T08:22:29Z</updated>
+  <updated>2026-12-19T08:26:24Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0006/</id>
+    <title>ai-infra-0006: Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0006/"/>
+    <updated>2026-12-19T08:25:24Z</updated>
+    <summary>Recomputing finite-state token masks per decoding step for large JSON Schemas adds substantial CPU latency. Compiling schema transitions into a prefix-compressed bitset trie with memoized state-transition diffs cuts per-token masking overhead.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0005/</id>
     <title>edge-hw-0005: Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery</title>
