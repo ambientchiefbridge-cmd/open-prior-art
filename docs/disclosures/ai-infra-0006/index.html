@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ai-infra-0006 - Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding</title>
+<meta name="citation_title" content="Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-19">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0006/disclosure.pdf">
+<meta name="citation_keywords" content="ai-infra, defensive publication, prior art, G06N 3/04, G06F 40/20">
+<meta name="DC.identifier" content="ai-infra-0006">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Recomputing finite-state token masks per decoding step for large JSON Schemas adds substantial CPU latency. Compiling schema transitions into a prefix-compressed bitset trie with memoized state-transition diffs cuts per-token masking overhead.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "ai-infra-0006", "headline": "Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding", "description": "Recomputing finite-state token masks per decoding step for large JSON Schemas adds substantial CPU latency. Compiling schema transitions into a prefix-compressed bitset trie with memoized state-transition diffs cuts per-token masking overhead.", "datePublished": "2026-12-19", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "ai-infra, defensive publication, prior art, G06N 3/04, G06F 40/20", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0006/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0006/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>ai-infra-0006</code></td><th>Publication Date (UTC)</th><td>2026-12-19</td></tr>
+    <tr><th>Domain Track</th><td><code>ai-infra</code></td><th>CPC Classifications</th><td>G06N 3/04, G06F 40/20</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>150d5c4c902a609cc1c1b0f2a55333e2867eda8954f764f2d160e0753e1a6722</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding</h1>
+<p><strong>Disclosure ID:</strong> <code>ai-infra-0006</code> <strong>Domain Track:</strong> <code>ai-infra</code> <strong>CPC Classifications:</strong> <code>G06N 3/04</code>, <code>G06F 40/20</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Serving structured JSON responses from autoregressive language models requires restricting next-token sampling at each decoding step to only those vocabulary tokens that preserve syntactic validity under a target JSON Schema. When a model runtime evaluates a naive linear scan across the full subword vocabulary (<code>V = 1,000</code> to <code>128,000</code> tokens) against a character-level finite-state automaton on every generated token, CPU-side masking overhead scales linearly with <code>V * avg_token_length</code> and consumes substantial per-request latency even when valid schema outputs share repetitive key strings and punctuation.</p>
+<p>Three concrete performance and correctness pitfalls arise in constrained decoding mask engines:</p>
+<ol><li><strong>Redundant Prefix Character Evaluations:</strong> Subword vocabularies contain thousands of tokens sharing identical leading characters (such as prose prefixes or schema key substrings). Walking each token individually through the DFA repeats rejected prefix checks thousands of times per step.</li><li><strong>Dense Mask Cache Bloat:</strong> Memoizing a full <code>ceil(V / 8)</code>-byte bitset for every visited DFA state reduces latency yet expands memory linearly with both schema state count and vocabulary size—especially wasteful when adjacent states along sequential field transitions flip only a handful of valid punctuation or digit bits.</li><li><strong>Subtle Grammar-JSON Mismatches:</strong> Naive bounded-integer generators accept illegal leading zeros (such as <code>00</code> or <code>05</code>), and dangling delta references after LRU cache eviction crash mask reconstruction unless dependency links are re-anchored safely.</li></ol>
+<p>Published structured-decoding papers investigate distance-guided CFG prefix feasibility, runtime grammar-evolution deltas, finite-set trie automata for high-cardinality enums, grammar-aligned sampling distributions, and pushdown oracle invariance without combining a dead-state-free RFC-8259-compliant JSON Schema DFA compiler, smaller-dictionary-iterating prefix-trie DFS pruning, and a chain-depth-bounded LRU anchor/sparse-XOR state-transition diff cache with re-anchoring eviction safety. <em>Stay Within Your Bounds: Distance-Guided Decoding for Guaranteed Context-Free Grammar Compliance</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2608.28229v1">http://arxiv.org/abs/2608.28229v1</a>) guides sampling with remaining token-distance bounds for CFGs rather than caching compressed sparse-XOR bitset transitions over a compiled schema DFA. <em>From Grammar Deltas to Token Masks: Incremental Constrained Decoding under Runtime Grammar Evolution</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2611.32807v1">http://arxiv.org/abs/2611.32807v1</a>) updates masks when the grammar itself mutates at runtime rather than delta-compressing bitsets across static DFA state transitions within a fixed JSON Schema. <em>Trie Automata for Constrained Decoding over Large Finite Sets</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2608.12574v1">http://arxiv.org/abs/2608.12574v1</a>) specializes in high-cardinality finite string set matching rather than combining full typed JSON schemas (objects, nested arrays, RFC 8259 integers, enums, booleans) with bounded-depth XOR transition caching. <em>Grammar-Aligned Decoding</em> (arXiv, 2024, <a href="http://arxiv.org/abs/2405.21047v4">http://arxiv.org/abs/2405.21047v4</a>) calibrates proposal probabilities across constrained distributions rather than minimizing per-step CPU mask synthesis latency and cache memory. <em>Attention Meets Reachability: Structural Equivalence and Efficiency in Grammar-Constrained LLM Decoding</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2603.05540v1">http://arxiv.org/abs/2603.05540v1</a>) establishes oracle invariance theorems for pushdown CFG automata rather than providing a concrete anchor-plus-sparse-XOR diff cache and LRU eviction protocol.</p>
+<p>This disclosure specifies and benchmarks <code>SchemaDFA</code>, <code>compile_json_schema</code>, <code>TokenPrefixTrie</code>, <code>compute_mask_trie</code>, <code>IncrementalMaskCache</code>, and <code>constrained_decode</code>, achieving <code>38.6x–62.7x</code> per-step CPU speedup and <code>2.85x–5.31x</code> cache RAM compression with exact bit-for-bit parity against naive vocabulary scans.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Incremental Grammar-Constrained Token Mask Cache with Prefix Trie</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: ai-infra-0006 | Pruned Trie DFS &amp; Bounded-Chain Sparse-XOR Diffs</text>
+
+  <!-- Left: Compilation Inputs -->
+  <rect x="28" y="84" width="235" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="145" y="108" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">1. Offline Compilation</text>
+  <rect x="42" y="122" width="207" height="62" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">SchemaDFA Compiler</text>
+  <text x="145" y="159" text-anchor="middle" font-size="10.5" fill="#334155">RFC 8259 ints, enums, bool,</text>
+  <text x="145" y="175" text-anchor="middle" font-size="10.5" fill="#334155">nested objects &amp; arrays</text>
+  <rect x="42" y="196" width="207" height="62" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="216" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">TokenPrefixTrie</text>
+  <text x="145" y="233" text-anchor="middle" font-size="10.5" fill="#334155">Prefix-compressed vocab</text>
+  <text x="145" y="249" text-anchor="middle" font-size="10.5" fill="#334155">(10,188 nodes @ V=4,096)</text>
+
+  <!-- Bottom Left: Pruned Trie DFS -->
+  <rect x="28" y="308" width="235" height="200" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <text x="145" y="332" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#92400e">2. Miss Path: Trie DFS</text>
+  <rect x="42" y="348" width="207" height="68" rx="5" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="145" y="368" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Smaller-Map Intersection</text>
+  <text x="145" y="385" text-anchor="middle" font-size="10" fill="#334155">Iterate min(|d_edges|, |trie|)</text>
+  <text x="145" y="401" text-anchor="middle" font-size="10" fill="#334155">Prune dead subtrees at root</text>
+  <rect x="42" y="428" width="207" height="64" rx="5" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2" />
+  <text x="145" y="448" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">33.7x Transition Pruning</text>
+  <text x="145" y="465" text-anchor="middle" font-size="10" fill="#334155">137.4 vs 4,627.3 tr/step</text>
+  <text x="145" y="481" text-anchor="middle" font-size="10" fill="#15803d">Exact bitset parity vs naive</text>
+
+  <!-- Right Main Box: Incremental Sparse-XOR Diff Cache & Decoder -->
+  <rect x="305" y="84" width="647" height="424" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <text x="628" y="109" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">3. IncrementalMaskCache &amp; Structured Decoding Gate</text>
+
+  <!-- LRU Lookup -->
+  <rect x="328" y="128" width="286" height="122" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="471" y="149" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">LRU State Cache (86-89% Hit Rate)</text>
+  <text x="471" y="169" text-anchor="middle" font-size="10.5" fill="#1e293b">OrderedDict keyed by DFA state_id</text>
+  <text x="471" y="187" text-anchor="middle" font-size="10.5" fill="#1e293b">Hit -&gt; walk XOR chain (&lt;= depth 6)</text>
+  <text x="471" y="205" text-anchor="middle" font-size="10.5" fill="#1e293b">Flip stored uint16 bit positions</text>
+  <text x="471" y="226" text-anchor="middle" font-size="10.5" fill="#15803d">4.62 us/step @ V=4,096 (62.7x faster)</text>
+
+  <!-- Compression Encoder -->
+  <rect x="642" y="128" width="286" height="122" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="785" y="149" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Anchor vs Sparse-XOR Storage</text>
+  <text x="785" y="169" text-anchor="middle" font-size="10.5" fill="#1e293b">diff = mask(cur) XOR mask(prev)</text>
+  <text x="785" y="187" text-anchor="middle" font-size="10.5" fill="#1e293b">If 4 + 2*|nnz| &lt; ceil(V/8) bytes</text>
+  <text x="785" y="205" text-anchor="middle" font-size="10.5" fill="#1e293b">and depth &lt; 6: store sparse XOR</text>
+  <text x="785" y="226" text-anchor="middle" font-size="10.5" fill="#1d4ed8">5.31x RAM savings (14.2 vs 75.3 KB)</text>
+
+  <!-- Eviction Safety Strip -->
+  <rect x="328" y="274" width="600" height="82" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="628" y="298" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b">Chain-Safe LRU Eviction &amp; Lazy Re-Anchoring</text>
+  <text x="628" y="319" text-anchor="middle" font-size="11" fill="#1e293b">When capacity max_entries is exceeded and parent_state is evicted, dependent diff entries</text>
+  <text x="628" y="338" text-anchor="middle" font-size="11" fill="#1e293b">are re-anchored cleanly so mask reconstruction never encounters dangling parent pointers</text>
+
+  <!-- Logit Gate & Output -->
+  <rect x="328" y="382" width="600" height="104" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+  <text x="628" y="407" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">4. Constrained Logit Masking &amp; DFA Advance (constrained_decode)</text>
+  <text x="628" y="429" text-anchor="middle" font-size="11" fill="#334155">Set logits[tid] = -inf wherever (mask &gt;&gt; tid) &amp; 1 == 0  |  EOS enabled iff state in accept_states</text>
+  <text x="628" y="449" text-anchor="middle" font-size="11" fill="#334155">Select argmax valid token -&gt; advance_dfa_state(state, vocab[tid]) -&gt; pass (prev_state, prev_mask)</text>
+  <text x="628" y="469" text-anchor="middle" font-size="11" font-weight="bold" fill="#15803d">Output: 100% RFC 8259 Valid &amp; Schema-Conformant JSON (20/20 under adversarial logits)</text>
+
+  <!-- Arrows -->
+  <line x1="145" y1="274" x2="145" y2="306" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="263" y1="180" x2="326" y2="180" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="263" y1="400" x2="640" y2="250" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <line x1="614" y1="189" x2="640" y2="189" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="785" y1="250" x2="785" y2="272" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="471" y1="250" x2="471" y2="380" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+</svg><figcaption>Incremental Grammar-Constrained Token Mask Cache Architecture</figcaption></figure>
+<p>Structured mask synthesis executes across four deterministic components:</p>
+<ol><li><strong>Dead-State-Free RFC 8259 Schema DFA Compiler (<code>SchemaField</code>, <code>SchemaDFA</code>, <code>compile_json_schema</code>):</strong> Translates typed JSON object schemas (<code>enum</code>, bounded <code>string</code>, RFC 8259 non-negative <code>int</code> banning illegal leading zeros on multi-digit integers, <code>bool</code>, <code>array_enum</code>, <code>array_int</code>, and recursive nested <code>object</code>) into a deterministic character-level automaton containing zero dead-end branches. Every outgoing edge from any reachable state remains extendable to <code>accept_states</code>, ensuring greedy or adversarial constrained sampling terminates cleanly in valid JSON.</li><li><strong>Prefix-Compressed Subword Vocabulary Trie (<code>TokenPrefixTrie</code>):</strong> Indexes the entire subword vocabulary once at startup into compact <code>_TrieNode</code> dictionaries storing child characters and terminal <code>token_ids</code>. Multiple vocabulary tokens sharing prefixes (<code>"region"</code>, <code>"region\":"</code>, <code>"reg"</code>) collapse along shared trie edges.</li><li><strong>Pruned Smaller-Map Intersection DFS (<code>compute_mask_trie</code>):</strong> On a cache miss at DFA state <code>s</code>, iterative stack DFS traverses <code>(trie_node, dfa_state)</code> pairs simultaneously. At each node, it iterates strictly over the smaller of <code>dfa.transitions[ds]</code> or <code>trie_node.children</code>, pruning entire subword subtrees instantly whenever a leading character has no legal DFA transition. End-of-sequence token <code>&lt;EOS&gt;</code> is enabled if and only if <code>s in accept_states</code>.</li><li><strong>Bounded-Chain Sparse-XOR Transition Diff Cache (<code>IncrementalMaskCache</code>):</strong> Stores cached masks in an <code>OrderedDict</code> LRU table keyed by <code>state_id</code>. Upon storing a newly computed mask <code>M_cur</code> reached from <code>(prev_state, M_prev)</code>, the cache computes <code>diff = M_cur ^ M_prev</code> and extracts sorted flipped bit indices via <code>lsb = x &amp; -x</code>. If <code>(4 + 2 * len(delta_indices)) &lt; raw_mask_bytes</code> (or <code>4</code> bytes per index when <code>V &gt; 65,535</code>) and <code>depth(prev_state) &lt; max_chain_depth</code> (<code>6</code>), it stores a compact <code>("diff", prev_state, depth + 1, delta_indices)</code> entry; otherwise it stores a full raw bitset anchor. If LRU eviction drops a state referenced as <code>parent_state</code>, dependent diffs are immediately re-anchored so reconstruction never hits a dangling pointer.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Sparse-XOR Delta Encoding, Reconstruction, and Smaller-Map Pruning</h3>
+<p>Let <code>V</code> be vocabulary size (including <code>&lt;EOS&gt;</code>), <code>B_raw = ceil(V / 8)</code> be dense packed bitset size in bytes, and <code>B_idx = 2</code> bytes for <code>V &lt;= 65,535</code> (else <code>4</code> bytes). Computing and storing a newly visited state <code>s</code> follows:</p>
+<pre><code>On get_mask(s, prev_s, prev_mask):
+  if s in LRU:
+      move_to_end(s)
+      deltas = []
+      cur = s
+      while LRU[cur].kind == "diff":
+          deltas.append(LRU[cur].delta_indices)
+          cur = LRU[cur].parent_state
+      mask = LRU[cur].raw_mask
+      for d in reversed(deltas):
+          for bit_pos in d:
+              mask ^= (1 &lt;&lt; bit_pos)
+      return mask
+
+  mask = compute_mask_trie(dfa, s, trie, eos_id)
+  if prev_s in LRU and LRU[prev_s].depth &lt; max_chain_depth:
+      pos = extract_set_bit_positions(mask XOR prev_mask)
+      if 4 + B_idx * |pos| &lt; B_raw:
+          store diff(parent=prev_s, depth=LRU[prev_s].depth + 1, delta=pos)
+      else:
+          store anchor(raw_mask=mask, depth=0)
+  else:
+      store anchor(raw_mask=mask, depth=0)
+  evict_and_reanchor_if_over(max_entries)
+  return mask</code></pre>
+<p>On cache hits, <code>extract_set_bit_positions</code> is never called—only <code>&lt;= max_chain_depth</code> sparse bit flips execute over Python arbitrary-precision bit integers (<code>mask ^= 1 &lt;&lt; bit_pos</code>). During DFS misses, iterating over <code>min(|d_edges|, |t_children|)</code> matters strongly across both sparse key states (<code>|d_edges| = 1</code>, <code>O(1)</code> lookup inside <code>t_children</code>) and wide identifier states (<code>|d_edges| = 38</code>, scanning only populated child characters in <code>trie</code>).</p>
+<table class="body"><thead><tr><th>Operating Parameter</th><th>Default Value</th><th>Role / Scaling</th></tr></thead><tbody><tr><td><code>max_entries</code></td><td><code>512</code> states</td><td>LRU table capacity bounding resident cache entries</td></tr><tr><td><code>max_chain_depth</code></td><td><code>6</code> hops</td><td>Upper bound on XOR reconstruction steps from nearest anchor</td></tr><tr><td><code>index_bytes</code> (<code>B_idx</code>)</td><td><code>2</code> B (<code>V &lt;= 65,535</code>)</td><td>Per-bit-flip index width (<code>4</code> B for larger vocabularies)</td></tr><tr><td>Diff storage threshold</td><td><code>4 + B_idx * nnz &lt; B_raw</code></td><td>Automatically falls back to full anchor when transition is dense</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<h3>Worked Example (<code>flat_telemetry</code> State Transition)</h3>
+<p>In <code>flat_telemetry</code>, <code>id</code> transitions from the 3rd alphanumeric character state <code>s_a</code> (where valid continuations include <code>[a-z0-9_-]</code> and closing <code>"</code>) to the 5th character state <code>s_b</code> (where <code>max_len = 5</code> permits only closing <code>"</code> and tokens matching <code>",</code>). Storing <code>s_b</code> as a full dense bitset for <code>V = 4,096</code> costs <code>512</code> bytes, whereas storing the sparse XOR difference relative to the adjacent state—flipping only the closing-quote/alphanumeric boundary bits—occupies far fewer bytes whenever fewer than <code>254</code> tokens toggle admissibility, cutting resident RAM across sequential JSON field states by over <code>5x</code>.</p>
+<h3>Measured Microsecond Latency &amp; Memory Compression (<code>benchmark.py</code>, Seed <code>20261219</code>)</h3>
+<p>Running <code>python -B disclosures/ai-infra-0006/code/benchmark.py</code> compiles two JSON schemas (<code>flat_telemetry</code>: <code>152</code> states, <code>6</code> typed fields; <code>nested_dispatch</code>: <code>91</code> states, nested object + integer array) across synthetic subword vocabularies <code>V in {1024, 2048, 4096}</code> over <code>20</code> random-logit decode trajectories each. Every single decoding step asserted exact bit-for-bit equality across all three masking methods (<code>0</code> mismatches) and independent <code>json.loads</code> + <code>validate_against_schema</code> conformance (<code>20/20</code> valid in every cell).</p>
+<table class="body"><thead><tr><th>Vocab <code>V</code> (Trie Nodes)</th><th>Schema (States, Steps)</th><th>Naive Scan (<code>us/st</code>, <code>tr/st</code>)</th><th>Uncached Trie DFS (<code>us/st</code>, <code>tr/st</code>, Prune)</th><th>Proposed Cache (<code>us/st</code>, Speedup, Hit %)</th><th>Compressed vs Dense RAM (Ratio)</th></tr></thead><tbody><tr><td><code>1,024</code> (<code>2,747</code>)</td><td><code>flat_telemetry</code> (<code>152</code>, <code>1,048</code>)</td><td><code>71.01</code> (<code>1,172.0</code>)</td><td><code>9.60</code> (<code>53.7</code>, <code>21.8x</code>)</td><td><strong><code>1.78</code></strong> (<code>39.9x</code>, <code>86.1%</code>)</td><td><code>4,750 B</code> vs <code>18,688 B</code> (<code>3.93x</code>)</td></tr><tr><td><code>1,024</code> (<code>2,747</code>)</td><td><code>nested_dispatch</code> (<code>91</code>, <code>800</code>)</td><td><code>70.21</code> (<code>1,158.9</code>)</td><td><code>10.55</code> (<code>56.2</code>, <code>20.6x</code>)</td><td><strong><code>1.55</code></strong> (<code>45.4x</code>, <code>89.4%</code>)</td><td><code>3,822 B</code> vs <code>10,880 B</code> (<code>2.85x</code>)</td></tr><tr><td><code>2,048</code> (<code>5,352</code>)</td><td><code>flat_telemetry</code> (<code>152</code>, <code>1,089</code>)</td><td><code>141.31</code> (<code>2,307.4</code>)</td><td><code>15.31</code> (<code>80.3</code>, <code>28.7x</code>)</td><td><strong><code>2.96</code></strong> (<code>47.8x</code>, <code>86.8%</code>)</td><td><code>9,088 B</code> vs <code>36,864 B</code> (<code>4.06x</code>)</td></tr><tr><td><code>2,048</code> (<code>5,352</code>)</td><td><code>nested_dispatch</code> (<code>91</code>, <code>779</code>)</td><td><code>146.41</code> (<code>2,306.8</code>)</td><td><code>18.90</code> (<code>88.6</code>, <code>26.0x</code>)</td><td><strong><code>3.79</code></strong> (<code>38.6x</code>, <code>89.0%</code>)</td><td><code>6,196 B</code> vs <code>22,016 B</code> (<code>3.55x</code>)</td></tr><tr><td><code>4,096</code> (<code>10,188</code>)</td><td><code>flat_telemetry</code> (<code>152</code>, <code>1,079</code>)</td><td><code>289.80</code> (<code>4,627.3</code>)</td><td><code>28.53</code> (<code>137.4</code>, <code>33.7x</code>)</td><td><strong><code>4.62</code></strong> (<code>62.7x</code>, <code>86.4%</code>)</td><td><code>14,176 B</code> vs <code>75,264 B</code> (<code>5.31x</code>)</td></tr><tr><td><code>4,096</code> (<code>10,188</code>)</td><td><code>nested_dispatch</code> (<code>91</code>, <code>788</code>)</td><td><code>284.93</code> (<code>4,570.1</code>)</td><td><code>29.33</code> (<code>143.7</code>, <code>31.8x</code>)</td><td><strong><code>5.20</code></strong> (<code>54.8x</code>, <code>89.2%</code>)</td><td><code>8,420 B</code> vs <code>43,520 B</code> (<code>5.17x</code>)</td></tr></tbody></table>
+<p>Both prefix-trie pruning efficiency (<code>21.8x -&gt; 28.7x -&gt; 33.7x</code> fewer DFA transitions on <code>flat_telemetry</code>) and sparse-XOR cache compression (<code>3.93x -&gt; 4.06x -&gt; 5.31x</code> smaller resident RAM) improve steadily as vocabulary size grows, cutting per-step mask latency at <code>V = 4,096</code> from <code>289.80 us</code> down to <strong><code>4.62 us</code></strong> (<code>62.7x</code> speedup).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Leading-Zero Integer Rejection (RFC 8259):</strong> Allowing <code>'0'</code> as the first digit of a multi-digit integer emits outputs such as <code>{"code":005}</code> that crash strict <code>json.loads</code> parsers. <code>add_bounded_int_with_next</code> and <code>array_int</code> handle single <code>'0'</code> on an isolated branch and restrict multi-digit starts strictly to <code>'1'..'9'</code>.</li><li><strong>Dangling Delta Parents After LRU Eviction:</strong> Evicting an anchor or intermediate diff state referenced by child entries would break <code>_reconstruct</code>. Whenever <code>len(_entries) &gt; max_entries</code> evicts <code>evicted_state</code>, the cache immediately scans dependent diff entries and promotes them cleanly to standalone anchors via <code>compute_mask_trie</code>, maintaining strict cache self-consistency.</li><li><strong>Dense State Transitions Where XOR Exceeds Raw Bitset Size:</strong> At transitions where valid token sets swap completely (for instance closing a string quote into a wide digit set when many short multi-char tokens toggle), <code>4 + B_idx * nnz &gt;= B_raw</code>. The size guard falls back cleanly to storing a dense anchor so compression never degrades below raw bitset size except for unreferenced anchors.</li><li><strong>Overlapping String Enum Prefixes:</strong> If one enum member is a strict prefix of another (for instance <code>"ok"</code> and <code>"ok_fast"</code>), writing <code>q_close</code> unconditionally on the terminal character would create non-deterministic edges. <code>add_enum_quoted</code> detects existing prefix states and attaches the closing <code>"</code> edge directly to preserve determinism.</li><li><strong>Adversarial Model Logits Favoring Invalid Tokens or Premature <code>&lt;EOS&gt;</code>:</strong> When invalid tokens and <code>&lt;EOS&gt;</code> carry logits of <code>+1000.0</code> against <code>-5.0</code> for JSON syntax tokens, setting disallowed tokens strictly to <code>-inf</code> and enabling <code>&lt;EOS&gt;</code> only inside <code>accept_states</code> prevents premature truncation and malformed syntax unconditionally.</li></ol>
+<h2>Verification Summary</h2>
+<p>All bit-level mask equivalence invariants, LRU cache XOR reconstruction paths, adversarial JSON conformance checks, compression bounds, pruning factors, and deterministic repeatability passed locally on Python <code>3.12</code>:</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/ai-infra-0006/code -v</code>: <strong><code>Ran 7 tests in 0.083s — OK</code></strong>, verifying bit-for-bit equality between <code>compute_mask_trie</code> and <code>compute_mask_naive</code> across <code>40</code> DFA states, full-trajectory XOR cache parity, valid schema-conformant decoding under <code>+1000.0</code> adversarial prose/<code>&lt;EOS&gt;</code> logits, nested object + integer array conformance across <code>5</code> random trajectories, active sparse-XOR compression (<code>compressed_cache_bytes &lt; dense_cache_bytes</code>, <code>diff_entries_stored &gt; 0</code>), <code>&gt; 10x</code> trie transition pruning at the start state, and identical deterministic output across independent runs.</li><li><code>python -B disclosures/ai-infra-0006/code/benchmark.py</code>: verified <code>0</code> mask mismatches and <code>20/20</code> valid JSON outputs across all 6 <code>(V, schema)</code> benchmark cells reported in Section 4.</li><li><code>tools/safety_and_redact.py</code>: confirmed zero confidentiality or dual-use findings (<code>[]</code>).</li><li><code>tools/desk.py render</code>, <code>tools/desk.py timestamp</code> (RFC 3161 TSA via <code>https://freetsa.org/tsr</code>), <code>tools/desk.py manifest</code>, and <code>tools/desk.py check</code> validate multi-page PDF structure, canonical payload SHA-256 binding, and full bundle integrity prior to merge.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>), with all automaton transitions, bitmask equivalence assertions, benchmark latencies, memory counts, and verification checks directly executed against the committed code.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0006/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0006/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0006/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/ai-infra-0006/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
