@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "edge-hw-0005",
+  "track": "edge-hw",
+  "candidate_title": "Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery",
+  "scanned_at_utc": "2026-12-19T08:18:48Z",
+  "queries_run": [
+    "sensorless PMSM sliding mode observer sigmoid chattering suppression",
+    "BLDC back EMF rotor angle estimation low speed stall recovery",
+    "adaptive boundary layer sliding mode observer brushless motor"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 15,
+  "max_overlap_score": 0.1141,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "1808.06768v1",
+      "title": "Position Sensor-less and Adaptive Speed Design for Controlling Brush-less DC Motor Drives",
+      "year": 2018,
+      "url": "http://arxiv.org/abs/1808.06768v1",
+      "snippet": "This paper proposes a method for direct torque control of Brushless DC (BLDC) motors. Evaluating the trapezium of back-EMF is needed, and is done via a sliding mode observer employing just one measurement of stator current. The effect of the proposed estimation algorithm is reducing the impact of switching noise and consequently eliminating the required filter. Furthermore, to overcome the uncerta",
+      "overlap_score": 0.1141
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1038/s41598-025-99386-x",
+      "title": "Design of an improved adaptive sliding mode observer for charge/discharge control in flywheel energy storage systems",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41598-025-99386-x",
+      "snippet": "Aiming to address severe sliding mode chattering in traditional sliding mode observer (SMO), high-frequency harmonics in the back electromotive force (EMF), and low rotor position estimation accuracy, this paper proposes an improved adaptive SMO. And considering the characteristics of the flywheel energy storage system-such as high flywheel operating speeds, a wide range of speed variations, and f",
+      "overlap_score": 0.0954
+    },
+    {
+      "source": "arxiv",
+      "id": "2609.24693v1",
+      "title": "Adaptive sliding mode formation control for space interferometer missions",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2609.24693v1",
+      "snippet": "This paper addresses high-precision formation control for spacecraft operating in low Earth orbit, motivated by the requirements of future space interferometry missions such as SILVIA. The proposed approach formulates the relative dynamics within a port-Hamiltonian framework and introduces an Adaptive Boundary-layer Sliding Mode Control (AB-SMC) law to overcome the limitations of conventional SMC ",
+      "overlap_score": 0.0765
+    },
+    {
+      "source": "arxiv",
+      "id": "2305.04046v1",
+      "title": "Simulation of Non-inductive Vector Control of Permanent Magnet Synchronous Motor Based on Sliding Mode Observer",
+      "year": 2023,
+      "url": "http://arxiv.org/abs/2305.04046v1",
+      "snippet": "Permanent magnet synchronous motors (PMSM) are widely used due to their numerous benefits. It is critical to get rotor position and speed information in order to operate the motor accurately. Sensorless control techniques have emerged as a popular study area both at home and overseas. The sliding mode observer (SMO) may indirectly detect rotor position and has the benefits of easy implementation a",
+      "overlap_score": 0.0723
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1371/journal.pone.0343999",
+      "title": "Robust speed control of permanent magnet synchronous motors using model predictive and sliding mode strategies",
+      "year": 2026,
+      "url": "https://doi.org/10.1371/journal.pone.0343999",
+      "snippet": "This paper presents robust speed-control techniques for permanent-magnet synchronous motors (PMSMs) by integrating model-predictive and sliding-mode strategies. Two controllers are developed: a Sliding-Mode Speed Control-based Model Predictive Current Controller (SMSC-MPCC) using an Adaptive Sliding Mode Surface (ASMS) and an Adaptive Improved Exponential Reaching Law (AIERL), and a Model Predicti",
+      "overlap_score": 0.0643
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

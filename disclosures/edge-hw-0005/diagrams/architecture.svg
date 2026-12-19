@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Sensorless PMSM/BLDC Back-EMF Adaptive Sigmoid SMO &amp; Stall Recovery</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: edge-hw-0005 | Chattering Suppression, Dynamic LPF Phase Comp &amp; I/f Recovery</text>
+
+  <!-- Left: FOC Controller + Plant -->
+  <rect x="28" y="84" width="235" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="145" y="108" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">1. Sensorless FOC Loop</text>
+  <rect x="42" y="122" width="207" height="62" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Speed &amp; d/q Current PI</text>
+  <text x="145" y="159" text-anchor="middle" font-size="10.5" fill="#334155">Slew-limited omega_ref -&gt; i_q</text>
+  <text x="145" y="175" text-anchor="middle" font-size="10.5" fill="#334155">Anti-windup V_bus/sqrt(3) clamp</text>
+  <rect x="42" y="196" width="207" height="62" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="216" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Park / InvPark Transform</text>
+  <text x="145" y="233" text-anchor="middle" font-size="10.5" fill="#334155">Driven strictly by theta_hat</text>
+  <text x="145" y="249" text-anchor="middle" font-size="10.5" fill="#334155">Outputs (v_alpha, v_beta)</text>
+
+  <!-- Bottom Left: Physical Motor Plant -->
+  <rect x="28" y="308" width="235" height="200" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+  <text x="145" y="332" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">2. PMSM Actuator Plant</text>
+  <rect x="42" y="348" width="207" height="68" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="145" y="368" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">RK4 alpha-beta Dynamics</text>
+  <text x="145" y="385" text-anchor="middle" font-size="10" fill="#334155">di/dt = (v - R*i - e) / L</text>
+  <text x="145" y="401" text-anchor="middle" font-size="10" fill="#334155">T_e = 1.5*P*psi_f*i_q - T_load</text>
+  <rect x="42" y="428" width="207" height="64" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="145" y="448" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Shunt Current Sensors</text>
+  <text x="145" y="465" text-anchor="middle" font-size="10" fill="#334155">i_alpha, i_beta (+0.02 A noise)</text>
+  <text x="145" y="481" text-anchor="middle" font-size="10" fill="#334155">Zero optical encoder feedback</text>
+
+  <!-- Right Main Panel: AdaptiveSigmoidSMO -->
+  <rect x="305" y="84" width="647" height="424" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <text x="628" y="109" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">3. AdaptiveSigmoidSMO Observer &amp; Recovery Engine (20 kHz Loop)</text>
+
+  <!-- Stage A: Sigmoid SMO -->
+  <rect x="328" y="128" width="286" height="122" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="471" y="149" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Adaptive Sigmoid Switching Law</text>
+  <text x="471" y="169" text-anchor="middle" font-size="10.5" fill="#1e293b">k_s = max(k_min, 1.5*e_pred + 1.5)</text>
+  <text x="471" y="187" text-anchor="middle" font-size="10.5" fill="#1e293b">phi = phi_base + k_phi * |omega_hat|</text>
+  <text x="471" y="205" text-anchor="middle" font-size="10.5" fill="#1e293b">z = k_s * (2 / (1 + exp(-err/phi)) - 1)</text>
+  <text x="471" y="226" text-anchor="middle" font-size="10.5" fill="#15803d">Cuts chattering RMS -94.77% (25.6 dB)</text>
+
+  <!-- Stage B: Adaptive LPF + Phase Comp -->
+  <rect x="642" y="128" width="286" height="122" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+  <text x="785" y="149" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Speed-Adaptive LPF &amp; Phase Comp</text>
+  <text x="785" y="169" text-anchor="middle" font-size="10.5" fill="#1e293b">omega_c = max(220, 3.0 * |omega_hat|)</text>
+  <text x="785" y="187" text-anchor="middle" font-size="10.5" fill="#1e293b">e_hat += (1 - exp(-wc*dt)) * (z - e_hat)</text>
+  <text x="785" y="205" text-anchor="middle" font-size="10.5" fill="#1e293b">phi_lag = atan2(omega_hat, omega_c)</text>
+  <text x="785" y="226" text-anchor="middle" font-size="10.5" fill="#92400e">Zero static speed-dependent phase lag</text>
+
+  <!-- Stage C: Normalized Quadrature PLL -->
+  <rect x="328" y="274" width="286" height="114" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="471" y="295" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Normalized Quadrature PLL</text>
+  <text x="471" y="315" text-anchor="middle" font-size="10.5" fill="#1e293b">th_eval = theta_hat - phi_lag</text>
+  <text x="471" y="333" text-anchor="middle" font-size="10.5" fill="#1e293b">err = (-e_a*cos - e_b*sin) / max(|e|, 0.5)</text>
+  <text x="471" y="351" text-anchor="middle" font-size="10.5" fill="#1e293b">PI loop -&gt; omega_hat, theta_hat</text>
+  <text x="471" y="370" text-anchor="middle" font-size="10.5" fill="#1e3a8a">Constant bandwidth across speed range</text>
+
+  <!-- Stage D: Stall Detector & I/f Recovery -->
+  <rect x="642" y="274" width="286" height="114" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="785" y="295" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Stall Detector &amp; I/f Recovery FSM</text>
+  <text x="785" y="315" text-anchor="middle" font-size="10.5" fill="#1e293b">Trigger: |e| &lt; 1.2 V &amp; |i_q| &gt; 0.6 A</text>
+  <text x="785" y="333" text-anchor="middle" font-size="10.5" fill="#1e293b">Debounce 250 ticks (12.5 ms) -&gt; I/f ramp</text>
+  <text x="785" y="351" text-anchor="middle" font-size="10.5" fill="#1e293b">Handoff: |e| &gt; 3.0 V &amp; |err_pll| &lt; 0.35</text>
+  <text x="785" y="370" text-anchor="middle" font-size="10.5" fill="#991b1b">Auto re-locks in 47.60 ms post-release</text>
+
+  <!-- Output Summary Strip -->
+  <rect x="328" y="410" width="600" height="76" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+  <text x="628" y="434" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">Output State: (theta_hat, omega_hat, mode, e_mag)</text>
+  <text x="628" y="454" text-anchor="middle" font-size="11" fill="#334155">Mid-speed RMSE: 5.28 deg | Low-speed load-step RMSE: 8.03 deg | Post-stall RMSE: 2.25 deg</text>
+  <text x="628" y="472" text-anchor="middle" font-size="10.5" fill="#15803d">CLOSED_LOOP &lt;-&gt; STALL_RECOVERY seamless torque transition</text>
+
+  <!-- Arrows -->
+  <line x1="145" y1="274" x2="145" y2="306" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="263" y1="224" x2="326" y2="170" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="263" y1="455" x2="326" y2="210" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="614" y1="189" x2="640" y2="189" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 785 250 L 785 262 L 471 262 L 471 272" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="614" y1="331" x2="640" y2="331" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)" />
+  <line x1="628" y1="388" x2="628" y2="408" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 328 448 L 284 448 L 284 152 L 265 152" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+</svg>

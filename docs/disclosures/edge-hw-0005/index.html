@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>edge-hw-0005 - Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery</title>
+<meta name="citation_title" content="Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-19">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0005/disclosure.pdf">
+<meta name="citation_keywords" content="edge-hw, defensive publication, prior art, H02P 21/18, H02P 6/18, B25J 9/16">
+<meta name="DC.identifier" content="edge-hw-0005">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Low-cost brushless actuators omit optical encoders to cut BOM cost, yet conventional sliding-mode observers chatter at low speed and lose lock during sudden load stalls. Replacing the hard signum switching law with an adaptive-gain sigmoid boundary layer and current-ripple stall detector stabilizes ">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "edge-hw-0005", "headline": "Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery", "description": "Low-cost brushless actuators omit optical encoders to cut BOM cost, yet conventional sliding-mode observers chatter at low speed and lose lock during sudden load stalls. Replacing the hard signum switching law with an adaptive-gain sigmoid boundary layer and current-ripple stall detector stabilizes rotor tracking.", "datePublished": "2026-12-19", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "edge-hw, defensive publication, prior art, H02P 21/18, H02P 6/18, B25J 9/16", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0005/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0005/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>edge-hw-0005</code></td><th>Publication Date (UTC)</th><td>2026-12-19</td></tr>
+    <tr><th>Domain Track</th><td><code>edge-hw</code></td><th>CPC Classifications</th><td>H02P 21/18, H02P 6/18, B25J 9/16</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>9773cf02faf7bf58ce18cfff26b0ee3d85ee56219c47d7617912dfd7541f60b9</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery</h1>
+<p><strong>Disclosure ID:</strong> <code>edge-hw-0005</code> <strong>Domain Track:</strong> <code>edge-hw</code> <strong>CPC Classifications:</strong> <code>H02P 21/18</code>, <code>H02P 6/18</code>, <code>B25J 9/16</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Low-cost robotics actuators, mobile wheel hubs, drones, and industrial servo axes omit optical or magnetic rotor encoders to reduce bill-of-materials cost, harness routing complexity, and mechanical failure points. Sensorless field-oriented control (FOC) instead estimates rotor electrical angle <code>theta_e</code> and angular velocity <code>omega_e</code> directly from phase voltages and shunt current measurements by extracting the speed-proportional back electromotive force (back-EMF) in stationary <code>alpha-beta</code> coordinates.</p>
+<p>Classical fixed-gain signum sliding-mode observers (<code>SignumSMO</code>) suffer three practical failure modes on embedded 20 kHz microcontrollers:</p>
+<ol><li><strong>High-Frequency Switching Chattering and Discrete-Time Instability:</strong> Enforcing a discontinuous <code>k_slide * sign(i_hat - i)</code> law with fixed gain sized above peak high-speed back-EMF (<code>18 V</code> switching into <code>L_s = 1.8 mH</code> at <code>dt = 50 us</code>) produces current-estimate overshoot of roughly <code>0.5 A</code> per cycle, injecting severe harmonic noise into estimated back-EMF and destabilizing <code>atan2</code> angle extraction at low speeds where true back-EMF drops below <code>4 V</code>.</li><li><strong>Speed-Dependent Filter Phase Lag:</strong> Extracting smooth back-EMF with a fixed cutoff low-pass filter (<code>LPF</code>) introduces lag <code>atan2(omega_e, omega_c)</code> that varies continuously with rotor speed. Static nominal compensation causes steady-state field-orientation misalignment, degrading torque-per-ampere efficiency during acceleration and load steps.</li><li><strong>Permanent Lock Loss After Mechanical Stall:</strong> When a robotic joint strikes a hard stop or suffers a brief mechanical jam, true speed and back-EMF collapse to zero while current commands surge. Standard observers divide noise by near-zero back-EMF amplitude, drift out of phase, and spin uncontrollably or stay jammed once the obstacle clears.</li></ol>
+<p>Published motor-control papers examine single-sensor BLDC direct torque control, flywheel adaptive SMO filtering, port-Hamiltonian spacecraft formation control, conventional Simulink PMSM SMO vector control, and MPC-augmented speed controllers without unifying an adaptive-gain speed-scaled sigmoid boundary layer, a dynamic <code>atan2(omega_hat, omega_c)</code> lag-compensated normalized quadrature PLL, and a debounced current-ripple/back-EMF stall detector driving synchronous <code>I/f</code> torque recovery in an executable pure-Python closed-loop FOC reference. <em>Position Sensor-less and Adaptive Speed Design for Controlling Brush-less DC Motor Drives</em> (arXiv, 2018, <a href="http://arxiv.org/abs/1808.06768v1">http://arxiv.org/abs/1808.06768v1</a>) studies single-current trapezoidal BLDC direct torque control rather than sinusoidal <code>alpha-beta</code> FOC with normalized PLL lag compensation and mechanical jam recovery. <em>Design of an improved adaptive sliding mode observer for charge/discharge control in flywheel energy storage systems</em> (EuropePMC, 2025, <a href="https://doi.org/10.1038/s41598-025-99386-x">https://doi.org/10.1038/s41598-025-99386-x</a>) targets high-speed flywheel energy storage without low-speed robotics mechanical jam detection and <code>I/f</code> stall handoff recovery. <em>Adaptive sliding mode formation control for space interferometer missions</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2609.24693v1">http://arxiv.org/abs/2609.24693v1</a>) applies adaptive boundary layers to spacecraft orbital control rather than sensorless actuator back-EMF estimation. <em>Simulation of Non-inductive Vector Control of Permanent Magnet Synchronous Motor Based on Sliding Mode Observer</em> (arXiv, 2023, <a href="http://arxiv.org/abs/2305.04046v1">http://arxiv.org/abs/2305.04046v1</a>) simulates standard fixed-gain SMO tracking without integrated stall-torque recovery state machines. <em>Robust speed control of permanent magnet synchronous motors using model predictive and sliding mode strategies</em> (EuropePMC, 2026, <a href="https://doi.org/10.1371/journal.pone.0343999">https://doi.org/10.1371/journal.pone.0343999</a>) replaces PI outer loops with predictive sliding-mode speed control rather than addressing sensorless observer chattering suppression and stall recovery.</p>
+<p>This disclosure specifies and verifies <code>PMSMPlant</code>, <code>SignumSMO</code>, <code>AdaptiveSigmoidSMO</code>, and the full sensorless FOC closed-loop harness <code>run_closed_loop_scenario</code>, reducing chattering RMS by <code>94.77%</code> (<code>25.62 dB</code>) while recovering closed-loop rotor lock automatically in <code>47.60 ms</code> after a hard <code>200 ms</code> mechanical stall.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Sensorless PMSM/BLDC Back-EMF Adaptive Sigmoid SMO &amp; Stall Recovery</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: edge-hw-0005 | Chattering Suppression, Dynamic LPF Phase Comp &amp; I/f Recovery</text>
+
+  <!-- Left: FOC Controller + Plant -->
+  <rect x="28" y="84" width="235" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="145" y="108" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">1. Sensorless FOC Loop</text>
+  <rect x="42" y="122" width="207" height="62" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="142" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Speed &amp; d/q Current PI</text>
+  <text x="145" y="159" text-anchor="middle" font-size="10.5" fill="#334155">Slew-limited omega_ref -&gt; i_q</text>
+  <text x="145" y="175" text-anchor="middle" font-size="10.5" fill="#334155">Anti-windup V_bus/sqrt(3) clamp</text>
+  <rect x="42" y="196" width="207" height="62" rx="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2" />
+  <text x="145" y="216" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Park / InvPark Transform</text>
+  <text x="145" y="233" text-anchor="middle" font-size="10.5" fill="#334155">Driven strictly by theta_hat</text>
+  <text x="145" y="249" text-anchor="middle" font-size="10.5" fill="#334155">Outputs (v_alpha, v_beta)</text>
+
+  <!-- Bottom Left: Physical Motor Plant -->
+  <rect x="28" y="308" width="235" height="200" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2" />
+  <text x="145" y="332" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">2. PMSM Actuator Plant</text>
+  <rect x="42" y="348" width="207" height="68" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="145" y="368" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">RK4 alpha-beta Dynamics</text>
+  <text x="145" y="385" text-anchor="middle" font-size="10" fill="#334155">di/dt = (v - R*i - e) / L</text>
+  <text x="145" y="401" text-anchor="middle" font-size="10" fill="#334155">T_e = 1.5*P*psi_f*i_q - T_load</text>
+  <rect x="42" y="428" width="207" height="64" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="145" y="448" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Shunt Current Sensors</text>
+  <text x="145" y="465" text-anchor="middle" font-size="10" fill="#334155">i_alpha, i_beta (+0.02 A noise)</text>
+  <text x="145" y="481" text-anchor="middle" font-size="10" fill="#334155">Zero optical encoder feedback</text>
+
+  <!-- Right Main Panel: AdaptiveSigmoidSMO -->
+  <rect x="305" y="84" width="647" height="424" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <text x="628" y="109" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">3. AdaptiveSigmoidSMO Observer &amp; Recovery Engine (20 kHz Loop)</text>
+
+  <!-- Stage A: Sigmoid SMO -->
+  <rect x="328" y="128" width="286" height="122" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="471" y="149" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">Adaptive Sigmoid Switching Law</text>
+  <text x="471" y="169" text-anchor="middle" font-size="10.5" fill="#1e293b">k_s = max(k_min, 1.5*e_pred + 1.5)</text>
+  <text x="471" y="187" text-anchor="middle" font-size="10.5" fill="#1e293b">phi = phi_base + k_phi * |omega_hat|</text>
+  <text x="471" y="205" text-anchor="middle" font-size="10.5" fill="#1e293b">z = k_s * (2 / (1 + exp(-err/phi)) - 1)</text>
+  <text x="471" y="226" text-anchor="middle" font-size="10.5" fill="#15803d">Cuts chattering RMS -94.77% (25.6 dB)</text>
+
+  <!-- Stage B: Adaptive LPF + Phase Comp -->
+  <rect x="642" y="128" width="286" height="122" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+  <text x="785" y="149" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Speed-Adaptive LPF &amp; Phase Comp</text>
+  <text x="785" y="169" text-anchor="middle" font-size="10.5" fill="#1e293b">omega_c = max(220, 3.0 * |omega_hat|)</text>
+  <text x="785" y="187" text-anchor="middle" font-size="10.5" fill="#1e293b">e_hat += (1 - exp(-wc*dt)) * (z - e_hat)</text>
+  <text x="785" y="205" text-anchor="middle" font-size="10.5" fill="#1e293b">phi_lag = atan2(omega_hat, omega_c)</text>
+  <text x="785" y="226" text-anchor="middle" font-size="10.5" fill="#92400e">Zero static speed-dependent phase lag</text>
+
+  <!-- Stage C: Normalized Quadrature PLL -->
+  <rect x="328" y="274" width="286" height="114" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+  <text x="471" y="295" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">Normalized Quadrature PLL</text>
+  <text x="471" y="315" text-anchor="middle" font-size="10.5" fill="#1e293b">th_eval = theta_hat - phi_lag</text>
+  <text x="471" y="333" text-anchor="middle" font-size="10.5" fill="#1e293b">err = (-e_a*cos - e_b*sin) / max(|e|, 0.5)</text>
+  <text x="471" y="351" text-anchor="middle" font-size="10.5" fill="#1e293b">PI loop -&gt; omega_hat, theta_hat</text>
+  <text x="471" y="370" text-anchor="middle" font-size="10.5" fill="#1e3a8a">Constant bandwidth across speed range</text>
+
+  <!-- Stage D: Stall Detector & I/f Recovery -->
+  <rect x="642" y="274" width="286" height="114" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="785" y="295" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Stall Detector &amp; I/f Recovery FSM</text>
+  <text x="785" y="315" text-anchor="middle" font-size="10.5" fill="#1e293b">Trigger: |e| &lt; 1.2 V &amp; |i_q| &gt; 0.6 A</text>
+  <text x="785" y="333" text-anchor="middle" font-size="10.5" fill="#1e293b">Debounce 250 ticks (12.5 ms) -&gt; I/f ramp</text>
+  <text x="785" y="351" text-anchor="middle" font-size="10.5" fill="#1e293b">Handoff: |e| &gt; 3.0 V &amp; |err_pll| &lt; 0.35</text>
+  <text x="785" y="370" text-anchor="middle" font-size="10.5" fill="#991b1b">Auto re-locks in 47.60 ms post-release</text>
+
+  <!-- Output Summary Strip -->
+  <rect x="328" y="410" width="600" height="76" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+  <text x="628" y="434" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f172a">Output State: (theta_hat, omega_hat, mode, e_mag)</text>
+  <text x="628" y="454" text-anchor="middle" font-size="11" fill="#334155">Mid-speed RMSE: 5.28 deg | Low-speed load-step RMSE: 8.03 deg | Post-stall RMSE: 2.25 deg</text>
+  <text x="628" y="472" text-anchor="middle" font-size="10.5" fill="#15803d">CLOSED_LOOP &lt;-&gt; STALL_RECOVERY seamless torque transition</text>
+
+  <!-- Arrows -->
+  <line x1="145" y1="274" x2="145" y2="306" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="263" y1="224" x2="326" y2="170" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="263" y1="455" x2="326" y2="210" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="614" y1="189" x2="640" y2="189" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 785 250 L 785 262 L 471 262 L 471 272" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="614" y1="331" x2="640" y2="331" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)" />
+  <line x1="628" y1="388" x2="628" y2="408" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 328 448 L 284 448 L 284 152 L 265 152" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+</svg><figcaption>Sensorless PMSM Adaptive Sigmoid SMO Architecture</figcaption></figure>
+<p>At each <code>20 kHz</code> control tick (<code>dt_s = 50 us</code>), the observer and FOC loop execute four tightly coupled stages without encoder feedback:</p>
+<ol><li><strong>RK4 Actuator Plant &amp; Current-Sensing Stage (<code>PMSMPlant</code>):</strong> Models surface-mounted PMSM electrical dynamics <code>di/dt = (v - R_s * i - e) / L_s</code> and mechanical rotor equations <code>d(omega_m)/dt = (T_e - T_load - B * omega_m) / J</code> with <code>7</code> pole pairs, <code>psi_f = 0.035 Wb</code>, <code>v_bus = 48.0 V</code>, optional hard-stop clamping (<code>jammed = True</code>), and Gaussian shunt current noise (<code>sigma = 0.02 A</code>).</li><li><strong>Adaptive-Gain Smooth Sigmoid Sliding Law (<code>AdaptiveSigmoidSMO</code>):</strong> Replaces discontinuous <code>sign(err)</code> switching with a smooth bounded sigmoid <code>S(err, phi) = 2 / (1 + exp(-clip(err / phi, -25, 25))) - 1</code>. Sliding gain tracks the instantaneous predicted back-EMF envelope (<code>k_s = max(k_min, 1.5 * e_pred + 1.5)</code>), shrinking automatically at low speed to minimize ripple while scaling cleanly above peak back-EMF at high speed. Boundary layer width <code>phi = max(0.03, phi_base + phi_speed_k * |omega_hat|)</code> widens slightly at higher speeds for smooth switching without sluggish low-speed response.</li><li><strong>Speed-Adaptive LPF with Dynamic Phase-Lag Compensation &amp; Normalized PLL:</strong> Filters switching output <code>z = (z_alpha, z_beta)</code> through an exact discrete first-order LPF whose cutoff tracks electrical speed (<code>omega_c = max(220.0, 3.0 * |omega_hat|)</code>). Rather than calling raw <code>atan2</code> on noisy vectors, a normalized quadrature phase-locked loop evaluates phase error directly at the lag-shifted angle <code>th_eval = theta_hat - atan2(omega_hat, omega_c)</code>: <code>err_pll = (-e_hat_a * cos(th_eval) - e_hat_b * sin(th_eval)) / max(e_mag, 0.5)</code>. Normalizing by <code>max(e_mag, 0.5)</code> keeps loop bandwidth constant across both low-speed (<code>18 rad/s</code>) and mid-speed (<code>60 rad/s</code>) operating points without dividing by zero near standstill.</li><li><strong>Debounced Stall-Torque Detector &amp; <code>I/f</code> Recovery State Machine:</strong> Monitors back-EMF magnitude <code>e_mag</code>, commanded torque current <code>|i_q_ref|</code>, and current-ripple EMA. When <code>e_mag &lt; e_stall_v</code> (<code>1.2 V</code>) while <code>|i_q_ref| &gt; i_stall_a</code> (<code>0.6 A</code>) persists for <code>250</code> consecutive ticks (<code>12.5 ms</code>), the observer transitions from <code>CLOSED_LOOP</code> to <code>STALL_RECOVERY</code>, holding a controlled open-loop <code>I/f</code> synchronous torque ramp (<code>omega_rec</code> ramping at <code>1200 rad/s^2</code> up to <code>210 rad/s</code> electrical, <code>i_q_ref = 3.0 A</code>). Once the mechanical jam releases and <code>e_mag &gt; 3.0 V</code> with PLL alignment <code>|err_pll| &lt; 0.35 rad</code> for <code>&gt; 200</code> ticks (<code>10 ms</code>), the FSM returns seamlessly to <code>CLOSED_LOOP</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Observer Laws, Exact Lag Cancellation, and Recovery FSM</h3>
+<p>For electrical angle <code>theta_e</code> aligned with the rotor <code>d</code>-axis and back-EMF <code>e = (-omega_e * psi_f * sin(theta_e), omega_e * psi_f * cos(theta_e))</code>, current error <code>err = i_hat - i</code> satisfies <code>d(err)/dt = (-R_s * err + e - z) / L_s</code>. On the sliding manifold, equivalent control <code>z_eq</code> equals <code>e</code>. After speed-adaptive filtering at cutoff <code>omega_c</code>:</p>
+<pre><code>e_pred   = max(hypot(e_hat_a, e_hat_b), |omega_hat| * psi_f)
+k_s      = max(k_min, 1.5 * e_pred + 1.5)
+phi      = max(0.03, phi_base + 0.0005 * |omega_hat|)
+z_a      = k_s * (2 / (1 + exp(-clip((i_hat_a - i_a) / phi, -25, 25))) - 1)
+z_b      = k_s * (2 / (1 + exp(-clip((i_hat_b - i_b) / phi, -25, 25))) - 1)
+
+omega_c  = max(220.0, 3.0 * |omega_hat|)
+alpha    = 1 - exp(-omega_c * dt_s)
+e_hat    = e_hat + alpha * (z - e_hat)
+phi_lag  = atan2(omega_hat, omega_c)
+th_eval  = theta_hat - phi_lag
+err_pll  = (-e_hat_a * cos(th_eval) - e_hat_b * sin(th_eval)) / max(|e_hat|, 0.5)</code></pre>
+<p>Because <code>e_hat</code> trails true <code>e</code> by exactly <code>phi_lag = atan2(omega_e, omega_c)</code>, evaluating the quadrature sine detector at <code>th_eval = theta_hat - phi_lag</code> yields <code>sin((theta_e - phi_lag) - (theta_hat - phi_lag)) = sin(theta_e - theta_hat)</code>, eliminating speed-dependent lag bias without differentiating noisy signals.</p>
+<h3>Actuator and Observer Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Value</th><th>Physical Role</th></tr></thead><tbody><tr><td><code>rs_ohm</code> / <code>ls_h</code></td><td><code>0.85</code> Ohm / <code>1.8</code> mH</td><td>Stator winding resistance and phase inductance</td></tr><tr><td><code>psi_f_wb</code> / <code>pole_pairs</code></td><td><code>0.035</code> Wb / <code>7</code></td><td>Permanent-magnet flux linkage and pole-pair count</td></tr><tr><td><code>v_bus</code> / <code>i_max_a</code></td><td><code>48.0</code> V / <code>10.0</code> A</td><td>Inverter bus voltage (<code>v_phase_max = 27.7 V</code>) and current cap</td></tr><tr><td><code>dt_s</code></td><td><code>50</code> us (<code>20</code> kHz)</td><td>FOC current loop and observer update period</td></tr><tr><td><code>phi_base</code> / <code>k_min</code></td><td><code>0.15</code> A / <code>2.0</code> V</td><td>Default sigmoid boundary layer and minimum sliding gain</td></tr><tr><td><code>pll_kp</code> / <code>pll_ki</code></td><td><code>160.0</code> / <code>6000.0</code></td><td>Normalized quadrature PLL proportional/integral gains</td></tr><tr><td><code>e_stall_v</code> / <code>i_stall_a</code></td><td><code>1.2</code> V / <code>0.6</code> A</td><td>Stall trigger thresholds (<code>250</code>-tick = <code>12.5 ms</code> debounce)</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<h3>Four-Phase Actuator Trajectory (<code>benchmark.py</code>, <code>24,000</code> Steps @ <code>20 kHz</code>)</h3>
+<p>Running <code>python -B disclosures/edge-hw-0005/code/benchmark.py</code> executes a 1.2-second closed-loop FOC sequence with <code>0.02 A</code> Gaussian current noise and a <code>250 rad/s^2</code> speed command slew limiter:</p>
+<ul><li>Phase 1 (<code>0.00–0.35 s</code>): <code>80 ms</code> open-loop <code>I/f</code> startup followed by closed-loop mid-speed cruise at <code>omega_m = 60 rad/s</code> (<code>T_load = 0.15 N*m</code>; steady window <code>0.20–0.35 s</code>).</li><li>Phase 2 (<code>0.35–0.65 s</code>): Low-speed ramp to <code>18 rad/s</code> with a <code>3x</code> load torque step (<code>0.15 -&gt; 0.45 N*m</code> at <code>0.45 s</code>; evaluation window <code>0.48–0.65 s</code>).</li><li>Phase 3 (<code>0.65–0.85 s</code>): Hard mechanical jam (<code>jammed = True</code>, rotor forced to <code>0 rad/s</code> under <code>2.2 N*m</code> load).</li><li>Phase 4 (<code>0.85–1.20 s</code>): Jam release and closed-loop acceleration back to <code>50 rad/s</code> (<code>T_load = 0.20 N*m</code>; steady evaluation window <code>1.00–1.20 s</code>).</li></ul>
+<table class="body"><thead><tr><th>Observer Architecture</th><th>Mid-Speed RMSE (<code>deg</code>)</th><th>Low-Speed Load-Step RMSE (<code>deg</code>)</th><th>Chattering RMS (<code>V</code>)</th><th>Post-Stall RMSE (<code>deg</code>)</th><th>Recovery Time (<code>ms</code>)</th><th>Stalls Detected</th><th>Post-Stall Lock</th><th>Runtime (<code>ms</code>)</th></tr></thead><tbody><tr><td><code>signum_smo</code> (baseline)</td><td><code>134.55</code></td><td><code>132.99</code></td><td><code>25.380</code></td><td><code>134.15</code></td><td><code>-1.00</code> (failed)</td><td><code>0</code></td><td><code>False</code></td><td><code>93.9</code></td></tr><tr><td><strong><code>adaptive_sigmoid_smo</code></strong></td><td><strong><code>5.28</code></strong></td><td><strong><code>8.03</code></strong></td><td><strong><code>1.328</code></strong></td><td><strong><code>2.25</code></strong></td><td><strong><code>47.60</code></strong></td><td><strong><code>1</code></strong></td><td><strong><code>True</code></strong></td><td><code>106.1</code></td></tr></tbody></table>
+<p><code>AdaptiveSigmoidSMO</code> suppresses switching chattering RMS by <strong><code>94.77%</code> (<code>25.62 dB</code>)</strong> relative to the fixed-gain hard-switching <code>SignumSMO</code> baseline, which fails to maintain coherent closed-loop phase tracking at <code>dt = 50 us</code> under <code>±18 V</code> discrete switching spikes. After the <code>200 ms</code> hard jam clears, the proposed FSM exits <code>STALL_RECOVERY</code> and re-locks inside <code>&lt; 20 deg</code> and <code>&lt; 10 rad/s</code> of the <code>50 rad/s</code> target within <strong><code>47.60 ms</code></strong>, holding <strong><code>2.25 deg</code> RMSE</strong> thereafter.</p>
+<h3>Sigmoid Boundary-Layer Width (<code>phi_base</code>) Sweep</h3>
+<table class="body"><thead><tr><th><code>phi_base</code> (<code>A</code>)</th><th>Mid-Speed RMSE (<code>deg</code>)</th><th>Low-Speed Load-Step RMSE (<code>deg</code>)</th><th>Chattering RMS (<code>V</code>)</th><th>Post-Stall RMSE (<code>deg</code>)</th><th>Post-Stall Lock</th></tr></thead><tbody><tr><td><code>0.05</code></td><td><code>5.60</code></td><td><code>8.19</code></td><td><code>2.411</code></td><td><code>0.71</code></td><td><code>True</code></td></tr><tr><td><code>0.15</code></td><td><code>5.28</code></td><td><code>8.03</code></td><td><code>1.328</code></td><td><code>2.25</code></td><td><code>True</code></td></tr><tr><td><code>0.30</code></td><td><code>4.81</code></td><td><code>7.78</code></td><td><code>0.827</code></td><td><code>1.94</code></td><td><code>True</code></td></tr><tr><td><code>0.60</code></td><td><code>3.96</code></td><td><code>7.40</code></td><td><code>0.502</code></td><td><code>1.58</code></td><td><code>True</code></td></tr></tbody></table>
+<p>Widening <code>phi_base</code> from <code>0.05 A</code> to <code>0.60 A</code> cuts chattering RMS another <code>4.8x</code> (<code>2.411 -&gt; 0.502 V</code>) while maintaining lock across every phase and improving steady-state tracking (<code>5.60 -&gt; 3.96 deg</code>) by suppressing measurement-noise amplification inside the sigmoid slope.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Unramped Step Reversal Commands:</strong> Commanding an instantaneous speed drop (<code>60 -&gt; 18 rad/s</code> in one <code>50 us</code> tick) drives severe negative <code>i_q</code> braking torque, pushing actual rotor speed through zero before the observer's <code>omega_hat</code> polarity flips. Enforcing a <code>250 rad/s^2</code> reference slew limiter inside the FOC loop prevents unintended direction inversion and PLL polarity flip.</li><li><strong>Stall-Trigger False Positives During Light-Load Low-Speed Operation:</strong> At very low speed without torque load, <code>e_mag</code> legitimately falls near <code>1.2 V</code>. Requiring simultaneous high torque command (<code>|i_q_ref| &gt; 0.6 A</code>) plus <code>250</code> consecutive debounced ticks (<code>12.5 ms</code>) avoids nuisance transitions into <code>STALL_RECOVERY</code> during normal coasting.</li><li><strong>Sigmoid Overflow Under Large Transient Error:</strong> Evaluating <code>exp(-err / phi)</code> directly when current error spikes during voltage saturation causes floating-point overflow. Clamping the normalized argument to <code>[-25.0, 25.0]</code> guarantees bounded numerical stability with exact saturation at <code>±1.0</code>.</li><li><strong>Angle Wraparound Discontinuity at <code>±pi</code>:</strong> Subtracting raw angles near the <code>±180 deg</code> branch cut corrupts RMSE metrics and PLL updates. Applying <code>atan2(sin(a), cos(a))</code> consistently across plant stepping, observer integration, and error logging preserves continuity across the wrap boundary.</li><li><strong>Over-Wide Boundary Layer Under Extreme Stator Resistance Drift:</strong> If <code>phi_base</code> grows excessively relative to current error under large <code>R_s</code> heating drift, steady-state observer gain weakens. Keeping <code>phi_base</code> within <code>0.10–0.60 A</code> (for a <code>10 A</code> drive) preserves robust tracking and rapid post-stall handoff across all tested points.</li></ol>
+<h2>Verification Summary</h2>
+<p>All plant physics, chattering attenuation targets, low-speed load-step margins, stall detection/recovery handoffs, dynamic phase-lag cancellation, wraparound continuity, and deterministic reproducibility passed local verification on Python <code>3.12</code>:</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/edge-hw-0005/code -v</code>: <strong><code>Ran 7 tests in 0.500s — OK</code></strong>, confirming exact analytical back-EMF and torque sign alignment, <code>&gt; 75%</code> chattering suppression and superior RMSE vs <code>SignumSMO</code>, <code>&lt; 12 deg</code> low-speed load-step tracking, automatic stall detection (<code>stall_events &gt;= 1</code>) and post-stall lock recovery (<code>&lt; 12 deg</code> RMSE), <code>&lt; 5 deg</code> zero-lag steady phase bias under dynamic LPF compensation, continuous <code>±pi</code> angle wrapping, and bit-identical closed-loop traces across runs.</li><li><code>python -B disclosures/edge-hw-0005/code/benchmark.py</code>: produced the four-phase comparison (<code>-94.77%</code> / <code>25.62 dB</code> chattering reduction, <code>47.60 ms</code> recovery) and <code>phi_base</code> sweep tables reported in Section 4.</li><li><code>tools/safety_and_redact.py</code>: confirmed zero confidentiality or dual-use findings (<code>[]</code>).</li><li><code>tools/desk.py render</code>, <code>tools/desk.py timestamp</code> (RFC 3161 TSA via <code>https://freetsa.org/tsr</code>), <code>tools/desk.py manifest</code>, and <code>tools/desk.py check</code> validate multi-page PDF structure, canonical payload SHA-256 digest binding, and full bundle integrity prior to merge.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>), with all control equations, RK4 closed-loop simulations, unit tests, and verification outputs directly measured against the committed files.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0005/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0005/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0005/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/edge-hw-0005/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

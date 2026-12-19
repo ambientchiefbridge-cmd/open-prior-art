@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "edge-hw-0005",
+  "track": "edge-hw",
+  "cpc": [
+    "H02P 21/18",
+    "H02P 6/18",
+    "B25J 9/16"
+  ],
+  "title": "Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery",
+  "abstract": "Low-cost brushless actuators omit optical encoders to cut BOM cost, yet conventional sliding-mode observers chatter at low speed and lose lock during sudden load stalls. Replacing the hard signum switching law with an adaptive-gain sigmoid boundary layer and current-ripple stall detector stabilizes rotor tracking.",
+  "topic_score": 87,
+  "published_at_utc": "2026-12-19T08:21:28Z",
+  "published_at_ct": "2026-12-19T02:21:28-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "d1460a12a9ba0e7ee83ffe3dac1019d5f0ffd76b0858def7240db5a760fd76e4",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-19T08:21:27Z",
+  "files": [
+    {
+      "path": "disclosures/edge-hw-0005/code/benchmark.py",
+      "bytes": 2693,
+      "sha256": "184020d94c0283e9c7b8d6c7edaf589323e6457abd8aafc95dbec3e2008ae5af"
+    },
+    {
+      "path": "disclosures/edge-hw-0005/code/pmsm_smo.py",
+      "bytes": 18322,
+      "sha256": "897c37f1c89b4bba5386743f37aeb6128d973a008c51d5a7dd0b2cb363928d60"
+    },
+    {
+      "path": "disclosures/edge-hw-0005/code/test_pmsm_smo.py",
+      "bytes": 4123,
+      "sha256": "71c81452eb9db7ca4760f14a450088819c9e58290ec45da5d2e5a7325b6032cb"
+    },
+    {
+      "path": "disclosures/edge-hw-0005/diagrams/architecture.svg",
+      "bytes": 8736,
+      "sha256": "581375f9c2934346d87c44c2e01a499996c7e8ed7ba5b7526387b4928a0d2f9d"
+    },
+    {
+      "path": "disclosures/edge-hw-0005/disclosure.md",
+      "bytes": 15637,
+      "sha256": "c6aad12ffb1f78a2f8d6270fa44abdba0d223a7022af0a38da895d20a5ea8bfa"
+    },
+    {
+      "path": "disclosures/edge-hw-0005/disclosure.pdf",
+      "bytes": 368400,
+      "sha256": "58114bc3e63983d5c79d361a250ed4dc1c6b35db5cd0143333465c89b738266e"
+    },
+    {
+      "path": "disclosures/edge-hw-0005/prior_art_report.json",
+      "bytes": 4669,
+      "sha256": "f4c99c6371a3f3f753dac198ed8b5c1522af9a44201a9d1f3b196ae79e132218"
+    },
+    {
+      "path": "disclosures/edge-hw-0005/timestamp.tsr",
+      "bytes": 4663,
+      "sha256": "eaa1b13aaff55175a94add1282a0afb0906b75489611ad062b5434c87e0f7552"
+    },
+    {
+      "path": "disclosures/edge-hw-0005/timestamp_proof.json",
+      "bytes": 1235,
+      "sha256": "52f0d2efe74f64f1b8affb2aca2df218e1f64eba68d209bfb41c3f44fcc7f0eb"
+    },
+    {
+      "path": "docs/disclosures/edge-hw-0005/index.html",
+      "bytes": 35495,
+      "sha256": "04a9a3ea6d2ec1e239b3830d6100e3437ac2b40f00fb22d9f89747de6a0041f6"
+    }
+  ]
+}
