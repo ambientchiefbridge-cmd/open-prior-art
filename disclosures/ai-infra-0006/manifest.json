@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "ai-infra-0006",
+  "track": "ai-infra",
+  "cpc": [
+    "G06N 3/04",
+    "G06F 40/20"
+  ],
+  "title": "Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding",
+  "abstract": "Recomputing finite-state token masks per decoding step for large JSON Schemas adds substantial CPU latency. Compiling schema transitions into a prefix-compressed bitset trie with memoized state-transition diffs cuts per-token masking overhead.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-19T08:25:24Z",
+  "published_at_ct": "2026-12-19T02:25:24-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "dfa6e00ce087c808598e1ca8a7b3721bbca8fa6f4fb5287b8bba298134497ad2",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-19T08:25:24Z",
+  "files": [
+    {
+      "path": "disclosures/ai-infra-0006/code/benchmark.py",
+      "bytes": 7816,
+      "sha256": "304199a35175ca611b12c9bfae7614ce30812bb70fc0523b67081c40a8dba13d"
+    },
+    {
+      "path": "disclosures/ai-infra-0006/code/grammar_mask_cache.py",
+      "bytes": 21055,
+      "sha256": "8585d4012d42adddb7538bec2c6d30081f1b5c1f2ac6428cd0582e4796a51781"
+    },
+    {
+      "path": "disclosures/ai-infra-0006/code/test_grammar_mask_cache.py",
+      "bytes": 5957,
+      "sha256": "cce960c4864414cd365e411a1f2e20c5f289fbf349b78664e45646e6fcbb145c"
+    },
+    {
+      "path": "disclosures/ai-infra-0006/diagrams/architecture.svg",
+      "bytes": 7710,
+      "sha256": "fb8b32b93a2c2e140bd2d4c8443323ad1b19103f66656db92b52c7baeff118e6"
+    },
+    {
+      "path": "disclosures/ai-infra-0006/disclosure.md",
+      "bytes": 15445,
+      "sha256": "e40dcbc7f74803948484c328819469c49e65d2d922c1088809f9823b35abe20a"
+    },
+    {
+      "path": "disclosures/ai-infra-0006/disclosure.pdf",
+      "bytes": 373561,
+      "sha256": "cd054bce184ed4f4eece615a98fa0d2a1feaee64f77340100b7e7983a5a8d39f"
+    },
+    {
+      "path": "disclosures/ai-infra-0006/prior_art_report.json",
+      "bytes": 4435,
+      "sha256": "9a3898398555d946605a69e7b0a12a52fa4741e6c0ccb45479a1916684c323b7"
+    },
+    {
+      "path": "disclosures/ai-infra-0006/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "25b168543b187319ab0113f359e95c3eed779a92eeb9439b6c77e2b497ca06a1"
+    },
+    {
+      "path": "disclosures/ai-infra-0006/timestamp_proof.json",
+      "bytes": 1255,
+      "sha256": "550f24cad06d5301d92a68acaa3014b75b2480cd259a6bd6349ccbb74925dc0f"
+    },
+    {
+      "path": "docs/disclosures/ai-infra-0006/index.html",
+      "bytes": 33878,
+      "sha256": "7969be381607b3d49fa37e063bda95c582db7fe4ccc945b93971fbe6aad44c70"
+    }
+  ]
+}

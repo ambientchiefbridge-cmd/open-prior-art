@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "ai-infra-0006",
+  "track": "ai-infra",
+  "candidate_title": "Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding",
+  "scanned_at_utc": "2026-12-19T08:23:26Z",
+  "queries_run": [
+    "grammar constrained decoding prefix trie bitset cache LLM",
+    "JSON schema finite state machine token mask optimization",
+    "incremental structured output decoding bitmask compression"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 17,
+  "max_overlap_score": 0.1035,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2608.28229v1",
+      "title": "Stay Within Your Bounds: Distance-Guided Decoding for Guaranteed Context-Free Grammar Compliance",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2608.28229v1",
+      "snippet": "Grammar-constrained decoding helps large language models produce syntactically valid structured outputs, such as code, JSON, and SQL. For context-free grammars, many practical decoders enforce local prefix feasibility: each token must keep the current prefix extendable to some valid completion. Yet, under tokenizer-grammar mismatch and finite token budgets, feasible prefixes may still fail to reac",
+      "overlap_score": 0.1035
+    },
+    {
+      "source": "arxiv",
+      "id": "2611.32807v1",
+      "title": "From Grammar Deltas to Token Masks: Incremental Constrained Decoding under Runtime Grammar Evolution",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2611.32807v1",
+      "snippet": "Grammar-constrained decoding enables large language models to generate outputs that satisfy formal constraints, but in code and domain-specific language generation, the relevant constraints are not always fully available before decoding and may emerge progressively from new declarations, inferred type information, or runtime analysis feedback. Existing structured-decoding engines efficiently handl",
+      "overlap_score": 0.1021
+    },
+    {
+      "source": "arxiv",
+      "id": "2608.12574v1",
+      "title": "Trie Automata for Constrained Decoding over Large Finite Sets",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2608.12574v1",
+      "snippet": "Large language models increasingly need to generate structured outputs that conform to predefined schemas, with one common constraint being selection from a finite set of valid strings. Current constrained decoding systems handle this through general-purpose grammar compilation, which becomes prohibitively slow as the number of valid values grows into the thousands, a cardinality wall. We introduc",
+      "overlap_score": 0.0931
+    },
+    {
+      "source": "arxiv",
+      "id": "2405.21047v4",
+      "title": "Grammar-Aligned Decoding",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2405.21047v4",
+      "snippet": "Large Language Models (LLMs) struggle with reliably generating highly structured outputs, such as program code, mathematical formulas, or well-formed markup. Constrained decoding approaches mitigate this problem by greedily restricting what tokens an LLM can output at each step to guarantee that the output matches a given constraint. Specifically, in grammar-constrained decoding (GCD), the LLM's o",
+      "overlap_score": 0.088
+    },
+    {
+      "source": "arxiv",
+      "id": "2603.05540v1",
+      "title": "Attention Meets Reachability: Structural Equivalence and Efficiency in Grammar-Constrained LLM Decoding",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2603.05540v1",
+      "snippet": "We study grammar-constrained decoding (GCD) as a coupling between an autoregressive next-token distribution and a reachability oracle over a pushdown system compiled from a context-free grammar (CFG). We prove an oracle invariance theorem: language-equivalent grammars induce identical admissible next-token sets for every prefix, hence identical logit masks, yet can yield provably different compile",
+      "overlap_score": 0.0726
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
