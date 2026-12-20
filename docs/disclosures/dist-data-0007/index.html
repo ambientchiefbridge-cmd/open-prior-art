@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dist-data-0007 - Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild</title>
+<meta name="citation_title" content="Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-20">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0007/disclosure.pdf">
+<meta name="citation_keywords" content="dist-data, defensive publication, prior art, G06F 16/22, G06F 16/245">
+<meta name="DC.identifier" content="dist-data-0007">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Static Bloom filters cannot prune range predicates on LSM-tree levels while learned range filters degrade under key distribution drift. Pairing piecewise-linear CDF range bins with a sliding empirical false-positive drift monitor and atomic shadow filter swaps keeps range-query I/O bounded.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "dist-data-0007", "headline": "Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild", "description": "Static Bloom filters cannot prune range predicates on LSM-tree levels while learned range filters degrade under key distribution drift. Pairing piecewise-linear CDF range bins with a sliding empirical false-positive drift monitor and atomic shadow filter swaps keeps range-query I/O bounded.", "datePublished": "2026-12-20", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "dist-data, defensive publication, prior art, G06F 16/22, G06F 16/245", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0007/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0007/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>dist-data-0007</code></td><th>Publication Date (UTC)</th><td>2026-12-20</td></tr>
+    <tr><th>Domain Track</th><td><code>dist-data</code></td><th>CPC Classifications</th><td>G06F 16/22, G06F 16/245</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>44cc40387d8a4b2c08f9a14c1ab3fce6633b3def0bdf9aeb8fa75216102acd99</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild</h1>
+<p><strong>Disclosure ID:</strong> <code>dist-data-0007</code> <strong>Domain Track:</strong> <code>dist-data</code> <strong>CPC Classifications:</strong> <code>G06F 16/22</code>, <code>G06F 16/245</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Log-structured merge-tree (LSM) storage engines place auxiliary per-SSTable filters in RAM to avoid unnecessary disk reads when a query searches for absent keys. Point Bloom filters serve equality lookups cleanly, yet break down on range predicates <code>[lo, hi]</code>: enumerating every candidate key inside <code>[lo, hi]</code> fails as soon as range width exceeds a small threshold, forcing a conservative return of <code>True</code> and an avoidable SSTable read. Fixed-shift prefix Bloom filters reduce range blowup only when both <code>lo</code> and <code>hi</code> share one aligned block prefix; any query crossing a power-of-two boundary must fall back to reading disk to preserve zero false negatives.</p>
+<p>Static learned range filters built from uniform-quantile piecewise-linear cumulative distribution functions (CDFs) solve arbitrary-width lookups in theory, yet fail under skewed key layouts and shifting query workloads for three coupled reasons:</p>
+<ol><li><strong>Coarse-Edge Resolution Loss on Heavy-Skewed Keys:</strong> When a dense cluster sits adjacent to a wide empty gap ending at a distant outlier inside a single uniform-quantile segment, linear interpolation stretches a small fixed bit allocation across millions of key values. Any empty range query landing just beyond the dense cluster rounds onto the same bit as the cluster edge, causing sustained false-positive rates above 70%.</li><li><strong>Workload Drift Without Bounded Adaptation:</strong> Even if a filter is tuned once at SSTable flush time, read hotspots migrate across key ranges over time. Static filters cannot reallocate segment boundaries toward newly queried empty gaps, while naive continuous retraining causes thrashing on irreducible queries that overlap real keys.</li><li><strong>Inline Rebuild Tail-Latency Spikes:</strong> Rebuilding a learned range filter synchronously on the foreground lookup path whenever false positives climb freezes concurrent reads for milliseconds while re-sorting segments and re-populating every key into the bitset.</li></ol>
+<p>Published literature explores dynamic range filters, learned Bloom filters for LSM-trees, and value-log resharding without combining key-rank decayed false-positive gap tracking, hybrid piecewise-linear plus single-bit exact empty-gap sentinel segments (<code>gap_flags</code>), Page-Hinkley plus sliding-window drift detection, and non-blocking chunked shadow rebuilds guarded by hysteresis validation. <em>Diva++: Dynamic Range Filtering over Hard Workloads</em> (OpenAlex, 2026, <a href="https://doi.org/10.48550/arxiv.2608.27616">https://doi.org/10.48550/arxiv.2608.27616</a>) targets dynamic range filtering over hard workloads rather than specifying a monotone hybrid linear-plus-exact-gap-sentinel CDF bitset coupled to a Page-Hinkley drift guard, hysteresis swap gate, and chunked background shadow builder. <em>Learned LSM-trees: Two Approaches Using Learned Bloom Filters</em> (OpenAlex, 2025, <a href="https://doi.org/10.48550/arxiv.2508.00882">https://doi.org/10.48550/arxiv.2508.00882</a>) applies learned classifiers to point-lookup Bloom filters rather than zero-false-negative piecewise CDF range pruning with non-blocking shadow swaps. <em>SharK: Enabling High-Performance Range Queries in Key-Value Store Through Vlog Resharding</em> (OpenAlex, 2025, <a href="https://doi.org/10.1109/access.2025.3638766">https://doi.org/10.1109/access.2025.3638766</a>) improves LSM range-scan locality via value-log resharding rather than in-memory range-emptiness filtering. Two remaining top automated keyword-scan hits—<em>A Noise-aware Enhancement Method for Underexposed Images</em> (arXiv, 2019, <a href="http://arxiv.org/abs/1904.10961v1">http://arxiv.org/abs/1904.10961v1</a>) and <em>Bayesian inference for spatial compositional data with exact zeros using gradient-informed MCMC</em> (OpenAlex, 2026, <a href="https://lup.lub.lu.se/record/c8efc44f-19d0-44d5-a7f8-86360decc257)—concern">https://lup.lub.lu.se/record/c8efc44f-19d0-44d5-a7f8-86360decc257)—concern</a> unrelated image-processing and spatial-statistics problems surfaced by the term "dynamic range" and "exact zeros," confirming low conceptual overlap (<code>max_overlap_score = 0.0688</code>).</p>
+<p>This disclosure specifies, implements, and benchmarks a pure Python standard-library architecture (<code>learned_range_filter.py</code>) that drops overall empty SSTable read false positives from <code>72.11%</code> (<code>StaticCDF</code>), <code>68.71%</code> (<code>PointBloom</code>), and <code>63.10%</code> (<code>PrefixBloom</code>) down to <code>1.03%</code> across a three-phase shifting workload at identical bit budget (<code>49,152</code> bits, <code>12 bpk</code>), while cutting worst-case foreground read latency from <code>1,986.20 us</code> (inline blocking rebuild) to <code>10.20 us</code>.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Drift-Guarded Learned Range Filter with Zero-Stall Shadow Rebuild</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: dist-data-0007 | Monotone Piecewise-Linear CDF, Gap Sentinels &amp; Atomic Swap</text>
+
+  <!-- Foreground Read Path -->
+  <rect x="28" y="80" width="924" height="142" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="490" y="104" text-anchor="middle" font-size="14" font-weight="bold" fill="#14532d">Non-Blocking Foreground Read Path (O(1) Range Query — Zero False Negatives)</text>
+
+  <rect x="50" y="122" width="164" height="78" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="132" y="148" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">Range Query [lo, hi]</text>
+  <text x="132" y="167" text-anchor="middle" font-size="10" fill="#475569">Bounds check vs</text>
+  <text x="132" y="182" text-anchor="middle" font-size="10" fill="#475569">[min_key, max_key]</text>
+
+  <rect x="254" y="122" width="248" height="78" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" />
+  <text x="378" y="144" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">active_filter (gen g)</text>
+  <text x="378" y="163" text-anchor="middle" font-size="10" fill="#1e293b">Monotone PiecewiseCDFRangeFilter</text>
+  <text x="378" y="180" text-anchor="middle" font-size="9.5" fill="#475569">bisect_right(knots) -&gt; linear [b_lo, b_hi]</text>
+
+  <rect x="542" y="122" width="212" height="78" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="648" y="144" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">64-bit Bitset + Popcount</text>
+  <text x="648" y="163" text-anchor="middle" font-size="9.5" fill="#334155">O(1) tail mask, prefix_ones diff,</text>
+  <text x="648" y="179" text-anchor="middle" font-size="9.5" fill="#334155">and head mask test</text>
+
+  <rect x="794" y="122" width="136" height="78" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+  <text x="862" y="149" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">Prune / Read</text>
+  <text x="862" y="167" text-anchor="middle" font-size="9.5" fill="#166534">False -&gt; skip SSTable</text>
+  <text x="862" y="182" text-anchor="middle" font-size="9.5" fill="#166534">True -&gt; probe disk</text>
+
+  <!-- Lower Control & Shadow Rebuild Plane -->
+  <rect x="28" y="256" width="286" height="254" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+  <text x="171" y="280" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#9a3412">Feedback &amp; Drift Telemetry</text>
+  <rect x="48" y="296" width="246" height="84" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Key-Rank Heatmap (256 bins)</text>
+  <text x="171" y="335" text-anchor="middle" font-size="9.8" fill="#334155">Decay 0.996^16; top-32 hot gap pairs</text>
+  <text x="171" y="352" text-anchor="middle" font-size="9.8" fill="#334155">Indexed via bisect_left(sorted_keys)</text>
+  <text x="171" y="368" text-anchor="middle" font-size="9.5" fill="#9a3412">Tracks narrow and wide gaps equally</text>
+
+  <rect x="48" y="396" width="246" height="96" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="417" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">DriftMonitor (W=256 + PH)</text>
+  <text x="171" y="435" text-anchor="middle" font-size="9.8" fill="#334155">emp_fpr &gt; target_fpr + fpr_margin OR</text>
+  <text x="171" y="452" text-anchor="middle" font-size="9.8" fill="#334155">Page-Hinkley excess sum &gt; threshold</text>
+  <text x="171" y="470" text-anchor="middle" font-size="9.5" fill="#9a3412">Enforces cooldown &amp; max_rebuilds cap</text>
+
+  <!-- Shadow Builder -->
+  <rect x="352" y="256" width="308" height="254" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="506" y="280" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">Incremental ShadowBuildJob</text>
+  <rect x="372" y="296" width="268" height="90" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="506" y="317" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Hybrid Segment &amp; Gap Allocation</text>
+  <text x="506" y="335" text-anchor="middle" font-size="9.8" fill="#334155">Bracket hot gaps with gap_flag=True</text>
+  <text x="506" y="352" text-anchor="middle" font-size="9.8" fill="#334155">Interior mapped to single empty bit b_lo+1</text>
+  <text x="506" y="369" text-anchor="middle" font-size="9.5" fill="#1d4ed8">Remaining bits weighted to dense segments</text>
+
+  <rect x="372" y="402" width="268" height="90" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="506" y="423" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Chunked Key Population</text>
+  <text x="506" y="441" text-anchor="middle" font-size="9.8" fill="#334155">step(keys_per_tick=256) outside read path</text>
+  <text x="506" y="458" text-anchor="middle" font-size="9.8" fill="#334155">Compute prefix_ones only when cursor == N</text>
+  <text x="506" y="475" text-anchor="middle" font-size="9.5" fill="#1d4ed8">Zero read-path stall spikes</text>
+
+  <!-- Hysteresis Gate & Atomic Swap -->
+  <rect x="698" y="256" width="254" height="254" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="2" />
+  <text x="825" y="280" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#312e81">Hysteresis &amp; Atomic Swap</text>
+  <rect x="716" y="298" width="218" height="90" rx="6" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.4" />
+  <text x="825" y="319" text-anchor="middle" font-size="11.2" font-weight="bold" fill="#1e293b">Validation Gate (W=256)</text>
+  <text x="825" y="338" text-anchor="middle" font-size="9.6" fill="#334155">Eval candidate vs active on recent</text>
+  <text x="825" y="354" text-anchor="middle" font-size="9.6" fill="#334155">empty queries; require drop &gt;= margin</text>
+  <text x="825" y="372" text-anchor="middle" font-size="9.3" fill="#b45309">Fail -&gt; discard &amp; 1.4x cooldown backoff</text>
+
+  <rect x="716" y="406" width="218" height="84" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="825" y="431" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">Atomic Pointer Swap</text>
+  <text x="825" y="450" text-anchor="middle" font-size="9.8" fill="#166534">active_filter = candidate</text>
+  <text x="825" y="468" text-anchor="middle" font-size="9.8" fill="#166534">generation = g + 1; reset monitor</text>
+
+  <!-- Arrows -->
+  <line x1="214" y1="161" x2="252" y2="161" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="502" y1="161" x2="540" y2="161" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="754" y1="161" x2="792" y2="161" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <path d="M 862 200 L 862 238 L 171 238 L 171 254" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <line x1="314" y1="436" x2="350" y2="436" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="660" y1="344" x2="714" y2="344" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="825" y1="388" x2="825" y2="404" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <path d="M 716 448 L 682 448 L 682 222 L 378 222 L 378 202" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-green)" />
+</svg><figcaption>Drift-Guarded Learned Range Filter with Zero-Stall Shadow Rebuild Architecture</figcaption></figure>
+<p>The controller divides range pruning, drift sensing, and filter reconstruction across four decoupled modules:</p>
+<ol><li><strong>Monotone Hybrid CDF Filter (<code>PiecewiseCDFRangeFilter</code>):</strong> Keys are stored implicitly in a compact 64-bit word bitset (<code>array("Q")</code>) paired with a cumulative word-popcount array (<code>prefix_ones</code>, <code>array("I")</code>). For any range query <code>[lo, hi]</code>, clamping to <code>[min_key, max_key]</code> and projecting through <code>map_key</code> yields <code>[b_lo, b_hi]</code>. Range-emptiness testing inspects at most one masked tail word, one <code>O(1)</code> subtraction <code>prefix_ones[w_hi] - prefix_ones[w_lo + 1]</code>, and one masked head word, keeping query latency constant regardless of range width. Each segment <code>[knots[s], knots[s+1]]</code> carries a 1-bit <code>gap_flags[s]</code> marker. Normal segments use integer linear interpolation; pure empty-gap segments (containing zero stored keys strictly inside <code>(k_lo, k_hi)</code>) reserve just <code>2</code> bit positions so <code>k_lo -&gt; b_lo</code>, every interior key <code>k_lo &lt; k &lt; k_hi -&gt; b_lo + 1</code> (guaranteed <code>0</code>), and <code>k_hi -&gt; b_hi</code>.</li><li><strong>Key-Rank Decayed Heatmap and Gap Tracker (<code>WorkloadHeatmap</code>):</strong> Mapping empty-query false positives into uniform key-value buckets loses precision on 32-bit or 64-bit sparse keyspaces. Instead, <code>WorkloadHeatmap</code> maps each query endpoint via <code>bisect_left(sorted_keys, key)</code> into <code>256</code> key-rank bins with exponential decay <code>0.996^16</code> applied every 16 updates. Simultaneously, a bounded dictionary (<code>max_hot_gaps = 32</code>) tracks the exact adjacent stored-key bracket <code>(prev_key, next_key)</code> containing the midpoint of each failing empty query, allowing hot gap detection regardless of whether the gap is <code>100</code> units or <code>10^8</code> units wide.</li><li><strong>Dual-Criterion Drift Monitor (<code>DriftMonitor</code>):</strong> Every confirmed empty query updates a bounded sliding window (<code>window_size = 256</code>, <code>min_samples = 64</code>) and a Page-Hinkley cumulative excess accumulator <code>ph_sum = max(0.0, ph_sum + (is_fp - (target_fpr + ph_delta)))</code>. A rebuild triggers only when <code>(emp_fpr &gt; target_fpr + fpr_margin OR ph_sum &gt; ph_threshold)</code>, <code>queries_since_swap &gt;= cooldown_queries</code>, and <code>rebuilds_done &lt; max_rebuilds</code>.</li><li><strong>Incremental Shadow Builder and Hysteresis Gate (<code>ShadowBuildJob</code>, <code>ShadowFilterController</code>):</strong> On trigger, foreground queries keep reading <code>active_filter</code> without locks or rebuild pauses. <code>ShadowBuildJob</code> computes hybrid knots and exact-gap allocations once, then populates <code>sorted_keys</code> into the candidate bitset in bounded slices (<code>keys_per_tick = 256</code>) via <code>advance_background</code>, computing <code>prefix_ones</code> only after <code>cursor == N</code>. Before committing the atomic pointer swap (<code>active_filter = candidate; generation += 1</code>), the controller evaluates both <code>active_filter</code> and <code>candidate</code> against the recent empty-query buffer (<code>deque(maxlen=256)</code>). Only candidates improving empirical FPR by at least <code>min_improvement_margin</code> replace <code>active_filter</code>; rejected candidates are discarded with a <code>1.4x</code> cooldown backoff (capped at <code>4,096</code> queries).</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Strict Monotonicity and Exact Empty-Gap Sentinel Proof</h3>
+<p>Let segment <code>s</code> cover <code>[k_lo, k_hi]</code> and bit range <code>[b_lo, b_hi]</code> where <code>bit_bounds[0] = 0</code> and <code>bit_bounds[S] = num_bits - 1</code>. When <code>gap_flags[s]</code> is <code>True</code>, construction verifies <code>bisect_left(sorted_keys, k_hi) - bisect_right(sorted_keys, k_lo) == 0</code> (zero stored keys strictly between <code>k_lo</code> and <code>k_hi</code>) and <code>_allocate_bit_bounds</code> guarantees <code>b_hi - b_lo &gt;= 2</code>. Projection <code>map_key(k)</code> evaluates as:</p>
+<pre><code>if gap_flags[s] and (b_hi - b_lo) &gt;= 2:
+    if k &lt;= k_lo: return b_lo
+    if k &gt;= k_hi: return b_hi
+    return b_lo + 1
+else:
+    return clamp(b_lo + ((k - k_lo) * (b_hi - b_lo)) // max(1, k_hi - k_lo), b_lo, b_hi)</code></pre>
+<p>For all <code>k1 &lt;= k2</code> inside one segment, <code>map_key(k1) &lt;= map_key(k2)</code> holds in both branches (<code>b_lo &lt; b_lo + 1 &lt; b_hi</code> for gap segments; non-negative integer floor division for linear segments). Across segments <code>s1 &lt; s2</code>, <code>map_key(k1) &lt;= bit_bounds[s1+1] &lt;= bit_bounds[s2] &lt;= map_key(k2)</code>. Therefore any stored key <code>k</code> inside <code>[lo, hi]</code> forces <code>map_key(lo) &lt;= map_key(k) &lt;= map_key(hi)</code> with bit <code>map_key(k) == 1</code>, guaranteeing <strong>zero false negatives</strong> unconditionally. Meanwhile, every empty query strictly inside a sealed hot gap <code>(k_lo, k_hi)</code> maps <code>[b_lo + 1, b_lo + 1]</code>, returning <code>False</code> with just <code>1</code> empty sentinel bit instead of expending thousands of linear bits across a sparse span.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default / Benchmark Value</th><th>Purpose / Bound</th></tr></thead><tbody><tr><td><code>num_bits</code> (<code>M</code>)</td><td><code>49,152</code> bits (<code>12 bpk</code>)</td><td><code>6,144 B</code> bitset; identical <code>M</code> across all five compared filters</td></tr><tr><td><code>num_segments</code> (<code>S</code>)</td><td><code>64</code></td><td>Bounded metadata table; <code>&lt;= 65</code> knots plus <code>8 B</code> <code>gap_flags</code> bitmask</td></tr><tr><td><code>num_buckets</code> / <code>max_hot_gaps</code></td><td><code>256</code> / <code>32</code></td><td>Fixed-size key-rank heatmap and bounded gap bracket cache</td></tr><tr><td><code>decay</code></td><td><code>0.996</code> per update</td><td>Applied in batches (<code>0.996^16</code> every 16 FPs) to forget stale hotspots</td></tr><tr><td><code>fp_weight</code></td><td><code>0.78</code> (<code>0.80</code> benchmark)</td><td>Balances dense-segment resolution against active empty-query heat</td></tr><tr><td><code>target_fpr</code> / <code>fpr_margin</code></td><td><code>0.05</code> / <code>0.06</code> (<code>0.04</code> / <code>0.05</code> bench)</td><td>Triggers rebuild when sliding-window FPR exceeds ceiling</td></tr><tr><td><code>ph_delta</code> / <code>ph_threshold</code></td><td><code>0.02</code> / <code>14.0</code></td><td>Page-Hinkley accumulator catching gradual sustained drift</td></tr><tr><td><code>cooldown_queries</code> / <code>max_rebuilds</code></td><td><code>320</code> (<code>300</code> bench) / <code>16</code></td><td>Prevents thrashing; <code>1.4x</code> backoff on rejected candidates</td></tr><tr><td><code>keys_per_tick</code></td><td><code>256</code></td><td>Bounds background construction step (<code>16</code> ticks for <code>4,096</code> keys)</td></tr><tr><td><code>min_improvement_margin</code></td><td><code>0.015</code></td><td>Hysteresis gate blocking noisy swaps with marginal gain</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<h3>Three-Phase Workload Shift Trace</h3>
+<p>In <code>benchmark.py</code>, an SSTable contains <code>4,096</code> sorted keys organized into <code>16</code> skewed regions (<code>256</code> keys per region). Each region packs <code>255</code> keys densely within <code>[base, base + 2,550]</code> and places one outlier key at <code>base + 2,000,000</code>. Under <code>StaticCDF</code> (<code>64</code> uniform-quantile segments, <code>~768</code> bits per <code>64</code>-key segment), the segment spanning the outlier covers roughly <code>2,604</code> key units per bit, so empty range queries of width <code>16</code>, <code>128</code>, or <code>512</code> landing inside <code>[base + 2,560, base + 5,500]</code> collide with the dense cluster edge bit on <code>71.94%–72.28%</code> of empty lookups. The workload sends <code>4,000</code> queries (10% positive key hits, 90% empty gap queries) to region <code>2</code> (Phase 1), shifts abruptly to region <code>7</code> (Phase 2), and shifts again to region <code>13</code> (Phase 3).</p>
+<p>As Phase 1 false positives accumulate, <code>WorkloadHeatmap</code> records the exact gap bracket <code>(base + 2,550, base + 2,000,000)</code> in <code>hot_gaps</code>, <code>DriftMonitor</code> trips once past <code>min_samples</code>, and <code>ShadowBuildJob</code> constructs a replacement filter inserting knots on both endpoints with <code>gap_flags[s] = True</code> over <code>16</code> background ticks. The hysteresis gate verifies the FPR drop against the <code>256</code>-entry recent buffer and performs an atomic swap. Phase 2 and Phase 3 repeat the cycle cleanly, yielding <code>3</code> triggers and <code>3</code> accepted swaps across <code>12,000</code> queries.</p>
+<h3>Measured Benchmark Comparison (<code>benchmark.py</code>, Seed <code>20261220</code>)</h3>
+<p>Running <code>python -B disclosures/dist-data-0007/code/benchmark.py</code> (<code>N_keys=4,096</code>, <code>M_bits=49,152</code>, <code>12,000</code> queries) measures exact false negatives, phase-by-phase empty-query FPR, empty reads pruned, foreground latency percentiles (<code>p50</code>, <code>p99</code>, <code>max</code>), rebuild/swap counts, and resident memory bytes:</p>
+<table class="body"><thead><tr><th>Architecture</th><th>FN</th><th>Phase 1 FPR</th><th>Phase 2 FPR</th><th>Phase 3 FPR</th><th>Overall FPR</th><th>Empty Reads Pruned</th><th><code>p50</code> (us)</th><th><code>p99</code> (us)</th><th><code>max</code> (us)</th><th>Rebuilds / Swaps</th><th>Memory (B)</th></tr></thead><tbody><tr><td><code>PointBloom</code> (<code>max_enum=64</code>)</td><td><code>0</code></td><td><code>69.19%</code></td><td><code>68.69%</code></td><td><code>68.25%</code></td><td><code>68.71%</code></td><td><code>31.29%</code></td><td><code>0.10</code></td><td><code>20.70</code></td><td><code>201.30</code></td><td><code>0/0</code></td><td><code>6,144</code></td></tr><tr><td><code>PrefixBloom</code> (<code>shift=12</code>)</td><td><code>0</code></td><td><code>83.44%</code></td><td><code>5.86%</code></td><td><code>100.00%</code></td><td><code>63.10%</code></td><td><code>36.90%</code></td><td><code>2.20</code></td><td><code>2.70</code></td><td><code>9.80</code></td><td><code>0/0</code></td><td><code>6,144</code></td></tr><tr><td><code>StaticCDF</code> (uniform quantile)</td><td><code>0</code></td><td><code>71.94%</code></td><td><code>72.28%</code></td><td><code>72.11%</code></td><td><code>72.11%</code></td><td><code>27.89%</code></td><td><code>0.60</code></td><td><code>0.90</code></td><td><code>1,020.30</code></td><td><code>0/0</code></td><td><code>10,008</code></td></tr><tr><td><code>BlockingAdaptiveCDF</code> (inline)</td><td><code>0</code></td><td><code>1.22%</code></td><td><code>0.42%</code></td><td><code>0.42%</code></td><td><code>0.69%</code></td><td><code>99.31%</code></td><td><code>1.40</code></td><td><code>1.70</code></td><td><code>1,986.20</code></td><td><code>3/3</code></td><td><code>9,996</code></td></tr><tr><td><code>DriftShadowCDF</code> (proposed)</td><td><code>0</code></td><td><code>1.53%</code></td><td><code>0.78%</code></td><td><code>0.78%</code></td><td><code>1.03%</code></td><td><code>98.97%</code></td><td><code>0.60</code></td><td><code>1.00</code></td><td><code>10.20</code></td><td><code>3/3</code></td><td><code>9,996</code></td></tr></tbody></table>
+<p>Relative to <code>StaticCDF</code> at identical bitset budget <code>M = 49,152</code> bits (<code>6,144 B</code> raw bitset), <code>DriftShadowCDF</code> reduces overall FPR by <strong><code>70.0x</code></strong> (<code>72.11%</code> to <code>1.03%</code>) and raises empty-SSTable read pruning from <code>27.89%</code> to <code>98.97%</code>. Relative to inline <code>BlockingAdaptiveCDF</code>, <code>DriftShadowCDF</code> accepts a tiny <code>0.34</code>-percentage-point transient FPR cost while the shadow job completes over <code>16</code> ticks (<code>1.03%</code> vs <code>0.69%</code>), in exchange for lowering worst-case foreground read latency by <strong><code>194.7x</code></strong> (<code>1,986.20 us</code> to <code>10.20 us</code>) and cutting median latency from <code>1.40 us</code> to <code>0.60 us</code>. Resident memory accounts transparently for the <code>3,076 B</code> cumulative word-popcount array and <code>~776 B</code> segment metadata alongside the <code>6,144 B</code> bitset (<code>9,996 B</code> total versus <code>6,144 B</code> for Bloom baselines). Note that <code>PrefixBloom</code> exhibits wide phase variance (<code>5.86%</code> in Phase 2 versus <code>100.00%</code> in Phase 3) strictly because aligned <code>4,096</code>-wide blocks happened not to straddle keys in Phase 2 while overlapping the Phase 3 gap boundary.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Irreducible False-Positive Loops (Queries Overlapping Real Keys or Tiny Gaps):</strong> If incoming queries repeatedly hit ranges close to real stored keys where no reallocation of <code>M</code> bits or <code>S</code> knots can reduce FPR, an unguarded controller would rebuild continuously. Enforcing <code>min_improvement_margin</code>, <code>1.4x</code> cooldown backoff on rejected swaps, and hard cap <code>max_rebuilds</code> bounds worst-case background CPU cost cleanly.</li><li><strong>Simultaneous Shift Beyond <code>S // 2</code> Hot Gaps:</strong> Because <code>hot_mid_knots</code> keeps at most <code>max_knots // 4</code> gap pairs (<code>16</code> brackets when <code>S = 64</code>), an adversary spraying uniform queries across hundreds of distinct gaps cannot evict linear quantile coverage completely; <code>WorkloadHeatmap</code> naturally concentrates brackets on the highest decayed-density gaps, degrading gracefully toward <code>StaticCDF</code> rather than losing zero-FN soundness.</li><li><strong>Degenerate Key Sets (Empty, Single-Key, Duplicates, Tiny Bit Budgets):</strong> Empty SSTables set <code>empty=True</code> and return <code>False</code> for all ranges. Single-key and all-duplicate SSTables map exclusively to bit <code>0</code> and reject ranges outside <code>[k, k]</code>. When <code>num_bits &lt; len(sorted_keys)</code>, <code>_allocate_bit_bounds</code> clamps <code>min_bits_per_seg</code> safely so <code>map_key</code> stays in <code>[0, num_bits - 1]</code> with zero false negatives.</li><li><strong>Inverted Query Ranges (<code>lo &gt; hi</code>):</strong> <code>may_contain_range</code> checks <code>lo &gt; hi</code> before key clamping and returns <code>False</code> immediately, matching empty-set semantics.</li><li><strong>Memory Overhead During Concurrent Shadow Build:</strong> While <code>ShadowBuildJob</code> runs for <code>16</code> ticks, both <code>active_filter</code> and <code>candidate</code> reside transiently in RAM (<code>~20 KB</code> combined for <code>4,096</code> keys at <code>12 bpk</code>). Once the validation gate accepts or rejects <code>candidate</code>, the unused filter is dereferenced immediately.</li></ol>
+<h2>Verification Summary</h2>
+<p>All zero-false-negative invariants, monotonicity guarantees, drift-triggered adaptation, incremental non-blocking shadow swapping, hysteresis rejection, baseline dominance, and degenerate edge cases were verified locally on Python (<code>3.14.3</code>, targeting Python <code>3.12+</code> standard library with zero external dependencies):</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/dist-data-0007/code -v</code>: <strong><code>Ran 7 tests in 0.025s — OK</code></strong>, covering exhaustive point/range + <code>3,000</code> random queries (<code>0</code> false negatives), strict monotonicity across all keys and knot boundaries, drift-triggered rebuild lowering post-shift FPR below <code>StaticCDF</code>, incremental <code>ShadowBuildJob</code> progress across ticks before atomic generation bump, hysteresis rejection + cooldown backoff on irreducible overlapping queries, strict FPR improvement over <code>PointBloom</code>, <code>PrefixBloom</code>, and <code>StaticCDF</code> with <code>0</code> FNs, and empty/single/duplicate/small-budget/inverted-range edge cases.</li><li><code>python -B disclosures/dist-data-0007/code/benchmark.py</code>: verified <code>0</code> false negatives across all <code>5</code> architectures and <code>12,000</code> queries, confirming <code>70.0x</code> lower overall FPR vs <code>StaticCDF</code> (<code>1.03%</code> vs <code>72.11%</code>) and <code>194.7x</code> lower max read latency vs <code>BlockingAdaptiveCDF</code> (<code>10.20 us</code> vs <code>1,986.20 us</code>).</li><li><code>tools/safety_and_redact.py</code>: checked for zero confidentiality, credential, or dual-use pattern hits.</li><li><code>tools/desk.py render</code>, <code>tools/desk.py timestamp</code> (RFC 3161 TSA), <code>tools/desk.py manifest</code>, and <code>tools/desk.py check</code> validate multi-page PDF integrity, cryptographic timestamp binding, and SHA-256 manifest checksums before PR merge.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>), with all unit tests, benchmark timings, prior-art citations, and verification checks executed and measured deterministically against the committed files.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0007/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0007/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0007/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/dist-data-0007/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

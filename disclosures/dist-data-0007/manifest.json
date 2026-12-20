@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "dist-data-0007",
+  "track": "dist-data",
+  "cpc": [
+    "G06F 16/22",
+    "G06F 16/245"
+  ],
+  "title": "Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild",
+  "abstract": "Static Bloom filters cannot prune range predicates on LSM-tree levels while learned range filters degrade under key distribution drift. Pairing piecewise-linear CDF range bins with a sliding empirical false-positive drift monitor and atomic shadow filter swaps keeps range-query I/O bounded.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-20T08:30:48Z",
+  "published_at_ct": "2026-12-20T02:30:48-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "5ebd624d330bbba68304d3934c3cdb2f955ce0b938a2df177b433185e0c854d9",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-20T08:30:47Z",
+  "files": [
+    {
+      "path": "disclosures/dist-data-0007/code/benchmark.py",
+      "bytes": 5761,
+      "sha256": "d349c2efbb77a54bd88adb8a1231733221063edcd1efa4b9e0f8228707469ab3"
+    },
+    {
+      "path": "disclosures/dist-data-0007/code/learned_range_filter.py",
+      "bytes": 25504,
+      "sha256": "c5f3bbb44e8e0af9135eb8e27dde501d25de7a3f4996446774c0cae9bf9c3f93"
+    },
+    {
+      "path": "disclosures/dist-data-0007/code/test_learned_range_filter.py",
+      "bytes": 8863,
+      "sha256": "c2238fb5713c74a0c7a75adc243b04bed9bd7709c1c71448bc267fcec211f7b3"
+    },
+    {
+      "path": "disclosures/dist-data-0007/diagrams/architecture.svg",
+      "bytes": 8781,
+      "sha256": "a62377e83dde3abce64801002148f4d04eccd459c3143532bdbb53f33d154a8b"
+    },
+    {
+      "path": "disclosures/dist-data-0007/disclosure.md",
+      "bytes": 18034,
+      "sha256": "951079f502bd605a8b7e6e45413019b35501d3b0c12b9f27e37ef80fb2265075"
+    },
+    {
+      "path": "disclosures/dist-data-0007/disclosure.pdf",
+      "bytes": 404184,
+      "sha256": "1064b0588f79bcf60ddc384dc6e9cd23dbc0a9fa8f2824352d7ce25a3be8bf94"
+    },
+    {
+      "path": "disclosures/dist-data-0007/prior_art_report.json",
+      "bytes": 4544,
+      "sha256": "2130c96f9af2b03da09d46f571dadda291e8a62159fbe8b6c931bc6dd66e9637"
+    },
+    {
+      "path": "disclosures/dist-data-0007/timestamp.tsr",
+      "bytes": 4663,
+      "sha256": "3b24b81856ebf79b5af34d80e7a039235d9aee901d8ad3d79d212b7616a0c4e0"
+    },
+    {
+      "path": "disclosures/dist-data-0007/timestamp_proof.json",
+      "bytes": 1259,
+      "sha256": "860a757f41c7ef73171cda9cbb12b5c000e3dc6244c9628149a54c1b3865d729"
+    },
+    {
+      "path": "docs/disclosures/dist-data-0007/index.html",
+      "bytes": 38784,
+      "sha256": "ab83788c95cac353b90146b0edd8dad96773f2ca4f4c29f8bd7b1be94da8be24"
+    }
+  ]
+}
