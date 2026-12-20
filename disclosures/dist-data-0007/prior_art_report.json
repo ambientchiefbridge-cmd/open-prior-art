@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "dist-data-0007",
+  "track": "dist-data",
+  "candidate_title": "Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild",
+  "scanned_at_utc": "2026-12-20T08:27:20Z",
+  "queries_run": [
+    "learned range filter LSM tree false positive drift guard",
+    "piecewise CDF range query filter zero false negative",
+    "adaptive range filter shadow rebuild key distribution shift"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 25,
+  "max_overlap_score": 0.0688,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7204837315",
+      "title": "Diva++: Dynamic Range Filtering over Hard Workloads",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2608.27616",
+      "snippet": "Range filters are compact probabilistic data structures that answer approximate range emptiness queries. They are used in many domains, e.g., in key-value stores, to quickly rule out the existence of keys in a given query range and avoid searching for them in storage. However, all existing range filters exhibit at least one of three shortcomings: (1) they do not provide any false positive rate or ",
+      "overlap_score": 0.0688
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4417161950",
+      "title": "Learned LSM-trees: Two Approaches Using Learned Bloom Filters",
+      "year": 2025,
+      "url": "https://doi.org/10.48550/arxiv.2508.00882",
+      "snippet": "Modern key-value stores rely heavily on Log-Structured Merge (LSM) trees for write optimization, but this design introduces significant read amplification. Auxiliary structures like Bloom filters help, but impose memory costs that scale with tree depth and dataset size. Recent advances in learned data structures suggest that machine learning models can augment or replace these components, trading ",
+      "overlap_score": 0.0644
+    },
+    {
+      "source": "arxiv",
+      "id": "1904.10961v1",
+      "title": "A Noise-aware Enhancement Method for Underexposed Images",
+      "year": 2019,
+      "url": "http://arxiv.org/abs/1904.10961v1",
+      "snippet": "A novel method of contrast enhancement is proposed for underexposed images, in which heavy noise is hidden. Under low light conditions, images taken by digital cameras have low contrast in dark or bright regions. This is due to a limited dynamic range that imaging sensors have. For these reasons, various contrast enhancement methods have been proposed so far. These methods, however, have two probl",
+      "overlap_score": 0.0329
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4416798072",
+      "title": "SharK: Enabling High-Performance Range Queries in Key-Value Store Through Vlog Resharding",
+      "year": 2025,
+      "url": "https://doi.org/10.1109/access.2025.3638766",
+      "snippet": "Modern key-value stores often utilize Log-Structured Merge Trees (LSM-trees) to achieve high write throughput. However, LSM-trees inherently suffer from high read and write amplification. Key-value separation, a technique that isolates large values from keys and stores them in a separate value log, has emerged as a promising solution to mitigate these issues. Despite its potential, existing key-va",
+      "overlap_score": 0.0305
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7163792726",
+      "title": "Bayesian inference for spatial compositional data with exact zeros using gradient-informed MCMC",
+      "year": 2026,
+      "url": "https://lup.lub.lu.se/record/c8efc44f-19d0-44d5-a7f8-86360decc257",
+      "snippet": "Spatial compositional data with exact zeros arise in many applicationsbut remain challenging for models that often assume strictly positivecomponents. We develop a Bayesian spatial model that combines theDirichlet Composition Distribution, which accommodates exact zeros throughcomponent-specific zero probabilities, with a Gaussian Markov random field representationof the latent compositional field",
+      "overlap_score": 0.0214
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
