@@ -1,6 +1,6 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **31** | Open seed topics in backlog: **15**
+Published machine-verified defensive disclosures: **31** | Open seed topics in backlog: **17**
 
 ## Published Disclosures
 
@@ -45,11 +45,13 @@ Published machine-verified defensive disclosures: **31** | Open seed topics in b
 | `ai-infra-0007` | `ai-infra` | 88 | `G06N 3/045, G06F 9/50` | Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting |
 | `crypto-verif-0007` | `crypto-verif` | 88 | `H04L 9/32, G06F 21/64` | Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching |
 | `dist-data-0007` | `dist-data` | 88 | `G06F 16/22, G06F 16/245` | Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild |
+| `edge-hw-0007` | `edge-hw` | 88 | `H04L 12/40, G05B 19/042, B25J 9/16` | Zero-Jitter Deterministic CAN-FD Motor-Control Frame Scheduler with Priority-Ceiling Bus-Load Shaping and Missed-Deadline Watchdog Fallback |
 | `energy-ctrl-0007` | `energy-ctrl` | 88 | `H02J 3/38, G05B 13/04, Y02E 10/56` | Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping |
 | `open-bio-0007` | `open-bio` | 88 | `G16B 30/20, G16B 40/00` | Streaming De Bruijn Graph Unitig Compactor with Bloom-Filter False-Edge Pruning for Low-Memory Reference-Free Read Assembly |
 | `ai-infra-0008` | `ai-infra` | 87 | `G06N 20/00, G06F 16/903` | Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs |
 | `crypto-verif-0008` | `crypto-verif` | 87 | `H04L 9/08, H04L 9/32` | Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts |
 | `dist-data-0008` | `dist-data` | 87 | `G06F 9/50, H04L 67/1008` | Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis |
+| `edge-hw-0008` | `edge-hw` | 87 | `H02P 8/12, H02P 8/32, B25J 9/16` | Thermal-Aware Stepper-Motor Microstepping Current Regulator with Back-EMF Stall-Margin Estimation and Smooth Torque-Derating Envelope |
 | `energy-ctrl-0008` | `energy-ctrl` | 87 | `H02J 3/14, F25B 49/02, Y02B 70/30` | Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers |
 | `open-bio-0008` | `open-bio` | 87 | `G16B 25/10, G16B 40/10` | Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases |
 | `crypto-verif-0006` | `crypto-verif` | 86 | `G06F 21/64, H04L 9/06` | Streaming Verifiable Chunked Archive Format with Incremental Root-Hash Resumption and Bit-Rot Localization |

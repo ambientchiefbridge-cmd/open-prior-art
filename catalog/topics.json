@@ -799,6 +799,42 @@
         "multi batch count matrix factorization technical offset removal"
       ],
       "score": 87
+    },
+    {
+      "id": "edge-hw-0007",
+      "track": "edge-hw",
+      "cpc": [
+        "H04L 12/40",
+        "G05B 19/042",
+        "B25J 9/16"
+      ],
+      "title": "Zero-Jitter Deterministic CAN-FD Motor-Control Frame Scheduler with Priority-Ceiling Bus-Load Shaping and Missed-Deadline Watchdog Fallback",
+      "problem_summary": "Multi-axis robotic actuators sharing a single CAN-FD fieldbus experience non-deterministic control-loop jitter when sporadic diagnostic and telemetry frames burst ahead of periodic torque setpoints. Combining earliest-phase priority-ceiling slot reservation with token-bucket non-realtime frame shaping and deterministic safe-torque watchdog fallback bounds control-frame worst-case latency.",
+      "required_proof": "Pure-Python discrete-event CAN-FD arbitration and multi-axis torque-loop simulator proving zero missed control deadlines under bursty diagnostic load, bounded worst-case response time, and safe-state latch on simulated bus-off faults.",
+      "search_queries": [
+        "CAN-FD deterministic motor control scheduler priority ceiling bus load shaping",
+        "robotic actuator fieldbus worst case response time token bucket telemetry",
+        "CAN bus safe torque watchdog fallback deterministic real time scheduling"
+      ],
+      "score": 88
+    },
+    {
+      "id": "edge-hw-0008",
+      "track": "edge-hw",
+      "cpc": [
+        "H02P 8/12",
+        "H02P 8/32",
+        "B25J 9/16"
+      ],
+      "title": "Thermal-Aware Stepper-Motor Microstepping Current Regulator with Back-EMF Stall-Margin Estimation and Smooth Torque-Derating Envelope",
+      "problem_summary": "Open-loop stepper drivers in desktop fabrication machines and laboratory stages waste power at fixed peak coil current, causing motor overheating and unexpected skipped steps under variable mechanical friction. Coupling an online winding-temperature RC observer with load-angle back-EMF stall-margin tracking dynamically scales coil current while enforcing thermal ceilings.",
+      "required_proof": "Executable numpy discrete-time stepper thermal and load-angle dynamics simulation comparing fixed-current driving against closed-loop stall-margin current scaling, verifying zero skipped steps, bounded winding temperature, and measurable copper-loss reduction.",
+      "search_queries": [
+        "stepper motor adaptive microstepping current regulation back EMF stall margin",
+        "winding temperature RC observer stepper driver thermal derating",
+        "sensorless load angle stepper current scaling copper loss reduction"
+      ],
+      "score": 87
     }
   ]
 }
