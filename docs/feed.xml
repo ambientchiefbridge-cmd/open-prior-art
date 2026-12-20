@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-20T08:26:27Z</updated>
+  <updated>2026-12-20T08:31:49Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0007/</id>
+    <title>dist-data-0007: Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0007/"/>
+    <updated>2026-12-20T08:30:48Z</updated>
+    <summary>Static Bloom filters cannot prune range predicates on LSM-tree levels while learned range filters degrade under key distribution drift. Pairing piecewise-linear CDF range bins with a sliding empirical false-positive drift monitor and atomic shadow filter swaps keeps range-query I/O bounded.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0007/</id>
     <title>crypto-verif-0007: Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching</title>
