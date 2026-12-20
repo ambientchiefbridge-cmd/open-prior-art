@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "crypto-verif-0007",
+  "track": "crypto-verif",
+  "cpc": [
+    "H04L 9/32",
+    "G06F 21/64"
+  ],
+  "title": "Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching",
+  "abstract": "Compaction in verifiable key-value stores invalidates prior range proofs or forces full tree rebuilds when merging SSTables. Using canonical prefix-preserving Merkle-radix subtrees with boundary stitch digests lets verifiers validate cross-generation state equivalence in logarithmic proof size.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-20T08:25:17Z",
+  "published_at_ct": "2026-12-20T02:25:17-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 7,
+  "payload_sha256": "06aeab5cbc68afd26bfc3b327aed984cec3df31bcbf425c29dd8f7715cb50522",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-20T08:25:16Z",
+  "files": [
+    {
+      "path": "disclosures/crypto-verif-0007/code/benchmark.py",
+      "bytes": 6372,
+      "sha256": "416c97ace05b46bac037c813b3e7d587c42fcd4b1703ae38b7eff0828b88f341"
+    },
+    {
+      "path": "disclosures/crypto-verif-0007/code/merkle_radix_compactor.py",
+      "bytes": 30594,
+      "sha256": "97d4651411d372af3ec306b5d9bae7efbccc0742a6fc2336253a8b3d029c2d4a"
+    },
+    {
+      "path": "disclosures/crypto-verif-0007/code/test_merkle_radix_compactor.py",
+      "bytes": 12215,
+      "sha256": "f976a020428d9c160ae19d8c2caa3a3ccee20c819686075bc0d7f11826f0e2ee"
+    },
+    {
+      "path": "disclosures/crypto-verif-0007/diagrams/architecture.svg",
+      "bytes": 10186,
+      "sha256": "364ee29154eb21fbf76d33affb4c89ae63c76f31efbfbaf5aef39cfcdb43b344"
+    },
+    {
+      "path": "disclosures/crypto-verif-0007/disclosure.md",
+      "bytes": 18319,
+      "sha256": "a200b56b91b5ccac4ccde64e77cd250584e4373be7f18269b3723e955a5c6cac"
+    },
+    {
+      "path": "disclosures/crypto-verif-0007/disclosure.pdf",
+      "bytes": 403385,
+      "sha256": "e613920f54b7dce764d38811e5efe18830c4507332b5143889c1d1649ff166a3"
+    },
+    {
+      "path": "disclosures/crypto-verif-0007/prior_art_report.json",
+      "bytes": 4543,
+      "sha256": "d61dbf8e22a6627f31c317317eb674ecef1945ae93d673dfcaf3530912bb9fdf"
+    },
+    {
+      "path": "disclosures/crypto-verif-0007/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "d56b2b4d717734ce5cbbdf0d84f47e7f350830627fd53d1b6158b2bf698c7f51"
+    },
+    {
+      "path": "disclosures/crypto-verif-0007/timestamp_proof.json",
+      "bytes": 1263,
+      "sha256": "b82db4dd5f8d97d3f69d91525a8d40960b447ef0bd56053fda6b05cad422aa44"
+    },
+    {
+      "path": "docs/disclosures/crypto-verif-0007/index.html",
+      "bytes": 40835,
+      "sha256": "bbd7b278f3bb52b31509d00a625ec80c681c399f5f30876c12cc03eb36115d3d"
+    }
+  ]
+}

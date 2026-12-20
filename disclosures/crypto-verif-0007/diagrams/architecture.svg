@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Prefix-Preserving Merkle-Radix SSTable Compaction &amp; Frontier Proof Stitching</text>
+  <text x="490" y="54" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: crypto-verif-0007 | Canonical Crit-Bit Trees with Verifiable Subtree Reuse</text>
+
+  <!-- Input SSTables -->
+  <rect x="26" y="80" width="232" height="190" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+  <text x="142" y="104" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1e3a8a">L1 Base SSTable Tree</text>
+  <text x="142" y="121" text-anchor="middle" font-size="10.5" fill="#475569">root: base_root (count, tomb_cnt)</text>
+  <rect x="44" y="135" width="90" height="44" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="89" y="155" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#14532d">Subtree A</text>
+  <text x="89" y="170" text-anchor="middle" font-size="9.5" fill="#166534">untouched</text>
+  <rect x="148" y="135" width="92" height="44" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="194" y="155" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Window B</text>
+  <text x="194" y="170" text-anchor="middle" font-size="9.5" fill="#92400e">prefix hit</text>
+  <rect x="44" y="190" width="196" height="62" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5" />
+  <text x="142" y="213" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Subtree C (untouched)</text>
+  <text x="142" y="231" text-anchor="middle" font-size="9.5" fill="#166534">enc(k): 0x00 -&gt; 0x00 0x01, term 0x00 0x00</text>
+  <text x="142" y="244" text-anchor="middle" font-size="9.5" fill="#166534">split_bit, count, tomb_cnt, min/max</text>
+
+  <rect x="26" y="302" width="232" height="118" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" />
+  <text x="142" y="326" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#9a3412">L0 Delta SSTable Tree</text>
+  <text x="142" y="343" text-anchor="middle" font-size="10.5" fill="#475569">root: delta_root (updates, deletes)</text>
+  <rect x="44" y="356" width="196" height="48" rx="5" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="142" y="376" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9a3412">Disjoint Prefix &amp; Overlap Keys</text>
+  <text x="142" y="393" text-anchor="middle" font-size="9.5" fill="#7c2d12">Higher seq dominates; tombstones tracked</text>
+
+  <rect x="26" y="440" width="232" height="72" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+  <text x="142" y="464" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f172a">Domain-Separated SHA-256</text>
+  <text x="142" y="481" text-anchor="middle" font-size="9.5" fill="#334155">LEAF: key, seq, tomb, value</text>
+  <text x="142" y="497" text-anchor="middle" font-size="9.5" fill="#334155">NODE: split_bit, count, tomb, min, max</text>
+
+  <!-- Center Stage: Partitioner & Stitch Compactor -->
+  <rect x="302" y="80" width="322" height="432" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+  <text x="463" y="106" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#0f172a">Incremental Stitch Compactor</text>
+
+  <rect x="322" y="124" width="282" height="84" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="463" y="146" text-anchor="middle" font-size="12" font-weight="bold" fill="#0c4a6e">1. Bit-Prefix Disjointness Classifier</text>
+  <text x="463" y="165" text-anchor="middle" font-size="10" fill="#1e293b">bisect_left check: any opposite key in prefix?</text>
+  <text x="463" y="182" text-anchor="middle" font-size="10" fill="#1e293b">drop_tombstones &amp;&amp; node.tombstone_count &gt; 0</text>
+  <text x="463" y="198" text-anchor="middle" font-size="10" fill="#0369a1">=&gt; recurse; else emit stitched FrontierNode</text>
+
+  <rect x="322" y="226" width="282" height="80" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" />
+  <text x="463" y="248" text-anchor="middle" font-size="12" font-weight="bold" fill="#713f12">2. Dirty Boundary Resolution</text>
+  <text x="463" y="267" text-anchor="middle" font-size="10" fill="#1e293b">winner = delta if delta.seq &gt;= base.seq else base</text>
+  <text x="463" y="284" text-anchor="middle" font-size="10" fill="#1e293b">Drop winner if drop_tombstones &amp;&amp; tombstone</text>
+  <text x="463" y="299" text-anchor="middle" font-size="9.5" fill="#713f12">Hash only resolved dirty output leaves</text>
+
+  <rect x="322" y="324" width="282" height="82" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+  <text x="463" y="346" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532d">3. Canonical Crit-Bit Re-Assembly</text>
+  <text x="463" y="365" text-anchor="middle" font-size="10" fill="#1e293b">Merge stitched subtrees + dirty leaves by enc_min</text>
+  <text x="463" y="382" text-anchor="middle" font-size="10" fill="#1e293b">Recompute only spine hashes above split points</text>
+  <text x="463" y="397" text-anchor="middle" font-size="9.5" fill="#166534">Bit-identical root_hash to full rebuild</text>
+
+  <rect x="322" y="424" width="282" height="72" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="463" y="446" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">4. CompactionStitchProof (OPAS)</text>
+  <text x="463" y="464" text-anchor="middle" font-size="10" fill="#1e293b">base_frontier + delta_frontier (shared spine)</text>
+  <text x="463" y="481" text-anchor="middle" font-size="10" fill="#1e293b">DirtyResolution list (key -&gt; out_entry / drop)</text>
+
+  <!-- Right Column: Offline Verifier & Output -->
+  <rect x="668" y="80" width="286" height="278" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="2" />
+  <text x="811" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">Standalone Stitch Verifier</text>
+  <rect x="686" y="122" width="250" height="44" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="811" y="141" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Frontier Root Reconstruction</text>
+  <text x="811" y="157" text-anchor="middle" font-size="9.5" fill="#334155">Validate split_bit &amp; prefix bounds vs base/delta</text>
+
+  <rect x="686" y="176" width="250" height="44" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="811" y="195" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Seq &amp; Tombstone Policy Audit</text>
+  <text x="811" y="211" text-anchor="middle" font-size="9.5" fill="#334155">No stale rollback; tomb_cnt == 0 if dropped</text>
+
+  <rect x="686" y="230" width="250" height="50" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="811" y="249" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#0f172a">Prefix-Disjointness Check</text>
+  <text x="811" y="264" text-anchor="middle" font-size="9.5" fill="#334155">Exact dirty key set matches frontiers</text>
+  <text x="811" y="276" text-anchor="middle" font-size="9.5" fill="#334155">first_diff_bit &lt; neighbor prefix_len</text>
+
+  <rect x="686" y="290" width="250" height="50" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+  <text x="811" y="311" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Assemble &amp; Confirm out_root</text>
+  <text x="811" y="328" text-anchor="middle" font-size="9.5" fill="#166534">ACCEPT iff root, count, tomb_cnt match</text>
+
+  <!-- Bottom Right: Range Proof -->
+  <rect x="668" y="384" width="286" height="128" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="2" />
+  <text x="811" y="409" text-anchor="middle" font-size="13" font-weight="bold" fill="#312e81">Cross-Generation Range Proofs</text>
+  <rect x="686" y="423" width="250" height="72" rx="5" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.2" />
+  <text x="811" y="443" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Pruned-Subtree [start_key, end_key]</text>
+  <text x="811" y="460" text-anchor="middle" font-size="9.5" fill="#334155">Reuses FrontierNode verifier directly</text>
+  <text x="811" y="476" text-anchor="middle" font-size="9.5" fill="#334155">Rejects interior omissions &amp; prefix overlap</text>
+
+  <!-- Arrows -->
+  <line x1="258" y1="166" x2="320" y2="166" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="258" y1="362" x2="320" y2="270" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <line x1="463" y1="208" x2="463" y2="224" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="463" y1="306" x2="463" y2="322" stroke="#1e293b" stroke-width="2" marker-end="url(#arrow)" />
+  <line x1="463" y1="406" x2="463" y2="422" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="604" y1="460" x2="666" y2="215" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="604" y1="366" x2="666" y2="446" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+</svg>
