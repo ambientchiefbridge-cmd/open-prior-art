@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **31** | Open seed topics in backlog: **17**
+Published machine-verified defensive disclosures: **32** | Open seed topics in backlog: **16**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `crypto-verif-0007` | `crypto-verif` | `H04L 9/32, G06F 21/64` | 2026-12-20 | Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0007/) / [PDF](disclosures/crypto-verif-0007/disclosure.pdf) |
 | `ai-infra-0006` | `ai-infra` | `G06N 3/04, G06F 40/20` | 2026-12-19 | Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0006/) / [PDF](disclosures/ai-infra-0006/disclosure.pdf) |
 | `edge-hw-0005` | `edge-hw` | `H02P 21/18, H02P 6/18, B25J 9/16` | 2026-12-19 | Sensorless Brushless DC/PMSM Back-EMF Sliding-Mode Observer with Smooth Sigmoid Chattering Suppression and Stall-Torque Recovery | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0005/) / [PDF](disclosures/edge-hw-0005/disclosure.pdf) |
 | `open-bio-0005` | `open-bio` | `G16B 45/00, B01L 3/02, G05B 19/418` | 2026-12-18 | Dead-Volume-Minimizing Open Liquid-Handling Plate Scheduler with Tip-Reuse Contamination Graph Constraints | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0005/) / [PDF](disclosures/open-bio-0005/disclosure.pdf) |
@@ -43,7 +44,6 @@ Published machine-verified defensive disclosures: **31** | Open seed topics in b
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
 | `ai-infra-0007` | `ai-infra` | 88 | `G06N 3/045, G06F 9/50` | Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting |
-| `crypto-verif-0007` | `crypto-verif` | 88 | `H04L 9/32, G06F 21/64` | Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching |
 | `dist-data-0007` | `dist-data` | 88 | `G06F 16/22, G06F 16/245` | Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild |
 | `edge-hw-0007` | `edge-hw` | 88 | `H04L 12/40, G05B 19/042, B25J 9/16` | Zero-Jitter Deterministic CAN-FD Motor-Control Frame Scheduler with Priority-Ceiling Bus-Load Shaping and Missed-Deadline Watchdog Fallback |
 | `energy-ctrl-0007` | `energy-ctrl` | 88 | `H02J 3/38, G05B 13/04, Y02E 10/56` | Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping |

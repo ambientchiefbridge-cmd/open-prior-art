@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-20T08:21:07Z</updated>
+  <updated>2026-12-20T08:26:27Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0007/</id>
+    <title>crypto-verif-0007: Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0007/"/>
+    <updated>2026-12-20T08:25:17Z</updated>
+    <summary>Compaction in verifiable key-value stores invalidates prior range proofs or forces full tree rebuilds when merging SSTables. Using canonical prefix-preserving Merkle-radix subtrees with boundary stitch digests lets verifiers validate cross-generation state equivalence in logarithmic proof size.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0006/</id>
     <title>ai-infra-0006: Incremental Grammar-Constrained Token Mask Cache with Prefix Trie Compression for Structured Output Decoding</title>
