@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "crypto-verif-0007",
+  "track": "crypto-verif",
+  "candidate_title": "Verifiable Log-Structured Key-Value Snapshot Compaction Using Prefix-Preserving Merkle-Radix Commitments and Bounded Proof Stitching",
+  "scanned_at_utc": "2026-12-20T08:21:40Z",
+  "queries_run": [
+    "verifiable key value store compaction Merkle radix commitment",
+    "SSTable compaction equivalence proof logarithmic stitch digest",
+    "prefix preserving Merkle tree authenticated storage compaction"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 24,
+  "max_overlap_score": 0.0596,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W3171382981",
+      "title": "Verification of a Merkle Patricia Tree Library Using F*",
+      "year": 2021,
+      "url": "https://doi.org/10.48550/arxiv.2106.04826",
+      "snippet": "A Merkle tree is a data structure for representing a key-value store as a tree. Each node of a Merkle tree is equipped with a hash value computed from those of their descendants. A Merkle tree is often used for representing a state of a blockchain system since it can be used for efficiently auditing the state in a trustless manner. Due to the safety-critical nature of blockchains, ensuring the cor",
+      "overlap_score": 0.0596
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4383987917",
+      "title": "Vector Commitments with Efficient Updates",
+      "year": 2023,
+      "url": "https://doi.org/10.4230/lipics.aft.2023.29",
+      "snippet": "Dynamic vector commitments that enable local updates of opening proofs have applications ranging from verifiable databases with membership changes to stateless clients on blockchains. In these applications, each user maintains a relevant subset of the committed messages and the corresponding opening proofs with the goal of ensuring a succinct global state. When the messages are updated, users are ",
+      "overlap_score": 0.0561
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7166299586",
+      "title": "Analyzing the Rationality of using Different Merkle Tree Constructions in Blockchain-based Accounting Systems",
+      "year": 2025,
+      "url": "https://doi.org/10.55056/ceur-ws.org/vol-4029/paper6.pdf",
+      "snippet": "This paper provides a comprehensive overview of Merkle trees and their numerous extensions, which are fundamental data structures for ensuring data integrity and authenticity. Beginning with the foundational principles of k-ary Merkle trees, including their construction, membership proof generation, and verification processes, the article systematically explores a wide range of advanced variants. ",
+      "overlap_score": 0.0529
+    },
+    {
+      "source": "arxiv",
+      "id": "2604.03007v1",
+      "title": "CIDER: Boosting Memory-Disaggregated Key-Value Stores with Pessimistic Synchronization",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2604.03007v1",
+      "snippet": "Memory-disaggregated key-value (KV) stores suffer from a severe performance bottleneck due to their I/O redundancy issues. A huge amount of redundant I/Os are generated when synchronizing concurrent data accesses, making the limited network between the compute and memory pools of DM a performance bottleneck. We identify the root cause for the redundant I/O lies in the mismatch between the optimist",
+      "overlap_score": 0.0517
+    },
+    {
+      "source": "arxiv",
+      "id": "1712.10056v1",
+      "title": "Inferring Formal Properties of Production Key-Value Stores",
+      "year": 2017,
+      "url": "http://arxiv.org/abs/1712.10056v1",
+      "snippet": "Production distributed systems are challenging to formally verify, in particular when they are based on distributed protocols that are not rigorously described or fully understood. In this paper, we derive models and properties for two core distributed protocols used in eventually consistent production key-value stores such as Riak and Cassandra. We propose a novel modeling called certified progra",
+      "overlap_score": 0.0517
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
