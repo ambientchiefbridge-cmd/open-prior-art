@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-20T08:31:49Z</updated>
+  <updated>2026-12-21T08:24:02Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0007/</id>
+    <title>edge-hw-0007: Zero-Jitter Deterministic CAN-FD Motor-Control Frame Scheduler with Priority-Ceiling Bus-Load Shaping and Missed-Deadline Watchdog Fallback</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0007/"/>
+    <updated>2026-12-21T08:22:26Z</updated>
+    <summary>Multi-axis robotic actuators sharing a single CAN-FD fieldbus experience non-deterministic control-loop jitter when sporadic diagnostic and telemetry frames burst ahead of periodic torque setpoints. Combining earliest-phase priority-ceiling slot reservation with token-bucket non-realtime frame shaping and deterministic safe-torque watchdog fallback bounds control-frame worst-case latency.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0007/</id>
     <title>dist-data-0007: Workload-Aware Learned Range-Filter Builder with Bounded False-Positive Drift Guard and Zero-Stall Shadow Rebuild</title>
