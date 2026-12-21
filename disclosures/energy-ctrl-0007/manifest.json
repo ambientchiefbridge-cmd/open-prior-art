@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "energy-ctrl-0007",
+  "track": "energy-ctrl",
+  "cpc": [
+    "H02J 3/38",
+    "G05B 13/04",
+    "Y02E 10/56"
+  ],
+  "title": "Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping",
+  "abstract": "Fast passing clouds cause steep PV inverter export ramps that trigger distribution voltage flicker while static battery ramp filters saturate at empty or full charge. Coupling a deadband ramp-rate limiter with adaptive ultracapacitor state-of-charge recentering prevents saturation and enforces utility ramp ceilings.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-21T08:27:23Z",
+  "published_at_ct": "2026-12-21T02:27:23-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "d85e7688f1851b7ac3ce642a80ebb77538a839d2514f45f447f94e9305f9bcff",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-21T08:27:23Z",
+  "files": [
+    {
+      "path": "disclosures/energy-ctrl-0007/code/benchmark.py",
+      "bytes": 2935,
+      "sha256": "1d18442eb6169b78d392b8d5a6673bf52347455cea675004386d4179edef444c"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0007/code/pv_ramp_limiter.py",
+      "bytes": 17236,
+      "sha256": "fc93a24e8516b9a4ef11a3a295b19200bfa27a44d724851e4397b623b6c10cdf"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0007/code/test_pv_ramp_limiter.py",
+      "bytes": 6329,
+      "sha256": "83e3f552ed3ce619870a2f953a0cfac0b82383f89e7ad78135628c6dfda06eae"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0007/diagrams/architecture.svg",
+      "bytes": 9637,
+      "sha256": "e25e05f9127c1404a22cb95ed713e29ce0e228c3ddd612797f482ca9f94f4331"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0007/disclosure.md",
+      "bytes": 16776,
+      "sha256": "3196aae37d6ef31edab6b7a583d0642683c42c19bd6b5a78f16b8e9bf2aef40f"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0007/disclosure.pdf",
+      "bytes": 389719,
+      "sha256": "769e1b154761f41ffeba55d74d352a7e905eec13a3f058d325add4d67be33caf"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0007/prior_art_report.json",
+      "bytes": 4648,
+      "sha256": "01a94121351010e603878eebcc9b8e076547601bd8963df48b6497b79f21c802"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0007/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "1128d234422fb159689de67b17a00b808c1c4d79902666218e99e7e985b0dd7b"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0007/timestamp_proof.json",
+      "bytes": 1249,
+      "sha256": "d8a46ae6a9d8786c644f8b33f41ad4cf14beb325a6c227ac1cfec89438567c8d"
+    },
+    {
+      "path": "docs/disclosures/energy-ctrl-0007/index.html",
+      "bytes": 38048,
+      "sha256": "1a32e295f2bc10ac64bcc31c4e9c0afbdfdc99690fed94561066dfec547d9f08"
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>energy-ctrl-0007 - Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping</title>
+<meta name="citation_title" content="Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-21">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0007/disclosure.pdf">
+<meta name="citation_keywords" content="energy-ctrl, defensive publication, prior art, H02J 3/38, G05B 13/04, Y02E 10/56">
+<meta name="DC.identifier" content="energy-ctrl-0007">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Fast passing clouds cause steep PV inverter export ramps that trigger distribution voltage flicker while static battery ramp filters saturate at empty or full charge. Coupling a deadband ramp-rate limiter with adaptive ultracapacitor state-of-charge recentering prevents saturation and enforces utili">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "energy-ctrl-0007", "headline": "Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping", "description": "Fast passing clouds cause steep PV inverter export ramps that trigger distribution voltage flicker while static battery ramp filters saturate at empty or full charge. Coupling a deadband ramp-rate limiter with adaptive ultracapacitor state-of-charge recentering prevents saturation and enforces utility ramp ceilings.", "datePublished": "2026-12-21", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "energy-ctrl, defensive publication, prior art, H02J 3/38, G05B 13/04, Y02E 10/56", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0007/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0007/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>energy-ctrl-0007</code></td><th>Publication Date (UTC)</th><td>2026-12-21</td></tr>
+    <tr><th>Domain Track</th><td><code>energy-ctrl</code></td><th>CPC Classifications</th><td>H02J 3/38, G05B 13/04, Y02E 10/56</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>e66d5f512165d9aa0862def132aa741d55a06b1bdae505a30d54b918ea4f97da</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping</h1>
+<p><strong>Disclosure ID:</strong> <code>energy-ctrl-0007</code> <strong>Domain Track:</strong> <code>energy-ctrl</code> <strong>CPC Classifications:</strong> <code>H02J 3/38</code>, <code>G05B 13/04</code>, <code>Y02E 10/56</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Passing broken-cumulus clouds drop photovoltaic (PV) array output by <code>70%</code> or more in <code>2–4</code> seconds, creating steep export ramps on distribution feeders that trigger voltage flicker, tap-changer hunting, and utility interconnection penalties. Adding an energy storage buffer such as an ultracapacitor bank absorbs the high-frequency difference between instantaneous solar power <code>P_pv</code> and the grid-export ceiling <code>R_max</code> (commonly <code>1.0% P_rated/s</code>).</p>
+<p>Conventional ramp-rate limiters based on fixed first-order high-pass filters and a constant mid-band state-of-charge reference (<code>SoC_ref = 0.50</code>) fail under back-to-back cloud clusters for three physical reasons:</p>
+<ol><li><strong>Symmetric Reserve Waste Under Asymmetric Risk:</strong> When a <code>250 kW</code> plant produces <code>235 kW</code> under clear sky, nearly all near-term disturbance energy is downward (a cloud shadow cannot be offset by curtailment). Holding <code>SoC_ref = 0.50</code> leaves half the ultracapacitor empty during full sun, capping usable downward cushion at <code>(0.50 - 0.0625) * 12,000 kJ = 5,250 kJ</code>. A single <code>190 kW</code> drop ramped at <code>2.50 kW/s</code> requires roughly <code>7,220 kJ</code> before accounting for conversion losses, driving the buffer into lower-rail exhaustion.</li><li><strong>Instantaneous Snap Violations on Depletion:</strong> Once energy reaches <code>soc_min</code>, discharge capability collapses on the very next <code>0.20 s</code> sample tick, dropping grid export straight to <code>P_pv</code> and causing extreme spike ramps (<code>249.84 kW/s</code> in our baseline measurement).</li><li><strong>Reactive Control Over-Cycling:</strong> Purely reactive limiters wait until the cloud edge hits the inverter bus before initiating the downward ramp, forcing the ultracapacitor to supply the entire early triangle of power deficit instead of pre-ramping gracefully within <code>R_max</code>.</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, <code>2026-12-21T08:25:24Z</code>) screened <code>10</code> unique indexed references (<code>source_status.arxiv = "ok"</code>, <code>source_status.europepmc = "ok"</code>, <code>source_status.openalex = "error:HTTPError"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>), returning <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.0749</code> (threshold <code>0.75</code>). None of the five closest retrieved references combines a sub-second deadband ramp limiter, linear PV-coupled dynamic ultracapacitor <code>SoC_target(P_pv)</code> recentering clamped inside the strict slew-rate envelope, upstream short-horizon lookahead cloud-edge pre-damping, and upper-rail inverter curtailment:</p>
+<ul><li><em>An Approach to Implement Photovoltaic Self-Consumption and Ramp-Rate Control Algorithm with a Vanadium Redox Flow Battery Day-to-Day Forecast Charging</em> (arXiv, 2020, <a href="http://arxiv.org/abs/2012.11955v4">http://arxiv.org/abs/2012.11955v4</a>, overlap <code>0.0749</code>) pairs building-scale flow batteries with day-to-day forecast charging rather than sub-second voltage-limited ultracapacitor physics with dynamic PV-coupled SoC centering and short-horizon cloud-edge pre-damping.</li><li><em>Solar Power Smoothing in a Nanogrid Testbed</em> (arXiv, 2022, <a href="http://arxiv.org/abs/2206.15323v1">http://arxiv.org/abs/2206.15323v1</a>, overlap <code>0.0578</code>) evaluates general nanogrid power smoothing without specifying the asymmetric PV-coupled reserve target curve, deadband ripple suppression, and bounded pre-ramp trigger disclosed here.</li><li><em>A Dynamic Equivalent Method for PMSG-WTG Based Wind Farms Considering wind Speeds and Fault Severities</em> (arXiv, 2022, <a href="http://arxiv.org/abs/2211.12969v1">http://arxiv.org/abs/2211.12969v1</a>, overlap <code>0.0314</code>) models wind-farm transient equivalents rather than PV inverter ramp-rate limiting.</li><li><em>Optimal Capacity of a Battery Energy Storage System based on Solar Variability Index to Smooth out Power Fluctuations in PV-Diesel Microgrids</em> (arXiv, 2020, <a href="http://arxiv.org/abs/2006.14762v1">http://arxiv.org/abs/2006.14762v1</a>, overlap <code>0.0212</code>) derives static battery sizing correlations from variability indices rather than closed-loop sub-second ultracapacitor dispatch and lookahead pre-damping.</li><li><em>Degradation-based Energy Management for Microgrids in the Presence of Energy Storage Elements</em> (arXiv, 2025, <a href="http://arxiv.org/abs/2503.09028v2">http://arxiv.org/abs/2503.09028v2</a>, overlap <code>0.0208</code>) optimizes battery degradation economics at slower microgrid dispatch timescales rather than enforcing hard <code>5 Hz</code> ramp ceilings without lower-rail saturation.</li></ul>
+<p>This disclosure specifies, implements, and benchmarks a pure Python standard-library controller and ultracapacitor plant simulator (<code>pv_ramp_limiter.py</code>) that raises ramp compliance from <code>41.32%</code> (<code>unfiltered_pv</code>) and <code>99.36%</code> (<code>fixed_highpass_filter</code>, <code>58</code> violations, <code>249.84 kW/s</code> peak snap, <code>33.8 s</code> saturation downtime) to <code>100.00%</code> (<code>0</code> violations, <code>2.50 kW/s</code> max ramp, <code>0.0 s</code> saturation downtime) over a <code>30</code>-minute (<code>9,000</code>-step) broken-cumulus trace, while lookahead damping cuts ultracapacitor energy throughput by <code>14.7%</code> and raises the minimum SoC floor from <code>0.169</code> to <code>0.242</code>.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#0f172a">Sub-Second Solar PV Ramp-Rate Limiter &amp; Ultracapacitor Centering</text>
+  <text x="490" y="52" text-anchor="middle" font-size="12" fill="#475569">Disclosure ID: energy-ctrl-0007 | Dynamic PV-Coupled SoC Target, Cloud-Edge Lookahead &amp; Ramp Envelope</text>
+
+  <!-- Upper Power Stage Strip -->
+  <rect x="28" y="74" width="924" height="132" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8" />
+  <text x="490" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Physical Power Stage (250 kW PV Array, dt = 0.20 s / 5 Hz, R_max = 2.50 kW/s)</text>
+
+  <rect x="48" y="114" width="180" height="72" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="138" y="138" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">PV Array + Inverter</text>
+  <text x="138" y="156" text-anchor="middle" font-size="9.6" fill="#475569">P_pv(k) with cloud drops</text>
+  <text x="138" y="172" text-anchor="middle" font-size="9.5" fill="#166534">Curtailment fallback P_curt</text>
+
+  <rect x="278" y="114" width="212" height="72" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.8" />
+  <text x="384" y="138" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">Common DC / AC Bus</text>
+  <text x="384" y="156" text-anchor="middle" font-size="9.6" fill="#1e293b">P_grid = P_pv - P_curt + P_uc</text>
+  <text x="384" y="172" text-anchor="middle" font-size="9.3" fill="#475569">Exact energy conservation</text>
+
+  <rect x="540" y="114" width="216" height="72" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+  <text x="648" y="138" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e3a8a">Ultracapacitor Bank</text>
+  <text x="648" y="156" text-anchor="middle" font-size="9.5" fill="#1e3a8a">12,000 kJ (3.33 kWh), eta = 0.96</text>
+  <text x="648" y="172" text-anchor="middle" font-size="9.3" fill="#334155">SoC [0.0625, 0.98], I_max * sqrt(SoC)</text>
+
+  <rect x="804" y="114" width="128" height="72" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="868" y="140" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#14532d">Grid Export</text>
+  <text x="868" y="158" text-anchor="middle" font-size="9.6" fill="#166534">|dP/dt| &lt;= 2.5 kW/s</text>
+  <text x="868" y="173" text-anchor="middle" font-size="9.3" fill="#166534">100.00% compliant</text>
+
+  <!-- Lower Control Loops -->
+  <rect x="28" y="238" width="290" height="270" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+  <text x="173" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#9a3412">Dynamic SoC Centering Loop</text>
+
+  <rect x="48" y="280" width="250" height="88" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="173" y="302" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">PV-Coupled Target Curve</text>
+  <text x="173" y="320" text-anchor="middle" font-size="9.5" fill="#334155">SoC_tgt = 0.22 + 0.66 * (P_pv / P_rated)</text>
+  <text x="173" y="337" text-anchor="middle" font-size="9.3" fill="#475569">High PV -&gt; 0.88 (cloud-drop cushion)</text>
+  <text x="173" y="353" text-anchor="middle" font-size="9.3" fill="#475569">Low PV  -&gt; 0.22 (surge headroom)</text>
+
+  <rect x="48" y="384" width="250" height="104" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="173" y="406" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Deadband &amp; Bias Term</text>
+  <text x="173" y="425" text-anchor="middle" font-size="9.5" fill="#334155">If |P_pv - P_prev| &lt;= 0.40 kW and</text>
+  <text x="173" y="441" text-anchor="middle" font-size="9.5" fill="#334155">|SoC - SoC_tgt| &lt; 0.04: hold P_prev</text>
+  <text x="173" y="460" text-anchor="middle" font-size="9.5" fill="#b45309">P_center = 42.0 * (SoC - SoC_tgt)</text>
+  <text x="173" y="476" text-anchor="middle" font-size="9.2" fill="#475569">Suppresses calm ripple micro-cycling</text>
+
+  <!-- Center: Lookahead Pre-Damper -->
+  <rect x="348" y="238" width="286" height="270" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+  <text x="491" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Cloud-Edge Lookahead Damper</text>
+
+  <rect x="368" y="280" width="246" height="90" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="491" y="302" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Upstream Irradiance Lead</text>
+  <text x="491" y="320" text-anchor="middle" font-size="9.5" fill="#334155">Sky-imager / edge pyranometer (6.0 s)</text>
+  <text x="491" y="337" text-anchor="middle" font-size="9.4" fill="#334155">delta = P_pv(t + 6 s) - P_pv(t)</text>
+  <text x="491" y="354" text-anchor="middle" font-size="9.2" fill="#1d4ed8">Tolerates +/-15% forecast noise</text>
+
+  <rect x="368" y="386" width="246" height="102" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="491" y="408" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Bounded Pre-Ramp Trigger</text>
+  <text x="491" y="427" text-anchor="middle" font-size="9.5" fill="#334155">Trigger if |delta| &gt;= 20.0 kW</text>
+  <text x="491" y="445" text-anchor="middle" font-size="9.5" fill="#334155">Pre-step = 0.88 * R_max * dt = 0.44 kW</text>
+  <text x="491" y="463" text-anchor="middle" font-size="9.3" fill="#1d4ed8">Drops throughput 14.7% vs no-lookahead</text>
+  <text x="491" y="479" text-anchor="middle" font-size="9.2" fill="#475569">Raises min SoC from 0.169 to 0.242</text>
+
+  <!-- Right: Hard Ramp Clamp & Dispatch -->
+  <rect x="664" y="238" width="288" height="270" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8" />
+  <text x="808" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#312e81">Ramp Envelope &amp; Rail Guard</text>
+
+  <rect x="684" y="280" width="248" height="92" rx="6" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.4" />
+  <text x="808" y="302" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Strict Slew-Rate Limiter</text>
+  <text x="808" y="321" text-anchor="middle" font-size="9.5" fill="#334155">P_cmd = clamp(P_desired,</text>
+  <text x="808" y="337" text-anchor="middle" font-size="9.5" fill="#334155">P_prev - 0.50 kW, P_prev + 0.50 kW)</text>
+  <text x="808" y="356" text-anchor="middle" font-size="9.2" fill="#4338ca">Zero violations across 9,000 steps</text>
+
+  <rect x="684" y="388" width="248" height="100" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5" />
+  <text x="808" y="410" text-anchor="middle" font-size="11" font-weight="bold" fill="#14532d">Physical Power / Energy Dispatch</text>
+  <text x="808" y="429" text-anchor="middle" font-size="9.4" fill="#166534">Discharge: limited by (E - E_min)*eta/dt</text>
+  <text x="808" y="446" text-anchor="middle" font-size="9.4" fill="#166534">Charge: excess diverted to P_curt &gt;= 0</text>
+  <text x="808" y="464" text-anchor="middle" font-size="9.3" fill="#14532d">Sat. downtime: 0.0 s (vs 33.8 s HPF)</text>
+  <text x="808" y="480" text-anchor="middle" font-size="9.2" fill="#166534">Curtailment: 0.00% on 30-min trace</text>
+
+  <!-- Arrows -->
+  <line x1="228" y1="150" x2="276" y2="150" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="540" y1="150" x2="492" y2="150" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="490" y1="162" x2="538" y2="162" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)" />
+  <line x1="490" y1="138" x2="802" y2="138" stroke="#15803d" stroke-width="1.8" opacity="0.25" />
+  <line x1="756" y1="150" x2="802" y2="150" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <path d="M 138 186 L 138 220 L 173 220 L 173 236" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow-amber)" />
+  <path d="M 648 186 L 648 222 L 190 222 L 190 236" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow-blue)" />
+  <line x1="318" y1="436" x2="346" y2="436" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <line x1="634" y1="436" x2="662" y2="436" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <path d="M 808 388 L 808 374" fill="none" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arrow)" />
+  <path d="M 932 438 L 948 438 L 948 198 L 648 198 L 648 188" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+</svg><figcaption>Sub-Second Solar PV Ramp-Rate Limiter and Ultracapacitor Centering Architecture</figcaption></figure>
+<p>The controller runs every <code>dt_s = 0.20 s</code> (<code>5 Hz</code>) across four modular blocks:</p>
+<ol><li><strong>Physical Ultracapacitor Bank and Curtailment Plant (<code>UltracapPlant</code>):</strong> Models stored energy <code>E</code> in kilojoules (<code>e_nom_kj = 12,000 kJ</code>, or <code>3.33 kWh</code>), voltage-scaled current power limit <code>p_avail = min(p_uc_max_kw, i_max_scale_kw * sqrt(soc))</code>, charge/discharge efficiencies (<code>eta_chg = eta_dis = 0.96</code>), standby self-discharge (<code>leak_kw = 0.15 kW</code>), and strict <code>[soc_min, soc_max] = [0.0625, 0.98]</code> clamping. Positive <code>p_uc_kw</code> discharges into the grid bus; negative <code>p_uc_kw</code> charges from excess PV. Whenever charging demand exceeds <code>p_chg_max</code>, active PV curtailment <code>p_curt &gt;= 0</code> absorbs surplus solar energy so upward ramp compliance remains intact without overcharging the bank.</li><li><strong>PV-Coupled Dynamic SoC Centering Loop (<code>dynamic_soc_target</code>):</strong> Replaces fixed <code>SoC_ref = 0.50</code> with a linear output-coupled reserve target <code>SoC_tgt(P_pv) = soc_lo_target + (soc_hi_target - soc_lo_target) * clamp(P_pv / P_rated, 0, 1)</code>, spanning <code>[0.22, 0.88]</code>. Full-sun operation (<code>P_pv ≈ 235 kW</code>) holds <code>SoC_tgt ≈ 0.84</code>, unlocking <code>9,330 kJ</code> of downward-ramp cushion above <code>soc_min = 0.0625</code> (<code>77.7%</code> more energy than a <code>0.50</code> mid-band reference). Low-irradiance periods drain toward <code>0.22</code>, opening <code>9,120 kJ</code> of upward surge headroom below <code>soc_max = 0.98</code>. A proportional centering term <code>k_center * (SoC - SoC_tgt)</code> nudges export power strictly inside the ramp ceiling.</li><li><strong>Calm-Plateaus Deadband Filter:</strong> When <code>|P_pv - P_grid_prev| &lt;= deadband_kw</code> (<code>0.40 kW</code>) and <code>|SoC - SoC_tgt| &lt; 0.04</code>, the controller locks <code>p_base = P_grid_prev</code>, preventing high-frequency DC-DC converter ripple cycling during steady clear-sky plateaus.</li><li><strong>Causal Lookahead Cloud-Edge Pre-Damper (<code>build_lookahead_series</code>):</strong> Uses an upstream short-horizon irradiance estimate <code>P_pv_ahead = P_pv(t + 6.0 s)</code> (representative of a local sky imager or perimeter pyranometer array). Whenever <code>|P_pv_ahead - P_pv| &gt;= lookahead_drop_thresh_kw</code> (<code>20.0 kW</code>), the controller biases <code>p_desired</code> toward the impending level at <code>alpha_pre * R_max</code> (<code>0.88 * 2.50 = 2.20 kW/s</code>, or <code>0.44 kW</code> per tick). Final command <code>p_cmd</code> is always clamped strictly to <code>[P_grid_prev - R_max*dt, P_grid_prev + R_max*dt]</code>, guaranteeing zero ramp violations even under noisy forecasts.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Control Update Law and Stability Guarantee</h3>
+<p>At each discrete sample <code>k</code>, given previous actual grid export <code>P_prev</code>, measured PV power <code>P_pv</code>, current state of charge <code>SoC</code>, and optional lookahead signal <code>P_ahead</code>:</p>
+<pre><code>max_step = R_max * dt_s
+soc_tgt  = soc_lo_target + (soc_hi_target - soc_lo_target) * clamp(P_pv / P_rated, 0, 1)
+p_base   = P_prev if (|P_pv - P_prev| &lt;= deadband_kw and |SoC - soc_tgt| &lt; 0.04) else P_pv
+p_des    = clamp(p_base + k_center * (SoC - soc_tgt), 0, P_rated)
+
+if lookahead enabled and |P_ahead - P_pv| &gt;= lookahead_drop_thresh_kw:
+    pre_step = lookahead_alpha_pre * max_step
+    if P_ahead &lt; P_pv and P_prev &gt; P_ahead: p_des = min(p_des, P_prev - pre_step)
+    if P_ahead &gt; P_pv and P_prev &lt; P_ahead: p_des = max(p_des, P_prev + pre_step)
+
+p_cmd    = clamp(p_des, P_prev - max_step, P_prev + max_step)</code></pre>
+<p>Because <code>p_cmd</code> is unconditionally bounded within <code>[P_prev - R_max * dt_s, P_prev + R_max * dt_s]</code>, the actual grid export <code>P_grid(k)</code> satisfies <code>|P_grid(k) - P_grid(k - 1)| / dt_s &lt;= R_max</code> whenever (a) <code>E(k)</code> remains strictly above <code>soc_min * E_nom</code> during discharge and (b) inverter curtailment <code>P_curt &gt;= 0</code> handles any charging excess at <code>soc_max</code>. Moreover, the lookahead term triggers only in the direction matching the upcoming ramp and is clamped to <code>alpha_pre * max_step &lt; max_step</code>, preventing forecast errors from ever introducing an overshoot violation.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default Value</th><th>Physical Meaning / Bound</th></tr></thead><tbody><tr><td><code>p_rated_kw</code> / <code>dt_s</code></td><td><code>250.0 kW</code> / <code>0.20 s</code></td><td>Utility-scale inverter rating and <code>5 Hz</code> loop period</td></tr><tr><td><code>r_max_kw_per_s</code></td><td><code>2.50 kW/s</code></td><td><code>1.00% P_rated/s</code> utility ramp ceiling (<code>0.50 kW/tick</code>)</td></tr><tr><td><code>e_nom_kj</code></td><td><code>12,000 kJ</code> (<code>3.33 kWh</code>)</td><td>Ultracapacitor bank energy at rated voltage</td></tr><tr><td><code>soc_min</code> / <code>soc_max</code></td><td><code>0.0625</code> / <code>0.98</code></td><td>Reflects <code>V_min = 0.25 * V_max</code> and upper voltage guard</td></tr><tr><td><code>p_uc_max_kw</code> / <code>i_max_scale_kw</code></td><td><code>250.0 kW</code> / <code>360.0 kW</code></td><td>Current-limited DC-DC power scaling <code>sqrt(SoC)</code></td></tr><tr><td><code>eta_chg</code> / <code>eta_dis</code> / <code>leak_kw</code></td><td><code>0.96</code> / <code>0.96</code> / <code>0.15 kW</code></td><td>One-way conversion efficiency and standby loss</td></tr><tr><td><code>deadband_kw</code></td><td><code>0.40 kW</code></td><td>Calm-sky ripple suppression band</td></tr><tr><td><code>soc_lo_target</code> / <code>soc_hi_target</code></td><td><code>0.22</code> / <code>0.88</code></td><td>Dynamic PV-coupled reserve endpoints</td></tr><tr><td><code>k_center_kw_per_soc</code></td><td><code>42.0 kW/SoC</code></td><td>First-order recentering time constant <code>~298 s</code></td></tr><tr><td><code>lookahead_s</code> / <code>drop_thresh_kw</code></td><td><code>6.0 s</code> / <code>20.0 kW</code></td><td>Short-horizon cloud-edge lead and activation threshold</td></tr><tr><td><code>lookahead_alpha_pre</code></td><td><code>0.88</code></td><td>Pre-ramp cap (<code>2.20 kW/s</code>, leaving <code>12%</code> slew margin)</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<h3>30-Minute Broken-Cumulus Trace (<code>benchmark.py</code>, Seed <code>20261221</code>)</h3>
+<p><code>generate_cloud_transient_profile</code> creates a deterministic <code>1,800.0 s</code> (<code>9,000</code>-step, <code>5 Hz</code>) broken-cumulus irradiance trace containing steep isolated cloud drops (<code>94% -&gt; 24%</code> in <code>3 s</code>), clearing enhancement surges (<code>24% -&gt; 98%</code> in <code>4 s</code>), two back-to-back multi-cloud clusters, and calm high-irradiance plateaus with <code>sigma = 0.0025 pu</code> measurement ripple. All three buffered policies share the exact same <code>UltracapPlant</code> physics, <code>12,000 kJ</code> capacity, <code>0.96</code> efficiencies, and upper-rail inverter curtailment fallback so the comparison isolates fixed mid-band centering versus dynamic PV-coupled centering and lookahead pre-damping.</p>
+<p>Running <code>python -B disclosures/energy-ctrl-0007/code/benchmark.py</code> produces these exact measured results:</p>
+<table class="body"><thead><tr><th>Policy</th><th>Compliance</th><th>Violations</th><th>Max Ramp (kW/s)</th><th>Sat. Down (s)</th><th>Min / Max SoC</th><th>Peak UC (kW)</th><th>Throughput (kWh)</th><th>Curtail (%)</th><th>RMS Ramp (kW/s)</th></tr></thead><tbody><tr><td><code>unfiltered_pv</code></td><td><code>41.32%</code></td><td><code>5281</code></td><td><code>74.39</code></td><td><code>0.0</code></td><td><code>0.500 / 0.500</code></td><td><code>0.0</code></td><td><code>0.00</code></td><td><code>0.00%</code></td><td><code>9.75</code></td></tr><tr><td><code>fixed_highpass_filter</code></td><td><code>99.36%</code></td><td><code>58</code></td><td><code>249.84</code></td><td><code>33.8</code></td><td><code>0.062 / 0.654</code></td><td><code>177.2</code></td><td><code>23.39</code></td><td><code>0.53%</code></td><td><code>3.53</code></td></tr><tr><td><code>adaptive_centered_no_lookahead</code></td><td><code>100.00%</code></td><td><code>0</code></td><td><code>2.50</code></td><td><code>0.0</code></td><td><code>0.169 / 0.841</code></td><td><code>180.2</code></td><td><code>22.92</code></td><td><code>0.01%</code></td><td><code>2.28</code></td></tr><tr><td><code>adaptive_centered_lookahead</code></td><td><code>100.00%</code></td><td><code>0</code></td><td><code>2.50</code></td><td><code>0.0</code></td><td><code>0.242 / 0.842</code></td><td><code>171.6</code></td><td><code>19.56</code></td><td><code>0.00%</code></td><td><code>2.26</code></td></tr><tr><td><code>adaptive_centered_lookahead (+/-15% noise)</code></td><td><code>100.00%</code></td><td><code>0</code></td><td><code>2.50</code></td><td><code>0.0</code></td><td><code>0.250 / 0.846</code></td><td><code>171.3</code></td><td><code>19.67</code></td><td><code>0.00%</code></td><td><code>2.30</code></td></tr></tbody></table>
+<p>Note that <code>0.062</code> in the table reflects three-decimal rounding of the hard lower floor <code>soc_min = 0.0625</code>. Under <code>fixed_highpass_filter</code>, static mid-band centering drains the bank dry during steep cloud shadows, producing <code>33.8 s</code> of lower-rail saturation downtime, <code>58</code> ramp violations, a <code>249.84 kW/s</code> snap drop when discharge power hits zero, and <code>0.53%</code> solar curtailment. Adding dynamic PV-coupled centering (<code>adaptive_centered_no_lookahead</code>) eliminates every violation and all saturation downtime while keeping <code>min_soc = 0.169</code>. Enabling the <code>6.0 s</code> lookahead cloud-edge pre-damper (<code>adaptive_centered_lookahead</code>) raises <code>min_soc</code> further to <code>0.242</code> (<code>+7.3</code> percentage points of energy margin), trims peak ultracapacitor power from <code>180.2 kW</code> to <code>171.6 kW</code>, eliminates curtailment (<code>0.00%</code>), and reduces cumulative throughput from <code>22.92 kWh</code> to <code>19.56 kWh</code> (<code>14.7%</code> less cycling, and <code>16.4%</code> less than <code>fixed_highpass_filter</code>). Even with <code>+/- 15%</code> uniform forecast error injected on every lookahead sample, the controller maintains <code>100.00%</code> compliance, <code>0</code> violations, <code>0.0 s</code> saturation downtime, and <code>19.67 kWh</code> throughput.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Extreme Upward Clearing Surges Near Full Charge:</strong> Starting at <code>SoC = 0.96</code>, a step from <code>20 kW</code> to <code>250 kW</code> saturates charging headroom within seconds. Because the inverter invokes active curtailment <code>p_curt &gt;= 0</code>, <code>max_soc</code> stays bounded at <code>&lt;= 0.98</code> and grid export maintains zero ramp violations.</li><li><strong>Nighttime / Zero-Irradiance Standby:</strong> When <code>P_pv = 0.0 kW</code> continuously, standby leakage drains energy slowly, yet <code>UltracapPlant.apply</code> clamps cleanly at <code>soc_min = 0.0625</code> without negative energy or ramp violations (<code>p_grid = 0.0 kW</code>).</li><li><strong>Calm-Sky Measurement Ripple:</strong> Sub-kilowatt ripple (<code>+/- 0.15 kW</code> around <code>180 kW</code>) falls inside <code>deadband_kw = 0.40 kW</code>; when <code>SoC</code> lies within <code>0.04</code> of <code>SoC_tgt</code>, peak ultracapacitor power stays below <code>1.0 kW</code> instead of continuously toggling charge/discharge.</li><li><strong>Inaccurate or Offline Lookahead Sensor:</strong> Because <code>lookahead_alpha_pre = 0.88</code> sits strictly inside <code>max_step</code>, noisy forecasts (<code>+/- 15%</code>) cannot violate <code>R_max</code>. If the sky imager or perimeter pyranometer drops offline entirely, setting <code>delta_ahead = 0</code> degrades smoothly to <code>adaptive_centered_no_lookahead</code>, which still achieved <code>100.00%</code> compliance and <code>0.0 s</code> saturation downtime on the <code>30</code>-minute trace.</li><li><strong>Invalid Parameter Configurations:</strong> <code>PVUltracapParams.__post_init__</code> rejects non-positive ratings/time steps, inverted <code>[soc_min, soc_max]</code> bounds, efficiencies outside <code>(0, 1]</code>, and <code>lookahead_alpha_pre</code> outside <code>(0, 1]</code>.</li></ol>
+<h2>Verification Summary</h2>
+<p>All energy conservation equations, hard SoC rail bounds, dynamic centering convergence, ramp-compliance guarantees, forecast-noise robustness, curtailment fallback behavior, calm-sky deadband suppression, night-mode clamping, and parameter checks passed locally on Python (<code>3.14.3</code>, strictly Python <code>3.12+</code> standard library with zero external dependencies):</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/energy-ctrl-0007/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 0.087s — OK</code></strong>, covering <code>test_ultracap_energy_conservation_and_soc_bounds</code>, <code>test_strict_ramp_compliance_and_lower_saturation_vs_fixed_hpf</code>, <code>test_dynamic_soc_centering_respects_ramp_ceiling</code>, <code>test_lookahead_damping_reduces_soc_excursion_and_tolerates_noise</code>, <code>test_upward_surge_curtailment_prevents_overcharge_violation</code>, and <code>test_deadband_calm_suppression_night_mode_and_param_validation</code>.</li><li><code>python -B disclosures/energy-ctrl-0007/code/benchmark.py</code>: confirmed <code>100.00%</code> ramp compliance (<code>0</code> violations, <code>0.0 s</code> saturation downtime, <code>2.50 kW/s</code> max ramp) for both adaptive policies and the <code>+/- 15%</code> noisy-lookahead stress test, versus <code>99.36%</code> (<code>58</code> violations, <code>33.8 s</code> saturation, <code>249.84 kW/s</code> snap) for <code>fixed_highpass_filter</code> and <code>41.32%</code> (<code>5,281</code> violations) for <code>unfiltered_pv</code>.</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): executes isolated unittest checks, validates <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG sanitization, safety/confidentiality exclusion scans, multi-page PDF parsing, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 checksums in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, numerical trace measurement, and cited reference URL was executed and verified locally against the committed bundle files prior to publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0007/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0007/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0007/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/energy-ctrl-0007/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
