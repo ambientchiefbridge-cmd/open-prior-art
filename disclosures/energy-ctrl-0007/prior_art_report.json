@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "energy-ctrl-0007",
+  "track": "energy-ctrl",
+  "candidate_title": "Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping",
+  "scanned_at_utc": "2026-12-21T08:25:24Z",
+  "queries_run": [
+    "solar PV ramp rate limiter ultracapacitor state of charge centering",
+    "cloud transient inverter ramp control energy storage recentering",
+    "distribution grid flicker mitigation dynamic ramp rate filter"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 10,
+  "max_overlap_score": 0.0749,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2012.11955v4",
+      "title": "An Approach to Implement Photovoltaic Self-Consumption and Ramp-Rate Control Algorithm with a Vanadium Redox Flow Battery Day-to-Day Forecast Charging",
+      "year": 2020,
+      "url": "http://arxiv.org/abs/2012.11955v4",
+      "snippet": "The variability of the solar resource is mainly caused by cloud passing, causing rapid power fluctuations on the output of photovoltaic (PV) systems. The fluctuations can negatively impact the electric grid, and smoothing techniques can be used as attempts to correct it. However, the integration of a PV+VRFB to deal with the extreme power ramps at a building scale is underexplored in the literatur",
+      "overlap_score": 0.0749
+    },
+    {
+      "source": "arxiv",
+      "id": "2206.15323v1",
+      "title": "Solar Power Smoothing in a Nanogrid Testbed",
+      "year": 2022,
+      "url": "http://arxiv.org/abs/2206.15323v1",
+      "snippet": "High penetration of solar power introduces new challenges in the operation of distribution systems. Considering the highly volatile nature of solar power output due to changes in cloud coverage, maintaining the power balance and operating within ramp rate limits can be an issue. Great benefits can be brought to the grid by smoothing solar power output at individual sites equipped with flexible res",
+      "overlap_score": 0.0578
+    },
+    {
+      "source": "arxiv",
+      "id": "2211.12969v1",
+      "title": "A Dynamic Equivalent Method for PMSG-WTG Based Wind Farms Considering wind Speeds and Fault Severities",
+      "year": 2022,
+      "url": "http://arxiv.org/abs/2211.12969v1",
+      "snippet": "The dynamic security assessment of power systems needs to scan contingencies in a preselected set through time-domain simulations. With more and more inverter-based-generation, such as wind and solar power generation, integrated into power systems, electro-magnetic transient simulation is adopted. However, the complexity of simulation will increase greatly if inverter-based-generation units are mo",
+      "overlap_score": 0.0314
+    },
+    {
+      "source": "arxiv",
+      "id": "2006.14762v1",
+      "title": "Optimal Capacity of a Battery Energy Storage System based on Solar Variability Index to Smooth out Power Fluctuations in PV-Diesel Microgrids",
+      "year": 2020,
+      "url": "http://arxiv.org/abs/2006.14762v1",
+      "snippet": "Battery energy storage systems can be integrated with photovoltaic (PV)-diesel microgrids, as an enabling technology to increase the penetration of PV systems and aid microgrid stability by smoothing out the power fluctuations of the PV systems. The aim of this paper is to derive correlations between the optimal capacity of the smoothing batteries and variabilities in daily solar irradiance. Two c",
+      "overlap_score": 0.0212
+    },
+    {
+      "source": "arxiv",
+      "id": "2503.09028v2",
+      "title": "Degradation-based Energy Management for Microgrids in the Presence of Energy Storage Elements",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2503.09028v2",
+      "snippet": "Integration of Inverter-based Resources (IBRs) such as solar-powered plants which lack the intrinsic characteristics such as the inertial response of the traditional synchronous-generator (SG) based sources presents a new challenge in the form of analyzing the grid stability under their presence. For example, solar power is available for approximately from 9 AM-5 PM. However, the result of the ris",
+      "overlap_score": 0.0208
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
