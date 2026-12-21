@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-21T08:24:02Z</updated>
+  <updated>2026-12-21T08:28:33Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0007/</id>
+    <title>energy-ctrl-0007: Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0007/"/>
+    <updated>2026-12-21T08:27:23Z</updated>
+    <summary>Fast passing clouds cause steep PV inverter export ramps that trigger distribution voltage flicker while static battery ramp filters saturate at empty or full charge. Coupling a deadband ramp-rate limiter with adaptive ultracapacitor state-of-charge recentering prevents saturation and enforces utility ramp ceilings.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0007/</id>
     <title>edge-hw-0007: Zero-Jitter Deterministic CAN-FD Motor-Control Frame Scheduler with Priority-Ceiling Bus-Load Shaping and Missed-Deadline Watchdog Fallback</title>
