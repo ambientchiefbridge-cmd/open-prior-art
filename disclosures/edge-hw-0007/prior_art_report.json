@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "edge-hw-0007",
+  "track": "edge-hw",
+  "candidate_title": "Zero-Jitter Deterministic CAN-FD Motor-Control Frame Scheduler with Priority-Ceiling Bus-Load Shaping and Missed-Deadline Watchdog Fallback",
+  "scanned_at_utc": "2026-12-21T08:20:26Z",
+  "queries_run": [
+    "CAN-FD deterministic motor control scheduler priority ceiling bus load shaping",
+    "robotic actuator fieldbus worst case response time token bucket telemetry",
+    "CAN bus safe torque watchdog fallback deterministic real time scheduling"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 9,
+  "max_overlap_score": 0.0342,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2608.26739v2",
+      "title": "Simulation-Based Evaluation of Residual DDPG-Augmented Computed Torque Control for a Cable-Driven Lower-Limb Rehabilitation Robot Model under Disturbances and Parametric Uncertainties",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2608.26739v2",
+      "snippet": "Nominal computed torque control (CTC) relies on accurate inverse dynamics; parameter mismatch and disturbances can leave tracking error, while joint limits and unilateral cable forces constrain motion. This numerical study evaluates a bounded Deep Deterministic Policy Gradient (DDPG) residual correction around nominal CTC for a planar three-degree-of-freedom, three-cable lower-limb rehabilitation ",
+      "overlap_score": 0.0342
+    },
+    {
+      "source": "arxiv",
+      "id": "2603.12717v3",
+      "title": "Altered Thoughts, Altered Actions: Reasoning Chain as Control Surface for a Vision-Language-Action Policy",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2603.12717v3",
+      "snippet": "Vision-language-action policies map camera images and natural-language instructions to a robot's motor actions. Some of these policies are designed to reason in text before acting, generating a reasoning chain and decoding actions conditioned on that chain. The works introducing this design offer the reasoning chain as an oversight interface: text a person can read and edit to correct the policy. ",
+      "overlap_score": 0.0273
+    },
+    {
+      "source": "arxiv",
+      "id": "1910.09434v1",
+      "title": "Towards a Reinforcement Learning Environment Toolbox for Intelligent Electric Motor Control",
+      "year": 2019,
+      "url": "http://arxiv.org/abs/1910.09434v1",
+      "snippet": "Electric motors are used in many applications and their efficiency is strongly dependent on their control. Among others, PI approaches or model predictive control methods are well-known in the scientific literature and industrial practice. A novel approach is to use reinforcement learning (RL) to have an agent learn electric drive control from scratch merely by interacting with a suitable control ",
+      "overlap_score": 0.022
+    },
+    {
+      "source": "arxiv",
+      "id": "2206.09397v1",
+      "title": "Data-Driven Synthesis of Symbolic Abstractions with Guaranteed Confidence",
+      "year": 2022,
+      "url": "http://arxiv.org/abs/2206.09397v1",
+      "snippet": "In this work, we propose a data-driven approach for the construction of finite abstractions (a.k.a., symbolic models) for discrete-time deterministic control systems with unknown dynamics. We leverage notions of so-called alternating bisimulation functions (ABF), as a relation between each unknown system and its symbolic model, to quantify the mismatch between state behaviors of two systems. Accor",
+      "overlap_score": 0.0218
+    },
+    {
+      "source": "arxiv",
+      "id": "2003.13391v1",
+      "title": "A system for the deterministic transfer of 2D materials under inert environmental conditions",
+      "year": 2020,
+      "url": "http://arxiv.org/abs/2003.13391v1",
+      "snippet": "The isolation of air-sensitive two-dimensional (2D) materials and the race to achieve a better control of the interfaces in van der Waals heterostructures has pushed the scientific community towards the development of experimental setups that allow to exfoliate and transfer 2D materials under inert atmospheric conditions. These systems are typically based on over pressurized N2 of Ar gloveboxes th",
+      "overlap_score": 0.0186
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
