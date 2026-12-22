@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "ai-infra-0007",
+  "track": "ai-infra",
+  "cpc": [
+    "G06N 3/045",
+    "G06F 9/50"
+  ],
+  "title": "Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting",
+  "abstract": "Static draft lengths in speculative decoding waste compute on high-entropy tokens and under-utilize batching on predictable spans. An online acceptance-rate EWMA controller adapts draft-tree depth and enforces a bounded KV-tail rollback budget per verification step.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-22T09:05:26Z",
+  "published_at_ct": "2026-12-22T03:05:26-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "ccf633fd5aff9bb4f95d93193efdf3918ffc1485555831a16734e8563797fb7c",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-22T09:05:25Z",
+  "files": [
+    {
+      "path": "disclosures/ai-infra-0007/code/benchmark.py",
+      "bytes": 4346,
+      "sha256": "2b51ec026634c78d964336250b62f6caa20b9635e9e008200cc79d3be855c0f8"
+    },
+    {
+      "path": "disclosures/ai-infra-0007/code/spec_tree_scheduler.py",
+      "bytes": 23854,
+      "sha256": "3c4ac1cc5dcae7208bed9280662f55ea9037c102007615528661bdd9673c176f"
+    },
+    {
+      "path": "disclosures/ai-infra-0007/code/test_spec_tree_scheduler.py",
+      "bytes": 6674,
+      "sha256": "87b70f4cb49c383941eb72a75a7da2401eda79db0605540cfc6cf2a4bf1a216c"
+    },
+    {
+      "path": "disclosures/ai-infra-0007/diagrams/architecture.svg",
+      "bytes": 11098,
+      "sha256": "8230a2013e7762e1d8b8b26113bc497858f14bd278f0d0d13d85d05a934b39d8"
+    },
+    {
+      "path": "disclosures/ai-infra-0007/disclosure.md",
+      "bytes": 16553,
+      "sha256": "1d785c4b71b10a64b10d290d67a40b6af506b9156e42068236de053251cda791"
+    },
+    {
+      "path": "disclosures/ai-infra-0007/disclosure.pdf",
+      "bytes": 429693,
+      "sha256": "012367ff41ce0e124535344c7be89e125e4c2bf61610932e4224aea366ef0aa7"
+    },
+    {
+      "path": "disclosures/ai-infra-0007/prior_art_report.json",
+      "bytes": 4445,
+      "sha256": "7c096ca642e62d55524500a2a93e1ab716e656c9436e732ba8e8ca7b1762f8ee"
+    },
+    {
+      "path": "disclosures/ai-infra-0007/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "101c5f8d1adc0d38e69e600104960ac0766a7e1eede42f156790059e7828fc41"
+    },
+    {
+      "path": "disclosures/ai-infra-0007/timestamp_proof.json",
+      "bytes": 1257,
+      "sha256": "6148bbf0a73ac381cbb748f97a4c011b2f3d607d0b32b45dd6eb0fa39006f7fd"
+    },
+    {
+      "path": "docs/disclosures/ai-infra-0007/index.html",
+      "bytes": 39864,
+      "sha256": "91d728ea2879f5338765ed0fe6eda18323c18c9c01bd3087e5c56791e82a1c35"
+    }
+  ]
+}

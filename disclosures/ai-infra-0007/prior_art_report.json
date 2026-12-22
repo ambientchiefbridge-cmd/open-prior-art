@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "ai-infra-0007",
+  "track": "ai-infra",
+  "candidate_title": "Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting",
+  "scanned_at_utc": "2026-12-22T09:03:35Z",
+  "queries_run": [
+    "speculative decoding adaptive draft length tree verification",
+    "KV cache rollback budget speculative inference scheduler",
+    "dynamic acceptance rate horizon draft tree LLM"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 16,
+  "max_overlap_score": 0.0942,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2406.17276v4",
+      "title": "OPT-Tree: Speculative Decoding with Adaptive Draft Tree Structure",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2406.17276v4",
+      "snippet": "Autoregressive language models demonstrate excellent performance in various scenarios. However, the inference efficiency is limited by its one-step-one-word generation mode, which has become a pressing problem recently as the models become increasingly larger. Speculative decoding employs a \"draft and then verify\" mechanism to allow multiple tokens to be generated in one step, realizing lossless a",
+      "overlap_score": 0.0942
+    },
+    {
+      "source": "arxiv",
+      "id": "2603.01639v1",
+      "title": "Learning to Draft: Adaptive Speculative Decoding with Reinforcement Learning",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2603.01639v1",
+      "snippet": "Speculative decoding accelerates large language model (LLM) inference by using a small draft model to generate candidate tokens for a larger target model to verify. The efficacy of this technique hinges on the trade-off between the time spent on drafting candidates and verifying them. However, current state-of-the-art methods rely on a static time allocation, while recent dynamic approaches optimi",
+      "overlap_score": 0.0762
+    },
+    {
+      "source": "arxiv",
+      "id": "2412.18910v1",
+      "title": "AdaEAGLE: Optimizing Speculative Decoding via Explicit Modeling of Adaptive Draft Structures",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2412.18910v1",
+      "snippet": "Speculative Decoding (SD) is a popular lossless technique for accelerating the inference of Large Language Models (LLMs). We show that the decoding speed of SD frameworks with static draft structures can be significantly improved by incorporating context-aware adaptive draft structures. However, current studies on adaptive draft structures are limited by their performance, modeling approaches, and",
+      "overlap_score": 0.0735
+    },
+    {
+      "source": "arxiv",
+      "id": "2608.10362v1",
+      "title": "MemSpec: Memory-Aware Runtime for Adaptive Draft Scheduling in Speculative Decoding on Edge Devices",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2608.10362v1",
+      "snippet": "Speculative decoding accelerates autoregressive large language model (LLM) inference by using a lightweight draft model to speculate multiple tokens, reducing expensive target model decoding steps. Its effectiveness depends heavily on draft selection, motivating adaptive methods that exploit variation across inputs and generation stages. On memory-constrained edge devices, however, these methods o",
+      "overlap_score": 0.065
+    },
+    {
+      "source": "arxiv",
+      "id": "2408.11850v3",
+      "title": "PEARL: Parallel Speculative Decoding with Adaptive Draft Length",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2408.11850v3",
+      "snippet": "Speculative decoding (SD), where an extra draft model is employed to provide multiple draft tokens first, and then the original target model verifies these tokens in parallel, has shown great power for LLM inference acceleration. However, existing SD methods suffer from the mutual waiting problem, i.e., the target model gets stuck when the draft model is guessing tokens, and vice versa. This probl",
+      "overlap_score": 0.065
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

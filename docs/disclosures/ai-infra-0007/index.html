@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ai-infra-0007 - Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting</title>
+<meta name="citation_title" content="Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-22">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0007/disclosure.pdf">
+<meta name="citation_keywords" content="ai-infra, defensive publication, prior art, G06N 3/045, G06F 9/50">
+<meta name="DC.identifier" content="ai-infra-0007">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Static draft lengths in speculative decoding waste compute on high-entropy tokens and under-utilize batching on predictable spans. An online acceptance-rate EWMA controller adapts draft-tree depth and enforces a bounded KV-tail rollback budget per verification step.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "ai-infra-0007", "headline": "Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting", "description": "Static draft lengths in speculative decoding waste compute on high-entropy tokens and under-utilize batching on predictable spans. An online acceptance-rate EWMA controller adapts draft-tree depth and enforces a bounded KV-tail rollback budget per verification step.", "datePublished": "2026-12-22", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "ai-infra, defensive publication, prior art, G06N 3/045, G06F 9/50", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0007/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0007/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>ai-infra-0007</code></td><th>Publication Date (UTC)</th><td>2026-12-22</td></tr>
+    <tr><th>Domain Track</th><td><code>ai-infra</code></td><th>CPC Classifications</th><td>G06N 3/045, G06F 9/50</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>67f0c37fd5ac8b42d4debf75fce7ee37b1cd97a2fb94488cb122e2b3ffbdbb87</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting</h1>
+<p><strong>Disclosure ID:</strong> <code>ai-infra-0007</code> <strong>Domain Track:</strong> <code>ai-infra</code> <strong>CPC Classifications:</strong> <code>G06N 3/045</code>, <code>G06F 9/50</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Speculative decoding accelerates autoregressive inference by proposing a draft sequence or tree of candidate tokens and verifying them in one parallel forward pass of the target model. Fixed draft lengths perform poorly whenever output entropy shifts inside a single generation stream:</p>
+<ol><li><strong>Under-Utilization on Predictable Spans:</strong> A short static chain (<code>fixed_k2_chain</code>) yields only <code>2.157</code> tokens per target step even during repetitive boilerplate where <code>92%+</code> of drafted tokens would be accepted, capping effective speedup at <code>1.661x</code>.</li><li><strong>Rollback Thrashing on High-Entropy Spans:</strong> A deep static chain (<code>fixed_k6_chain</code>) or static tree (<code>fixed_tree_d4_b2</code>) speculates <code>6</code> nodes every step even when draft alignment collapses. In our mixed-entropy benchmark, <code>fixed_k6_chain</code> rejects <code>2,465</code> speculative KV-tail slots (<code>3.864</code> per step) and drives token-bucket rollback debt to <code>396.00</code> (<code>586</code> exceedances above the <code>16.0</code> ceiling), reducing effective speedup to <code>1.575x</code>. Static <code>fixed_tree_d4_b2</code> performs even worse (<code>2,717</code> rejected slots, <code>457.00</code> peak debt, <code>607</code> exceedances, <code>1.482x</code> speedup).</li><li><strong>Top-2 Misalignment in Bimodal Code:</strong> Single-branch chains miss runner-up alternatives when target mass splits evenly across two plausible tokens (<code>0.48</code> vs <code>0.42</code>) and the draft model reverses their order (<code>0.41</code> vs <code>0.48</code>).</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, <code>2026-12-22T09:03:35Z</code>) screened <code>16</code> unique indexed references (<code>source_status.arxiv = "ok"</code>, <code>source_status.openalex = "error:HTTPError"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>), returning <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.0942</code> (duplicate threshold <code>0.75</code>). None of the five closest retrieved references combines dual EWMA spine and sibling-hit acceptance tracking, a bounded step-to-step depth-hysteresis cost-utility optimizer over spine-plus-alt trees, a token-bucket KV-tail rollback-debt ceiling guaranteeing zero exceedances, and exact sequential residual multi-branch rejection sampling using independent top-1-excluded sibling proposals:</p>
+<ul><li><em>OPT-Tree: Speculative Decoding with Adaptive Draft Tree Structure</em> (arXiv, 2024, <a href="http://arxiv.org/abs/2406.17276v4">http://arxiv.org/abs/2406.17276v4</a>, overlap <code>0.0942</code>) searches dynamic tree topologies to maximize expected accepted length without coupling online dual-EWMA acceptance adaptation to a hard token-bucket KV-tail rollback-debt ceiling and depth-hysteresis penalty.</li><li><em>Learning to Draft: Adaptive Speculative Decoding with Reinforcement Learning</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2603.01639v1">http://arxiv.org/abs/2603.01639v1</a>, overlap <code>0.0762</code>) trains a reinforcement-learning policy to allocate draft time rather than using a closed-form zero-training EWMA optimizer with deterministic rollback-debt clamping.</li><li><em>AdaEAGLE: Optimizing Speculative Decoding via Explicit Modeling of Adaptive Draft Structures</em> (arXiv, 2024, <a href="http://arxiv.org/abs/2412.18910v1">http://arxiv.org/abs/2412.18910v1</a>, overlap <code>0.0735</code>) fits explicit runtime cost models for EAGLE-style draft trees without enforcing a worst-case KV-tail rollback token bucket (<code>max_allowed_nodes &lt;= floor(D_max - D + allowance)</code>) or independent top-1-excluded residual verification.</li><li><em>MemSpec: Memory-Aware Runtime for Adaptive Draft Scheduling in Speculative Decoding on Edge Devices</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2608.10362v1">http://arxiv.org/abs/2608.10362v1</a>, overlap <code>0.065</code>) constrains draft size against static device memory capacity rather than tracking cumulative rejected-slot rollback debt via a replenishing token bucket with hysteresis override on debt spikes.</li><li><em>PEARL: Parallel Speculative Decoding with Adaptive Draft Length</em> (arXiv, 2024, <a href="http://arxiv.org/abs/2408.11850v3">http://arxiv.org/abs/2408.11850v3</a>, overlap <code>0.065</code>) overlaps draft and verify stages with adaptive linear draft length rather than scheduling shallow top-2 spine-plus-alt trees under exact telescoping residual multi-branch verification and rollback-debt accounting.</li></ul>
+<p>This disclosure specifies, implements, and benchmarks a pure Python standard-library scheduler (<code>spec_tree_scheduler.py</code>) achieving <code>1.39e-17</code> maximum analytical marginal error against the target distribution, <code>100%</code> exact greedy token identity across all five policies, <code>2.172x</code> effective speedup (<code>+30.8%</code> over <code>fixed_k2_chain</code>, <code>+37.9%</code> over <code>fixed_k6_chain</code>, <code>+46.6%</code> over <code>fixed_tree_d4_b2</code>), <code>69.47%</code> draft acceptance, <code>596</code> total rejected KV slots (<code>75.8%</code> fewer than <code>fixed_k6_chain</code>), and <code>0</code> rollback budget exceedances (<code>peak_debt = 7.00 / 16.00</code>).</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="16.8" font-weight="bold" fill="#0f172a">Speculative Draft-Tree Verification Scheduler &amp; KV-Tail Rollback Guard</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.6" fill="#475569">Disclosure ID: ai-infra-0007 | EWMA Acceptance Horizon, Token-Bucket Debt Cap &amp; Exact Residual Verification | G06N 3/045, G06F 9/50</text>
+
+  <!-- Left: Adaptive Controller -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#9a3412">EWMA Horizon Controller</text>
+
+  <rect x="46" y="116" width="250" height="72" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="138" text-anchor="middle" font-size="10.6" font-weight="bold" fill="#1e293b">Dual Acceptance Estimators</text>
+  <text x="171" y="156" text-anchor="middle" font-size="9.3" fill="#475569">alpha_hat (spine EWMA, g = 0.28)</text>
+  <text x="171" y="172" text-anchor="middle" font-size="9.2" fill="#9a3412">alt_hit_hat (sibling-1 EWMA)</text>
+
+  <rect x="46" y="202" width="250" height="76" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="224" text-anchor="middle" font-size="10.6" font-weight="bold" fill="#1e293b">Cost-Utility Tree Optimizer</text>
+  <text x="171" y="242" text-anchor="middle" font-size="9.3" fill="#334155">Maximize J(d, b) = E[tok] / E[cost]</text>
+  <text x="171" y="258" text-anchor="middle" font-size="9.1" fill="#475569">d in [1..8], b in {1, 2} (max 10 nodes)</text>
+  <text x="171" y="272" text-anchor="middle" font-size="9.0" fill="#b45309">Hysteresis |d - d_prev| &lt;= 2</text>
+
+  <rect x="46" y="292" width="250" height="60" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.2" />
+  <text x="171" y="314" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#7c2d12">KV-Tail Rollback Token Bucket</text>
+  <text x="171" y="331" text-anchor="middle" font-size="9.2" fill="#475569">cap = floor(D_max - D + allowance)</text>
+  <text x="171" y="344" text-anchor="middle" font-size="9.0" fill="#7c2d12">D_max = 16, allow = 3.5 -&gt; 0 exc.</text>
+
+  <!-- Center: Draft Tree & Residual Verifier -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#1e3a8a">Draft Tree &amp; Residual Verifier</text>
+
+  <rect x="364" y="116" width="252" height="106" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="490" y="136" text-anchor="middle" font-size="10.6" font-weight="bold" fill="#1e293b">Spine-Plus-Alt Draft Tree (d, b)</text>
+  <!-- Mini tree schematic -->
+  <circle cx="394" cy="172" r="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4" />
+  <text x="394" y="175" text-anchor="middle" font-size="7.5" fill="#1e3a8a">R</text>
+  <circle cx="446" cy="160" r="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4" />
+  <text x="446" y="163" text-anchor="middle" font-size="7.5" fill="#1e3a8a">s0</text>
+  <circle cx="446" cy="194" r="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+  <text x="446" y="197" text-anchor="middle" font-size="7.2" fill="#92400e">a0</text>
+  <circle cx="502" cy="160" r="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4" />
+  <text x="502" y="163" text-anchor="middle" font-size="7.5" fill="#1e3a8a">s1</text>
+  <circle cx="502" cy="194" r="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+  <text x="502" y="197" text-anchor="middle" font-size="7.2" fill="#92400e">a1</text>
+  <circle cx="556" cy="160" r="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.4" />
+  <text x="556" y="163" text-anchor="middle" font-size="7.5" fill="#1e3a8a">s2</text>
+  <circle cx="596" cy="160" r="7" fill="#e0e7ff" stroke="#4338ca" stroke-width="1.2" stroke-dasharray="2,1" />
+  <text x="596" y="163" text-anchor="middle" font-size="6.8" fill="#312e81">sd</text>
+  <line x1="403" y1="169" x2="436" y2="161" stroke="#1d4ed8" stroke-width="1.3" />
+  <line x1="402" y1="176" x2="437" y2="192" stroke="#d97706" stroke-width="1.2" />
+  <line x1="455" y1="160" x2="492" y2="160" stroke="#1d4ed8" stroke-width="1.3" />
+  <line x1="454" y1="165" x2="494" y2="190" stroke="#d97706" stroke-width="1.2" />
+  <line x1="511" y1="160" x2="546" y2="160" stroke="#1d4ed8" stroke-width="1.3" />
+  <line x1="565" y1="160" x2="588" y2="160" stroke="#4338ca" stroke-width="1.2" stroke-dasharray="2,2" />
+  <text x="490" y="214" text-anchor="middle" font-size="8.6" fill="#475569">q_0 = draft_probs | q_1 = norm(draft \ top1), indep. of c_0</text>
+
+  <rect x="364" y="236" width="252" height="116" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4" />
+  <text x="490" y="258" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e3a8a">Exact Residual Rejection Loop</text>
+  <text x="490" y="276" text-anchor="middle" font-size="9.1" fill="#1e293b">a_j = min(1, r[c_j] / (Z * q_j[c_j]))</text>
+  <text x="490" y="293" text-anchor="middle" font-size="9.1" fill="#1e293b">On reject: r = max(0, r - Z * q_j)</text>
+  <text x="490" y="310" text-anchor="middle" font-size="9.1" fill="#1e293b">Fallback: sample from r / sum(r)</text>
+  <text x="490" y="328" text-anchor="middle" font-size="9.0" fill="#1d4ed8">Telescoping marginal err: 1.39e-17</text>
+  <text x="490" y="343" text-anchor="middle" font-size="8.9" fill="#334155">Greedy match: 100% exact all policies</text>
+
+  <!-- Right: KV-Cache Commit & Reclaim -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#14532d">KV-Cache Commit &amp; Reclaim</text>
+
+  <rect x="684" y="116" width="250" height="72" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="138" text-anchor="middle" font-size="10.6" font-weight="bold" fill="#1e293b">Committed KV Prefix</text>
+  <text x="809" y="156" text-anchor="middle" font-size="9.3" fill="#166534">Accept spine/alt + 1 bonus token</text>
+  <text x="809" y="172" text-anchor="middle" font-size="9.2" fill="#475569">2,000 tokens -&gt; 125 pages (size 16)</text>
+
+  <rect x="684" y="202" width="250" height="76" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="224" text-anchor="middle" font-size="10.6" font-weight="bold" fill="#1e293b">Atomic Tail Reclamation</text>
+  <text x="809" y="242" text-anchor="middle" font-size="9.3" fill="#334155">rejected = drafted - draft_accepted</text>
+  <text x="809" y="258" text-anchor="middle" font-size="9.2" fill="#15803d">kv_tail_len = 0 | max_tail_leak = 0</text>
+  <text x="809" y="272" text-anchor="middle" font-size="9.0" fill="#475569">596 rej. slots vs 2,465 (k6) / 2,717 (tree)</text>
+
+  <rect x="684" y="292" width="250" height="60" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.3" />
+  <text x="809" y="314" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#14532d">Debt Ledger Update</text>
+  <text x="809" y="331" text-anchor="middle" font-size="9.1" fill="#166534">D = max(0, D + rejected - 3.5)</text>
+  <text x="809" y="344" text-anchor="middle" font-size="9.0" fill="#14532d">Peak debt 7.00 / 16.00 (0 exceedances)</text>
+
+  <!-- Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <path d="M 809 352 L 809 384 L 171 384 L 171 354" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="490" y="398" text-anchor="middle" font-size="9.2" fill="#15803d">Feedback per step: (spine_trials, spine_accepts, alt_trials, alt_accepts) + updated rollback debt D</text>
+
+  <!-- Bottom benchmark strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="436" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#0f172a">Mixed-Entropy 2,000-Token Benchmark (seed = 20261222, 4 Repeating Regimes)</text>
+
+  <rect x="46" y="448" width="210" height="54" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="151" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#1e293b">fixed_k2_chain</text>
+  <text x="151" y="481" text-anchor="middle" font-size="9.0" fill="#334155">1.661x | Acc 57.93% | 780 rej.</text>
+  <text x="151" y="494" text-anchor="middle" font-size="8.8" fill="#475569">927 steps | Peak debt 0.00</text>
+
+  <rect x="274" y="448" width="210" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="379" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#991b1b">fixed_k6_chain</text>
+  <text x="379" y="481" text-anchor="middle" font-size="9.0" fill="#7f1d1d">1.575x | Acc 35.61% | 2,465 rej.</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.8" fill="#7f1d1d">Peak debt 396.00 (586 exc.)</text>
+
+  <rect x="502" y="448" width="210" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="607" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#991b1b">fixed_tree_d4_b2</text>
+  <text x="607" y="481" text-anchor="middle" font-size="9.0" fill="#7f1d1d">1.482x | Acc 32.81% | 2,717 rej.</text>
+  <text x="607" y="494" text-anchor="middle" font-size="8.8" fill="#7f1d1d">Peak debt 457.00 (607 exc.)</text>
+
+  <rect x="730" y="448" width="204" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="832" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#14532d">adaptive_budgeted_tree</text>
+  <text x="832" y="481" text-anchor="middle" font-size="9.0" fill="#14532d">2.172x | Acc 69.47% | 596 rej.</text>
+  <text x="832" y="494" text-anchor="middle" font-size="8.8" fill="#166534">645 steps | Peak debt 7.00 (0 exc.)</text>
+</svg><figcaption>Speculative Draft-Tree Verification Scheduler Architecture</figcaption></figure>
+<p>Each decoding iteration executes four tightly coupled stages inside <code>run_policy</code>:</p>
+<ol><li><strong>Dual-EWMA Acceptance Estimator (<code>AdaptiveTreeScheduler</code>):</strong> Maintains two bounded online estimates updated after every target verification step with smoothing factor <code>ewma_alpha = 0.28</code>: <code>alpha_hat</code> (primary spine token acceptance probability, initialized at <code>0.55</code> and clamped to <code>[0.05, 0.98]</code>) and <code>alt_hit_hat</code> (empirical acceptance rate of the alternative sibling branch conditioned on primary rejection, initialized at <code>0.30</code> and clamped to <code>[0.02, 0.95]</code>).</li><li><strong>Token-Bucket KV-Tail Rollback Guard (<code>KVRollbackBudgeter</code>):</strong> Models KV-tail thrashing as a replenishing debt bucket <code>D</code> bounded by <code>max_rollback_debt = 16.0</code> with per-step drain <code>rollback_allowance_per_step = 3.5</code>. Before drafting, it computes the strict node cap <code>cap = clamp(floor(D_max - D + allowance), 1, max_nodes_per_step)</code>. Even if every drafted node rejects in the worst case, <code>D_next = max(0, D + cap - allowance) &lt;= D_max</code>, guaranteeing zero budget exceedances.</li><li><strong>Spine-Plus-Alt Tree Selector (<code>choose_config</code> and <code>_draft_tree_for_step</code>):</strong> Evaluates candidate <code>(depth, branch_width)</code> tuples with <code>depth</code> in <code>[1..8]</code>, <code>branch_width</code> in <code>{1, 2}</code>, and <code>tree_node_count(d, b) &lt;= cap</code>. Under <code>branch_width = 1</code>, <code>node_count = d</code>. Under <code>branch_width = 2</code>, alternative leaf siblings attach only at depths <code>0</code> and <code>1</code> (so <code>node_count = d + min(d, 2)</code>, avoiding exponential binary-tree explosion). Step-to-step depth changes stay within <code>|d - d_prev| &lt;= 2</code> unless budget contraction leaves zero hysteresis-eligible candidates, in which case the debt cap overrides hysteresis immediately. The optimizer picks <code>(d, b)</code> maximizing <code>E[tokens] / E[cost]</code>.</li><li><strong>Exact Sequential Residual Multi-Branch Verifier (<code>verify_node_residual</code>):</strong> Walks the draft tree level by level against the target distribution. At each forked level, sibling <code>0</code> proposes from <code>q_0 = draft_probs</code>, and sibling <code>1</code> proposes from <code>q_1 = normalize(draft_probs with argmax zeroed out)</code> — a deterministic distribution independent of sibling <code>0</code>'s random draw <code>c_0</code>. Accepted tokens plus one bonus token at leaf termination commit to <code>kv_prefix</code>, <code>kv_tail_len</code> resets atomically to <code>0</code>, and <code>rejected = drafted_nodes - draft_accepted</code> updates debt <code>D</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Telescoping Marginal-Equivalence Theorem</h3>
+<p>At any verified tree node with target distribution <code>p</code> (sum <code>1.0</code>) and <code>m</code> sibling proposal distributions <code>q_0, ..., q_{m-1}</code> such that each <code>q_j</code> is independent of draws <code>c_0, ..., c_{j-1}</code>, initialize unnormalized residual <code>r_0(x) = p(x)</code> and total mass <code>Z_0 = 1.0</code>:</p>
+<pre><code>for j = 0 .. m - 1:
+    accept c_j ~ q_j with probability a_j(c_j) = min(1, r_j[c_j] / (Z_j * q_j[c_j]))
+    if accepted:
+        emit c_j and stop
+    r_{j+1}[x] = max(0, r_j[x] - Z_j * q_j[x])   for all x
+    Z_{j+1} = sum_x r_{j+1}[x]
+emit fallback drawn from r_m / Z_m</code></pre>
+<p>At sibling step <code>j</code>, <code>P(reach j) = Z_j</code>, and the probability of emitting <code>x</code> at step <code>j</code> given reach <code>j</code> equals <code>q_j(x) * min(1, r_j(x) / (Z_j * q_j(x))) = (r_j(x) - r_{j+1}(x)) / Z_j</code>. Multiplying by <code>Z_j</code> gives <code>r_j(x) - r_{j+1}(x)</code>. Summing across <code>j = 0 .. m - 1</code> plus the fallback term <code>Z_m * (r_m(x) / Z_m) = r_m(x)</code> telescopes identically to <code>r_0(x) = p(x)</code> for every token <code>x</code>. Independence of <code>q_1</code> from <code>c_0</code> ensures this identity holds even when <code>q_0</code> and <code>q_1</code> share overlapping support or when <code>draft</code> and <code>target</code> have disjoint support.</p>
+<h3>Closed-Form Expected Utility Objective</h3>
+<p>For candidate <code>(d, b)</code> with <code>a = alpha_hat</code> and <code>h_alt = alt_hit_hat</code>:</p>
+<ul><li>When <code>b = 1</code>, <code>E[tokens] = sum_{i=0}^{d} a^i</code>.</li><li>When <code>b = 2</code>, backward recursion evaluates <code>e_rem</code> from <code>lvl = d - 1</code> down to <code>0</code> initialized at <code>e_rem = 1.0</code>. For <code>lvl &lt;= 1</code>, <code>p_alt = (1 - a) * h_alt</code>, <code>p_fb = max(0, 1 - a - p_alt)</code>, and <code>e_rem = a * (1 + e_rem) + p_alt * 2 + p_fb</code>. For <code>lvl &gt; 1</code>, <code>e_rem = a * (1 + e_rem) + (1 - a)</code>.</li><li>Given <code>nodes = tree_node_count(d, b)</code>, <code>E[draft_acc] = max(0, E[tokens] - 1)</code>, <code>E[rej] = max(0, nodes - E[draft_acc])</code>, and <code>E[cost] = cost_target_base + nodes * (cost_draft_node + cost_verify_node) + E[rej] * cost_rollback_slot</code>.</li></ul>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default Value</th><th>Role / Bound</th></tr></thead><tbody><tr><td><code>vocab_size</code></td><td><code>32</code> (<code>&gt;= 4</code>; <code>&gt;= 12</code> workload)</td><td>Discrete synthetic token vocabulary</td></tr><tr><td><code>d_min</code> / <code>d_max</code></td><td><code>1</code> / <code>8</code></td><td>Allowed speculative spine depth range</td></tr><tr><td><code>max_branch</code></td><td><code>2</code> (<code>{1, 2}</code>)</td><td>Alt sibling leaves attach at depths <code>0</code> and <code>1</code></td></tr><tr><td><code>ewma_alpha</code></td><td><code>0.28</code> (<code>(0, 1]</code>)</td><td>Smoothing weight for <code>alpha_hat</code> and <code>alt_hit_hat</code></td></tr><tr><td><code>max_depth_delta</code></td><td><code>2</code> (<code>&gt;= 1</code>)</td><td>Hysteresis cap unless rollback debt overrides</td></tr><tr><td><code>rollback_allowance_per_step</code></td><td><code>3.5</code></td><td>Per-step debt drain of token-bucket guard</td></tr><tr><td><code>max_rollback_debt</code></td><td><code>16.0</code></td><td>Hard ceiling enforcing <code>0</code> exceedances</td></tr><tr><td><code>max_nodes_per_step</code></td><td><code>12</code></td><td>Parallel verification slot ceiling</td></tr><tr><td><code>kv_page_size</code></td><td><code>16</code></td><td>Paged KV prefix accounting granularity</td></tr><tr><td><code>cost_target_base</code></td><td><code>1.0</code></td><td>Normalized single target forward-pass cost</td></tr><tr><td><code>cost_draft_node</code> / <code>cost_verify_node</code></td><td><code>0.08</code> / <code>0.04</code></td><td>Marginal per-node draft and verify cost</td></tr><tr><td><code>cost_rollback_slot</code></td><td><code>0.07</code></td><td>Marginal KV-tail rollback and eviction penalty</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p><code>MixedEntropyWorkload</code> cycles every <code>500</code> emitted tokens across four deterministic regimes that depend strictly on <code>(pos, prev_tok)</code> so every policy faces identical conditional target distributions:</p>
+<ol><li><strong>Boilerplate (<code>0–32%</code>):</strong> Sharp target (<code>0.93</code> top-1, <code>0.04</code> runner-up) closely matched by draft (<code>0.92</code> / <code>0.04</code>).</li><li><strong>Ambiguous Code (<code>32–56%</code>):</strong> Bimodal top-2 (<code>0.48</code> / <code>0.42</code> target) where draft reverses ordering (<code>0.41</code> / <code>0.48</code>), rewarding shallow top-2 forks.</li><li><strong>High-Entropy Burst (<code>56–80%</code>):</strong> Diffuse misaligned target (<code>8</code> tokens at <code>0.11</code> each, shifted away from draft top-1 <code>0.65</code>), punishing deep speculation.</li><li><strong>Recovery (<code>80–100%</code>):</strong> Moderate-high alignment (<code>0.78</code> / <code>0.12</code> target vs <code>0.76</code> / <code>0.14</code> draft).</li></ol>
+<p>Running <code>python -B disclosures/ai-infra-0007/code/benchmark.py</code> (<code>num_tokens = 2,000</code>, <code>seed = 20261222</code>, <code>vocab_size = 32</code>) yielded <code>max_abs_marginal_err = 1.39e-17</code>, <code>greedy_all_exact = True</code>, <code>125</code> committed KV pages, and <code>max_tail_leak = 0</code> for every policy:</p>
+<table class="body"><thead><tr><th>Policy</th><th>Target Steps</th><th>Tok/Step</th><th>Speedup</th><th>Draft Acc (%)</th><th>Rej. KV Slots</th><th>Mean Rej/Step</th><th>Max Rej</th><th>Peak Debt</th><th>Exceedances</th></tr></thead><tbody><tr><td><code>target_only</code></td><td><code>2,000</code></td><td><code>1.000</code></td><td><code>1.000x</code></td><td><code>0.00%</code></td><td><code>0</code></td><td><code>0.000</code></td><td><code>0</code></td><td><code>0.00</code></td><td><code>0</code></td></tr><tr><td><code>fixed_k2_chain</code></td><td><code>927</code></td><td><code>2.157</code></td><td><code>1.661x</code></td><td><code>57.93%</code></td><td><code>780</code></td><td><code>0.841</code></td><td><code>2</code></td><td><code>0.00</code></td><td><code>0</code></td></tr><tr><td><code>fixed_k6_chain</code></td><td><code>638</code></td><td><code>3.135</code></td><td><code>1.575x</code></td><td><code>35.61%</code></td><td><code>2,465</code></td><td><code>3.864</code></td><td><code>6</code></td><td><code>396.00</code></td><td><code>586</code></td></tr><tr><td><code>fixed_tree_d4_b2</code></td><td><code>674</code></td><td><code>2.967</code></td><td><code>1.482x</code></td><td><code>32.81%</code></td><td><code>2,717</code></td><td><code>4.031</code></td><td><code>6</code></td><td><code>457.00</code></td><td><code>607</code></td></tr><tr><td><code>adaptive_budgeted_tree</code></td><td><code>645</code></td><td><code>3.101</code></td><td><code>2.172x</code></td><td><code>69.47%</code></td><td><code>596</code></td><td><code>0.924</code></td><td><code>8</code></td><td><code>7.00</code></td><td><code>0</code></td></tr></tbody></table>
+<p><code>adaptive_budgeted_tree</code> matches <code>fixed_k6_chain</code>'s target-step count (<code>645</code> vs <code>638</code> steps, <code>3.101</code> vs <code>3.135</code> tokens/step) while cutting total drafted nodes nearly in half (<code>1,952</code> vs <code>3,828</code>), raising draft acceptance from <code>35.61%</code> to <code>69.47%</code>, eliminating <code>75.8%</code> of wasted KV-tail rollbacks (<code>596</code> vs <code>2,465</code>), and raising effective speedup from <code>1.575x</code> to <code>2.172x</code>. Compared against <code>fixed_k2_chain</code>, it cuts target steps by <code>30.4%</code> (<code>645</code> vs <code>927</code>), trims rejected KV slots by <code>23.6%</code> (<code>596</code> vs <code>780</code>), and improves effective speedup by <code>30.8%</code> (<code>2.172x</code> vs <code>1.661x</code>). Note that during transient step-down from depth <code>8</code> upon entering a high-entropy burst, a single step can reject up to <code>8</code> slots (<code>Max Rej = 8</code>), pushing debt briefly to <code>7.00</code> — still strictly below <code>max_rollback_debt = 16.00</code> with zero exceedances.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Disjoint Draft and Target Support:</strong> When <code>target = (0.0, 0.0, 0.6, 0.4)</code> and <code>draft = (0.5, 0.5, 0.0, 0.0)</code>, every sibling proposal rejects cleanly, residual <code>r_m</code> preserves full target mass, and analytical marginal error stays below <code>1e-12</code>.</li><li><strong>One-Hot Deterministic Draft Distribution:</strong> When <code>draft_probs</code> puts <code>1.0</code> mass on a single token, <code>build_alt_proposal</code> finds zero remaining mass and returns <code>None</code>, collapsing the level safely to single-branch verification without division by zero.</li><li><strong>Adversarial Worst-Case All-Reject Storm:</strong> Tested over <code>40</code> consecutive steps with <code>rollback_allowance_per_step = 2.0</code>, <code>max_rollback_debt = 6.0</code>, and <code>0</code> accepted draft tokens every step. <code>max_allowed_nodes()</code> throttles drafting down automatically so <code>rollback_debt &lt;= 6.0</code>, <code>budget_exceedances == 0</code>, and <code>kv_tail_len == 0</code> on every step.</li><li><strong>Hysteresis vs Emergency Contraction:</strong> If debt spikes and <code>max_allowed_nodes()</code> excludes every configuration within <code>|d - prev_depth| &lt;= max_depth_delta</code>, <code>choose_config</code> falls back immediately to the full budget-eligible pool (or <code>(1, 1)</code> if empty) so hard debt bounds always take precedence over depth smoothing.</li><li><strong>Invalid Parameter Bounds:</strong> <code>SchedulerParams.__post_init__</code> rejects <code>vocab_size &lt; 4</code>, inverted <code>[d_min, d_max]</code>, <code>max_branch</code> outside <code>{1, 2}</code>, <code>ewma_alpha</code> outside <code>(0, 1]</code>, <code>max_rollback_debt &lt; 1.0</code>, and non-positive <code>cost_target_base</code>.</li></ol>
+<h2>Verification Summary</h2>
+<p>All unit tests and benchmarks executed locally on Python <code>3.14.3</code> (strictly Python <code>3.12+</code> standard library, zero external dependencies):</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/ai-infra-0007/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 0.231s — OK</code></strong>, covering:</li><li><code>test_exact_greedy_token_equivalence_across_all_policies</code> (<code>1,000</code> tokens, all <code>5</code> policies exact, <code>max_tail_leak == 0</code>)</li><li><code>test_exact_stochastic_distribution_equivalence_analytical_and_empirical</code> (analytical error <code>&lt; 1e-12</code>; <code>30,000</code>-trial Monte Carlo max error <code>&lt; 0.012</code>)</li><li><code>test_kv_tail_rollback_budget_and_prefix_integrity_invariants</code> (<code>40</code>-step adversarial all-reject storm, <code>0</code> exceedances)</li><li><code>test_adaptive_horizon_tracks_entropy_regime_shifts</code> (expands to <code>d &gt;= 6</code> under full alignment, contracts to <code>d &lt;= 2, b = 1</code> under zero alignment)</li><li><code>test_adaptive_budgeted_scheduler_beats_fixed_baselines_on_mixed_entropy</code></li><li><code>test_edge_cases_disjoint_support_tight_budget_and_param_validation</code></li><li><code>python -B disclosures/ai-infra-0007/code/benchmark.py</code>: verified <code>max_abs_marginal_err = 1.39e-17</code>, <code>greedy_all_exact = True</code>, and <code>adaptive_budgeted_tree</code> effective speedup <code>2.172x</code> (<code>69.47%</code> acceptance, <code>596</code> rejected slots, <code>peak_debt = 7.00</code>, <code>0</code> exceedances) versus <code>fixed_k2_chain</code> (<code>1.661x</code>), <code>fixed_k6_chain</code> (<code>1.575x</code>, <code>586</code> exceedances), and <code>fixed_tree_d4_b2</code> (<code>1.482x</code>, <code>607</code> exceedances).</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): executes isolated unittest checks, validates <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG sanitization, safety/confidentiality exclusion scans, multi-page PDF structure, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 entries in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, synthetic benchmark measurement, and cited reference URL was executed and verified locally against the committed bundle files prior to publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0007/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0007/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0007/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/ai-infra-0007/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
