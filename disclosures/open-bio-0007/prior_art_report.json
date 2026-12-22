@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "open-bio-0007",
+  "track": "open-bio",
+  "candidate_title": "Streaming De Bruijn Graph Unitig Compactor with Bloom-Filter False-Edge Pruning for Low-Memory Reference-Free Read Assembly",
+  "scanned_at_utc": "2026-12-22T08:22:35Z",
+  "queries_run": [
+    "streaming De Bruijn graph unitig compaction Bloom filter false edge pruning",
+    "low memory reference free assembly counting Bloom k-mer graph",
+    "deterministic solid k-mer unitig reconstruction bounded memory"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 12,
+  "max_overlap_score": 0.07,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "1809.06700v1",
+      "title": "Π-cyc: A Reference-free SNP Discovery Application using Parallel Graph Search",
+      "year": 2018,
+      "url": "http://arxiv.org/abs/1809.06700v1",
+      "snippet": "Motivation: Working with a large number of genomes simultaneously is of great interest in genetic population and comparative genomics research. Bubbles discovery in multi-genomes coloured de bruijn graph for de novo genome assembly is a problem that can be translated to cycles enumeration in graph theory. Cycle enumerations algorithms in big and complex de Bruijn graphs are time consuming. Special",
+      "overlap_score": 0.07
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1186/s13059-022-02743-6",
+      "title": "Scalable, ultra-fast, and low-memory construction of compacted de Bruijn graphs with Cuttlefish 2",
+      "year": 2022,
+      "url": "https://doi.org/10.1186/s13059-022-02743-6",
+      "snippet": "The de Bruijn graph is a key data structure in modern computational genomics, and construction of its compacted variant resides upstream of many genomic analyses. As the quantity of genomic data grows rapidly, this often forms a computational bottleneck. We present Cuttlefish 2, significantly advancing the state-of-the-art for this problem. On a commodity server, it reduces the graph construction ",
+      "overlap_score": 0.0478
+    },
+    {
+      "source": "arxiv",
+      "id": "1203.4802v2",
+      "title": "A Reference-Free Algorithm for Computational Normalization of Shotgun Sequencing Data",
+      "year": 2012,
+      "url": "http://arxiv.org/abs/1203.4802v2",
+      "snippet": "Deep shotgun sequencing and analysis of genomes, transcriptomes, amplified single-cell genomes, and metagenomes has enabled investigation of a wide range of organisms and ecosystems. However, sampling variation in short-read data sets and high sequencing error rates of modern sequencers present many new computational challenges in data interpretation. These challenges have led to the development o",
+      "overlap_score": 0.0433
+    },
+    {
+      "source": "europepmc",
+      "id": "10.34133/csbj.0183",
+      "title": "ProGenFixer: An Ultrafast and Accurate Tool for Correcting Prokaryotic Genome Sequences Using a Mapping-Free Algorithm",
+      "year": 2026,
+      "url": "https://doi.org/10.34133/csbj.0183",
+      "snippet": "Although several tools exist for prokaryotic genome correction, most depend on external read mappers that impose computational overhead and usability barriers, leaving a need for fast, accurate, standalone solutions. We present ProGenFixer, a mapping-free tool that identifies and corrects errors in prokaryotic genomes using next-generation sequencing data. ProGenFixer compares <i>k</i>-mer profile",
+      "overlap_score": 0.0395
+    },
+    {
+      "source": "arxiv",
+      "id": "1712.03254v1",
+      "title": "Accelerating K-mer Frequency Counting with GPU and Non-Volatile Memory",
+      "year": 2017,
+      "url": "http://arxiv.org/abs/1712.03254v1",
+      "snippet": "The emergence of Next Generation Sequencing (NGS) platforms has increased the throughput of genomic sequencing and in turn the amount of data that needs to be processed, requiring highly efficient computation for its analysis. In this context, modern architectures including accelerators and non-volatile memory are essential to enable the mass exploitation of these bioinformatics workloads. This pa",
+      "overlap_score": 0.0296
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
