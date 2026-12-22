@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-21T08:28:38Z</updated>
+  <updated>2026-12-22T09:02:36Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0007/</id>
+    <title>open-bio-0007: Streaming De Bruijn Graph Unitig Compactor with Bloom-Filter False-Edge Pruning for Low-Memory Reference-Free Read Assembly</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0007/"/>
+    <updated>2026-12-22T08:57:45Z</updated>
+    <summary>Assembling long sequencing datasets into unitigs exhausts workstation RAM when full hash-table De Bruijn graphs store low-abundance sequencing errors. Pairing a counting Bloom pre-filter with deterministic two-pass branching-node verification and false-positive edge pruning reconstructs exact solid unitigs in bounded memory.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0007/</id>
     <title>energy-ctrl-0007: Sub-Second Solar PV Ramp-Rate Limiter Using Dynamic Ultracapacitor State-of-Charge Centering and Lookahead Cloud-Edge Damping</title>
