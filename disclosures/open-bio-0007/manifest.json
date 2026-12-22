@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "open-bio-0007",
+  "track": "open-bio",
+  "cpc": [
+    "G16B 30/20",
+    "G16B 40/00"
+  ],
+  "title": "Streaming De Bruijn Graph Unitig Compactor with Bloom-Filter False-Edge Pruning for Low-Memory Reference-Free Read Assembly",
+  "abstract": "Assembling long sequencing datasets into unitigs exhausts workstation RAM when full hash-table De Bruijn graphs store low-abundance sequencing errors. Pairing a counting Bloom pre-filter with deterministic two-pass branching-node verification and false-positive edge pruning reconstructs exact solid unitigs in bounded memory.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-22T08:57:45Z",
+  "published_at_ct": "2026-12-22T02:57:45-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "e1eab446592289462e44816230afd9f35f17fa60d78074b50a8327c04cecafea",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-22T08:56:34Z",
+  "files": [
+    {
+      "path": "disclosures/open-bio-0007/code/benchmark.py",
+      "bytes": 5174,
+      "sha256": "1cc431346c7bb73ff78c84769f2fab44dfeceb99c4480703f4fd05f6e7492617"
+    },
+    {
+      "path": "disclosures/open-bio-0007/code/test_unitig_compactor.py",
+      "bytes": 7562,
+      "sha256": "21876922e1617212c815623928778ba0840ff62e212bff4d986453a6998447bf"
+    },
+    {
+      "path": "disclosures/open-bio-0007/code/unitig_compactor.py",
+      "bytes": 29727,
+      "sha256": "3160543c4084a1dfa47c23b37b40f3b3fd6021ef2c7ffa52c513d3872028f63c"
+    },
+    {
+      "path": "disclosures/open-bio-0007/diagrams/architecture.svg",
+      "bytes": 9208,
+      "sha256": "5423781bc7b04947ca2b8788fdaec338e8bcd2f5b46f3b5472eb14e2d8cc27e3"
+    },
+    {
+      "path": "disclosures/open-bio-0007/disclosure.md",
+      "bytes": 19236,
+      "sha256": "f1b4fae260165d3c2e278d7f4788e16ac04818660cfb250f5e36e3e35ac9379a"
+    },
+    {
+      "path": "disclosures/open-bio-0007/disclosure.pdf",
+      "bytes": 464381,
+      "sha256": "738e92052185f891da644a4591fd4af1c6f2c8c0d8a32951842769f1d5f2e988"
+    },
+    {
+      "path": "disclosures/open-bio-0007/prior_art_report.json",
+      "bytes": 4597,
+      "sha256": "6748acb958a7eecc6c3fec8a876d53de2bc1fbf25bab42771a2be0562260deea"
+    },
+    {
+      "path": "disclosures/open-bio-0007/timestamp.tsr",
+      "bytes": 4663,
+      "sha256": "5fde811ea07be6ecb9776770192d03b5b5317a21e4901dcaa1ae5ea3fa21a38e"
+    },
+    {
+      "path": "disclosures/open-bio-0007/timestamp_proof.json",
+      "bytes": 1251,
+      "sha256": "db885115bdeaed9f5644a0578e215ff371dd5136e1a254823019fd5676fac3f3"
+    },
+    {
+      "path": "docs/disclosures/open-bio-0007/index.html",
+      "bytes": 41754,
+      "sha256": "96c29bf47bf1ecf60e3866cdcf48d7dc25e33c6d9e26e2a0258798fc61b17ad3"
+    }
+  ]
+}
