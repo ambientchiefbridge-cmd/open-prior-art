@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **38** | Open seed topics in backlog: **12**
+Published machine-verified defensive disclosures: **39** | Open seed topics in backlog: **11**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `dist-data-0008` | `dist-data` | `G06F 9/50, H04L 67/1008` | 2026-12-23 | Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0008/) / [PDF](disclosures/dist-data-0008/disclosure.pdf) |
 | `crypto-verif-0008` | `crypto-verif` | `H04L 9/08, H04L 9/32` | 2026-12-23 | Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0008/) / [PDF](disclosures/crypto-verif-0008/disclosure.pdf) |
 | `ai-infra-0007` | `ai-infra` | `G06N 3/045, G06F 9/50` | 2026-12-22 | Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0007/) / [PDF](disclosures/ai-infra-0007/disclosure.pdf) |
 | `open-bio-0007` | `open-bio` | `G16B 30/20, G16B 40/00` | 2026-12-22 | Streaming De Bruijn Graph Unitig Compactor with Bloom-Filter False-Edge Pruning for Low-Memory Reference-Free Read Assembly | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0007/) / [PDF](disclosures/open-bio-0007/disclosure.pdf) |
@@ -51,7 +52,6 @@ Published machine-verified defensive disclosures: **38** | Open seed topics in b
 | --- | --- | --- | --- | --- |
 | `ai-infra-0008` | `ai-infra` | 87 | `G06N 20/00, G06F 16/903` | Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs |
 | `ai-infra-0009` | `ai-infra` | 87 | `G06N 3/045, G06F 9/48, G06F 9/50` | Continuous-Batching Prefill-Decode Disaggregation Scheduler with TTFT-Slack Priority Preemption and KV-Fragmentation Compaction |
-| `dist-data-0008` | `dist-data` | 87 | `G06F 9/50, H04L 67/1008` | Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis |
 | `edge-hw-0008` | `edge-hw` | 87 | `H02P 8/12, H02P 8/32, B25J 9/16` | Thermal-Aware Stepper-Motor Microstepping Current Regulator with Back-EMF Stall-Margin Estimation and Smooth Torque-Derating Envelope |
 | `energy-ctrl-0008` | `energy-ctrl` | 87 | `H02J 3/14, F25B 49/02, Y02B 70/30` | Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers |
 | `open-bio-0008` | `open-bio` | 87 | `G16B 25/10, G16B 40/10` | Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases |

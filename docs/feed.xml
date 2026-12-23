@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-23T08:26:06Z</updated>
+  <updated>2026-12-23T08:30:58Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0008/</id>
+    <title>dist-data-0008: Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0008/"/>
+    <updated>2026-12-23T08:29:31Z</updated>
+    <summary>Adding or draining storage nodes in consistent-hashing rings triggers cascade key migrations that saturate disk and network bandwidth during traffic peaks. Bounding per-epoch virtual-node transfer budgets with load-variance hysteresis smooths rebalancing while preserving bounded key imbalance.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0008/</id>
     <title>crypto-verif-0008: Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts</title>
