@@ -835,6 +835,42 @@
         "sensorless load angle stepper current scaling copper loss reduction"
       ],
       "score": 87
+    },
+    {
+      "id": "ai-infra-0009",
+      "track": "ai-infra",
+      "cpc": [
+        "G06N 3/045",
+        "G06F 9/48",
+        "G06F 9/50"
+      ],
+      "title": "Continuous-Batching Prefill-Decode Disaggregation Scheduler with TTFT-Slack Priority Preemption and KV-Fragmentation Compaction",
+      "problem_summary": "Mixed long-prompt prefill bursts and latency-sensitive decode streams in LLM serving clusters cause head-of-line blocking and fragmented paged KV pools that trigger premature request eviction. Partitioning chunked prefill tokens under dynamic TTFT-slack deadlines while triggering bounded live KV-block defragmentation keeps both time-to-first-token and inter-token latency within service ceilings.",
+      "required_proof": "Pure-Python discrete-event continuous-batching scheduler simulator comparing FCFS, static chunked prefill, and TTFT-slack preemptive chunking with KV-block compaction across bursty long/short arrival workloads, verifying lower p99 TTFT, zero KV-pool deadlock, and higher goodput.",
+      "search_queries": [
+        "continuous batching chunked prefill decode scheduling TTFT slack preemption",
+        "paged KV cache fragmentation compaction LLM inference serving",
+        "disaggregated prefill decode latency SLA scheduler token budget"
+      ],
+      "score": 87
+    },
+    {
+      "id": "ai-infra-0010",
+      "track": "ai-infra",
+      "cpc": [
+        "G06N 3/08",
+        "G06F 12/08",
+        "G06F 9/50"
+      ],
+      "title": "Multi-Adapter LoRA Weight-Slot Cache with Request-Affinity Batch Coalescing and Bounded PCIe Swap-Thrash Hysteresis",
+      "problem_summary": "Serving hundreds of low-rank adapter fine-tunes on shared base weights incurs severe PCIe transfer stalls when naive FIFO batching evicts active adapters on every step. Coalescing queued requests by adapter affinity with a hysteresis-guarded working-set pin budget bounds adapter swap rate without starving low-traffic tenants.",
+      "required_proof": "Pure-Python multi-LoRA serving simulator measuring PCIe swap bandwidth, tenant p99 wait latency, and maximum starvation delay under Zipfian multi-tenant workloads compared against FIFO and strict-LRU adapter eviction.",
+      "search_queries": [
+        "multi LoRA adapter serving GPU weight cache PCIe swap hysteresis",
+        "adapter affinity batch coalescing multi tenant LLM inference",
+        "low rank adapter eviction starvation bound serving scheduler"
+      ],
+      "score": 86
     }
   ]
 }
