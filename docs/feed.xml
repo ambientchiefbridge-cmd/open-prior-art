@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-22T09:06:37Z</updated>
+  <updated>2026-12-23T08:26:06Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0008/</id>
+    <title>crypto-verif-0008: Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0008/"/>
+    <updated>2026-12-23T08:24:44Z</updated>
+    <summary>Multi-signer release and oracle quorums risk silent capture when one operator controls multiple keys or signs conflicting roots across partitions. Enforcing per-domain weight caps during deterministic quorum aggregation and emitting compact dual-root equivocation receipts proves Byzantine double-signing offline.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0007/</id>
     <title>ai-infra-0007: Speculative Draft-Tree Verification Scheduler with Adaptive Acceptance-Depth Horizon and KV-Tail Rollback Budgeting</title>
