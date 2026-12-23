@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>crypto-verif-0008 - Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts</title>
+<meta name="citation_title" content="Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-23">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0008/disclosure.pdf">
+<meta name="citation_keywords" content="crypto-verif, defensive publication, prior art, H04L 9/08, H04L 9/32">
+<meta name="DC.identifier" content="crypto-verif-0008">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Multi-signer release and oracle quorums risk silent capture when one operator controls multiple keys or signs conflicting roots across partitions. Enforcing per-domain weight caps during deterministic quorum aggregation and emitting compact dual-root equivocation receipts proves Byzantine double-sig">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "crypto-verif-0008", "headline": "Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts", "description": "Multi-signer release and oracle quorums risk silent capture when one operator controls multiple keys or signs conflicting roots across partitions. Enforcing per-domain weight caps during deterministic quorum aggregation and emitting compact dual-root equivocation receipts proves Byzantine double-signing offline.", "datePublished": "2026-12-23", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "crypto-verif, defensive publication, prior art, H04L 9/08, H04L 9/32", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0008/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0008/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>crypto-verif-0008</code></td><th>Publication Date (UTC)</th><td>2026-12-23</td></tr>
+    <tr><th>Domain Track</th><td><code>crypto-verif</code></td><th>CPC Classifications</th><td>H04L 9/08, H04L 9/32</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>d8b97d24f435ca3cbe7c025fab0e63d3bbc5d2005af4080e3af6d73fb143e869</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts</h1>
+<p><strong>Disclosure ID:</strong> <code>crypto-verif-0008</code> <strong>Domain Track:</strong> <code>crypto-verif</code> <strong>CPC Classifications:</strong> <code>H04L 9/08</code>, <code>H04L 9/32</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Software release pipelines, transparent binary registries, cross-domain oracle feeds, and checkpoint signers rely on multi-signer threshold quorums so that no single compromised key can certify a forged state root. Two operational failures weaken conventional weighted threshold multisignatures:</p>
+<ol><li><strong>Silent Sybil Concentration and Naive-Clamp Overshoot:</strong> An operator controlling 45.0% of raw stake across ten distinct keys can satisfy a 66.67% threshold by colluding with just one 22.0% ally domain (67.0% combined). A naive single-pass clamp at <code>0.25 * W_raw</code> (<code>2,500</code> out of <code>10,000</code>) appears to cap that domain, yet reducing total denominator weight from <code>10,000</code> to <code>8,000</code> immediately inflates the clamped domain's actual share to <code>2,500 / 8,000 = 31.25%</code>, violating the policy cap by <code>625 bps</code>.</li><li><strong>Unprovable Partition Double-Signing:</strong> When a validator signs conflicting roots <code>root_a</code> and <code>root_b</code> for the same <code>(epoch, slot)</code> across separated network views, stateful log inspection alone cannot prove misconduct to an offline auditor that holds only a compact roster root.</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, scanned <code>2026-12-23T08:22:09Z</code>) screened <code>15</code> unique indexed references across OpenAlex, arXiv, and Europe PMC (<code>source_status.openalex = "ok"</code>, <code>source_status.arxiv = "ok"</code>, <code>source_status.europepmc = "ok"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>). It returned <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.0345</code> (duplicate threshold <code>0.75</code>). None of the five closest retrieved references combines exact integer iterative water-filling domain stake-cap projection with Hamilton intra-domain apportionment, a minimum distinct-domain quorum rule, <code>w = 4</code> Straus multi-scalar batch verification of even-Y secp256k1 Schnorr signatures, and self-contained offline-verifiable Merkle-rooted dual-root equivocation receipts:</p>
+<ul><li><em>The Asymmetric Attack Surface of Fiat Substitutes: A Measurement Framework and Owner-Bound Offline Custody Architecture</em> (OpenAlex, 2026, <a href="https://doi.org/10.5281/zenodo.23888253">https://doi.org/10.5281/zenodo.23888253</a>, overlap <code>0.0345</code>) defines loss-intensity measurement and custody threat modeling rather than a stake-capped quorum aggregator with cryptographic double-sign evidence receipts.</li><li><em>SoK: Design Choices in Tendermint BFT Consensus</em> (OpenAlex, 2026, <a href="https://doi.org/10.48550/arxiv.2611.15847">https://doi.org/10.48550/arxiv.2611.15847</a>, overlap <code>0.0286</code>) surveys consensus engine architecture and ABCI separation without specifying exact integer active-set water-filling domain caps, Hamilton apportionment, or stateless dual-root Schnorr equivocation receipts verified solely against a Merkle roster root.</li><li><em>Release-Bound Withdrawal Authorization for Bitcoin Custody</em> (OpenAlex, 2026, <a href="https://doi.org/10.48550/arxiv.2611.25231">https://doi.org/10.48550/arxiv.2611.25231</a>, overlap <code>0.0284</code>) orders withdrawal permits against a pause journal during chain reorganizations rather than capping operator-domain quorum weight or batch-verifying multi-domain attestation certificates.</li><li><em>Evidence-Carrying Cognitive Mesh on DePIN</em> (OpenAlex, 2026, <a href="https://doi.org/10.5281/zenodo.18478742">https://doi.org/10.5281/zenodo.18478742</a>, overlap <code>0.028</code>) describes policy-bounded decentralized inference nodes without threshold quorum stake-cap enforcement or cryptographic equivocation slashing proofs.</li><li><em>FlowNet: A Verifiable, Population-Scale Liquid-Democracy Tally over an $O(n)$ Byzantine-Fault-Tolerant Core</em> (OpenAlex, 2026, <a href="https://doi.org/10.48550/arxiv.2612.04690">https://doi.org/10.48550/arxiv.2612.04690</a>, overlap <code>0.0269</code>) addresses transitive delegation tallying on a BFT core rather than offline release-quorum aggregation with hard per-domain share caps (<code>w_d * 10000 &lt;= cap_bps * W_eff</code>) and Merkle-backed double-sign receipts.</li></ul>
+<p>This disclosure specifies, implements, and benchmarks a pure Python standard-library aggregator (<code>quorum_aggregator.py</code>). Under a 32-validator Sybil test where <code>dom-0</code> holds <code>45.0%</code> raw weight across ten keys and <code>domain_cap_bps = 2500</code>, exact integer water-filling caps both <code>dom-0</code> and <code>dom-1</code> strictly at <code>1,650 / 6,600 = 25.00%</code> (<code>0</code> cap violations, preventing two-domain capture at <code>50.00%</code>), while double-sign quarantine immediately drops a borderline conflicting root from <code>4,525</code> (quorum reached) to <code>4,325</code> (rejected) and emits a <code>1,287</code>-byte receipt verified offline in <code>2.83 ms</code> using only <code>roster_root</code>.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="16.4" font-weight="bold" fill="#0f172a">Threshold Quorum Aggregator with Stake-Cap Quotas &amp; Equivocation Receipts</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.3" fill="#475569">Disclosure ID: crypto-verif-0008 | Iterative Water-Filling Caps, w=4 Straus Batch Schnorr &amp; Offline Slashing Proofs | H04L 9/08, H04L 9/32</text>
+
+  <!-- Left panel: Roster & Water-Filling -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#9a3412">Roster &amp; Domain Stake-Cap Engine</text>
+
+  <rect x="46" y="116" width="250" height="72" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Canonical Validator Roster</text>
+  <text x="171" y="155" text-anchor="middle" font-size="9.1" fill="#475569">Sorted by validator_id, compressed P</text>
+  <text x="171" y="171" text-anchor="middle" font-size="9.0" fill="#9a3412">SHA-256 Merkle root + O(log N) proofs</text>
+
+  <rect x="46" y="202" width="250" height="76" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="224" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Iterative Integer Water-Filling</text>
+  <text x="171" y="241" text-anchor="middle" font-size="9.1" fill="#334155">cap = floor(c * S_U / (10000 - |C|*c))</text>
+  <text x="171" y="256" text-anchor="middle" font-size="9.0" fill="#475569">Guards w_d * 10000 &lt;= c * W_eff</text>
+  <text x="171" y="270" text-anchor="middle" font-size="8.9" fill="#b45309">0.020-0.045 ms for N = 16..128</text>
+
+  <rect x="46" y="292" width="250" height="60" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.2" />
+  <text x="171" y="314" text-anchor="middle" font-size="9.9" font-weight="bold" fill="#7c2d12">Hamilton Intra-Domain Split</text>
+  <text x="171" y="330" text-anchor="middle" font-size="9.0" fill="#475569">Largest-remainder integer apportionment</text>
+  <text x="171" y="344" text-anchor="middle" font-size="8.9" fill="#7c2d12">Sum of member weights == cap_limit</text>
+
+  <!-- Center panel: Attestation Ingest & Equivocation Gate -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#1e3a8a">Attestation &amp; Equivocation Gate</text>
+
+  <rect x="364" y="116" width="252" height="72" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="490" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Even-Y secp256k1 Schnorr Ingest</text>
+  <text x="490" y="155" text-anchor="middle" font-size="9.0" fill="#475569">Binds (roster_root, epoch, slot, root, vid)</text>
+  <text x="490" y="171" text-anchor="middle" font-size="8.9" fill="#1d4ed8">Checks roster_root, slot, sig; dedups exact</text>
+
+  <rect x="364" y="202" width="252" height="76" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4" />
+  <text x="490" y="224" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#991b1b">Double-Sign Quarantine Detector</text>
+  <text x="490" y="241" text-anchor="middle" font-size="9.0" fill="#7f1d1d">Same (epoch, slot, vid) + root_a != root_b</text>
+  <text x="490" y="256" text-anchor="middle" font-size="8.9" fill="#7f1d1d">Evicts vid weight from all root buckets</text>
+  <text x="490" y="270" text-anchor="middle" font-size="8.9" fill="#b91c1c">Adds vid to slashed_validators set</text>
+
+  <rect x="364" y="292" width="252" height="60" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="490" y="314" text-anchor="middle" font-size="9.9" font-weight="bold" fill="#1e3a8a">Quorum Finalization Rules</text>
+  <text x="490" y="330" text-anchor="middle" font-size="9.0" fill="#1e293b">signed_w * 10000 &gt;= threshold * W_eff</text>
+  <text x="490" y="344" text-anchor="middle" font-size="8.9" fill="#1e3a8a">distinct_domains &gt;= k_min &amp; caps intact</text>
+
+  <!-- Right panel: Offline Artifacts & Verifiers -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#14532d">Compact Artifacts &amp; Verifiers</text>
+
+  <rect x="684" y="116" width="250" height="106" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">QuorumCertificate + Batch Check</text>
+  <text x="809" y="156" text-anchor="middle" font-size="9.0" fill="#166534">Bitmap + canonical Schnorr sig list</text>
+  <text x="809" y="172" text-anchor="middle" font-size="9.0" fill="#334155">w=4 Straus MSM: single 256-bit doubling</text>
+  <text x="809" y="188" text-anchor="middle" font-size="8.9" fill="#15803d">N=128 (96 sigs): 141.54 ms -&gt; 69.27 ms</text>
+  <text x="809" y="204" text-anchor="middle" font-size="8.9" fill="#475569">Speedup: 1.82x-2.04x | Cert: 2.2-14.5 KB</text>
+
+  <rect x="684" y="236" width="250" height="116" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4" />
+  <text x="809" y="258" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#991b1b">EquivocationReceipt (Offline)</text>
+  <text x="809" y="276" text-anchor="middle" font-size="9.0" fill="#7f1d1d">Sorted (root_a, sig_a), (root_b, sig_b)</text>
+  <text x="809" y="292" text-anchor="middle" font-size="9.0" fill="#7f1d1d">+ ValidatorRecord + Merkle proof</text>
+  <text x="809" y="309" text-anchor="middle" font-size="8.9" fill="#991b1b">Requires only roster_root (no full set)</text>
+  <text x="809" y="325" text-anchor="middle" font-size="8.9" fill="#7f1d1d">Size: 1,202-1,475 B (depth 4-7)</text>
+  <text x="809" y="341" text-anchor="middle" font-size="8.9" fill="#991b1b">Verify latency: 2.83-2.92 ms</text>
+
+  <!-- Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#334155" stroke-width="2" marker-end="url(#arrow-slate)" />
+  <line x1="634" y1="168" x2="682" y2="168" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)" />
+  <line x1="616" y1="252" x2="682" y2="294" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow-red)" />
+  <path d="M 809 222 L 809 229" fill="none" stroke="#1d4ed8" stroke-width="1.2" stroke-dasharray="2,2" />
+  <path d="M 809 352 L 809 384 L 490 384 L 490 354" fill="none" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow-red)" />
+  <text x="649" y="398" text-anchor="middle" font-size="9.0" fill="#991b1b">Offline slashing evidence drops borderline root from 4,525 (quorum) to 4,325 (rejected)</text>
+
+  <!-- Bottom benchmark strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="436" text-anchor="middle" font-size="12.0" font-weight="bold" fill="#0f172a">Sybil Capture-Resistance Benchmark (seed = 20261223, dom-0 holds 45.0% raw stake across 10 keys, cap = 25.00%)</text>
+
+  <rect x="46" y="448" width="214" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="153" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#991b1b">uncapped_weighted_quorum</text>
+  <text x="153" y="481" text-anchor="middle" font-size="8.9" fill="#7f1d1d">dom-0: 4,500 bps | W_eff: 10,000</text>
+  <text x="153" y="494" text-anchor="middle" font-size="8.7" fill="#7f1d1d">dom-0+dom-1: 6,700 bps (CAPTURED)</text>
+
+  <rect x="276" y="448" width="214" height="54" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="383" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#92400e">naive_onetime_clamp</text>
+  <text x="383" y="481" text-anchor="middle" font-size="8.9" fill="#78350f">dom-0: 3,125 bps | W_eff: 8,000</text>
+  <text x="383" y="494" text-anchor="middle" font-size="8.7" fill="#78350f">CAP VIOLATED (+625 bps overshoot)</text>
+
+  <rect x="506" y="448" width="214" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="613" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#14532d">waterfill_capped_quorum</text>
+  <text x="613" y="481" text-anchor="middle" font-size="8.9" fill="#14532d">dom-0: 2,500 bps | W_eff: 6,600</text>
+  <text x="613" y="494" text-anchor="middle" font-size="8.7" fill="#166534">dom-0+dom-1: 5,000 bps (0 violations)</text>
+
+  <rect x="736" y="448" width="198" height="54" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+  <text x="835" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#1e3a8a">Offline Equivocation Proof</text>
+  <text x="835" y="481" text-anchor="middle" font-size="8.9" fill="#1e40af">Pre-slash: 4,525 (quorum=True)</text>
+  <text x="835" y="494" text-anchor="middle" font-size="8.7" fill="#1e40af">Post-slash: 4,325 | 1,287 B | 2.83 ms</text>
+</svg><figcaption>Threshold Quorum Attestation Aggregator Architecture</figcaption></figure>
+<p>The system comprises four cooperating modules inside <code>quorum_aggregator.py</code>, all operating deterministically with zero external dependencies:</p>
+<ol><li><strong>Canonical Validator Roster and Merkle Commitment (<code>ValidatorRecord</code>, <code>ValidatorRoster</code>):</strong> Each validator entry carries <code>(validator_id, domain_id, raw_weight, pubkey_hex)</code>, validated on construction for positive integer weight and an on-curve compressed 33-byte secp256k1 public key. Records sort canonically by <code>validator_id</code> and form a binary SHA-256 Merkle tree using distinct domain-separation prefixes (<code>OPA-CV08-LEAF\x00</code> for canonical JSON leaves and <code>OPA-CV08-NODE\x00</code> for internal nodes; odd-level leaves duplicate the trailing node). The 32-byte <code>roster_root</code> commits the entire set so any verifier can authenticate a validator record via an <code>O(log N)</code> inclusion proof.</li><li><strong>Exact Integer Water-Filling Stake-Cap Engine (<code>compute_effective_weights</code>):</strong> Groups validators by <code>domain_id</code> and computes the exact fixed-point ceiling <code>cap_limit</code> over all domains so that every domain's post-redistribution effective weight satisfies <code>w_d * 10000 &lt;= domain_cap_bps * W_eff</code>. Within each capped domain, <code>cap_limit</code> is divided among individual member keys using deterministic largest-remainder (Hamilton) apportionment with lexicographic <code>validator_id</code> tie-breaking, guaranteeing that intra-domain effective weights sum exactly to <code>cap_limit</code>.</li><li><strong>Attestation Ingest and Double-Sign Quarantine Gate (<code>QuorumAggregator</code>):</strong> Accepts <code>Attestation</code> messages whose domain-separated SHA-256 digest (<code>OPA-CV08-ATT\x00</code>) binds <code>(roster_root, epoch, slot, root_hash, validator_id)</code>. Invalid signatures, mismatched <code>roster_root</code>, wrong <code>epoch</code>/<code>slot</code>, and unknown validators are rejected before state mutation. Exact duplicate attestations return <code>ignored:duplicate</code> idempotently. Whenever a validator submits a valid signature for a second distinct <code>root_hash</code> in the same <code>(epoch, slot)</code>, the aggregator moves <code>validator_id</code> into <code>slashed_validators</code>, removes its weight from every root bucket in that slot, and emits a canonical <code>EquivocationReceipt</code> containing the validator record, its Merkle inclusion proof, and both canonically ordered <code>(root_hash, signature)</code> pairs.</li><li><strong>Certificate Finalizer and Straus Batch Verifier (<code>QuorumCertificate</code>, <code>verify_quorum_certificate</code>, <code>verify_equivocation_receipt</code>):</strong> Finalization requires three joint invariants among non-slashed signers: effective weight meets <code>threshold_bps * W_eff</code>, participating distinct domains meet <code>min_distinct_domains</code>, and every contributing domain stays at or below <code>cap_limit</code>. Verification checks canonical roster index ordering, signer bitmap equality, policy hash, domain-cap compliance, and either individual Schnorr checks or a <code>w = 4</code> Straus simultaneous multi-scalar check sharing one 256-bit doubling loop.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Exact Integer Active-Set Water-Filling Projection</h3>
+<p>Let <code>D[g]</code> denote the sum of <code>raw_weight</code> for domain <code>g</code>, <code>c = domain_cap_bps</code> in <code>[1, 10000]</code>, and check feasibility <code>|G| * c &gt;= 10000</code>. Partition domains into uncapped set <code>U</code> (initially all domains) and capped set <code>C</code> (initially empty). In each iteration:</p>
+<pre><code>S_U = sum(D[g] for g in U)
+denom = 10000 - |C| * c
+cap_limit = floor(c * S_U / denom)
+newly_capped = [g in U where D[g] &gt; cap_limit]
+if newly_capped is empty: stop
+move newly_capped from U into C</code></pre>
+<p>Because <code>|C|</code> increases strictly whenever the loop continues and <code>|G| * c &gt;= 10000</code>, the loop terminates in at most <code>|G|</code> iterations. At exit, every uncapped domain satisfies <code>D[g] &lt;= cap_limit</code> and <code>W_eff = sum(min(D[g], cap_limit))</code>. To absorb integer-floor rounding drift, a single post-loop guard decrements <code>cap_limit</code> by <code>1</code> while <code>cap_limit * 10000 &gt; c * W_eff</code> (each decrement lowers the left-hand side by <code>10,000</code> and the right-hand side by at most <code>|C| * c &lt; 10,000</code>). Notice that if domain <code>d</code> splits its stake across <code>m</code> Sybil keys inside <code>domain_id</code>, <code>D[d]</code> is unchanged, so Sybil key splitting gains zero extra voting weight.</p>
+<h3>Even-Y secp256k1 Schnorr and w=4 Straus Batch Verification</h3>
+<p>Signatures use secp256k1 (<code>y^2 = x^3 + 7 mod P</code>, subgroup order <code>N</code>) in Jacobian projective coordinates <code>(X, Y, Z)</code> with deterministic SHA-256 nonces prefixed by <code>OPA-CV08-NONCE\x00</code>. If the nonce point <code>R = k * G</code> has odd <code>y</code>, <code>k</code> is negated modulo <code>N</code> so <code>R.y</code> is even, letting signatures omit a parity bit (<code>r_x</code> is 32 bytes, <code>s</code> is 32 bytes). Challenge scalars use <code>e = int(SHA256(OPA-CV08-CHAL\x00 || r_x || pub_compressed || msg_digest)) mod N</code>.</p>
+<p>Single verification checks <code>s*G + (N - e)*P + (-R) == O</code>. Batch verification over <code>k</code> signers assigns 128-bit weights <code>z_i</code> (<code>OPA-CV08-BATCH\x00 || seed || i</code>) and evaluates:</p>
+<pre><code>sum_i (z_i * R_i) + sum_i ((z_i * e_i mod N) * P_i) + ((-sum_i z_i * s_i) mod N) * G == O</code></pre>
+<p>One 64-iteration nibble scan (<code>w = 4</code>, 4 doublings per nibble = 256 total doublings across all <code>2k + 1</code> points) replaces <code>256k</code> doublings during individual verification. When <code>batch_verify_schnorr</code> returns <code>False</code>, <code>identify_invalid_signatures</code> falls back to individual verification to pinpoint forged signer identifiers.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default / Range</th><th>Role</th></tr></thead><tbody><tr><td><code>domain_cap_bps</code></td><td><code>2500</code> (<code>[1, 10000]</code>)</td><td>Maximum allowed share per domain in basis points of <code>W_eff</code></td></tr><tr><td><code>threshold_bps</code></td><td><code>6667</code> (<code>[1, 10000]</code>)</td><td>Quorum acceptance threshold in basis points of <code>W_eff</code></td></tr><tr><td><code>min_distinct_domains</code></td><td><code>3</code> (<code>&gt;= 1</code>)</td><td>Minimum unique domains required to finalize a certificate</td></tr><tr><td><code>batch_window_w</code></td><td><code>4</code> bits</td><td>Straus simultaneous multi-scalar multiplication window</td></tr><tr><td><code>batch_seed</code></td><td>Optional <code>bytes</code></td><td>Deterministic <code>cert_digest</code> in benchmarks; CSPRNG seed online</td></tr><tr><td><code>hash_domains</code></td><td><code>OPA-CV08-*</code></td><td>Separate prefixes for leaf, node, nonce, challenge, batch, att, equiv</td></tr><tr><td><code>signature_size</code></td><td><code>64</code> bytes</td><td>32-byte even-Y <code>r_x</code> plus 32-byte scalar <code>s</code></td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>Running <code>python -B disclosures/crypto-verif-0008/code/benchmark.py</code> (<code>seed = 20261223</code>) evaluates two deterministic suites.</p>
+<p>In the Sybil capture-resistance suite, <code>32</code> validators span <code>6</code> domains (<code>W_raw = 10,000</code>): <code>dom-0</code> splits <code>4,500</code> raw weight (<code>45.0%</code>) across <code>10</code> keys, <code>dom-1</code> holds <code>2,200</code> (<code>22.0%</code>), and <code>dom-2</code> through <code>dom-5</code> hold <code>1,000</code>, <code>900</code>, <code>800</code>, and <code>600</code>. Policy enforces <code>domain_cap_bps = 2500</code>, <code>threshold_bps = 6667</code>, and <code>min_distinct_domains = 3</code>.</p>
+<table class="body"><thead><tr><th>Weighting Mode</th><th><code>W_eff</code></th><th><code>dom-0</code> Eff.</th><th><code>dom-1</code> Eff.</th><th>Max Share (bps)</th><th>Cap Violated</th><th><code>dom-0+dom-1</code> (bps)</th><th>2-Domain Capture</th></tr></thead><tbody><tr><td><code>uncapped_weighted_quorum</code></td><td><code>10,000</code></td><td><code>4,500</code></td><td><code>2,200</code></td><td><code>4,500.0</code></td><td><code>True</code></td><td><code>6,700.0</code></td><td><code>True</code></td></tr><tr><td><code>naive_onetime_clamp</code></td><td><code>8,000</code></td><td><code>2,500</code></td><td><code>2,200</code></td><td><code>3,125.0</code></td><td><code>True</code></td><td><code>5,875.0</code></td><td><code>False</code></td></tr><tr><td><code>waterfill_capped_quorum</code></td><td><code>6,600</code></td><td><code>1,650</code></td><td><code>1,650</code></td><td><code>2,500.0</code></td><td><code>False</code></td><td><code>5,000.0</code></td><td><code>False</code></td></tr></tbody></table>
+<p>Under <code>waterfill_capped_quorum</code>, iteration 1 computes <code>cap = floor(2500 * 10000 / 10000) = 2500</code>, capping <code>dom-0</code> (<code>4500</code>). Iteration 2 computes <code>S_U = 5500</code>, <code>denom = 7500</code>, <code>cap = floor(2500 * 5500 / 7500) = 1833</code>, capping <code>dom-1</code> (<code>2200</code>). Iteration 3 computes <code>S_U = 3300</code>, <code>denom = 5000</code>, <code>cap = floor(2500 * 3300 / 5000) = 1650</code>. None of <code>dom-2..dom-5</code> exceeds <code>1,650</code>, giving <code>W_eff = 1650 + 1650 + 1000 + 900 + 800 + 600 = 6,600</code> and exact <code>1650 / 6600 = 25.00%</code> share for both capped domains. For equivocation quarantine (<code>epoch = 7, slot = 42</code>), <code>dom-0</code>, <code>dom-1</code>, <code>dom-2</code>, and one <code>dom-3</code> validator (<code>v-d3-00</code>) certify <code>root_a</code> with weight <code>4,525 &gt;= 4,401</code> (<code>quorum_reached = True</code>). When <code>v-d2-00</code> (weight <code>200</code>) double-signs <code>root_b</code>, the aggregator returns <code>slashed:equivocation</code>, drops <code>root_a</code> to <code>4,325</code> (<code>quorum_reached = False</code>), and emits a <code>1,287</code>-byte receipt that verifies offline (<code>valid_equivocation_receipt</code>).</p>
+<p>The scaling suite tests <code>N</code> in <code>{16, 32, 64, 128}</code> across <code>8</code> domains with <code>75%</code> quorum participation (<code>domain_cap_bps = 2500</code>, <code>threshold_bps = 6667</code>, <code>min_distinct_domains = 4</code>):</p>
+<table class="body"><thead><tr><th>Validators (<code>N</code>)</th><th>Signers (<code>k</code>)</th><th>Water-Fill (ms)</th><th>Indiv. Verify (ms)</th><th>Batch Verify (ms)</th><th>Speedup</th><th>Cert (B)</th><th>Receipt (B)</th><th>Proof Depth</th><th>Receipt Verify (ms)</th></tr></thead><tbody><tr><td><code>16</code></td><td><code>12</code></td><td><code>0.020</code></td><td><code>16.97</code></td><td><code>9.32</code></td><td><code>1.82x</code></td><td><code>2,236</code></td><td><code>1,202</code></td><td><code>4</code></td><td><code>2.87</code></td></tr><tr><td><code>32</code></td><td><code>24</code></td><td><code>0.024</code></td><td><code>33.55</code></td><td><code>17.61</code></td><td><code>1.90x</code></td><td><code>3,993</code></td><td><code>1,293</code></td><td><code>5</code></td><td><code>2.83</code></td></tr><tr><td><code>64</code></td><td><code>48</code></td><td><code>0.037</code></td><td><code>70.11</code></td><td><code>34.59</code></td><td><code>2.03x</code></td><td><code>7,506</code></td><td><code>1,384</code></td><td><code>6</code></td><td><code>2.92</code></td></tr><tr><td><code>128</code></td><td><code>96</code></td><td><code>0.045</code></td><td><code>141.54</code></td><td><code>69.27</code></td><td><code>2.04x</code></td><td><code>14,530</code></td><td><code>1,475</code></td><td><code>7</code></td><td><code>2.83</code></td></tr></tbody></table>
+<p>Batch verification speedup rises from <code>1.82x</code> at <code>N = 16</code> to <code>2.04x</code> at <code>N = 128</code> (<code>96</code> signers), while water-fill projection remains sub-50 microseconds (<code>0.045 ms</code>). Equivocation receipt size grows linearly in Merkle depth (<code>+91</code> JSON bytes per doubling of <code>N</code>) and stays under <code>1.5 KB</code> even at <code>128</code> validators, verifying offline in under <code>3 ms</code>.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Infeasible Domain Cap Configuration:</strong> If <code>len(domains) * domain_cap_bps &lt; 10000</code> (for example, <code>6</code> domains capped at <code>1000 bps</code>), <code>compute_effective_weights</code> raises <code>ValueError</code> immediately rather than producing an unreachable denominator.</li><li><strong>Exact Equal-Share Rounding Boundary:</strong> On four domains with raw weights <code>(999, 1000, 1000, 1001)</code> and <code>domain_cap_bps = 2500</code>, iterative capping reduces <code>cap_limit</code> from <code>1000</code> to <code>999</code> so all four domains sit at <code>999 / 3996 = 2500.0 bps</code> with zero overshoot.</li><li><strong>Adversarial Batch-Weight Grinding:</strong> Deriving <code>z_i</code> deterministically from <code>cert_digest</code> enables reproducible benchmarking, but online verifiers accepting certificates from untrusted aggregators should supply a fresh 16-to-32-byte CSPRNG <code>batch_seed</code> so a signer cannot grind signature nonces against fixed batch weights.</li><li><strong>Identical-Root Re-Signing vs Equivocation:</strong> Replaying the same attestation returns <code>ignored:duplicate</code>; submitting a valid second signature for the same <code>root_hash</code> returns <code>ignored:same_root_resigned</code> without triggering false slashing. Only two valid signatures over strictly distinct <code>root_hash</code> values (<code>root_a &lt; root_b</code>) for identical <code>(roster_root, epoch, slot, validator_id)</code> produce an <code>EquivocationReceipt</code>.</li><li><strong>Same-Weight Two-Domain Collusion:</strong> When two domains hold <code>50%</code> effective weight against a <code>45%</code> threshold but <code>min_distinct_domains = 3</code>, <code>root_status</code> marks <code>meets_weight = True</code> and <code>meets_domains = False</code>, returning <code>None</code> from <code>finalize_quorum</code>.</li><li><strong>Public-Key and Scalar Validation:</strong> Off-curve compressed points, zero or out-of-range <code>s &gt;= N</code>, wrong <code>roster_root</code>, wrong <code>epoch</code>/<code>slot</code>, duplicate <code>signer_ids</code>, non-canonical signer ordering, or mismatched <code>signer_bitmap_hex</code> all fail verification cleanly.</li></ol>
+<h2>Verification Summary</h2>
+<p>All tests and benchmarks ran locally on Python <code>3.14.3</code> using only the Python <code>3.12+</code> standard library:</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/crypto-verif-0008/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 0.151s -- OK</code></strong>, verifying:</li><li><code>test_secp256k1_schnorr_sign_verify_and_tamper_rejection</code> (valid, flipped message, mutated scalar, wrong key, batch check, invalid-signer identification)</li><li><code>test_waterfill_domain_cap_enforces_exact_quota_under_sybil_split</code> (Sybil neutrality, exact intra-domain Hamilton sum, <code>999/1000/1000/1001</code> boundary)</li><li><code>test_quorum_certificate_batch_and_individual_verification_and_forgery_detection</code> (batch and individual agreement, forged signature rejection)</li><li><code>test_min_distinct_domains_blocks_concentrated_collusion</code> (2-domain collusion rejected despite exceeding weight threshold)</li><li><code>test_equivocation_detection_slashing_quarantine_and_offline_receipt_verification</code> (weight removed from both roots, receipt verified using only <code>roster_root</code>, wrong root rejected, identical-root builder rejected)</li><li><code>test_edge_cases_duplicates_wrong_slot_infeasible_cap_and_validation</code> (duplicate idempotence, slot mismatch, invalid signature, infeasible cap, invalid bounds)</li><li><code>python -B disclosures/crypto-verif-0008/code/benchmark.py</code>: verified <code>cap_violated = False</code> (<code>2,500.0 bps</code>, <code>W_eff = 6,600</code>) versus <code>uncapped_weighted_quorum</code> (<code>4,500.0 bps</code>, captured) and <code>naive_onetime_clamp</code> (<code>3,125.0 bps</code>, violated), equivocation quarantine (<code>4,525 -&gt; 4,325</code>, <code>1,287 B</code>, offline verified), and <code>1.82x</code> to <code>2.04x</code> Straus batch verification speedup across <code>N = 16..128</code>.</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): executes isolated unittest checks, validates <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG sanitization, safety/confidentiality scans, multi-page PDF integrity, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 entries in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent license grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, synthetic benchmark figure, and cited reference URL was executed and verified locally against the committed bundle files prior to publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0008/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0008/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0008/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/crypto-verif-0008/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

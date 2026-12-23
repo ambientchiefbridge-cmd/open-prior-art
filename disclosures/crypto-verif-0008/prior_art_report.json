@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "crypto-verif-0008",
+  "track": "crypto-verif",
+  "candidate_title": "Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts",
+  "scanned_at_utc": "2026-12-23T08:22:09Z",
+  "queries_run": [
+    "threshold quorum attestation weighted stake cap equivocation receipt",
+    "multi signer release quorum double sign proof offline",
+    "Byzantine equivocation evidence receipt weighted attestation"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 15,
+  "max_overlap_score": 0.0345,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7225076152",
+      "title": "The Asymmetric Attack Surface of Fiat Substitutes: A Measurement Framework and Owner-Bound Offline Custody Architecture",
+      "year": 2026,
+      "url": "https://doi.org/10.5281/zenodo.23888253",
+      "snippet": "USDC and USDT can alter theft risk through remote reach, reusable exploit logic, rapid transfer, and common-mode compromise. This methodological feasibility study distinguishes attack topology from realized loss and defines exposure-normalized gross and net loss intensities under explicit comparability conditions. Public evidence does not identify a global per-dollar theft probability or a defensi",
+      "overlap_score": 0.0345
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7226013483",
+      "title": "SoK: Design Choices in Tendermint BFT Consensus",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2611.15847",
+      "snippet": "Tendermint is a consensus protocol that tolerates Byzantine faults, implemented first by the Tendermint Core engine and now by CometBFT. Realizing the protocol's separation of agreement from execution, the Application Blockchain Interface (ABCI) of these engines keeps consensus apart from the replicated application, so one engine can serve many independent proof-of-stake chains. A sustained body o",
+      "overlap_score": 0.0286
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7237080422",
+      "title": "Release-Bound Withdrawal Authorization for Bitcoin Custody",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2611.25231",
+      "snippet": "A compromised cryptocurrency withdrawal backend can request signatures on unauthorized payments. Previously signed transactions may remain spendable after pause or become spendable again after a reorganization. Release-Bound Withdrawal Authorization (RBWA) orders permits against pause in a replicated journal and restores exposure when its closing evidence disappears from Bitcoin's active chain. An",
+      "overlap_score": 0.0284
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7127583455",
+      "title": "Evidence-Carrying Cognitive Mesh on DePIN",
+      "year": 2026,
+      "url": "https://doi.org/10.5281/zenodo.18478742",
+      "snippet": "This preprint proposes an evidence-carrying cognitive mesh for DePIN-style decentralized compute networks that must continue operating when frontier-scale LLMs and centralized inference services are unavailable (e.g., monopoly, regulation, export controls, supply shocks, or service withdrawal). The core idea is to treat “intelligence” as policy-bounded, locally verifiable capability built from sma",
+      "overlap_score": 0.028
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7242542681",
+      "title": "FlowNet: A Verifiable, Population-Scale Liquid-Democracy Tally over an $O(n)$ Byzantine-Fault-Tolerant Core",
+      "year": 2026,
+      "url": "https://doi.org/10.48550/arxiv.2612.04690",
+      "snippet": "Liquid democracy lets each voter delegate their vote transitively, through a chain of trusted peers. Running such a vote at population scale on Byzantine-fault-tolerant (BFT) infrastructure raises the question of whether delegation weight should help decide the consensus quorum, which risks handing it to whoever accumulates the most weight. Existing designs either trust a tallier or recompute the ",
+      "overlap_score": 0.0269
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
