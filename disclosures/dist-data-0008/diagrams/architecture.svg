@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="16.2" font-weight="bold" fill="#0f172a">Consistent-Hashing Partition Rebalancer with Migration Quotas &amp; Hysteresis</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.2" fill="#475569">Disclosure ID: dist-data-0008 | Bounded-Load HRW Targets, Skew Hysteresis, EWMA p99 Backpressure | G06F 9/50, H04L 67/1008</text>
+
+  <!-- Left panel: Ring & Bounded-Load Planner -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">Hash Ring &amp; Target Planner</text>
+
+  <rect x="46" y="116" width="250" height="76" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Fixed 512-Slot Partition Ring</text>
+  <text x="171" y="155" text-anchor="middle" font-size="9.1" fill="#475569">SHA-256 64-bit key hash -&gt; bisect_right</text>
+  <text x="171" y="171" text-anchor="middle" font-size="9.0" fill="#1d4ed8">O(log M) lookup -&gt; O(1) vnode owner</text>
+  <text x="171" y="185" text-anchor="middle" font-size="8.8" fill="#475569">12,000 keys with Zipfian hotness</text>
+
+  <rect x="46" y="206" width="250" height="72" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="228" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Bounded-Load HRW Placement</text>
+  <text x="171" y="245" text-anchor="middle" font-size="9.1" fill="#334155">cap = (1 + eps) * mean_load (eps = 0.12)</text>
+  <text x="171" y="261" text-anchor="middle" font-size="9.0" fill="#475569">Overflow falls to next ranked active node</text>
+
+  <rect x="46" y="292" width="250" height="60" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="314" text-anchor="middle" font-size="9.9" font-weight="bold" fill="#1e3a8a">Invariant Guard</text>
+  <text x="171" y="330" text-anchor="middle" font-size="9.0" fill="#1e293b">1.0 + load_epsilon &lt; skew_low &lt; skew_high</text>
+  <text x="171" y="344" text-anchor="middle" font-size="8.9" fill="#1e3a8a">Prevents permanent REBALANCING lock</text>
+
+  <!-- Center panel: Hysteresis & Backpressure Gate -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9a3412">Hysteresis &amp; Latency Gate</text>
+
+  <rect x="364" y="116" width="252" height="106" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Dual-Threshold Skew State Machine</text>
+  <rect x="380" y="150" width="94" height="32" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+  <text x="427" y="170" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#14532d">STEADY</text>
+  <rect x="506" y="150" width="96" height="32" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" />
+  <text x="554" y="170" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#9a3412">REBALANCING</text>
+  <line x1="474" y1="160" x2="504" y2="160" stroke="#b45309" stroke-width="1.3" marker-end="url(#arrow-amber)" />
+  <line x1="506" y1="173" x2="476" y2="173" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow-green)" />
+  <text x="490" y="198" text-anchor="middle" font-size="8.6" fill="#475569">Enter: skew &gt; 1.24 for 2 epochs, drain, or new node</text>
+  <text x="490" y="212" text-anchor="middle" font-size="8.6" fill="#475569">Exit: 0 draining vnodes and skew &lt;= 1.14</text>
+
+  <rect x="364" y="236" width="252" height="116" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="258" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#7c2d12">EWMA p99 Backpressure Latch</text>
+  <text x="490" y="276" text-anchor="middle" font-size="9.0" fill="#1e293b">ewma_alpha = 0.35 on cluster max p99</text>
+  <text x="490" y="292" text-anchor="middle" font-size="9.0" fill="#7c2d12">p99 &lt;= 28 ms: 100% migration budget</text>
+  <text x="490" y="308" text-anchor="middle" font-size="9.0" fill="#9a3412">28-45 ms: linear scale down to 15% floor</text>
+  <text x="490" y="324" text-anchor="middle" font-size="9.0" fill="#991b1b">p99 &gt;= 45 ms: pause balance (drain &lt;= 1)</text>
+  <text x="490" y="340" text-anchor="middle" font-size="8.8" fill="#475569">Unlatch only when p99 &lt;= 34 ms</text>
+
+  <!-- Right panel: Quota-Bounded Executor -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">Quota-Bounded Transfer Executor</text>
+
+  <rect x="684" y="116" width="250" height="76" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Two-Tier Move Prioritization</text>
+  <text x="809" y="155" text-anchor="middle" font-size="9.0" fill="#166534">Tier 1: Draining evacuations (load / MB)</text>
+  <text x="809" y="171" text-anchor="middle" font-size="9.0" fill="#334155">Tier 2: Balance relief (imbalance / MB)</text>
+  <text x="809" y="185" text-anchor="middle" font-size="8.8" fill="#475569">Fallback avoids drain deadlock</text>
+
+  <rect x="684" y="206" width="250" height="72" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="228" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Three Hard Per-Epoch Ceilings</text>
+  <text x="809" y="245" text-anchor="middle" font-size="9.0" fill="#14532d">Cluster: &lt;= 240 MB | VNodes: &lt;= 16</text>
+  <text x="809" y="261" text-anchor="middle" font-size="9.0" fill="#14532d">Node (in+out): &lt;= 96 MB | Peak: 64.04 MB</text>
+
+  <rect x="684" y="292" width="250" height="60" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="314" text-anchor="middle" font-size="9.9" font-weight="bold" fill="#14532d">Atomic Commit &amp; Conservation</text>
+  <text x="809" y="330" text-anchor="middle" font-size="9.0" fill="#166534">12,000 keys conserved every epoch</text>
+  <text x="809" y="344" text-anchor="middle" font-size="8.9" fill="#14532d">Drain lags: 4 ep (burst), 2 ep (normal)</text>
+
+  <!-- Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 809 352 L 809 384 L 490 384 L 490 354" fill="none" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="649" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">Measured epoch feedback: node skew_ratio, cluster max p99 latency, and remaining draining vnodes</text>
+
+  <!-- Bottom benchmark strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="436" text-anchor="middle" font-size="12.0" font-weight="bold" fill="#0f172a">40-Epoch Churn + 2.0x Burst + Wobble Benchmark (seed = 20261223, 12,000 keys, 512 vnodes)</text>
+
+  <rect x="46" y="448" width="290" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="191" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#991b1b">ketama_standard</text>
+  <text x="191" y="481" text-anchor="middle" font-size="9.0" fill="#7f1d1d">Peak: 347.33 MB (node 177.51 MB) | 3 exc.</text>
+  <text x="191" y="494" text-anchor="middle" font-size="8.8" fill="#7f1d1d">Peak p99: 117.14 ms | Final skew: 1.1751</text>
+
+  <rect x="352" y="448" width="286" height="54" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="495" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#92400e">unconstrained_bounded_load</text>
+  <text x="495" y="481" text-anchor="middle" font-size="9.0" fill="#78350f">Peak: 367.89 MB (node 196.21 MB) | 3 exc.</text>
+  <text x="495" y="494" text-anchor="middle" font-size="8.8" fill="#78350f">Peak p99: 138.74 ms | Wobble: 574 keys</text>
+
+  <rect x="654" y="448" width="280" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="794" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#14532d">quota_hysteresis_rebalancer</text>
+  <text x="794" y="481" text-anchor="middle" font-size="9.0" fill="#14532d">Peak: 68.41 MB (node 64.04 MB) | 0 exc.</text>
+  <text x="794" y="494" text-anchor="middle" font-size="8.8" fill="#166534">Peak p99: 39.29 ms | Wobble: 0 keys | 1.1184</text>
+</svg>

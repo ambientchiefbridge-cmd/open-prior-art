@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dist-data-0008 - Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis</title>
+<meta name="citation_title" content="Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-23">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0008/disclosure.pdf">
+<meta name="citation_keywords" content="dist-data, defensive publication, prior art, G06F 9/50, H04L 67/1008">
+<meta name="DC.identifier" content="dist-data-0008">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Adding or draining storage nodes in consistent-hashing rings triggers cascade key migrations that saturate disk and network bandwidth during traffic peaks. Bounding per-epoch virtual-node transfer budgets with load-variance hysteresis smooths rebalancing while preserving bounded key imbalance.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "dist-data-0008", "headline": "Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis", "description": "Adding or draining storage nodes in consistent-hashing rings triggers cascade key migrations that saturate disk and network bandwidth during traffic peaks. Bounding per-epoch virtual-node transfer budgets with load-variance hysteresis smooths rebalancing while preserving bounded key imbalance.", "datePublished": "2026-12-23", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "dist-data, defensive publication, prior art, G06F 9/50, H04L 67/1008", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0008/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0008/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>dist-data-0008</code></td><th>Publication Date (UTC)</th><td>2026-12-23</td></tr>
+    <tr><th>Domain Track</th><td><code>dist-data</code></td><th>CPC Classifications</th><td>G06F 9/50, H04L 67/1008</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>7df447bb21de6893ff0f06becfc20f3068bfcb5995c66613948f60588a0846b1</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis</h1>
+<p><strong>Disclosure ID:</strong> <code>dist-data-0008</code> <strong>Domain Track:</strong> <code>dist-data</code> <strong>CPC Classifications:</strong> <code>G06F 9/50</code>, <code>H04L 67/1008</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Distributed key-value caches, sharded object stores, and stateful routing layers map keys across storage nodes using consistent hashing so topology changes move only a fraction of partitions. Two operational hazards degrade naive rebalancing during live traffic:</p>
+<ol><li><strong>Unbounded Churn Bursts During Joins and Drains:</strong> When two nodes join or one node drains under standard Ketama hashing or unconstrained bounded-load hashing, every affected virtual node migrates in a single epoch. On our 40-epoch benchmark (<code>12,000</code> keys, <code>512</code> virtual nodes, <code>cluster_byte_budget_mb = 240.0</code>, <code>node_bw_cap_mb = 96.0</code>), <code>ketama_standard</code> pushes <code>347.33 MB</code> cluster-wide (<code>177.51 MB</code> on one node) and drives simulated p99 latency to <code>117.14 ms</code> (<code>3</code> budget-exceedance epochs). <code>unconstrained_bounded_load</code> moves <code>367.89 MB</code> (<code>196.21 MB</code> on one node) and drives p99 latency to <code>138.74 ms</code> (<code>3</code> exceedance epochs).</li><li><strong>Ping-Pong Key Thrashing Under Transient Hotspots:</strong> Re-evaluating bounded-load placement on every epoch causes a brief single-epoch traffic spike to evict hot partitions away from an incumbent node and then pull them straight back once traffic normalizes. In our benchmark, a single-epoch <code>1.48x</code> hot-key wobble on <code>node-00</code> causes <code>unconstrained_bounded_load</code> to churn <code>574</code> unnecessary keys across epochs <code>23</code> and <code>24</code>.</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, scanned <code>2026-12-23T08:27:12Z</code>) screened <code>20</code> unique indexed references across OpenAlex and arXiv (<code>source_status.openalex = "ok"</code>, <code>source_status.arxiv = "ok"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>). It returned <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.076</code> (duplicate threshold <code>0.75</code>). None of the five closest retrieved references couples bounded-load HRW target planning to a dual-threshold skew hysteresis gate validated above <code>1 + load_epsilon</code>, an EWMA tail-latency backpressure latch, and a two-tier executor enforcing hard per-epoch cluster byte, shared node ingress/egress byte, and virtual-node count quotas:</p>
+<ul><li><em>Local Rendezvous Hashing: Bounded Loads and Minimal Churn via Cache-Local Candidates</em> (arXiv, 2025, <a href="http://arxiv.org/abs/2512.23434v1">http://arxiv.org/abs/2512.23434v1</a>, overlap <code>0.076</code>) restricts Highest Random Weight candidate probing to a cache-local ring window for lookup speed and load bounds without gating partition migration through per-epoch transfer quotas, dual-threshold skew hysteresis, or EWMA tail-latency backpressure.</li><li><em>Benchmarking Hashing Algorithms for Load Balancing in a Distributed Database Environment</em> (arXiv, 2022, <a href="http://arxiv.org/abs/2211.00741v1">http://arxiv.org/abs/2211.00741v1</a>, overlap <code>0.0471</code>) compares steady-state placement metrics of consistent-hashing variants without implementing a stateful closed-loop migration executor or tail-latency pause latch.</li><li><em>COLE+: Towards Practical Column-based Learned Storage for Blockchain Systems</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2603.00509v1">http://arxiv.org/abs/2603.00509v1</a>, overlap <code>0.0431</code>) optimizes columnar authenticated storage layouts rather than consistent-hashing shard rebalancing under bandwidth and p99 ceilings.</li><li><em>Episod: KV-Cache Affinity Routing for Distributed Multi-Turn LLM Serving</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2612.22988v1">http://arxiv.org/abs/2612.22988v1</a>, overlap <code>0.0394</code>) routes multi-turn prompts for prefix-cache affinity across inference workers rather than scheduling atomic stateful partition migrations with shared node ingress/egress byte ceilings and skew hysteresis.</li><li><em>DxHash: A Scalable Consistent Hash Based on the Pseudo-Random Sequence</em> (arXiv, 2021, <a href="http://arxiv.org/abs/2107.07930v2">http://arxiv.org/abs/2107.07930v2</a>, overlap <code>0.0348</code>) reduces memory footprint and lookup latency via pseudo-random probe sequences without rate-limiting physical byte movement or pausing optional rebalancing during p99 tail-latency spikes.</li></ul>
+<p>This disclosure specifies, implements, and benchmarks a pure Python standard-library rebalancer (<code>bounded_ring_rebalancer.py</code>). Across identical node joins, a <code>2.0x</code> traffic burst concurrent with a node drain, a transient hotspot wobble, and a second drain, <code>quota_hysteresis_rebalancer</code> records <code>0</code> budget-exceedance epochs, caps peak cluster migration at <code>68.41 MB</code> (<code>-81.4%</code> vs <code>unconstrained_bounded_load</code>, <code>-80.3%</code> vs <code>ketama_standard</code>), caps peak single-node migration at <code>64.04 MB</code>, lowers peak p99 latency to <code>39.29 ms</code> (<code>-71.7%</code> vs <code>unconstrained_bounded_load</code>, <code>-66.5%</code> vs <code>ketama_standard</code>), absorbs the transient wobble with <code>0</code> unnecessary key moves, and maintains <code>1.1184</code> final steady skew (<code>12,000 / 12,000</code> keys conserved every epoch).</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="16.2" font-weight="bold" fill="#0f172a">Consistent-Hashing Partition Rebalancer with Migration Quotas &amp; Hysteresis</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.2" fill="#475569">Disclosure ID: dist-data-0008 | Bounded-Load HRW Targets, Skew Hysteresis, EWMA p99 Backpressure | G06F 9/50, H04L 67/1008</text>
+
+  <!-- Left panel: Ring & Bounded-Load Planner -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e3a8a">Hash Ring &amp; Target Planner</text>
+
+  <rect x="46" y="116" width="250" height="76" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Fixed 512-Slot Partition Ring</text>
+  <text x="171" y="155" text-anchor="middle" font-size="9.1" fill="#475569">SHA-256 64-bit key hash -&gt; bisect_right</text>
+  <text x="171" y="171" text-anchor="middle" font-size="9.0" fill="#1d4ed8">O(log M) lookup -&gt; O(1) vnode owner</text>
+  <text x="171" y="185" text-anchor="middle" font-size="8.8" fill="#475569">12,000 keys with Zipfian hotness</text>
+
+  <rect x="46" y="206" width="250" height="72" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="228" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Bounded-Load HRW Placement</text>
+  <text x="171" y="245" text-anchor="middle" font-size="9.1" fill="#334155">cap = (1 + eps) * mean_load (eps = 0.12)</text>
+  <text x="171" y="261" text-anchor="middle" font-size="9.0" fill="#475569">Overflow falls to next ranked active node</text>
+
+  <rect x="46" y="292" width="250" height="60" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="314" text-anchor="middle" font-size="9.9" font-weight="bold" fill="#1e3a8a">Invariant Guard</text>
+  <text x="171" y="330" text-anchor="middle" font-size="9.0" fill="#1e293b">1.0 + load_epsilon &lt; skew_low &lt; skew_high</text>
+  <text x="171" y="344" text-anchor="middle" font-size="8.9" fill="#1e3a8a">Prevents permanent REBALANCING lock</text>
+
+  <!-- Center panel: Hysteresis & Backpressure Gate -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#9a3412">Hysteresis &amp; Latency Gate</text>
+
+  <rect x="364" y="116" width="252" height="106" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Dual-Threshold Skew State Machine</text>
+  <rect x="380" y="150" width="94" height="32" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2" />
+  <text x="427" y="170" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#14532d">STEADY</text>
+  <rect x="506" y="150" width="96" height="32" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2" />
+  <text x="554" y="170" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#9a3412">REBALANCING</text>
+  <line x1="474" y1="160" x2="504" y2="160" stroke="#b45309" stroke-width="1.3" marker-end="url(#arrow-amber)" />
+  <line x1="506" y1="173" x2="476" y2="173" stroke="#15803d" stroke-width="1.3" marker-end="url(#arrow-green)" />
+  <text x="490" y="198" text-anchor="middle" font-size="8.6" fill="#475569">Enter: skew &gt; 1.24 for 2 epochs, drain, or new node</text>
+  <text x="490" y="212" text-anchor="middle" font-size="8.6" fill="#475569">Exit: 0 draining vnodes and skew &lt;= 1.14</text>
+
+  <rect x="364" y="236" width="252" height="116" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="258" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#7c2d12">EWMA p99 Backpressure Latch</text>
+  <text x="490" y="276" text-anchor="middle" font-size="9.0" fill="#1e293b">ewma_alpha = 0.35 on cluster max p99</text>
+  <text x="490" y="292" text-anchor="middle" font-size="9.0" fill="#7c2d12">p99 &lt;= 28 ms: 100% migration budget</text>
+  <text x="490" y="308" text-anchor="middle" font-size="9.0" fill="#9a3412">28-45 ms: linear scale down to 15% floor</text>
+  <text x="490" y="324" text-anchor="middle" font-size="9.0" fill="#991b1b">p99 &gt;= 45 ms: pause balance (drain &lt;= 1)</text>
+  <text x="490" y="340" text-anchor="middle" font-size="8.8" fill="#475569">Unlatch only when p99 &lt;= 34 ms</text>
+
+  <!-- Right panel: Quota-Bounded Executor -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#14532d">Quota-Bounded Transfer Executor</text>
+
+  <rect x="684" y="116" width="250" height="76" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Two-Tier Move Prioritization</text>
+  <text x="809" y="155" text-anchor="middle" font-size="9.0" fill="#166534">Tier 1: Draining evacuations (load / MB)</text>
+  <text x="809" y="171" text-anchor="middle" font-size="9.0" fill="#334155">Tier 2: Balance relief (imbalance / MB)</text>
+  <text x="809" y="185" text-anchor="middle" font-size="8.8" fill="#475569">Fallback avoids drain deadlock</text>
+
+  <rect x="684" y="206" width="250" height="72" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="228" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Three Hard Per-Epoch Ceilings</text>
+  <text x="809" y="245" text-anchor="middle" font-size="9.0" fill="#14532d">Cluster: &lt;= 240 MB | VNodes: &lt;= 16</text>
+  <text x="809" y="261" text-anchor="middle" font-size="9.0" fill="#14532d">Node (in+out): &lt;= 96 MB | Peak: 64.04 MB</text>
+
+  <rect x="684" y="292" width="250" height="60" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="314" text-anchor="middle" font-size="9.9" font-weight="bold" fill="#14532d">Atomic Commit &amp; Conservation</text>
+  <text x="809" y="330" text-anchor="middle" font-size="9.0" fill="#166534">12,000 keys conserved every epoch</text>
+  <text x="809" y="344" text-anchor="middle" font-size="8.9" fill="#14532d">Drain lags: 4 ep (burst), 2 ep (normal)</text>
+
+  <!-- Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 809 352 L 809 384 L 490 384 L 490 354" fill="none" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="649" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">Measured epoch feedback: node skew_ratio, cluster max p99 latency, and remaining draining vnodes</text>
+
+  <!-- Bottom benchmark strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="436" text-anchor="middle" font-size="12.0" font-weight="bold" fill="#0f172a">40-Epoch Churn + 2.0x Burst + Wobble Benchmark (seed = 20261223, 12,000 keys, 512 vnodes)</text>
+
+  <rect x="46" y="448" width="290" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="191" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#991b1b">ketama_standard</text>
+  <text x="191" y="481" text-anchor="middle" font-size="9.0" fill="#7f1d1d">Peak: 347.33 MB (node 177.51 MB) | 3 exc.</text>
+  <text x="191" y="494" text-anchor="middle" font-size="8.8" fill="#7f1d1d">Peak p99: 117.14 ms | Final skew: 1.1751</text>
+
+  <rect x="352" y="448" width="286" height="54" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="495" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#92400e">unconstrained_bounded_load</text>
+  <text x="495" y="481" text-anchor="middle" font-size="9.0" fill="#78350f">Peak: 367.89 MB (node 196.21 MB) | 3 exc.</text>
+  <text x="495" y="494" text-anchor="middle" font-size="8.8" fill="#78350f">Peak p99: 138.74 ms | Wobble: 574 keys</text>
+
+  <rect x="654" y="448" width="280" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="794" y="466" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#14532d">quota_hysteresis_rebalancer</text>
+  <text x="794" y="481" text-anchor="middle" font-size="9.0" fill="#14532d">Peak: 68.41 MB (node 64.04 MB) | 0 exc.</text>
+  <text x="794" y="494" text-anchor="middle" font-size="8.8" fill="#166534">Peak p99: 39.29 ms | Wobble: 0 keys | 1.1184</text>
+</svg><figcaption>Consistent-Hashing Partition Rebalancer Architecture</figcaption></figure>
+<p>The controller splits placement computation from physical migration execution across four deterministic stages inside <code>bounded_ring_rebalancer.py</code>:</p>
+<ol><li><strong>Fixed-Slot Hash Ring and Target Planner (<code>build_vnode_ring</code>, <code>compute_target_owners</code>):</strong> The keyspace partitions statically into <code>num_vnodes = 512</code> evenly spaced slots across <code>[0, 2^64)</code>. Keys map to slots via <code>bisect_right</code> in <code>O(log M)</code> time and resolve to physical nodes in <code>O(1)</code>. Target ownership computes bounded-load Highest Random Weight (HRW) assignments over active non-draining nodes with per-node capacity <code>C_target = (1 + load_epsilon) * mean_load</code>.</li><li><strong>Dual-Threshold Skew Hysteresis State Machine (<code>HysteresisGate</code>):</strong> Separates mandatory topology transitions from optional load balancing. Node drains (<code>draining_vnodes &gt; 0</code>) and newly joined empty nodes (<code>has_empty_active_node</code>) open <code>REBALANCING</code> immediately. Pure load skew opens <code>REBALANCING</code> only after <code>skew_ratio &gt; skew_high</code> (<code>1.24</code>) persists for <code>hysteresis_hold_epochs = 2</code> consecutive epochs, and closes back to <code>STEADY</code> only when zero draining virtual nodes remain and <code>skew_ratio &lt;= skew_low</code> (<code>1.14</code>). Enforcing <code>1.0 + load_epsilon &lt; skew_low &lt; skew_high</code> prevents the controller from getting stuck permanently in <code>REBALANCING</code> after bounded-load convergence.</li><li><strong>EWMA Tail-Latency Backpressure Latch (<code>observe_p99</code>, <code>plan_budgets</code>):</strong> Tracks smoothed worst-node p99 latency (<code>ewma_alpha = 0.35</code>). Below <code>p99_soft_ms = 28.0 ms</code>, full migration budgets apply. Between <code>28.0 ms</code> and <code>p99_hard_ms = 45.0 ms</code>, cluster bytes, per-node bytes, and virtual-node count scale down linearly (with floors of <code>15%</code>, <code>35%</code>, and <code>1</code> virtual node). At or above <code>45.0 ms</code>, <code>latency_paused</code> latches <code>True</code>, halting optional balancing while allowing at most <code>1</code> emergency drain virtual node per epoch until smoothed p99 drops to <code>p99_resume_ms = 34.0 ms</code>.</li><li><strong>Two-Tier Quota-Bounded Executor (<code>_execute_bounded_moves</code>):</strong> Ranks candidate <code>(vnode_id, src, dst)</code> moves into Tier 1 (draining-node evacuations sorted by <code>load / size_mb</code>) and Tier 2 (load-relief transfers sorted by <code>(src_excess + dst_deficit + 0.05 * load) / size_mb</code>). Each move must fit inside remaining cluster byte budget, shared source and destination <code>node_bw_cap_mb</code> (ingress plus egress), and <code>vnode_quota_per_epoch</code>. Tier 1 retries with <code>allow_soft_overflow = True</code> if strict target load caps would block evacuation, preventing drain deadlock.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Budget-Scaling and Hysteresis Control Law</h3>
+<p>At epoch <code>t</code> with observed <code>skew_ratio</code>, <code>draining_vnodes</code>, and smoothed latency <code>L = smoothed_p99_ms</code>:</p>
+<pre><code>if draining_vnodes &gt; 0 or has_empty_active_node:
+    mode = REBALANCING; high_skew_streak = 0
+elif mode == STEADY:
+    high_skew_streak = high_skew_streak + 1 if skew_ratio &gt; skew_high else 0
+    if high_skew_streak &gt;= hysteresis_hold_epochs: mode = REBALANCING
+elif skew_ratio &lt;= skew_low:
+    mode = STEADY; high_skew_streak = 0
+
+if latency_paused and L &lt;= p99_resume_ms: latency_paused = False
+elif not latency_paused and L &gt;= p99_hard_ms: latency_paused = True
+
+if mode == STEADY and draining_vnodes == 0:
+    return (0 MB, 0 MB, 0 vnodes)
+if latency_paused:
+    return (min(B_c, B_n), B_n, 1) if draining_vnodes &gt; 0 else (0 MB, 0 MB, 0)
+if L &gt; p99_soft_ms:
+    scale = max(0.15, (p99_hard_ms - L) / (p99_hard_ms - p99_soft_ms))
+    return (B_c * scale, B_n * max(0.35, scale), max(1, floor(Q_v * scale)))
+return (B_c, B_n, Q_v)</code></pre>
+<p>Notice the structural distinction between cluster byte budget <code>B_c</code>, shared node bandwidth cap <code>B_n</code>, and virtual-node count cap <code>Q_v</code>. Counting ingress and egress jointly against <code>B_n</code> ensures a newly joined node receiving partitions and a draining node shedding partitions each stay strictly within NIC and disk saturation ceilings.</p>
+<h3>Convex Serving and Migration Tail-Latency Model</h3>
+<p>To compare policies deterministically without network hardware variance, <code>_compute_cluster_p99</code> evaluates each participating node <code>u</code> as:</p>
+<pre><code>util(u)      = load_qps(u) / node_capacity_qps
+mig_ratio(u) = node_mig_mb(u) / node_bw_cap_mb
+p99(u)       = base_p99_ms + load_latency_coeff * util(u)^2 + mig_latency_coeff * mig_ratio(u)^2
+cluster_p99  = max_u p99(u)</code></pre>
+<p>Because migration I/O enters quadratically relative to <code>node_bw_cap_mb</code>, dumping <code>196 MB</code> onto one node in a single epoch generates an acute latency cliff, whereas pacing transfers below <code>96 MB/node/epoch</code> preserves headroom for live reads and writes.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default Value</th><th>Role / Constraint</th></tr></thead><tbody><tr><td><code>num_vnodes</code></td><td><code>512</code> (<code>&gt;= 16</code>)</td><td>Fixed canonical ring slots across <code>[0, 2^64)</code></td></tr><tr><td><code>ketama_vnodes_per_node</code></td><td><code>64</code> (<code>&gt;= 4</code>)</td><td>Virtual ring points per node for Ketama baseline</td></tr><tr><td><code>load_epsilon</code></td><td><code>0.12</code> (<code>(0, 1.0]</code>)</td><td>Bounded-load multiplier <code>(1 + eps) * mean_load</code></td></tr><tr><td><code>cluster_byte_budget_mb</code></td><td><code>240.0</code> (<code>&gt; 0</code>)</td><td>Hard cluster-wide migration cap per epoch</td></tr><tr><td><code>node_bw_cap_mb</code></td><td><code>96.0</code> (<code>&gt; 0</code>)</td><td>Hard shared ingress + egress cap per node per epoch</td></tr><tr><td><code>vnode_quota_per_epoch</code></td><td><code>16</code> (<code>&gt;= 1</code>)</td><td>Hard virtual-node migration count cap per epoch</td></tr><tr><td><code>skew_low</code> / <code>skew_high</code></td><td><code>1.14</code> / <code>1.24</code></td><td>Must satisfy <code>1.0 + load_epsilon &lt; skew_low &lt; skew_high</code></td></tr><tr><td><code>hysteresis_hold_epochs</code></td><td><code>2</code> (<code>&gt;= 1</code>)</td><td>Consecutive high-skew epochs before optional rebalance</td></tr><tr><td><code>p99_soft_ms</code> / <code>p99_resume_ms</code> / <code>p99_hard_ms</code></td><td><code>28.0</code> / <code>34.0</code> / <code>45.0</code></td><td>Linear throttle band and pause/resume hysteresis latch</td></tr><tr><td><code>ewma_alpha</code></td><td><code>0.35</code> (<code>(0, 1.0]</code>)</td><td>Smoothing weight for observed cluster p99 latency</td></tr><tr><td><code>base_p99_ms</code> / <code>load_coeff</code> / <code>mig_coeff</code></td><td><code>10.0</code> / <code>18.0</code> / <code>30.0</code></td><td>Tail-latency contention model coefficients</td></tr><tr><td><code>node_capacity_qps</code></td><td><code>1200.0</code> (<code>&gt; 0</code>)</td><td>Per-node serving throughput denominator</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>Running <code>python -B disclosures/dist-data-0008/code/benchmark.py</code> (<code>seed = 20261223</code>, <code>12,000</code> keys, <code>512</code> virtual nodes, <code>8</code> initial nodes) drives all three policies across an identical 40-epoch schedule: steady baseline (<code>0-7</code>), join <code>node-08</code> and <code>node-09</code> (<code>8</code>), settle (<code>9-13</code>), <code>2.0x</code> traffic burst (<code>14-18</code>) with <code>node-02</code> drain starting at epoch <code>15</code>, recovery (<code>19-22</code>), single-epoch <code>1.48x</code> hot-key wobble on <code>node-00</code> (<code>23</code>) and recovery (<code>24</code>), steady mid-phase (<code>25-27</code>), <code>node-05</code> drain (<code>28</code>), settle (<code>29-34</code>), and final steady window (<code>35-39</code>).</p>
+<table class="body"><thead><tr><th>Policy</th><th>VNodes Moved</th><th>Keys Moved</th><th>Total MB</th><th>Peak Epoch MB</th><th>Peak Node MB</th><th>Exceed. Epochs</th><th>Peak p99 (ms)</th><th>Mean Burst p99 (ms)</th><th>Wobble Keys</th><th>Final Max Skew</th><th>Drain Lags (<code>n02</code> / <code>n05</code>)</th></tr></thead><tbody><tr><td><code>ketama_standard</code></td><td><code>190</code></td><td><code>4,468</code></td><td><code>668.54</code></td><td><code>347.33</code></td><td><code>177.51</code></td><td><code>3</code></td><td><code>117.14</code></td><td><code>49.27</code></td><td><code>0</code></td><td><code>1.1751</code></td><td><code>0</code> / <code>0</code></td></tr><tr><td><code>unconstrained_bounded_load</code></td><td><code>239</code></td><td><code>5,670</code></td><td><code>849.93</code></td><td><code>367.89</code></td><td><code>196.21</code></td><td><code>3</code></td><td><code>138.74</code></td><td><code>57.76</code></td><td><code>574</code></td><td><code>1.1175</code></td><td><code>0</code> / <code>0</code></td></tr><tr><td><code>quota_hysteresis_rebalancer</code></td><td><code>210</code></td><td><code>4,934</code></td><td><code>737.45</code></td><td><code>68.41</code></td><td><code>64.04</code></td><td><code>0</code></td><td><code>39.29</code></td><td><code>37.78</code></td><td><code>0</code></td><td><code>1.1184</code></td><td><code>4</code> / <code>2</code></td></tr></tbody></table>
+<p>All three policies preserve exact key conservation (<code>12,000</code> keys stored every epoch). Relative to <code>unconstrained_bounded_load</code>, <code>quota_hysteresis_rebalancer</code> cuts total moved keys by <code>13.0%</code> (<code>4,934</code> vs <code>5,670</code>), total moved bytes by <code>13.2%</code> (<code>737.45 MB</code> vs <code>849.93 MB</code>), peak single-epoch migration by <code>81.4%</code> (<code>68.41 MB</code> vs <code>367.89 MB</code>), peak per-node migration by <code>67.4%</code> (<code>64.04 MB</code> vs <code>196.21 MB</code>), peak p99 latency by <code>71.7%</code> (<code>39.29 ms</code> vs <code>138.74 ms</code>), and mean burst p99 latency by <code>34.6%</code> (<code>37.78 ms</code> vs <code>57.76 ms</code>), while matching bounded-load final skew (<code>1.1184</code> vs <code>1.1175</code>).</p>
+<p>The epoch trace around the wobble confirms hysteresis behavior: <code>node-02</code> finishes evacuating at epoch <code>19</code> (<code>skew = 1.1181</code>), the controller exits <code>REBALANCING</code> to <code>STEADY</code> at epoch <code>20</code>, absorbs the <code>1.3324</code> skew spike at epoch <code>23</code> with <code>0</code> moves (<code>high_skew_streak = 1 &lt; 2</code>), and remains cleanly in <code>STEADY</code> at epoch <code>24</code> (<code>skew = 1.1181</code>). During the <code>2.0x</code> burst (<code>epochs 14-18</code>), linear latency scaling throttles virtual-node quotas from <code>16</code> down to <code>9-13</code> moves per epoch (<code>p99 = 35.69..39.29 ms</code>), still completing <code>node-02</code> evacuation in <code>4</code> epochs (and <code>node-05</code> in <code>2</code> epochs under normal traffic).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Misconfigured Hysteresis Exit Threshold:</strong> Setting <code>skew_low &lt;= 1.0 + load_epsilon</code> causes the state machine to remain latched in <code>REBALANCING</code> forever after convergence (an issue caught directly by our early prototype test when <code>skew_low = 1.08</code> sat below converged skew <code>1.1181</code> under <code>load_epsilon = 0.12</code>). <code>RebalancerConfig.__post_init__</code> rejects any configuration violating <code>1.0 + load_epsilon &lt; skew_low &lt; skew_high</code>.</li><li><strong>Last-Node Drain Rejection:</strong> Attempting to drain the sole remaining active node raises <code>ValueError</code> before mutating ownership, preventing orphaned keys.</li><li><strong>Single-Node Placement:</strong> With one active node (<code>solo-0</code>), <code>compute_target_owners</code> assigns all virtual nodes cleanly to that node without division-by-zero or capacity loops.</li><li><strong>Drain Deadlock Under Tight Load Caps:</strong> If every active node sits near <code>(1 + load_epsilon) * mean_load</code> while a draining node still holds partitions, Tier 1 falls back to <code>allow_soft_overflow = True</code> and chooses the least-loaded feasible node within <code>node_bw_cap_mb</code> so evacuation finishes cleanly.</li><li><strong>Latency Pause Latch Hysteresis:</strong> When <code>smoothed_p99_ms &gt;= 45.0 ms</code>, <code>latency_paused</code> latches <code>True</code>, blocking optional rebalancing completely (<code>0</code> bytes, <code>0</code> moves) while allowing at most <code>1</code> emergency drain virtual node. It remains latched at <code>38.0 ms</code> and clears only once latency falls to <code>&lt;= 34.0 ms</code>, avoiding rapid pause/resume oscillation.</li><li><strong>Trade-Off Against Instantaneous Drain:</strong> Pacing evacuation across <code>2-4</code> epochs keeps live traffic below <code>40 ms</code> p99, yet assumes a departing node stays reachable during graceful drain. Sudden hardware crashes still require replica promotion outside the rebalancer loop.</li></ol>
+<h2>Verification Summary</h2>
+<p>All tests and benchmarks ran locally on Python <code>3.14.3</code> using only the Python <code>3.12+</code> standard library:</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/dist-data-0008/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 0.888s -- OK</code></strong>, covering:</li><li><code>test_exact_key_conservation_and_determinism_under_churn</code> (repeatability and <code>12,000</code>-key conservation across all 40 epochs)</li><li><code>test_hard_per_epoch_cluster_node_and_vnode_quotas_never_exceeded</code> (<code>cluster_mig_mb &lt;= 240.0</code>, <code>max_node_mig_mb &lt;= 96.0</code>, <code>vnodes_moved &lt;= 16</code> every epoch)</li><li><code>test_skew_hysteresis_ignores_transient_wobble_and_latency_backpressure_throttles</code> (2-epoch entry hold, <code>1.14-1.24</code> band retention, <code>45/34 ms</code> pause latch, <code>1</code>-vnode emergency drain)</li><li><code>test_draining_node_evacuates_completely_under_burst_without_reassignment</code> (<code>node-02</code> and <code>node-05</code> complete evacuation, <code>0</code> remaining draining vnodes)</li><li><code>test_proposed_rebalancer_beats_ketama_and_unconstrained_bounded_load</code> (<code>0</code> exceedances, lower peak p99 than both baselines, lower final skew than Ketama, <code>0</code> wobble keys vs <code>574</code>)</li><li><code>test_edge_cases_single_node_last_node_drain_and_param_validation</code> (single node, last-node drain <code>ValueError</code>, hysteresis and latency bound validation)</li><li><code>python -B disclosures/dist-data-0008/code/benchmark.py</code>: verified <code>0</code> budget-exceedance epochs, <code>68.41 MB</code> peak epoch migration (<code>-81.4%</code> vs unconstrained bounded-load), <code>64.04 MB</code> peak node migration, <code>39.29 ms</code> peak p99 (<code>-71.7%</code> vs unconstrained), <code>0</code> wobble keys moved (<code>-100%</code> vs <code>574</code>), and <code>1.1184</code> final steady skew.</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): executes isolated unittest checks, validates <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG sanitization, safety/confidentiality scans, multi-page PDF integrity, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 entries in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent license grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, synthetic benchmark figure, and cited reference URL was executed and verified locally against the committed bundle files prior to publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0008/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0008/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0008/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/dist-data-0008/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

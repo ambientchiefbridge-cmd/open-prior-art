@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "dist-data-0008",
+  "track": "dist-data",
+  "candidate_title": "Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis",
+  "scanned_at_utc": "2026-12-23T08:27:12Z",
+  "queries_run": [
+    "consistent hashing virtual node migration quota bounded load",
+    "partition rebalancer hysteresis tail latency storage ring",
+    "rate limited consistent hash rebalancing shard skew"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 20,
+  "max_overlap_score": 0.076,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2512.23434v1",
+      "title": "Local Rendezvous Hashing: Bounded Loads and Minimal Churn via Cache-Local Candidates",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2512.23434v1",
+      "snippet": "Consistent hashing is fundamental to distributed systems, but ring-based schemes can exhibit high peak-to-average load ratios unless they use many virtual nodes, while multi-probe methods improve balance at the cost of scattered memory accesses. This paper introduces Local Rendezvous Hashing (LRH), which preserves a token ring but restricts Highest Random Weight (HRW) selection to a cache-local wi",
+      "overlap_score": 0.076
+    },
+    {
+      "source": "arxiv",
+      "id": "2211.00741v1",
+      "title": "Benchmarking Hashing Algorithms for Load Balancing in a Distributed Database Environment",
+      "year": 2022,
+      "url": "http://arxiv.org/abs/2211.00741v1",
+      "snippet": "Modern high load applications store data using multiple database instances. Such an architecture requires data consistency, and it is important to ensure even distribution of data among nodes. Load balancing is used to achieve these goals. Hashing is the backbone of virtually all load balancing systems. Since the introduction of classic Consistent Hashing, many algorithms have been devised for thi",
+      "overlap_score": 0.0471
+    },
+    {
+      "source": "arxiv",
+      "id": "2603.00509v1",
+      "title": "COLE$^+$: Towards Practical Column-based Learned Storage for Blockchain Systems",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2603.00509v1",
+      "snippet": "Blockchain provides a decentralized and tamper-resistant ledger for securely recording transactions across a network of untrusted nodes. While its transparency and integrity are beneficial, the substantial storage requirements for maintaining a complete transaction history present significant challenges. For example, Ethereum nodes require around 23TB of storage, with an annual growth rate of 4TB.",
+      "overlap_score": 0.0431
+    },
+    {
+      "source": "arxiv",
+      "id": "2612.22988v1",
+      "title": "Episod: KV-Cache Affinity Routing for Distributed Multi-Turn LLM Serving",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2612.22988v1",
+      "snippet": "Large Language Model (LLM) inference engines avoid redundant prompt computation by caching Key-Value (KV) activations across shared sequence prefixes. While prefix caching reduces latency on a single GPU instance, its hit rate drops when multiple workers sit behind a stateless load balancer. Because round-robin and least-connection proxies assign each HTTP request independently, a multi-turn reque",
+      "overlap_score": 0.0394
+    },
+    {
+      "source": "arxiv",
+      "id": "2107.07930v2",
+      "title": "DxHash: A Scalable Consistent Hash Based on the Pseudo-Random Sequence",
+      "year": 2021,
+      "url": "http://arxiv.org/abs/2107.07930v2",
+      "snippet": "Consistent hashing (CH) has been pivotal as a data router and load balancer in diverse fields, including distributed databases, cloud infrastructure, and peer-to-peer networks. However, existing CH algorithms often fall short in simultaneously meeting various critical requirements, such as load balance, minimal disruption, statelessness, high lookup rate, small memory footprint, and low update ove",
+      "overlap_score": 0.0348
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
