@@ -871,6 +871,78 @@
         "low rank adapter eviction starvation bound serving scheduler"
       ],
       "score": 86
+    },
+    {
+      "id": "crypto-verif-0009",
+      "track": "crypto-verif",
+      "cpc": [
+        "H04L 9/32",
+        "G06F 21/64",
+        "G06F 21/62"
+      ],
+      "title": "Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation",
+      "problem_summary": "Compliance-bound append-only transparency logs face a structural conflict between immutable hash-chain auditability and mandatory record expiration because deleting historical payloads breaks root hashes while retaining raw payloads violates retention ceilings. Separating salted payload leaves and per-epoch encryption keys from a structural commitment tree with signed cryptographic erasure tombstones preserves O(log N) inclusion proofs for surviving records and verifiable proof-of-erasure for expired entries.",
+      "required_proof": "Pure-Python verifiable log compactor implementing salted structural Merkle commitments, epoch-signed erasure tombstones, O(log N) surviving-record inclusion verification, proof-of-erasure validation, and storage-overhead benchmark.",
+      "search_queries": [
+        "append only Merkle audit log cryptographic erasure retention tombstone",
+        "verifiable transparency log erasure inclusion proof preservation",
+        "salted hash tree provable deletion immutable audit trail"
+      ],
+      "score": 88
+    },
+    {
+      "id": "crypto-verif-0010",
+      "track": "crypto-verif",
+      "cpc": [
+        "G06F 21/57",
+        "H04L 9/32",
+        "G06F 8/71"
+      ],
+      "title": "Supply-Chain Build-Attestation DAG Verifier with Canonical Hermetic Input Digests and Transitive Policy-Drift Quarantine",
+      "problem_summary": "Software release pipelines often verify leaf signatures on final artifacts while leaving transitive compiler, build-script, and dependency graph mutations unchecked across rebuilds. Binding every build step into a canonical content-addressed attestation DAG with policy-pinned builder digests and deterministic transitive quarantine propagation isolates drifted or unverified subgraphs before promotion.",
+      "required_proof": "Pure-Python build-attestation DAG engine with canonical topological digesting, multi-builder reproducibility checks, transitive policy-drift quarantine unit tests, and verification latency benchmark across synthetic dependency graphs.",
+      "search_queries": [
+        "software supply chain attestation DAG hermetic build digest verification",
+        "transitive dependency policy drift quarantine verifiable build graph",
+        "reproducible build Merkle DAG provenance verification"
+      ],
+      "score": 87
+    },
+    {
+      "id": "dist-data-0009",
+      "track": "dist-data",
+      "cpc": [
+        "G06F 16/23",
+        "G06F 11/14",
+        "G06F 3/06"
+      ],
+      "title": "Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers",
+      "problem_summary": "High-concurrency storage engines suffer excessive fsync IOPS under tiny write batches or severe p99 latency spikes when fixed-timeout group committers stall during bursty arrivals and disk-flush jitter. Coupling an online fsync-latency EWMA estimator with dynamic batch-window sizing, in-flight byte ceilings, and monotonic epoch-ordered durable commit barriers raises throughput while bounding p99 commit latency.",
+      "required_proof": "Pure-Python discrete-event WAL group-commit simulator comparing immediate fsync, fixed-window batching, and adaptive tail-latency group commit under bursty writes and disk-stall jitter, verifying zero durability-order violations, lower fsync count, and bounded p99 commit latency.",
+      "search_queries": [
+        "write ahead log adaptive group commit tail latency fsync batching",
+        "distributed storage dynamic batch window commit barrier disk jitter",
+        "group commit backpressure p99 latency durability epoch"
+      ],
+      "score": 88
+    },
+    {
+      "id": "dist-data-0010",
+      "track": "dist-data",
+      "cpc": [
+        "H04L 47/22",
+        "H04L 67/10",
+        "G06F 9/50"
+      ],
+      "title": "Multi-Tenant Distributed Rate-Limiter with Hierarchical Token-Bucket Borrowing, Local Quota Leases, and Drift-Bounded Gossip Reconciliation",
+      "problem_summary": "Centralized API and query rate limiters add per-request coordination latency while static per-node quota splits waste unused capacity under skewed regional traffic. Issuing short-lived local quota leases backed by hierarchical parent-pool borrowing and drift-bounded periodic gossip reconciliation enforces global rate ceilings with sub-millisecond local checks.",
+      "required_proof": "Pure-Python multi-node distributed rate-limiter simulator comparing static partitioning, centralized sync, and lease-based hierarchical borrowing under regional traffic skew and packet delay, verifying bounded global overshoot, higher goodput than static splits, and zero cross-tenant starvation.",
+      "search_queries": [
+        "distributed multi tenant rate limiter local quota lease hierarchical token bucket",
+        "gossip reconciliation global rate limit bounded overshoot regional skew",
+        "hierarchical quota borrowing decentralized admission control"
+      ],
+      "score": 87
     }
   ]
 }
