@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "energy-ctrl-0008",
+  "track": "energy-ctrl",
+  "cpc": [
+    "H02J 3/14",
+    "F25B 49/02",
+    "Y02B 70/30"
+  ],
+  "title": "Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers",
+  "abstract": "Refrigerated warehouses can shift peak electricity demand by pre-cooling during low-tariff windows, yet aggressive load shedding risks product-core temperature excursions or overlapping evaporator defrost spikes. Combining a coupled air-and-product RC thermal barrier with staggered defrost-cycle mutual exclusion shifts peak load safely.",
+  "topic_score": 87,
+  "published_at_utc": "2026-12-24T08:27:43Z",
+  "published_at_ct": "2026-12-24T02:27:43-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "942ac8d89a30a76aba96c39e77ac4b8c9d006d649c5482c032aecf10ae275ca1",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-24T08:27:42Z",
+  "files": [
+    {
+      "path": "disclosures/energy-ctrl-0008/code/benchmark.py",
+      "bytes": 2454,
+      "sha256": "d54fe99606f449e511c6a6bc4696d32b623a8e0da9c3b31dd6cf1c4d1634a1c6"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0008/code/cold_storage_controller.py",
+      "bytes": 23229,
+      "sha256": "c31a4d127498c94c7208dc6f08a8ddf6c8c8811a78e8256ef88c185f22209314"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0008/code/test_cold_storage_controller.py",
+      "bytes": 4623,
+      "sha256": "069394df28c3aedaef4af2bd40560c8169a738b087f50f9180f031e0d159e92f"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0008/diagrams/architecture.svg",
+      "bytes": 9593,
+      "sha256": "ada6bc89b3add816897e542d9383c32ab7346a7cd334afd5a3f12ee0cbb0f7ea"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0008/disclosure.md",
+      "bytes": 17567,
+      "sha256": "99cc60ed444f54da37c26d9a4093a03858667d6da19055db3762d5b32d8829c4"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0008/disclosure.pdf",
+      "bytes": 406042,
+      "sha256": "3af380e753d319a3c8f8be023e9fd57978ce909c691ebbd2d60c9ed0198b853a"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0008/prior_art_report.json",
+      "bytes": 4657,
+      "sha256": "e151110b7e6931d2ffafb9aed4fb4821a4ed22f4b3baff21b93fcda43c03b33e"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0008/timestamp.tsr",
+      "bytes": 4663,
+      "sha256": "b7189967bcd72700dae66038a6b8d7d153ca5913123657e75ac36c58dcc1bc2e"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0008/timestamp_proof.json",
+      "bytes": 1265,
+      "sha256": "20319fcd1641e3921dc049d704cf9e1b6f5bf5bcbcaad4ba260f4bee210d5efb"
+    },
+    {
+      "path": "docs/disclosures/energy-ctrl-0008/index.html",
+      "bytes": 38996,
+      "sha256": "63e541f76c2663c9b996dafdb062903d19c4e522d84d7bf63725bd4c9279eb46"
+    }
+  ]
+}
