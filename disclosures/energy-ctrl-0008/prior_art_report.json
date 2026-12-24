@@ -1,0 +1,71 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "energy-ctrl-0008",
+  "track": "energy-ctrl",
+  "candidate_title": "Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers",
+  "scanned_at_utc": "2026-12-24T08:25:35Z",
+  "queries_run": [
+    "cold storage demand response thermal inertia",
+    "refrigerated warehouse defrost scheduling peak demand",
+    "cold storage pre cooling temperature control",
+    "evaporator defrost control refrigeration"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 11,
+  "max_overlap_score": 0.0509,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "europepmc",
+      "id": "10.3390/ma19234986",
+      "title": "Heat Transport Architecture Governs the Performance of Large-Area Flexible Thermoelectric Cooling",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/ma19234986",
+      "snippet": "Large-area flexible thermal management is increasingly needed for adaptive surface temperature control, wearable electronics and intelligent thermal regulation. Thermoelectric (TE) cooling-solid state, no moving parts, long-lived and fast-is a main route to such systems. Yet as TE cooling scales from localized modules to meter-scale surfaces, the performance limit shifts from the modules to the sy",
+      "overlap_score": 0.0509
+    },
+    {
+      "source": "arxiv",
+      "id": "2605.05987v2",
+      "title": "Food-Embedded Cold Energy Flows in Decentralised Solar Cold Chains",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2605.05987v2",
+      "snippet": "Reliable cold storage is needed to reduce meat loss in informal food systems, but conventional cold-chain expansion is difficult where electricity supply is weak and battery-based solar refrigeration is costly. This study develops an hourly techno-economic optimisation framework for decentralised solar-powered cold storage in interconnected open-air meat markets. Using five meat markets in Abuja, ",
+      "overlap_score": 0.0437
+    },
+    {
+      "source": "arxiv",
+      "id": "2301.08350v1",
+      "title": "A Novel Feeder-level Microgrid Unit Commitment Algorithm Considering Cold-load Pickup, Phase Balancing, and Reconfiguration",
+      "year": 2023,
+      "url": "http://arxiv.org/abs/2301.08350v1",
+      "snippet": "This paper presents a novel 2-stage microgrid unit commitment (Microgrid-UC) algorithm considering cold-load pickup (CLPU) effects, three-phase load balancing requirements, and feasible reconfiguration options. Microgrid-UC schedules the operation of switches, generators, battery energy storage systems, and demand response resources to supply 3-phase unbalanced loads in an islanded microgrid for m",
+      "overlap_score": 0.0413
+    },
+    {
+      "source": "arxiv",
+      "id": "2512.19114v1",
+      "title": "HyperLoad: A Cross-Modality Enhanced Large Language Model-Based Framework for Green Data Center Cooling Load Prediction",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2512.19114v1",
+      "snippet": "The rapid growth of artificial intelligence is exponentially escalating computational demand, inflating data center energy use and carbon emissions, and spurring rapid deployment of green data centers to relieve resource and environmental stress. Achieving sub-minute orchestration of renewables, storage, and loads, while minimizing PUE and lifecycle carbon intensity, hinges on accurate load foreca",
+      "overlap_score": 0.0384
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3390/s26196320",
+      "title": "A Scenario-Based Hardware-in-the-Loop Platform for Real-Time Road-Load Emulation on Production Micromobility Drives",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/s26196320",
+      "snippet": "Software-defined electric vehicles have reached micromobility, creating a growing need to evaluate how controller software shapes drive performance and energy use. This requires experimental platforms with quantified emulation fidelity and measurement performance. This paper presents a scenario-based hardware-in-the-loop platform combining a production e-scooter drive, a controlled magnetic partic",
+      "overlap_score": 0.0297
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
