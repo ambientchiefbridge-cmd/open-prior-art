@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **40** | Open seed topics in backlog: **14**
+Published machine-verified defensive disclosures: **41** | Open seed topics in backlog: **13**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `energy-ctrl-0008` | `energy-ctrl` | `H02J 3/14, F25B 49/02, Y02B 70/30` | 2026-12-24 | Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0008/) / [PDF](disclosures/energy-ctrl-0008/disclosure.pdf) |
 | `edge-hw-0008` | `edge-hw` | `H02P 8/12, H02P 8/32, B25J 9/16` | 2026-12-24 | Thermal-Aware Stepper-Motor Microstepping Current Regulator with Back-EMF Stall-Margin Estimation and Smooth Torque-Derating Envelope | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0008/) / [PDF](disclosures/edge-hw-0008/disclosure.pdf) |
 | `dist-data-0008` | `dist-data` | `G06F 9/50, H04L 67/1008` | 2026-12-23 | Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0008/) / [PDF](disclosures/dist-data-0008/disclosure.pdf) |
 | `crypto-verif-0008` | `crypto-verif` | `H04L 9/08, H04L 9/32` | 2026-12-23 | Threshold Quorum Attestation Aggregator with Weighted Stake-Cap Quotas and Equivocation-Slashing Evidence Receipts | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0008/) / [PDF](disclosures/crypto-verif-0008/disclosure.pdf) |
@@ -57,7 +58,6 @@ Published machine-verified defensive disclosures: **40** | Open seed topics in b
 | `ai-infra-0009` | `ai-infra` | 87 | `G06N 3/045, G06F 9/48, G06F 9/50` | Continuous-Batching Prefill-Decode Disaggregation Scheduler with TTFT-Slack Priority Preemption and KV-Fragmentation Compaction |
 | `crypto-verif-0010` | `crypto-verif` | 87 | `G06F 21/57, H04L 9/32, G06F 8/71` | Supply-Chain Build-Attestation DAG Verifier with Canonical Hermetic Input Digests and Transitive Policy-Drift Quarantine |
 | `dist-data-0010` | `dist-data` | 87 | `H04L 47/22, H04L 67/10, G06F 9/50` | Multi-Tenant Distributed Rate-Limiter with Hierarchical Token-Bucket Borrowing, Local Quota Leases, and Drift-Bounded Gossip Reconciliation |
-| `energy-ctrl-0008` | `energy-ctrl` | 87 | `H02J 3/14, F25B 49/02, Y02B 70/30` | Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers |
 | `open-bio-0008` | `open-bio` | 87 | `G16B 25/10, G16B 40/10` | Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases |
 | `ai-infra-0010` | `ai-infra` | 86 | `G06N 3/08, G06F 12/08, G06F 9/50` | Multi-Adapter LoRA Weight-Slot Cache with Request-Affinity Batch Coalescing and Bounded PCIe Swap-Thrash Hysteresis |
 | `crypto-verif-0006` | `crypto-verif` | 86 | `G06F 21/64, H04L 9/06` | Streaming Verifiable Chunked Archive Format with Incremental Root-Hash Resumption and Bit-Rot Localization |

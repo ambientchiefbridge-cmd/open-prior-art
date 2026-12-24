@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-24T08:24:14Z</updated>
+  <updated>2026-12-24T08:28:39Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0008/</id>
+    <title>energy-ctrl-0008: Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0008/"/>
+    <updated>2026-12-24T08:27:43Z</updated>
+    <summary>Refrigerated warehouses can shift peak electricity demand by pre-cooling during low-tariff windows, yet aggressive load shedding risks product-core temperature excursions or overlapping evaporator defrost spikes. Combining a coupled air-and-product RC thermal barrier with staggered defrost-cycle mutual exclusion shifts peak load safely.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0008/</id>
     <title>edge-hw-0008: Thermal-Aware Stepper-Motor Microstepping Current Regulator with Back-EMF Stall-Margin Estimation and Smooth Torque-Derating Envelope</title>
