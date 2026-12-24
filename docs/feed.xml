@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-23T08:31:00Z</updated>
+  <updated>2026-12-24T08:24:14Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0008/</id>
+    <title>edge-hw-0008: Thermal-Aware Stepper-Motor Microstepping Current Regulator with Back-EMF Stall-Margin Estimation and Smooth Torque-Derating Envelope</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0008/"/>
+    <updated>2026-12-24T08:23:07Z</updated>
+    <summary>Open-loop stepper drivers in desktop fabrication machines and laboratory stages waste power at fixed peak coil current, causing motor overheating and unexpected skipped steps under variable mechanical friction. Coupling an online winding-temperature RC observer with load-angle back-EMF stall-margin tracking dynamically scales coil current while enforcing thermal ceilings.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0008/</id>
     <title>dist-data-0008: Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis</title>
