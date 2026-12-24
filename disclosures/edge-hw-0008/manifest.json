@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "edge-hw-0008",
+  "track": "edge-hw",
+  "cpc": [
+    "H02P 8/12",
+    "H02P 8/32",
+    "B25J 9/16"
+  ],
+  "title": "Thermal-Aware Stepper-Motor Microstepping Current Regulator with Back-EMF Stall-Margin Estimation and Smooth Torque-Derating Envelope",
+  "abstract": "Open-loop stepper drivers in desktop fabrication machines and laboratory stages waste power at fixed peak coil current, causing motor overheating and unexpected skipped steps under variable mechanical friction. Coupling an online winding-temperature RC observer with load-angle back-EMF stall-margin tracking dynamically scales coil current while enforcing thermal ceilings.",
+  "topic_score": 87,
+  "published_at_utc": "2026-12-24T08:23:07Z",
+  "published_at_ct": "2026-12-24T02:23:07-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "7ec2389743a37b13c007625f48aa76b84baa4bfae9276275bc35a49a79b1be5f",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-24T08:23:04Z",
+  "files": [
+    {
+      "path": "disclosures/edge-hw-0008/code/benchmark.py",
+      "bytes": 2561,
+      "sha256": "0fb3b5c48cbedc158ad57cdacc737288f97d431f4050aae87ddbcc86c0d05f4c"
+    },
+    {
+      "path": "disclosures/edge-hw-0008/code/stepper_thermal_regulator.py",
+      "bytes": 20671,
+      "sha256": "0c8097a9a2362c91ded29cb40394397cd5fc85f6e5128abd51d5752361697cca"
+    },
+    {
+      "path": "disclosures/edge-hw-0008/code/test_stepper_thermal_regulator.py",
+      "bytes": 4229,
+      "sha256": "3fb4f6d1e93e623f7542c6205a97fb37349380e91d9bdf0f4925a3f2e692648f"
+    },
+    {
+      "path": "disclosures/edge-hw-0008/diagrams/architecture.svg",
+      "bytes": 9615,
+      "sha256": "bcd4b44ea263dc3daf9c9843b2242723839b493fa05e546e8fe544c779ebe568"
+    },
+    {
+      "path": "disclosures/edge-hw-0008/disclosure.md",
+      "bytes": 18810,
+      "sha256": "3ef585b0fefb9a5c53edd2a8c384dfb846e0db18b47f871201def41a9c2f1769"
+    },
+    {
+      "path": "disclosures/edge-hw-0008/disclosure.pdf",
+      "bytes": 431342,
+      "sha256": "ca5bd431682e806dfbaea2a82871bbf4a72240d04fe8930a41864cab146f84c5"
+    },
+    {
+      "path": "disclosures/edge-hw-0008/prior_art_report.json",
+      "bytes": 4550,
+      "sha256": "752ede3222172a18204a316a29175993329436611bb6fd505c153e1a4b7a4ec7"
+    },
+    {
+      "path": "disclosures/edge-hw-0008/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "b688b9aefa2e0d62cb9384f6487f30a5840a567c9c9b8f07770c9aa499b7cdc1"
+    },
+    {
+      "path": "disclosures/edge-hw-0008/timestamp_proof.json",
+      "bytes": 1268,
+      "sha256": "ca7715b5758ddc011f9d1fe1605ad0f3f6e26629d5db117dc3c3771cae1af378"
+    },
+    {
+      "path": "docs/disclosures/edge-hw-0008/index.html",
+      "bytes": 41109,
+      "sha256": "a10f04d778acd819b670b2dbac358f29979a828c0bbbe5e8074e435091407cb1"
+    }
+  ]
+}

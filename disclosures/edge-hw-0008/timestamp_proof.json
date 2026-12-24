@@ -1,0 +1,21 @@
+{
+  "schema": "open-prior-art-rfc3161.v1",
+  "tsa_url": "https://freetsa.org/tsr",
+  "hash_algorithm": "sha256",
+  "payload_sha256": "7ec2389743a37b13c007625f48aa76b84baa4bfae9276275bc35a49a79b1be5f",
+  "nonce_hex": "68911d308c541c20",
+  "requested_at_utc": "2026-12-24T08:23:04Z",
+  "tsr_file": "timestamp.tsr",
+  "tsr_bytes": 4662,
+  "tsr_sha256": "b688b9aefa2e0d62cb9384f6487f30a5840a567c9c9b8f07770c9aa499b7cdc1",
+  "included_files": {
+    "code/benchmark.py": "0fb3b5c48cbedc158ad57cdacc737288f97d431f4050aae87ddbcc86c0d05f4c",
+    "code/stepper_thermal_regulator.py": "0c8097a9a2362c91ded29cb40394397cd5fc85f6e5128abd51d5752361697cca",
+    "code/test_stepper_thermal_regulator.py": "3fb4f6d1e93e623f7542c6205a97fb37349380e91d9bdf0f4925a3f2e692648f",
+    "diagrams/architecture.svg": "bcd4b44ea263dc3daf9c9843b2242723839b493fa05e546e8fe544c779ebe568",
+    "disclosure.md": "3ef585b0fefb9a5c53edd2a8c384dfb846e0db18b47f871201def41a9c2f1769",
+    "disclosure.pdf": "ca5bd431682e806dfbaea2a82871bbf4a72240d04fe8930a41864cab146f84c5",
+    "prior_art_report.json": "752ede3222172a18204a316a29175993329436611bb6fd505c153e1a4b7a4ec7"
+  },
+  "openssl_reply_summary": "Status: Granted. | Hash Algorithm: sha256 | Message data: | Time stamp: Dec 24 08:23:04.45 2026 GMT"
+}

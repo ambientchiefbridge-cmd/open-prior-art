@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "edge-hw-0008",
+  "track": "edge-hw",
+  "candidate_title": "Thermal-Aware Stepper-Motor Microstepping Current Regulator with Back-EMF Stall-Margin Estimation and Smooth Torque-Derating Envelope",
+  "scanned_at_utc": "2026-12-24T08:21:45Z",
+  "queries_run": [
+    "stepper motor current control back EMF",
+    "stepper motor stall detection load angle",
+    "motor winding temperature thermal observer derating",
+    "microstepping stepper motor control"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 13,
+  "max_overlap_score": 0.0394,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2511.09456v1",
+      "title": "Modular multi-axis stepper motor driver with remote control for use in microscopy",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2511.09456v1",
+      "snippet": "Mechanical translation of samples along several axes is often required in microscopy, and automated positioning requires motorizing the translation stages. Stepper motors are commonly employed but require specialized driver electronics for reliable operation. Here we describe a low-cost, open-source controller design that drives several stepper motors and implements important safety features, such",
+      "overlap_score": 0.0394
+    },
+    {
+      "source": "arxiv",
+      "id": "2306.17626v1",
+      "title": "Design of Induction Machines using Reinforcement Learning",
+      "year": 2023,
+      "url": "http://arxiv.org/abs/2306.17626v1",
+      "snippet": "The design of induction machine is a challenging task due to different electromagnetic and thermal constraints. Quick estimation of machine's dimensions is important in the sales tool to provide quick quotations to customers based on specific requirements. The key part of this process is to select different design parameters like length, diameter, tooth tip height and winding turns to achieve cert",
+      "overlap_score": 0.0369
+    },
+    {
+      "source": "arxiv",
+      "id": "2106.02116v3",
+      "title": "Rotor Thermal Monitoring Scheme for Direct-Torque-Controlled Interior Permanent Magnet Synchronous Machines via High-Frequency Rotating Flux or Torque Injection",
+      "year": 2021,
+      "url": "http://arxiv.org/abs/2106.02116v3",
+      "snippet": "Interior permanent magnet synchronous machine drives are widely employed in electric traction systems and various industrial processes. However, prolonged exposure to high temperatures while operating can demagnetize the permanent magnets to the point of irreversible demagnetization. In addition, direct measurements with infrared sensors or contact-type sensors with wireless communication can be e",
+      "overlap_score": 0.0356
+    },
+    {
+      "source": "arxiv",
+      "id": "0111071v1",
+      "title": "Precision geometric parameter gage for synchrotron radiation",
+      "year": 2001,
+      "url": "http://arxiv.org/abs/physics/0111071v1",
+      "snippet": "This article includes the description of the geometric parameter gage device prototype for synchrotron radiation of HERA collider (DESY). The system construction which capable to measure photo current, caused by such a radiation in a refractory metal, described here. The system component parts are: measuring heads and photo current measuring electronics designed by IHEP, stepper motor by Vacuum Ge",
+      "overlap_score": 0.0318
+    },
+    {
+      "source": "arxiv",
+      "id": "2412.01679v1",
+      "title": "Optimisation and Loss Analyses of Pulsed Field Magnetisation in a Superconducting Motor with Cryocooled Iron Cores",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2412.01679v1",
+      "snippet": "A 2D electromagnetic-thermal coupled numerical model has been developed using the finite element method and validated against experimental data to investigate a superconducting machine featuring high-temperature superconducting (HTS) tape stacks and cryocooled iron cores. The HTS stacks are transformed into trapped field stacks (TFSs) through pulsed field magnetisation (PFM), generating rotor fiel",
+      "overlap_score": 0.0275
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
