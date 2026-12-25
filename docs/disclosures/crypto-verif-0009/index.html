@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>crypto-verif-0009 - Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation</title>
+<meta name="citation_title" content="Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-25">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0009/disclosure.pdf">
+<meta name="citation_keywords" content="crypto-verif, defensive publication, prior art, H04L 9/32, G06F 21/64, G06F 21/62">
+<meta name="DC.identifier" content="crypto-verif-0009">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Compliance-bound append-only transparency logs face a structural conflict between immutable hash-chain auditability and mandatory record expiration because deleting historical payloads breaks root hashes while retaining raw payloads violates retention ceilings. Separating salted payload leaves and p">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "crypto-verif-0009", "headline": "Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation", "description": "Compliance-bound append-only transparency logs face a structural conflict between immutable hash-chain auditability and mandatory record expiration because deleting historical payloads breaks root hashes while retaining raw payloads violates retention ceilings. Separating salted payload leaves and per-epoch encryption keys from a structural commitment tree with signed cryptographic erasure tombstones preserves O(log N) inclusion proofs for surviving records and verifiable proof-of-erasure for expired entries.", "datePublished": "2026-12-25", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "crypto-verif, defensive publication, prior art, H04L 9/32, G06F 21/64, G06F 21/62", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0009/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0009/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>crypto-verif-0009</code></td><th>Publication Date (UTC)</th><td>2026-12-25</td></tr>
+    <tr><th>Domain Track</th><td><code>crypto-verif</code></td><th>CPC Classifications</th><td>H04L 9/32, G06F 21/64, G06F 21/62</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>fdd13b774dd955557ba54123ce33adc8ab7a7757927c36cab0dc59c797b5cf1e</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation</h1>
+<p><strong>Disclosure ID:</strong> <code>crypto-verif-0009</code> <strong>Domain Track:</strong> <code>crypto-verif</code> <strong>CPC Classifications:</strong> <code>H04L 9/32</code>, <code>G06F 21/64</code>, <code>G06F 21/62</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Append-only audit and transparency logs must satisfy two conflicting operational rules: historical Merkle roots must stay verifiable indefinitely so auditors can prove that surviving events were never rewritten, while expired payloads must be deleted after their retention period expires. Simple designs fail on one requirement or the other:</p>
+<ol><li><strong>Naive Immutable Retention (<code>naive_immutable_log</code>):</strong> Retaining every raw payload, salt, and leaf record keeps all Merkle roots valid, yet violates retention ceilings and bloats storage linearly forever. Over a <code>4,096</code>-record, <code>16</code>-epoch benchmark (<code>512–1,024 B</code> synthetic system-audit payloads, <code>75%</code> expired, <code>seed = 20261225</code>), <code>naive_immutable_log</code> consumes <code>3,568,822 B</code> after <code>75%</code> of records have expired.</li><li><strong>Destructive Tree Rebuild (<code>naive_rebuild_log</code>):</strong> Deleting expired records and rebuilding a fresh Merkle tree over surviving leaves cuts storage to <code>990,229 B</code> (<code>0.83 ms</code>), yet invalidates every previously published Merkle root (<code>naive_rebuild_preserves_root = False</code>), breaking all prior inclusion proofs and preventing independent verification that un-expired records were not silently modified during compaction.</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, scanned <code>2026-12-25T08:25:52Z</code>) screened <code>13</code> unique indexed references across OpenAlex and arXiv (<code>source_status.openalex = "ok"</code>, <code>source_status.arxiv = "ok"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>). It returned <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.0561</code> against a duplicate threshold of <code>0.75</code>. None of the five closest retrieved references combines salted payload leaf separation, per-epoch Encrypt-then-MAC key shredding, epoch-boundary-constrained RFC 6962 power-of-2 subtree folding into constant-size anchors, and chained signed erasure receipts that keep both current and historical Merkle roots intact:</p>
+<ul><li><em>Chameleon Signatures for Patient Privacy: Balancing Immutable Audit Trails with the Right to Erasure in Medical Data Provenance</em> (OpenAlex, 2023, <a href="https://doi.org/10.5281/zenodo.19202245">https://doi.org/10.5281/zenodo.19202245</a>, overlap <code>0.0561</code>) relies on chameleon hash trapdoor rewriting rather than standard SHA-256 RFC 6962 trees with immutable roots, salted commitments, key shredding, and folded range-erasure anchors.</li><li><em>On Immutable Memory Systems for Artificial Agents: A Blockchain-Indexed Automata-Theoretic Framework Using ECDH-Keyed Merkle Chains</em> (arXiv, 2025, <a href="http://arxiv.org/abs/2506.13246v1">http://arxiv.org/abs/2506.13246v1</a>, overlap <code>0.0392</code>) addresses immutable ECDH-keyed memory chains for software agents without retention-driven payload deletion, erasure tombstones, or subtree folding.</li><li><em>Aegon: Auditable AI Content Access with Ledger-Bound Tokens and Hardware-Attested Mobile Receipts</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2604.06693v1">http://arxiv.org/abs/2604.06693v1</a>, overlap <code>0.0387</code>) records tamper-evident licensing transactions using ledger-bound tokens and hardware receipts rather than verifiable post-expiration compaction of Merkle audit trees.</li><li><em>The Muted Self: Communal Social Erasure as Real-Time Baseline Erosion</em> (OpenAlex, 2026, <a href="https://doi.org/10.17605/osf.io/eg8t4">https://doi.org/10.17605/osf.io/eg8t4</a>, overlap <code>0.0245</code>) is a non-computational OSF conceptual registration unrelated to cryptographic log compaction or hash-tree proofs.</li><li><em>Retrieval Lost to Time: A Typology of Structural Erasure in Intellectual and Political Memory</em> (OpenAlex, 2025, <a href="https://doi.org/10.33774/apsa-2025-79cd6">https://doi.org/10.33774/apsa-2025-79cd6</a>, overlap <code>0.0239</code>) is a humanities typology paper unrelated to verifiable storage engines or cryptographic erasure proofs.</li></ul>
+<p>This disclosure specifies, implements, and benchmarks <code>retention_compactor.py</code>, a pure Python standard-library log compactor that uses only SHA-256, HMAC-SHA256, and HKDF-SHA256. On the epoch-aligned <code>4,096</code>-record benchmark (<code>seed = 20261225</code>), it cuts storage from <code>3,845,633 B</code> (pre-compaction) and <code>3,568,822 B</code> (<code>naive_immutable_log</code>) to <strong><code>975,735 B</code></strong> (<code>-74.63%</code> vs pre-compaction, <code>-72.66%</code> vs <code>naive_immutable_log</code>, and <code>-1.46%</code> smaller than <code>naive_rebuild_log</code>) while preserving <code>100%</code> of current and historical Merkle roots, verifying surviving inclusion proofs in <code>12.0</code> hashes (<code>16.31 us</code>), and verifying folded-subtree erasure proofs in <code>22.87 us</code>.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0f172a">Verifiable Audit-Log Retention Compactor &amp; Cryptographic Erasure</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.0" fill="#475569">Disclosure ID: crypto-verif-0009 | Epoch-Bounded Subtree Folding, Salted Leaves | CPC: H04L 9/32, G06F 21/64, G06F 21/62</text>
+
+  <!-- Left Panel: Ingestion & Salted Commitment Separation -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#1e3a8a">1. Salted Ingestion &amp; Epoch Keys</text>
+
+  <rect x="46" y="116" width="250" height="82" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">HKDF Per-Epoch Key Schedule</text>
+  <text x="171" y="154" text-anchor="middle" font-size="8.9" fill="#334155">K_enc[e], K_salt[e] from master secret</text>
+  <text x="171" y="170" text-anchor="middle" font-size="8.8" fill="#1d4ed8">SHA-256-CTR + HMAC-SHA256 (EtM)</text>
+  <text x="171" y="186" text-anchor="middle" font-size="8.6" fill="#475569">key_fp[e] logged in EpochCheckpoint</text>
+
+  <rect x="46" y="210" width="250" height="80" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="231" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Domain-Separated Leaf Hash</text>
+  <text x="171" y="248" text-anchor="middle" font-size="8.8" fill="#334155">meta = H(0x10 || canon(i, e, exp, type, len))</text>
+  <text x="171" y="264" text-anchor="middle" font-size="8.8" fill="#1d4ed8">pcom = H(0x11 || salt_i || payload)</text>
+  <text x="171" y="280" text-anchor="middle" font-size="8.8" fill="#1e293b">leaf = H(0x00 || meta || pcom)</text>
+
+  <rect x="46" y="302" width="250" height="50" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#1e3a8a">RFC 6962 Structural Tree</text>
+  <text x="171" y="339" text-anchor="middle" font-size="8.6" fill="#1e293b">node = H(0x01 || L || R) | root invariant</text>
+
+  <!-- Center Panel: Compaction & Epoch-Bounded Folding -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#9a3412">2. Retention Compaction</text>
+
+  <rect x="364" y="116" width="252" height="90" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Key Shredding &amp; Payload Wipe</text>
+  <text x="490" y="155" text-anchor="middle" font-size="8.9" fill="#334155">Delete ciphertext, tag, and salt_i</text>
+  <text x="490" y="171" text-anchor="middle" font-size="8.9" fill="#9a3412">Drop K_enc[e], K_salt[e] if all exp &lt;= now</text>
+  <text x="490" y="187" text-anchor="middle" font-size="8.6" fill="#475569">key_fp[e] absent from next checkpoint</text>
+  <text x="490" y="200" text-anchor="middle" font-size="8.5" fill="#166534">Unique salts block dictionary guessing</text>
+
+  <rect x="364" y="218" width="252" height="134" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="240" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#7c2d12">Power-of-2 Subtree Folding</text>
+  <text x="490" y="258" text-anchor="middle" font-size="8.8" fill="#1e293b">Aligned [start, end), len = 2^h, start%2^h=0</text>
+  <text x="490" y="274" text-anchor="middle" font-size="8.8" fill="#9a3412">Guard: never straddle checkpoint boundary</text>
+  <text x="490" y="294" text-anchor="middle" font-size="8.8" fill="#166534">Fully erased block -&gt; 80 B SubtreeAnchor</text>
+  <text x="490" y="310" text-anchor="middle" font-size="8.7" fill="#334155">Partial block -&gt; 176 B signed Tombstone</text>
+  <text x="490" y="328" text-anchor="middle" font-size="8.6" fill="#475569">Re-folds automatically once peers expire</text>
+  <text x="490" y="343" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Chained signed EpochErasureReceipt</text>
+
+  <!-- Right Panel: Verification Proofs -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#14532d">3. Offline Verification Proofs</text>
+
+  <rect x="684" y="116" width="250" height="82" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Surviving Inclusion Proof</text>
+  <text x="809" y="155" text-anchor="middle" font-size="8.9" fill="#166534">Exact O(log N) sibling path (12 hashes)</text>
+  <text x="809" y="171" text-anchor="middle" font-size="8.8" fill="#334155">Uses folded subtree_root as sibling</text>
+  <text x="809" y="187" text-anchor="middle" font-size="8.6" fill="#475569">Verify: 16.31 us (aligned) / 34.59 us (mix)</text>
+
+  <rect x="684" y="210" width="250" height="80" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="231" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Proof-of-Erasure Validation</text>
+  <text x="809" y="248" text-anchor="middle" font-size="8.8" fill="#14532d">Checks MACs, receipt chain, exp &lt;= now</text>
+  <text x="809" y="264" text-anchor="middle" font-size="8.8" fill="#334155">Verifies anchor/leaf path + key absent</text>
+  <text x="809" y="280" text-anchor="middle" font-size="8.6" fill="#475569">Verify: 22.87 us (fold) / 231.68 us (tomb)</text>
+
+  <rect x="684" y="302" width="250" height="50" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#14532d">Guaranteed Invariants</text>
+  <text x="809" y="339" text-anchor="middle" font-size="8.6" fill="#166534">100% current + historical roots intact</text>
+
+  <!-- Signal Flow Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 490 352 L 490 384 L 809 384 L 809 354" fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="650" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">EpochCheckpoint chains merkle_root, erasure_chain_head, and active_key_fingerprints</text>
+
+  <!-- Bottom Benchmark Summary Strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="435" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#0f172a">4,096-Record Retention Benchmark (16 epochs x 256, 75% expired, 512-1,024 B payloads)</text>
+
+  <rect x="46" y="447" width="214" height="55" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="153" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#991b1b">naive_immutable_log</text>
+  <text x="153" y="480" text-anchor="middle" font-size="8.6" fill="#7f1d1d">Size: 3,568,822 B (aligned)</text>
+  <text x="153" y="494" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Violates retention | Root: intact</text>
+
+  <rect x="272" y="447" width="214" height="55" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="379" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#92400e">naive_rebuild_log</text>
+  <text x="379" y="480" text-anchor="middle" font-size="8.6" fill="#78350f">Size: 990,229 B | 0.83 ms</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.5" fill="#78350f">Breaks ALL prior roots (False)</text>
+
+  <rect x="498" y="447" width="214" height="55" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="605" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#1e3a8a">compactor (mixed TTL)</text>
+  <text x="605" y="480" text-anchor="middle" font-size="8.6" fill="#1e3a8a">1,256,270 B (-64.88% vs immut.)</text>
+  <text x="605" y="494" text-anchor="middle" font-size="8.5" fill="#1e3a8a">1024 tomb. + 1024 anch. | Root OK</text>
+
+  <rect x="724" y="447" width="210" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="829" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#14532d">compactor (epoch aligned)</text>
+  <text x="829" y="480" text-anchor="middle" font-size="8.6" fill="#14532d">975,735 B (-72.66% vs immut.)</text>
+  <text x="829" y="494" text-anchor="middle" font-size="8.5" fill="#166534">0 tomb. + 12 anch. | 8.07 ms</text>
+</svg><figcaption>Verifiable Audit-Log Retention Compactor Architecture</figcaption></figure>
+<p><code>RetentionAuditLog</code> separates cryptographic payload confidentiality from structural tree integrity using three coordinated components implemented strictly with the Python standard library:</p>
+<ol><li><strong>Per-Epoch HKDF Key Schedule and Salted Commitment Separation (<code>_ensure_epoch_keys</code>, <code>append</code>):</strong> Each epoch <code>e</code> derives two independent 32-byte keys from <code>master_secret</code> using HKDF-SHA256 (<code>K_enc[e]</code> for payload encryption and <code>K_salt[e]</code> for deterministic per-entry salt derivation). Each appended event computes a unique 32-byte salt <code>salt_i = HMAC-SHA256(K_salt[e], "salt:" || uint64(i))</code>, a salted payload commitment <code>pcom_i = SHA-256(0x11 || salt_i || payload)</code>, a canonical metadata digest <code>meta_i = SHA-256(0x10 || canon_json(i, e, exp, type, len))</code>, and a domain-separated leaf digest <code>leaf_i = SHA-256(0x00 || meta_i || pcom_i)</code>. Payloads are stored encrypted via SHA-256-CTR with an Encrypt-then-MAC <code>HMAC-SHA256</code> authentication tag bound to <code>meta_i</code>. Deleting <code>salt_i</code> and <code>K_salt[e]</code> blocks offline dictionary guessing against <code>pcom_i</code> even for identical repeated payloads.</li><li><strong>Epoch-Boundary-Constrained Power-of-2 Subtree Folding (<code>compact_expired</code>, <code>_collect_maximal_fold_ranges</code>):</strong> On compaction as of <code>eff_epoch</code>, expired live records (<code>expires_at_epoch &lt;= eff_epoch</code>) are removed and their ciphertexts, tags, and salts discarded. For any epoch whose maximum expiry is at or before <code>eff_epoch</code>, <code>K_enc[e]</code> and <code>K_salt[e]</code> are popped from <code>_epoch_keys</code>, and the one-way fingerprint <code>key_fp[e] = SHA-256("key-fp-v1:" || K_enc[e])</code> is recorded in <code>_shredded_fps</code> so subsequent checkpoints prove key absence. The compactor then walks the RFC 6962 binary tree decomposition over <code>[0, tree_size)</code> and collapses every maximal aligned power-of-2 span <code>[start, end)</code> (<code>end - start = 2^h</code>, <code>start % 2^h == 0</code>) whose leaves are all erased <strong>and</strong> that does not strictly straddle any sealed checkpoint boundary <code>b</code> (<code>start &lt; b &lt; end</code>). Each collapsed block becomes one <code>80 B</code> <code>PrunedSubtreeAnchor</code>, replacing all subsumed tombstones and child anchors. Un-folded individually expired leaves remain <code>176 B</code> signed <code>ErasureTombstone</code> records until their siblings expire, at which point the next compaction coalesces the full aligned range automatically.</li><li><strong>Chained Signed Receipts, Checkpoints, and Dual-Mode Proof Verification (<code>seal_epoch</code>, <code>prove_inclusion</code>, <code>prove_erasure</code>, <code>verify_erasure_proof</code>):</strong> Every compaction emits an <code>EpochErasureReceipt</code> chaining <code>prev_receipt_hash</code>, shredded epoch fingerprints, un-folded erased leaf indices, and folded <code>[start, end)</code> ranges under <code>HMAC-SHA256</code>. Every <code>seal_epoch()</code> call emits an <code>EpochCheckpoint</code> chaining <code>prev_checkpoint_hash</code>, <code>tree_size</code>, <code>merkle_root</code>, <code>erasure_chain_head</code>, and <code>active_key_fingerprints</code>. Because no folded anchor ever crosses a checkpoint boundary or contains a surviving leaf, both current and historical Merkle roots stay bit-for-bit identical and provable in <code>O(log N)</code> hashes.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Domain-Separated Hashing and RFC 6962 Decomposition</h3>
+<p>Every hash primitive carries an explicit single-byte domain tag to prevent second-preimage ambiguity across metadata, payloads, leaves, and internal nodes:</p>
+<pre><code>meta_i     = SHA256(0x10 || canonical_json({"e": e, "exp": exp, "i": i, "len": L, "t": type}))
+pcom_i     = SHA256(0x11 || salt_i || payload_i)          # 32-byte unique salt_i per entry
+leaf_i     = SHA256(0x00 || meta_i || pcom_i)
+node(A, B) = SHA256(0x01 || A || B)
+
+# RFC 6962 split for [start, end) with span = end - start &gt;= 2:
+k          = 1 &lt;&lt; ((span - 1).bit_length() - 1)           # largest power of 2 &lt; span
+root(s, e) = node(root(s, s + k), root(s + k, e))</code></pre>
+<p>When a compaction collapses an aligned power-of-2 block <code>[s, e)</code> with no straddling checkpoint boundary <code>b in (s, e)</code>, its stored <code>PrunedSubtreeAnchor</code> caches <code>subtree_root = root(s, e)</code>. Every subsequent call to <code>prove_inclusion(x)</code> for a surviving leaf <code>x</code> outside <code>[s, e)</code> reads <code>subtree_root</code> directly in <code>O(1)</code> time as its sibling hash without touching any deleted leaf inside <code>[s, e)</code>.</p>
+<h3>Standalone Proof-of-Erasure Validation</h3>
+<p><code>verify_erasure_proof(proof, checkpoint, verify_mac_key)</code> runs five deterministic checks offline with zero access to the live log:</p>
+<ol><li>Recomputes <code>checkpoint_hash</code> and validates <code>checkpoint_mac</code> under <code>verify_mac_key</code>.</li><li>Walks <code>proof.receipt_chain_tail</code> validating every <code>prev_receipt_hash</code> link, receipt hash, and <code>receipt_mac</code>, confirming the chain terminates at <code>checkpoint.erasure_chain_head</code> and contains <code>proof.receipt</code>.</li><li>Rejects premature erasure (<code>proof.erased_at_epoch &lt; proof.expires_at_epoch</code>).</li><li>When <code>epoch_key_shredded</code> is <code>True</code>, asserts <code>epoch_key_fingerprint</code> is present in <code>proof.receipt.shredded_key_fingerprints</code> and absent from <code>checkpoint.active_key_fingerprints</code>.</li><li>In <code>tombstone</code> mode, checks the tombstone MAC, leaf digest equality, membership in <code>receipt.erased_leaf_indices</code>, and RFC 6962 inclusion proof against <code>checkpoint.merkle_root</code>. In <code>folded_subtree</code> mode, checks <code>anc.start &lt;= proof.index &lt; anc.end</code>, <code>anc.erased_at_epoch &gt;= anc.max_expires_at_epoch</code>, range membership in <code>receipt.folded_ranges</code>, and RFC 6962 subtree range path against <code>checkpoint.merkle_root</code>.</li></ol>
+<h3>Serialized Record Structures and Defaults</h3>
+<table class="body"><thead><tr><th>Artifact / Parameter</th><th>Size / Default</th><th>Role</th></tr></thead><tbody><tr><td><code>LiveRecord</code></td><td><code>156 B + len(type) + len(ct)</code></td><td>Encrypted payload, tag, salt, hashes, TTL metadata</td></tr><tr><td><code>ErasureTombstone</code></td><td><code>176 B</code> fixed</td><td>Individual erased un-folded leaf proof record</td></tr><tr><td><code>PrunedSubtreeAnchor</code></td><td><code>80 B</code> fixed</td><td>Folded aligned <code>[start, end)</code> range replacing <code>2^h</code> leaves</td></tr><tr><td><code>EpochErasureReceipt</code></td><td><code>len(body) + 64 B</code></td><td>Chained signed record of one compaction batch</td></tr><tr><td><code>EpochCheckpoint</code></td><td><code>len(body) + 64 B</code></td><td>Chained signed root, erasure head, active key list</td></tr><tr><td><code>master_secret</code> / <code>signing_key</code></td><td><code>&gt;= 16 B</code> (<code>32 B</code> used)</td><td>HKDF root secret and HMAC signing key</td></tr><tr><td><code>ttl_epochs</code></td><td><code>&gt;= 1</code></td><td>Retention horizon (<code>expires_at_epoch = epoch + ttl</code>)</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p><code>generate_synthetic_workload</code> generates <code>4,096</code> synthetic audit events across <code>16</code> epochs (<code>256</code> events per epoch) with random payload sizes in <code>[512, 1024]</code> bytes across four generic event types (<code>config_update</code>, <code>artifact_release</code>, <code>job_dispatch</code>, <code>telemetry_flush</code>). In <code>epoch_aligned_75pct_expired</code> (<code>seed = 20261225</code>), epochs <code>0..11</code> (<code>3,072</code> records, <code>75%</code>) expire by epoch <code>16</code> while epochs <code>12..15</code> (<code>1,024</code> records) survive. In <code>mixed_ttl_partial_subtrees</code> (<code>seed = 20261226</code>), <code>75%</code> of entries inside every epoch expire immediately (<code>ttl = 1</code>) while <code>25%</code> (<code>j % 4 == 0</code>) survive (<code>ttl = 20</code>), preventing full-epoch key shredding and stressing partial-subtree tombstones.</p>
+<p>Running <code>python -B disclosures/crypto-verif-0009/code/benchmark.py</code> produced:</p>
+<table class="body"><thead><tr><th>Scenario / Metric</th><th><code>epoch_aligned_75pct_expired</code></th><th><code>mixed_ttl_partial_subtrees</code></th></tr></thead><tbody><tr><td>Total / Expired / Surviving Records</td><td><code>4,096</code> / <code>3,072</code> / <code>1,024</code></td><td><code>4,096</code> / <code>3,072</code> / <code>1,024</code></td></tr><tr><td>Pre-Compaction Bytes</td><td><code>3,845,633 B</code></td><td><code>3,853,484 B</code></td></tr><tr><td><code>naive_immutable_log</code> Bytes</td><td><code>3,568,822 B</code></td><td><code>3,576,673 B</code></td></tr><tr><td><code>naive_rebuild_log</code> Bytes (Breaks Roots)</td><td><code>990,229 B</code></td><td><code>992,394 B</code></td></tr><tr><td>Compactor Post-Compact Bytes</td><td><code>975,735 B</code></td><td><code>1,256,270 B</code></td></tr><tr><td>Reduction vs Pre-Compact / Immutable</td><td><code>-74.63%</code> / <code>-72.66%</code></td><td><code>-67.40%</code> / <code>-64.88%</code></td></tr><tr><td>Overhead vs <code>naive_rebuild_log</code></td><td><code>-1.46%</code> (smaller)</td><td><code>+26.59%</code></td></tr><tr><td>Root &amp; Historical Roots Preserved</td><td><code>True</code> / <code>True</code></td><td><code>True</code> / <code>True</code></td></tr><tr><td><code>naive_rebuild_log</code> Root Preserved</td><td><code>False</code></td><td><code>False</code></td></tr><tr><td>Compaction Time / Naive Rebuild Time</td><td><code>8.07 ms</code> / <code>0.83 ms</code></td><td><code>183.87 ms</code> / <code>1.26 ms</code></td></tr><tr><td>Avg Inclusion Proof Hashes / Verify</td><td><code>12.0</code> / <code>16.31 us</code></td><td><code>12.0</code> / <code>34.59 us</code></td></tr><tr><td>Avg Erasure Proof Verify (<code>100</code> sampled)</td><td><code>22.87 us</code> (<code>folded_subtree</code>)</td><td><code>231.68 us</code> (<code>tombstone</code>)</td></tr><tr><td>Post-Compact Live / Tomb. / Anchors / Keys</td><td><code>1,024</code> / <code>0</code> / <code>12</code> / <code>4</code></td><td><code>1,024</code> / <code>1,024</code> / <code>1,024</code> / <code>16</code></td></tr></tbody></table>
+<p>Two structural behaviors explain the contrast between scenarios. In <code>epoch_aligned_75pct_expired</code>, folding eliminates all <code>3,072</code> expired leaves into just <code>12</code> anchors (<code>960 B</code>), <code>0</code> tombstones, <code>1</code> receipt (<code>1,231 B</code>), and <code>4</code> active epoch keys (<code>256 B</code>), yielding a total footprint <code>1.46%</code> smaller than <code>naive_rebuild_log</code> (which stores a flat <code>32 B</code> leaf array alongside live records) while preserving every historical root. In <code>mixed_ttl_partial_subtrees</code>, every <code>4</code>-leaf stride contains <code>1</code> surviving record (<code>j % 4 == 0</code>), so folding stops at <code>1,024</code> aligned size-2 pair anchors <code>[4k+2, 4k+4)</code> plus <code>1,024</code> individual tombstones at <code>4k+1</code> (<code>180,224 B</code>), holding <code>26.59%</code> overhead relative to root-breaking rebuilds while still cutting <code>64.88%</code> versus immutable retention and maintaining <code>12.0</code>-hash proofs.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Coalescing Across Partial Epochs Once Peers Expire:</strong> If leaves <code>0..4</code> expire while <code>5..7</code> remain live inside a sealed boundary at <code>8</code>, compaction folds <code>[0, 4)</code> and keeps <code>4</code> as a signed tombstone. Once <code>5..7</code> expire later, the next compaction automatically coalesces <code>[0, 4)</code>, tombstone <code>4</code>, and <code>5..7</code> into a single <code>[0, 8)</code> anchor while keeping prior checkpoints unchanged.</li><li><strong>Boundary-Straddling Fold Prevention:</strong> Because <code>_collect_maximal_fold_ranges</code> forbids folding any <code>[start, end)</code> containing a sealed <code>checkpoint.tree_size</code> strictly between <code>start</code> and <code>end</code>, proofs generated against historical checkpoints never lose required internal split nodes.</li><li><strong>Identical Payload Dictionary Attacks:</strong> Two appends carrying the exact byte payload <code>b"identical-event-payload"</code> produce distinct <code>salt</code>, <code>payload_commit</code>, and <code>leaf_hash</code> values, preventing correlation across records or brute-force dictionary probes after salt deletion.</li><li><strong>Tamper, Premature Erasure, and Key-Mismatch Detection:</strong> Modifying one hex byte in an inclusion sibling hash fails <code>verify_inclusion_proof</code>; backdating <code>erased_at_epoch</code> below <code>expires_at_epoch</code> fails <code>verify_erasure_proof</code>; supplying a different verification key rejects checkpoint, receipt, and tombstone MACs.</li><li><strong>Symmetric MAC Key Scope Limitation:</strong> The reference implementation uses <code>HMAC-SHA256</code> with a shared <code>signing_key</code> to stay strictly within the Python standard library. Production deployments requiring third-party non-repudiation should substitute an asymmetric signature scheme (such as Ed25519) for <code>checkpoint_mac</code>, <code>receipt_mac</code>, and <code>tombstone_mac</code>, keeping all tree, salt, and anchor logic unchanged.</li><li><strong>Single-Entry and Validation Guards:</strong> Single-leaf logs emit empty <code>steps = ()</code> inclusion proofs and verify cleanly before and after tombstone erasure. Constructors reject secrets shorter than <code>16 B</code>, negative <code>start_epoch</code>, non-positive <code>ttl_epochs</code>, and backward <code>as_of_epoch</code> calls via <code>ValueError</code>.</li></ol>
+<h2>Verification Summary</h2>
+<p>All tests and benchmarks executed locally on Python <code>3.14.3</code> using strictly the Python standard library (zero third-party dependencies):</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/crypto-verif-0009/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 0.051s -- OK</code></strong>, verifying:</li><li><code>test_append_decrypt_checkpoint_and_inclusion_roundtrip</code> (<code>19</code>-leaf non-power-of-2 RFC 6962 parity, <code>&lt;= 5</code>-hash proofs)</li><li><code>test_epoch_erasure_preserves_roots_and_shreds_keys</code> (root invariance across all historical checkpoints, <code>KeyError</code> on erased read, shredded keys, folded-subtree erasure proofs)</li><li><code>test_mixed_ttl_tombstones_fold_once_remaining_entries_expire</code> (<code>[0, 4)</code> folded + tombstone <code>4</code> initially, automatic coalescing to <code>[0, 8)</code> once peers expire)</li><li><code>test_tamper_premature_erasure_and_salted_commit_uniqueness</code> (distinct salted digests for identical payloads, rejected flipped sibling hash, rejected premature erasure, rejected wrong MAC key)</li><li><code>test_storage_reduction_exceeds_sixty_percent</code> (<code>&gt; 65%</code> reduction with <code>0</code> tombstones, <code>6</code> anchors, <code>2</code> active epoch keys)</li><li><code>test_single_entry_edge_case_and_input_validation</code> (1-leaf proof, tombstone erasure, <code>ValueError</code> guards)</li><li><code>python -B disclosures/crypto-verif-0009/code/benchmark.py</code>: verified exact metrics tabulated above for both <code>epoch_aligned_75pct_expired</code> (<code>seed = 20261225</code>) and <code>mixed_ttl_partial_subtrees</code> (<code>seed = 20261226</code>).</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): confirms isolated <code>unittest</code> execution, <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG integrity, safety/exclusion scans, multi-page PDF integrity, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 entries in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, cryptographic benchmark measurement, and cited reference URL was executed and verified locally against the committed bundle files before publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0009/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0009/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/crypto-verif-0009/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/crypto-verif-0009/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

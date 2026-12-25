@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0f172a">Verifiable Audit-Log Retention Compactor &amp; Cryptographic Erasure</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.0" fill="#475569">Disclosure ID: crypto-verif-0009 | Epoch-Bounded Subtree Folding, Salted Leaves | CPC: H04L 9/32, G06F 21/64, G06F 21/62</text>
+
+  <!-- Left Panel: Ingestion & Salted Commitment Separation -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#1e3a8a">1. Salted Ingestion &amp; Epoch Keys</text>
+
+  <rect x="46" y="116" width="250" height="82" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">HKDF Per-Epoch Key Schedule</text>
+  <text x="171" y="154" text-anchor="middle" font-size="8.9" fill="#334155">K_enc[e], K_salt[e] from master secret</text>
+  <text x="171" y="170" text-anchor="middle" font-size="8.8" fill="#1d4ed8">SHA-256-CTR + HMAC-SHA256 (EtM)</text>
+  <text x="171" y="186" text-anchor="middle" font-size="8.6" fill="#475569">key_fp[e] logged in EpochCheckpoint</text>
+
+  <rect x="46" y="210" width="250" height="80" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="231" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Domain-Separated Leaf Hash</text>
+  <text x="171" y="248" text-anchor="middle" font-size="8.8" fill="#334155">meta = H(0x10 || canon(i, e, exp, type, len))</text>
+  <text x="171" y="264" text-anchor="middle" font-size="8.8" fill="#1d4ed8">pcom = H(0x11 || salt_i || payload)</text>
+  <text x="171" y="280" text-anchor="middle" font-size="8.8" fill="#1e293b">leaf = H(0x00 || meta || pcom)</text>
+
+  <rect x="46" y="302" width="250" height="50" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#1e3a8a">RFC 6962 Structural Tree</text>
+  <text x="171" y="339" text-anchor="middle" font-size="8.6" fill="#1e293b">node = H(0x01 || L || R) | root invariant</text>
+
+  <!-- Center Panel: Compaction & Epoch-Bounded Folding -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#9a3412">2. Retention Compaction</text>
+
+  <rect x="364" y="116" width="252" height="90" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Key Shredding &amp; Payload Wipe</text>
+  <text x="490" y="155" text-anchor="middle" font-size="8.9" fill="#334155">Delete ciphertext, tag, and salt_i</text>
+  <text x="490" y="171" text-anchor="middle" font-size="8.9" fill="#9a3412">Drop K_enc[e], K_salt[e] if all exp &lt;= now</text>
+  <text x="490" y="187" text-anchor="middle" font-size="8.6" fill="#475569">key_fp[e] absent from next checkpoint</text>
+  <text x="490" y="200" text-anchor="middle" font-size="8.5" fill="#166534">Unique salts block dictionary guessing</text>
+
+  <rect x="364" y="218" width="252" height="134" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="240" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#7c2d12">Power-of-2 Subtree Folding</text>
+  <text x="490" y="258" text-anchor="middle" font-size="8.8" fill="#1e293b">Aligned [start, end), len = 2^h, start%2^h=0</text>
+  <text x="490" y="274" text-anchor="middle" font-size="8.8" fill="#9a3412">Guard: never straddle checkpoint boundary</text>
+  <text x="490" y="294" text-anchor="middle" font-size="8.8" fill="#166534">Fully erased block -&gt; 80 B SubtreeAnchor</text>
+  <text x="490" y="310" text-anchor="middle" font-size="8.7" fill="#334155">Partial block -&gt; 176 B signed Tombstone</text>
+  <text x="490" y="328" text-anchor="middle" font-size="8.6" fill="#475569">Re-folds automatically once peers expire</text>
+  <text x="490" y="343" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Chained signed EpochErasureReceipt</text>
+
+  <!-- Right Panel: Verification Proofs -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#14532d">3. Offline Verification Proofs</text>
+
+  <rect x="684" y="116" width="250" height="82" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Surviving Inclusion Proof</text>
+  <text x="809" y="155" text-anchor="middle" font-size="8.9" fill="#166534">Exact O(log N) sibling path (12 hashes)</text>
+  <text x="809" y="171" text-anchor="middle" font-size="8.8" fill="#334155">Uses folded subtree_root as sibling</text>
+  <text x="809" y="187" text-anchor="middle" font-size="8.6" fill="#475569">Verify: 16.31 us (aligned) / 34.59 us (mix)</text>
+
+  <rect x="684" y="210" width="250" height="80" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="231" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Proof-of-Erasure Validation</text>
+  <text x="809" y="248" text-anchor="middle" font-size="8.8" fill="#14532d">Checks MACs, receipt chain, exp &lt;= now</text>
+  <text x="809" y="264" text-anchor="middle" font-size="8.8" fill="#334155">Verifies anchor/leaf path + key absent</text>
+  <text x="809" y="280" text-anchor="middle" font-size="8.6" fill="#475569">Verify: 22.87 us (fold) / 231.68 us (tomb)</text>
+
+  <rect x="684" y="302" width="250" height="50" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#14532d">Guaranteed Invariants</text>
+  <text x="809" y="339" text-anchor="middle" font-size="8.6" fill="#166534">100% current + historical roots intact</text>
+
+  <!-- Signal Flow Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 490 352 L 490 384 L 809 384 L 809 354" fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="650" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">EpochCheckpoint chains merkle_root, erasure_chain_head, and active_key_fingerprints</text>
+
+  <!-- Bottom Benchmark Summary Strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="435" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#0f172a">4,096-Record Retention Benchmark (16 epochs x 256, 75% expired, 512-1,024 B payloads)</text>
+
+  <rect x="46" y="447" width="214" height="55" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="153" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#991b1b">naive_immutable_log</text>
+  <text x="153" y="480" text-anchor="middle" font-size="8.6" fill="#7f1d1d">Size: 3,568,822 B (aligned)</text>
+  <text x="153" y="494" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Violates retention | Root: intact</text>
+
+  <rect x="272" y="447" width="214" height="55" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="379" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#92400e">naive_rebuild_log</text>
+  <text x="379" y="480" text-anchor="middle" font-size="8.6" fill="#78350f">Size: 990,229 B | 0.83 ms</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.5" fill="#78350f">Breaks ALL prior roots (False)</text>
+
+  <rect x="498" y="447" width="214" height="55" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="605" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#1e3a8a">compactor (mixed TTL)</text>
+  <text x="605" y="480" text-anchor="middle" font-size="8.6" fill="#1e3a8a">1,256,270 B (-64.88% vs immut.)</text>
+  <text x="605" y="494" text-anchor="middle" font-size="8.5" fill="#1e3a8a">1024 tomb. + 1024 anch. | Root OK</text>
+
+  <rect x="724" y="447" width="210" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="829" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#14532d">compactor (epoch aligned)</text>
+  <text x="829" y="480" text-anchor="middle" font-size="8.6" fill="#14532d">975,735 B (-72.66% vs immut.)</text>
+  <text x="829" y="494" text-anchor="middle" font-size="8.5" fill="#166534">0 tomb. + 12 anch. | 8.07 ms</text>
+</svg>
