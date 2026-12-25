@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **41** | Open seed topics in backlog: **13**
+Published machine-verified defensive disclosures: **42** | Open seed topics in backlog: **16**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `open-bio-0008` | `open-bio` | `G16B 25/10, G16B 40/10` | 2026-12-25 | Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0008/) / [PDF](disclosures/open-bio-0008/disclosure.pdf) |
 | `energy-ctrl-0008` | `energy-ctrl` | `H02J 3/14, F25B 49/02, Y02B 70/30` | 2026-12-24 | Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0008/) / [PDF](disclosures/energy-ctrl-0008/disclosure.pdf) |
 | `edge-hw-0008` | `edge-hw` | `H02P 8/12, H02P 8/32, B25J 9/16` | 2026-12-24 | Thermal-Aware Stepper-Motor Microstepping Current Regulator with Back-EMF Stall-Margin Estimation and Smooth Torque-Derating Envelope | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0008/) / [PDF](disclosures/edge-hw-0008/disclosure.pdf) |
 | `dist-data-0008` | `dist-data` | `G06F 9/50, H04L 67/1008` | 2026-12-23 | Consistent-Hashing Partition Rebalancer with Bounded-Load Virtual-Node Migration Quotas and Tail-Latency Hysteresis | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0008/) / [PDF](disclosures/dist-data-0008/disclosure.pdf) |
@@ -54,11 +55,14 @@ Published machine-verified defensive disclosures: **41** | Open seed topics in b
 | --- | --- | --- | --- | --- |
 | `crypto-verif-0009` | `crypto-verif` | 88 | `H04L 9/32, G06F 21/64, G06F 21/62` | Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation |
 | `dist-data-0009` | `dist-data` | 88 | `G06F 16/23, G06F 11/14, G06F 3/06` | Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers |
+| `edge-hw-0009` | `edge-hw` | 88 | `B25J 9/16, G05B 19/406, G01L 5/00` | Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds |
+| `energy-ctrl-0009` | `energy-ctrl` | 88 | `H02J 3/14, G05B 13/04, Y02E 60/00` | Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds |
 | `ai-infra-0008` | `ai-infra` | 87 | `G06N 20/00, G06F 16/903` | Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs |
 | `ai-infra-0009` | `ai-infra` | 87 | `G06N 3/045, G06F 9/48, G06F 9/50` | Continuous-Batching Prefill-Decode Disaggregation Scheduler with TTFT-Slack Priority Preemption and KV-Fragmentation Compaction |
 | `crypto-verif-0010` | `crypto-verif` | 87 | `G06F 21/57, H04L 9/32, G06F 8/71` | Supply-Chain Build-Attestation DAG Verifier with Canonical Hermetic Input Digests and Transitive Policy-Drift Quarantine |
 | `dist-data-0010` | `dist-data` | 87 | `H04L 47/22, H04L 67/10, G06F 9/50` | Multi-Tenant Distributed Rate-Limiter with Hierarchical Token-Bucket Borrowing, Local Quota Leases, and Drift-Bounded Gossip Reconciliation |
-| `open-bio-0008` | `open-bio` | 87 | `G16B 25/10, G16B 40/10` | Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases |
+| `edge-hw-0010` | `edge-hw` | 87 | `H04L 7/00, H04J 3/06, G04G 7/00` | Drift-Compensated Sub-Microsecond Edge Sensor Time-Synchronization Daemon Using Asymmetric Path-Delay Filtering and Piecewise-Linear Crystal-Temperature Skew Modeling |
+| `energy-ctrl-0010` | `energy-ctrl` | 87 | `H02J 3/38, H02J 3/18, Y02E 60/00` | Sub-Synchronous Oscillation Damping Controller for Weak-Grid Inverter Farms Using Online Impedance-Ratio Phase-Margin Estimation and Adaptive Notch Filtering |
 | `ai-infra-0010` | `ai-infra` | 86 | `G06N 3/08, G06F 12/08, G06F 9/50` | Multi-Adapter LoRA Weight-Slot Cache with Request-Affinity Batch Coalescing and Bounded PCIe Swap-Thrash Hysteresis |
 | `crypto-verif-0006` | `crypto-verif` | 86 | `G06F 21/64, H04L 9/06` | Streaming Verifiable Chunked Archive Format with Incremental Root-Hash Resumption and Bit-Rot Localization |
 | `dist-data-0006` | `dist-data` | 86 | `G06F 16/22, H04L 67/568` | Adaptive TinyLFU-Clock Hybrid Cache with Scan-Resistant Admission Sketch and Zero-Lock Sharded Promotion |

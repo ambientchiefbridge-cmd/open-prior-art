@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-24T08:28:42Z</updated>
+  <updated>2026-12-25T08:24:59Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0008/</id>
+    <title>open-bio-0008: Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0008/"/>
+    <updated>2026-12-25T08:24:01Z</updated>
+    <summary>Integrating multi-laboratory single-cell expression matrices blurs rare biological cell states when naive mean-centering removes real compositional differences. Anchoring shared gene programs through orthogonal non-negative reference projections separates technical batch offsets from preserved factor structure.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0008/</id>
     <title>energy-ctrl-0008: Cold-Storage Warehouse Thermal-Inertia Arbitrage Controller with Defrost-Cycle Interlock and Product-Core Temperature Barriers</title>
