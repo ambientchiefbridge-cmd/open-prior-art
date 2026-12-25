@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "crypto-verif-0009",
+  "track": "crypto-verif",
+  "candidate_title": "Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation",
+  "scanned_at_utc": "2026-12-25T08:25:52Z",
+  "queries_run": [
+    "append only Merkle audit log cryptographic erasure retention tombstone",
+    "verifiable transparency log erasure inclusion proof preservation",
+    "salted hash tree provable deletion immutable audit trail"
+  ],
+  "source_status": {
+    "openalex": "ok",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 13,
+  "max_overlap_score": 0.0561,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7140188631",
+      "title": "Chameleon Signatures for Patient Privacy: Balancing Immutable Audit Trails with the Right to Erasure in Medical Data Provenance",
+      "year": 2023,
+      "url": "https://doi.org/10.5281/zenodo.19202245",
+      "snippet": "The proliferation of blockchain technology in healthcare data management promises enhanced transparency, immutability, and auditability for electronic health records. However, a fundamental tension exists between blockchain's inherent immutability and the European Union's General Data Protection Regulation (GDPR), which mandates the right to erasure—commonly known as the \"right to be forgotten.\" T",
+      "overlap_score": 0.0561
+    },
+    {
+      "source": "arxiv",
+      "id": "2506.13246v1",
+      "title": "On Immutable Memory Systems for Artificial Agents: A Blockchain-Indexed Automata-Theoretic Framework Using ECDH-Keyed Merkle Chains",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2506.13246v1",
+      "snippet": "This paper presents a formalised architecture for synthetic agents designed to retain immutable memory, verifiable reasoning, and constrained epistemic growth. Traditional AI systems rely on mutable, opaque statistical models prone to epistemic drift and historical revisionism. In contrast, we introduce the concept of the Merkle Automaton, a cryptographically anchored, deterministic computational ",
+      "overlap_score": 0.0392
+    },
+    {
+      "source": "arxiv",
+      "id": "2604.06693v1",
+      "title": "Aegon: Auditable AI Content Access with Ledger-Bound Tokens and Hardware-Attested Mobile Receipts",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2604.06693v1",
+      "snippet": "Recent standards such as RSL address AI content policy declaration -- telling AI systems what the licensing terms are. However, no existing system provides audit infrastructure -- tamper-evident licensing transaction records with independently verifiable proofs that those records have not been retroactively modified. We describe Aegon, a protocol that extends standard JWT tokens with content-speci",
+      "overlap_score": 0.0387
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W7162017997",
+      "title": "The Muted Self: Communal Social Erasure as Real-Time Baseline Erosion",
+      "year": 2026,
+      "url": "https://doi.org/10.17605/osf.io/eg8t4",
+      "snippet": "This open-ended OSF registration preserves a timestamped repository record for The Muted Self: Communal Social Erasure as Real-Time Baseline Erosion, Volume VIII of IX of The Muted Skies Canon within the broader Universal Law of Collapse corpus by Maison FORMS. The project formalizes Communal Social Erasure as a social extension of the Baseline Erosion Hypothesis, examining how authentic social si",
+      "overlap_score": 0.0245
+    },
+    {
+      "source": "openalex",
+      "id": "https://openalex.org/W4416288081",
+      "title": "Retrieval Lost to Time: A Typology of Structural Erasure in Intellectual and Political Memory",
+      "year": 2025,
+      "url": "https://doi.org/10.33774/apsa-2025-79cd6",
+      "snippet": "Erasure is not forgetting; it is memory that has lost its path of return. This paper proposes a five-mode typology of structural erasure through Silencing, Reclassification, Compression, Substitution, and Tactical Forgetting as mechanisms by which memory systems fail. Historical erasure is not an incidental lapse in collective memory but a structured process shaped by social, institutional, and cu",
+      "overlap_score": 0.0239
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

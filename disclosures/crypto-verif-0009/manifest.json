@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "crypto-verif-0009",
+  "track": "crypto-verif",
+  "cpc": [
+    "H04L 9/32",
+    "G06F 21/64",
+    "G06F 21/62"
+  ],
+  "title": "Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation",
+  "abstract": "Compliance-bound append-only transparency logs face a structural conflict between immutable hash-chain auditability and mandatory record expiration because deleting historical payloads breaks root hashes while retaining raw payloads violates retention ceilings. Separating salted payload leaves and per-epoch encryption keys from a structural commitment tree with signed cryptographic erasure tombstones preserves O(log N) inclusion proofs for surviving records and verifiable proof-of-erasure for expired entries.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-25T08:28:27Z",
+  "published_at_ct": "2026-12-25T02:28:27-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "99384760516ca48dfa68e719a97f473a3efb39777a7c228b8599b8ed584fa78f",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-25T08:28:26Z",
+  "files": [
+    {
+      "path": "disclosures/crypto-verif-0009/code/benchmark.py",
+      "bytes": 5780,
+      "sha256": "74a270c9ce55178923fe26cc12b129cdc7e671ae691da2c77bb0a607f2157c22"
+    },
+    {
+      "path": "disclosures/crypto-verif-0009/code/retention_compactor.py",
+      "bytes": 39099,
+      "sha256": "b63137ca3cbf8711de03ef87a19c7fc6ec169f2963be5dcfe400bcfb2e9cd6d1"
+    },
+    {
+      "path": "disclosures/crypto-verif-0009/code/test_retention_compactor.py",
+      "bytes": 7709,
+      "sha256": "48b054de0593af41a838b9f808eeb3763fa85f4f3a004e01f39caba9819fdb3f"
+    },
+    {
+      "path": "disclosures/crypto-verif-0009/diagrams/architecture.svg",
+      "bytes": 9709,
+      "sha256": "98d551e060b602a2ab97d3c62b3daaab257da62e4588e1863d9073a2026cf107"
+    },
+    {
+      "path": "disclosures/crypto-verif-0009/disclosure.md",
+      "bytes": 17849,
+      "sha256": "8a4a0f5a6ed69e6c1082e6265bce5311a80dcc7509d9ebb4322cd8033be79624"
+    },
+    {
+      "path": "disclosures/crypto-verif-0009/disclosure.pdf",
+      "bytes": 403107,
+      "sha256": "de0b81be3f1d5fb5fb8477bec69ed70a31e28b41a2a6461d8d473a1bc341fc0f"
+    },
+    {
+      "path": "disclosures/crypto-verif-0009/prior_art_report.json",
+      "bytes": 4705,
+      "sha256": "837ab15f5b79b465daebf0ca3f376334fe37778e9e5ebd699372e353846128b7"
+    },
+    {
+      "path": "disclosures/crypto-verif-0009/timestamp.tsr",
+      "bytes": 4661,
+      "sha256": "904e4c7773e36f35bc2909d2af7d87bd2bb4f8b6df278deb63588b12a531163b"
+    },
+    {
+      "path": "disclosures/crypto-verif-0009/timestamp_proof.json",
+      "bytes": 1257,
+      "sha256": "73a451a29942797b6e7424e0fe8213fe0cb9599886fa8b8d7da56a651e65e123"
+    },
+    {
+      "path": "docs/disclosures/crypto-verif-0009/index.html",
+      "bytes": 39538,
+      "sha256": "5d9532b8d87674c71562fac42bc541ea51295148d3121ff29acfc9b171dc6241"
+    }
+  ]
+}

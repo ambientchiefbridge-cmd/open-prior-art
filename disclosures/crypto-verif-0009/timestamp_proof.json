@@ -1,0 +1,21 @@
+{
+  "schema": "open-prior-art-rfc3161.v1",
+  "tsa_url": "https://freetsa.org/tsr",
+  "hash_algorithm": "sha256",
+  "payload_sha256": "99384760516ca48dfa68e719a97f473a3efb39777a7c228b8599b8ed584fa78f",
+  "nonce_hex": "584c35b61ff54ac8",
+  "requested_at_utc": "2026-12-25T08:28:26Z",
+  "tsr_file": "timestamp.tsr",
+  "tsr_bytes": 4661,
+  "tsr_sha256": "904e4c7773e36f35bc2909d2af7d87bd2bb4f8b6df278deb63588b12a531163b",
+  "included_files": {
+    "code/benchmark.py": "74a270c9ce55178923fe26cc12b129cdc7e671ae691da2c77bb0a607f2157c22",
+    "code/retention_compactor.py": "b63137ca3cbf8711de03ef87a19c7fc6ec169f2963be5dcfe400bcfb2e9cd6d1",
+    "code/test_retention_compactor.py": "48b054de0593af41a838b9f808eeb3763fa85f4f3a004e01f39caba9819fdb3f",
+    "diagrams/architecture.svg": "98d551e060b602a2ab97d3c62b3daaab257da62e4588e1863d9073a2026cf107",
+    "disclosure.md": "8a4a0f5a6ed69e6c1082e6265bce5311a80dcc7509d9ebb4322cd8033be79624",
+    "disclosure.pdf": "de0b81be3f1d5fb5fb8477bec69ed70a31e28b41a2a6461d8d473a1bc341fc0f",
+    "prior_art_report.json": "837ab15f5b79b465daebf0ca3f376334fe37778e9e5ebd699372e353846128b7"
+  },
+  "openssl_reply_summary": "Status: Granted. | Hash Algorithm: sha256 | Message data: | Time stamp: Dec 25 08:28:26.924 2026 GMT"
+}
