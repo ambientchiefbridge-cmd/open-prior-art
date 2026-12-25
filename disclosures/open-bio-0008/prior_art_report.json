@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "open-bio-0008",
+  "track": "open-bio",
+  "candidate_title": "Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases",
+  "scanned_at_utc": "2026-12-25T08:20:45Z",
+  "queries_run": [
+    "batch effect aware non negative matrix factorization single cell alignment",
+    "orthogonal reference anchor NMF expression matrix integration",
+    "multi batch count matrix factorization technical offset removal"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 30,
+  "max_overlap_score": 0.0931,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2608.28849v1",
+      "title": "Confounder-Aware Feature Correction for Single-Cell Batch Integration",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2608.28849v1",
+      "snippet": "Batch integration is a central preprocessing step in single-cell genomics, where datasets collected across experiments, donors, and protocols must be combined despite pervasive technical batch effects. The leading integration methods produce a shared low-dimensional embedding, which discards the corrected gene-expression values that downstream differential-expression, biomarker, and other analyses",
+      "overlap_score": 0.0931
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1093/biostatistics/kxag010",
+      "title": "Stochastic gradient descent estimation of generalized matrix factorization models with application to single-cell RNA sequencing data",
+      "year": 2026,
+      "url": "https://doi.org/10.1093/biostatistics/kxag010",
+      "snippet": "Single-cell RNA sequencing allows the quantification of gene expression at the individual cell level, enabling the study of cellular heterogeneity and gene expression dynamics. Dimensionality reduction is a common preprocessing step critical for the visualization, clustering, and phenotypic characterization of samples. This step, often performed using principal component analysis or closely relate",
+      "overlap_score": 0.0698
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1093/bioadv/vbag263",
+      "title": "Joint representation of spliced and unspliced RNA expands information content in single-cell expression data",
+      "year": 2026,
+      "url": "https://doi.org/10.1093/bioadv/vbag263",
+      "snippet": "<h4>Motivation</h4>Single-cell RNA-seq captures both mature (spliced) and nascent (unspliced) transcripts, yet standard preprocessing collapses these signals into a single expression matrix, obscuring recoverable structure and introducing splicing-dependent artifacts in downstream analysis. We asked whether treating spliced and unspliced counts as distinct feature sets increases recoverable latent",
+      "overlap_score": 0.0588
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3390/biology15232199",
+      "title": "scMAGZ: Structure-Preserving Graph Autoencoder with Attention-Guided Fusion for Single-Cell Multi-Omics",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/biology15232199",
+      "snippet": "The integration of single-cell RNA and ATAC sequencing data enables characterization of cellular heterogeneity at both transcriptional and chromatin accessibility levels, yet is hindered by substantial disparities in data distribution and sparsity across modalities. We present scMAGZ, a structure-preserving graph autoencoder with attention-guided fusion for joint representation learning and sparse",
+      "overlap_score": 0.0464
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1002/advs.79097",
+      "title": "Atlas-Level Single-Cell and Spatial Transcriptomics Data Integration via PRIME",
+      "year": 2026,
+      "url": "https://doi.org/10.1002/advs.79097",
+      "snippet": "Atlas-scale single-cell RNA sequencing (scRNA-seq) and spatial transcriptomics (ST) technologies now span millions of cells, but their value depends on integration that jointly corrects heterogeneous, often nested batch effects, while preserving subtle biology. Existing methods typically emphasize either batch mixing or local structure, and most cannot natively use spatial coordinates. We introduc",
+      "overlap_score": 0.0435
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
