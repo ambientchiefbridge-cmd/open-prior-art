@@ -943,6 +943,78 @@
         "hierarchical quota borrowing decentralized admission control"
       ],
       "score": 87
+    },
+    {
+      "id": "energy-ctrl-0009",
+      "track": "energy-ctrl",
+      "cpc": [
+        "H02J 3/14",
+        "G05B 13/04",
+        "Y02E 60/00"
+      ],
+      "title": "Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds",
+      "problem_summary": "Direct-coupled green-hydrogen electrolyzer banks suffer rapid stack membrane degradation when fluctuating wind and solar power forces frequent cold restarts, steep thermal ramps, or unsafe hydrogen-in-oxygen crossover below minimum turndown load. Coordinating modular stack staging with an explicit thermal-ramp barrier, pressurized buffer tank inventory bounds, and small auxiliary battery smoothing eliminates crossover trips while maximizing renewable capture.",
+      "required_proof": "Executable numpy multi-stack PEM/alkaline electrolyzer and pressurized buffer simulation over intermittent wind/solar traces verifying zero minimum-turndown crossover violations, bounded thermal ramp rate, fewer cold-start cycles, and higher renewable hydrogen yield than naive threshold staging.",
+      "search_queries": [
+        "electrolyzer stack staging minimum turndown hydrogen crossover intermittent renewable",
+        "modular PEM electrolyzer thermal ramp barrier buffer pressure control",
+        "hybrid battery electrolyzer dispatch renewable curtailment cold start reduction"
+      ],
+      "score": 88
+    },
+    {
+      "id": "energy-ctrl-0010",
+      "track": "energy-ctrl",
+      "cpc": [
+        "H02J 3/38",
+        "H02J 3/18",
+        "Y02E 60/00"
+      ],
+      "title": "Sub-Synchronous Oscillation Damping Controller for Weak-Grid Inverter Farms Using Online Impedance-Ratio Phase-Margin Estimation and Adaptive Notch Filtering",
+      "problem_summary": "Inverter-based solar and battery plants connected to weak rural feeders exhibit sub-synchronous control interactions when line impedance shifts after upstream switching or line outages, causing sustained power oscillations and nuisance protection trips. Tracking the local grid impedance ratio via low-amplitude d-q perturbation injection and retuning a phase-compensated adaptive notch damping loop preserves stability across wide short-circuit ratio swings.",
+      "required_proof": "Executable discrete-time weak-grid inverter and feeder impedance-step simulation verifying oscillation settling time, bounded damping ratio across SCR drops from 5.0 to 1.5, and lower THD than fixed-gain droop/notch control.",
+      "search_queries": [
+        "weak grid inverter sub synchronous oscillation adaptive notch filter impedance estimation",
+        "grid connected inverter short circuit ratio phase margin damping controller",
+        "online grid impedance ratio estimation inverter stability control"
+      ],
+      "score": 87
+    },
+    {
+      "id": "edge-hw-0009",
+      "track": "edge-hw",
+      "cpc": [
+        "B25J 9/16",
+        "G05B 19/406",
+        "G01L 5/00"
+      ],
+      "title": "Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds",
+      "problem_summary": "Low-cost collaborative robotic arms without joint torque sensors rely on motor-current thresholds that either false-trip during fast accelerations or exert unsafe contact forces during slow collisions. Combining a generalized-momentum disturbance observer with velocity-dependent Stribeck friction compensation and an immediate zero-overshoot admittance retraction law detects external impacts cleanly across all joint speeds.",
+      "required_proof": "Executable numpy 2-DOF planar manipulator dynamics and contact-impact simulation verifying lower peak contact force, shorter collision detection latency, and zero false trips during aggressive free-space trajectories compared against raw current-threshold detection.",
+      "search_queries": [
+        "sensorless robot collision detection generalized momentum observer friction compensation",
+        "collaborative arm motor current disturbance observer post impact admittance retraction",
+        "Stribeck friction aware torque threshold cobot impact detection"
+      ],
+      "score": 88
+    },
+    {
+      "id": "edge-hw-0010",
+      "track": "edge-hw",
+      "cpc": [
+        "H04L 7/00",
+        "H04J 3/06",
+        "G04G 7/00"
+      ],
+      "title": "Drift-Compensated Sub-Microsecond Edge Sensor Time-Synchronization Daemon Using Asymmetric Path-Delay Filtering and Piecewise-Linear Crystal-Temperature Skew Modeling",
+      "problem_summary": "Multi-sensor edge nodes sharing noisy Wi-Fi, Ethernet, or serial backhauls suffer microsecond-to-millisecond clock jumps under queuing asymmetry and ambient board temperature swings, corrupting multi-camera and LiDAR-IMU fusion timestamps. Filtering minimum-RTT exchange pairs with an asymmetric outlier gate while regressing crystal skew against onboard temperature measurements keeps clock error tightly bounded even across long link blackouts.",
+      "required_proof": "Executable Python/numpy discrete-event clock-sync simulator with thermal crystal drift, asymmetric packet queuing bursts, and link dropouts verifying lower peak clock error and bounded holdover drift versus standard PI-servo PTP/NTP filtering.",
+      "search_queries": [
+        "asymmetric queuing delay clock synchronization crystal temperature skew compensation",
+        "edge sensor time synchronization minimum RTT outlier gate holdover drift",
+        "temperature compensated oscillator skew model network clock servo"
+      ],
+      "score": 87
     }
   ]
 }
