@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-25T08:24:59Z</updated>
+  <updated>2026-12-25T08:29:22Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0009/</id>
+    <title>crypto-verif-0009: Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0009/"/>
+    <updated>2026-12-25T08:28:27Z</updated>
+    <summary>Compliance-bound append-only transparency logs face a structural conflict between immutable hash-chain auditability and mandatory record expiration because deleting historical payloads breaks root hashes while retaining raw payloads violates retention ceilings. Separating salted payload leaves and per-epoch encryption keys from a structural commitment tree with signed cryptographic erasure tombstones preserves O(log N) inclusion proofs for surviving records and verifiable proof-of-erasure for expired entries.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0008/</id>
     <title>open-bio-0008: Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases</title>
