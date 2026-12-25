@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "open-bio-0008",
+  "track": "open-bio",
+  "cpc": [
+    "G16B 25/10",
+    "G16B 40/10"
+  ],
+  "title": "Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases",
+  "abstract": "Integrating multi-laboratory single-cell expression matrices blurs rare biological cell states when naive mean-centering removes real compositional differences. Anchoring shared gene programs through orthogonal non-negative reference projections separates technical batch offsets from preserved factor structure.",
+  "topic_score": 87,
+  "published_at_utc": "2026-12-25T08:24:01Z",
+  "published_at_ct": "2026-12-25T02:24:01-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "93e636b061903bf54b8d74438e8a6813b78a6c825f24481e9e6b85c2e5d70729",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-25T08:24:00Z",
+  "files": [
+    {
+      "path": "disclosures/open-bio-0008/code/benchmark.py",
+      "bytes": 3251,
+      "sha256": "0a363fb51514c01d7c418cefae9b8d8eca24081dcfcffe059dce9d882cba90af"
+    },
+    {
+      "path": "disclosures/open-bio-0008/code/orba_nmf.py",
+      "bytes": 31631,
+      "sha256": "b677fe5b8848346b0ad4af7eabce45a37bf19e677e468bc0028d96c637ec1c9a"
+    },
+    {
+      "path": "disclosures/open-bio-0008/code/test_orba_nmf.py",
+      "bytes": 6464,
+      "sha256": "960110a363eb9e42de6c6e06167daecf56281d5bae54c0db856f9066af1d2e97"
+    },
+    {
+      "path": "disclosures/open-bio-0008/diagrams/architecture.svg",
+      "bytes": 9801,
+      "sha256": "9c7d9f1cab77898ba4d22e2a04c1ad83429d2bc9531c68ab15cd19bff93a157d"
+    },
+    {
+      "path": "disclosures/open-bio-0008/disclosure.md",
+      "bytes": 21061,
+      "sha256": "ee8e46e4730647e03da577dab9ed25df3aee515fccad83f87de0535bfe7c7139"
+    },
+    {
+      "path": "disclosures/open-bio-0008/disclosure.pdf",
+      "bytes": 446298,
+      "sha256": "63d3bda1d260f57bf91d7123fb30827dac36e094a79dcc3dc69a82290b8a740f"
+    },
+    {
+      "path": "disclosures/open-bio-0008/prior_art_report.json",
+      "bytes": 4707,
+      "sha256": "887162961b8d66c76c57259d713e13efffd9c1a64b0727fa5813b0936c4cb833"
+    },
+    {
+      "path": "disclosures/open-bio-0008/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "26b547cd00fea5af03b13c31c545626934f0b213896d5b0b1db6a6d91f5dda97"
+    },
+    {
+      "path": "disclosures/open-bio-0008/timestamp_proof.json",
+      "bytes": 1235,
+      "sha256": "235e986503940dc07e2aa60e1791cd9a9c53610e3a08498b872b4a337488bfb3"
+    },
+    {
+      "path": "docs/disclosures/open-bio-0008/index.html",
+      "bytes": 43502,
+      "sha256": "414d3fe35c4fbf1ded3d3e16bb1d77e4f90c03835fd091270c9538f31e2be3fe"
+    }
+  ]
+}
