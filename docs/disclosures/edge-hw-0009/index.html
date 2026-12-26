@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>edge-hw-0009 - Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds</title>
+<meta name="citation_title" content="Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-26">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0009/disclosure.pdf">
+<meta name="citation_keywords" content="edge-hw, defensive publication, prior art, B25J 9/16, G05B 19/406, G01L 5/00">
+<meta name="DC.identifier" content="edge-hw-0009">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Low-cost collaborative robotic arms without joint torque sensors rely on motor-current thresholds that either false-trip during fast accelerations or exert unsafe contact forces during slow collisions. Combining a generalized-momentum disturbance observer with velocity-dependent Stribeck friction co">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "edge-hw-0009", "headline": "Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds", "description": "Low-cost collaborative robotic arms without joint torque sensors rely on motor-current thresholds that either false-trip during fast accelerations or exert unsafe contact forces during slow collisions. Combining a generalized-momentum disturbance observer with velocity-dependent Stribeck friction compensation and an immediate zero-overshoot admittance retraction law detects external impacts cleanly across all joint speeds.", "datePublished": "2026-12-26", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "edge-hw, defensive publication, prior art, B25J 9/16, G05B 19/406, G01L 5/00", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0009/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0009/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>edge-hw-0009</code></td><th>Publication Date (UTC)</th><td>2026-12-26</td></tr>
+    <tr><th>Domain Track</th><td><code>edge-hw</code></td><th>CPC Classifications</th><td>B25J 9/16, G05B 19/406, G01L 5/00</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>9f58ad1a40fdb8a74860a30b5a1a15a0b4ae325d9e37e37ade2f2ff2f57753a8</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds</h1>
+<p><strong>Disclosure ID:</strong> <code>edge-hw-0009</code> <strong>Domain Track:</strong> <code>edge-hw</code> <strong>CPC Classifications:</strong> <code>B25J 9/16</code>, <code>G05B 19/406</code>, <code>G01L 5/00</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Low-cost collaborative robot manipulators omit joint torque sensors and wrist force-torque cells to cut bill-of-materials cost. Without direct torque sensing, controllers must infer external contact strictly from motor-current torque commands and encoder position/velocity readings. Two standard detection baselines suffer a sharp trade-off between nuisance stops during rapid free-space moves and delayed force limiting during contact:</p>
+<ol><li><strong>Gravity-Adjusted Motor-Current Threshold (<code>raw_current_threshold</code>):</strong> Monitoring <code>|tau_meas - g(q)|</code> folds inertial, Coriolis, and friction torques directly into the disturbance signal. On a <code>2.0 s</code>, <code>1 kHz</code> aggressive free-space trajectory (<code>seed = 20261226</code>), peak deviation reaches <code>[7.486, 3.693] Nm</code>, forcing calibrated safe thresholds of <code>[8.25, 4.10] Nm</code>. During a slow rigid collision (<code>K_env = 4,000 N/m</code>, <code>seed = 20261227</code>), detection lags to <code>74.0 ms</code>, contact force climbs to <code>11.81 N</code>, impulse reaches <code>1.494 N*s</code>, and damped braking takes <code>294.0 ms</code> to clear contact.</li><li><strong>Uncompensated Generalized-Momentum Observer (<code>uncompensated_momentum_observer</code>):</strong> Removing rigid-body inertial and Coriolis torques cuts the free-space residual, yet ignoring nonlinear Stribeck joint friction still produces <code>[3.898, 2.410] Nm</code> free-space peaks. Calibrated safe thresholds of <code>[4.30, 2.65] Nm</code> keep false trips at zero but delay slow-collision detection to <code>18.0 ms</code> (<code>11.34 N</code> peak force, <code>0.957 N*s</code> impulse, <code>305.0 ms</code> clearance).</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, scanned <code>2026-12-26T08:23:31Z</code> / <code>2026-12-26 02:23:31 CT</code>) screened <code>7</code> unique indexed references (<code>source_status.arxiv = "ok"</code>, <code>source_status.europepmc = "ok"</code>, <code>source_status.openalex = "error:HTTPError"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>). It returned <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.1085</code> against a duplicate threshold of <code>0.75</code>. None of the five closest retrieved references integrates a trapezoidal Stribeck-compensated momentum observer, a dual-path breakaway/viscous/acceleration-aware threshold envelope, and an overdamped (<code>zeta &gt;= 1.0</code>) post-impact admittance retraction controller into a single sensorless pipeline:</p>
+<ul><li><em>Disturbance Recognition and Collision Detection of Manipulator Based on Momentum Observer</em> (Europe PMC, 2020, <a href="https://doi.org/10.3390/s20154187">https://doi.org/10.3390/s20154187</a>, overlap <code>0.1085</code>) treats friction as an uncompensated disturbance factor inside a momentum observer rather than pairing parametric Stribeck compensation with a dynamic velocity/acceleration threshold and overdamped admittance retraction.</li><li><em>MOB-Net: Limb-modularized Uncertainty Torque Learning of Humanoids for Sensorless External Torque Estimation</em> (arXiv, 2024, <a href="http://arxiv.org/abs/2402.11221v2">http://arxiv.org/abs/2402.11221v2</a>, overlap <code>0.0868</code>) trains neural modules to estimate uncertainty torque residuals on high-dimensional humanoids rather than deterministic closed-form Stribeck compensation, dual-path thresholding, and zero-overshoot retraction.</li><li><em>Development of a Virtual Force Sensor for a Low-Cost Collaborative Robot and Applications to Safety Control</em> (Europe PMC, 2019, <a href="https://doi.org/10.3390/s19112603">https://doi.org/10.3390/s19112603</a>, overlap <code>0.0744</code>) estimates external force via a virtual sensor on a low-cost arm without the explicit breakaway/viscous/acceleration envelope and overdamped (<code>zeta = 1.25</code>) recoil filter specified here.</li><li><em>Contact Detection and Source Discrimination for Closed-Chain Dual-Arm Manipulation Using Momentum Residuals and Dual Wrist Force/Torque Sensing</em> (Europe PMC, 2026, <a href="https://doi.org/10.3390/s26237521">https://doi.org/10.3390/s26237521</a>, overlap <code>0.0521</code>) requires dual wrist force/torque sensors for closed-chain dual-arm disambiguation rather than sensorless single-chain collision retraction.</li><li><em>Finite-Time Disturbance Observer for Robotic Manipulators</em> (Europe PMC, 2019, <a href="https://doi.org/10.3390/s19081943">https://doi.org/10.3390/s19081943</a>, overlap <code>0.0474</code>) presents a finite-time disturbance observer for trajectory rejection without collision thresholding or post-impact retraction clearing.</li></ul>
+<p>This disclosure specifies, implements, and benchmarks <code>collision_admittance_controller.py</code>, a closed-loop <code>numpy</code> simulator of a 2-DOF planar collaborative manipulator running at <code>1 kHz</code> with explicit <code>8%</code> observer friction mismatch and <code>0.06 Nm</code> torque-measurement noise. Across both slow rigid and fast compliant impacts, the controller records zero free-space false trips (<code>peak_threshold_ratio = 0.422</code>), cuts slow-impact detection latency to <code>6.0 ms</code> (<code>-91.9%</code> vs <code>raw_current_threshold</code>, <code>-66.7%</code> vs <code>uncompensated_momentum_observer</code>), lowers peak contact force to <code>7.17 N</code> (<code>-39.3%</code> / <code>-36.8%</code>), reduces contact impulse to <code>0.062 N*s</code> (<code>-95.9%</code> / <code>-93.5%</code>), and clears contact in <code>7.0 ms</code> with zero re-impact bounces.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0f172a">Sensorless Collision Detection &amp; Admittance Retraction Controller</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.0" fill="#475569">Disclosure ID: edge-hw-0009 | Stribeck Momentum Observer, Overdamped Retraction | CPC: B25J 9/16, G05B 19/406, G01L 5/00</text>
+
+  <!-- Left Panel: Dynamics & Momentum Observer -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#1e3a8a">1. Momentum Residual Observer</text>
+
+  <rect x="46" y="116" width="250" height="80" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">2-DOF Rigid-Body Model</text>
+  <text x="171" y="154" text-anchor="middle" font-size="8.9" fill="#334155">p = M(q) * qd | Christoffel C(q, qd)</text>
+  <text x="171" y="170" text-anchor="middle" font-size="8.8" fill="#1d4ed8">u = tau_meas + C^T*qd - g(q) - f_hat(qd)</text>
+  <text x="171" y="186" text-anchor="middle" font-size="8.6" fill="#475569">No wrist or joint torque sensors</text>
+
+  <rect x="46" y="208" width="250" height="82" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="229" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Stribeck Friction Compensation</text>
+  <text x="171" y="246" text-anchor="middle" font-size="8.8" fill="#334155">f_hat = 0.92 * (fc + (fs-fc)*exp(-(qd/vs)^2))</text>
+  <text x="171" y="262" text-anchor="middle" font-size="8.8" fill="#1d4ed8">* tanh(qd / 0.02) + 0.92 * fv * qd</text>
+  <text x="171" y="278" text-anchor="middle" font-size="8.6" fill="#475569">8% plant mismatch modeled explicitly</text>
+
+  <rect x="46" y="302" width="250" height="50" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#1e3a8a">Trapezoidal Integral Update</text>
+  <text x="171" y="339" text-anchor="middle" font-size="8.6" fill="#1e293b">K_o = [55, 60] rad/s | LPF alpha = 0.35</text>
+
+  <!-- Center Panel: Friction-Aware Threshold -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#9a3412">2. Friction-Aware Threshold</text>
+
+  <rect x="364" y="116" width="252" height="90" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Dynamic Per-Joint Envelope</text>
+  <text x="490" y="155" text-anchor="middle" font-size="8.8" fill="#334155">theta(qd, qdd) = base + c_brk*exp(-(qd/vb)^2)</text>
+  <text x="490" y="171" text-anchor="middle" font-size="8.8" fill="#9a3412">+ c_visc * |qd| + c_acc * |qdd_ref|</text>
+  <text x="490" y="187" text-anchor="middle" font-size="8.6" fill="#475569">base = [0.55, 0.35] Nm | v_brk = 0.14 rad/s</text>
+  <text x="490" y="200" text-anchor="middle" font-size="8.5" fill="#166534">Free-space peak residual: 0.32 / 0.22 Nm</text>
+
+  <rect x="364" y="218" width="252" height="134" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="240" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#7c2d12">Dual-Path Impact Confirmation</text>
+  <text x="490" y="258" text-anchor="middle" font-size="8.8" fill="#1e293b">ratio = max_i(|r_filt_i| / theta_i)</text>
+  <text x="490" y="276" text-anchor="middle" font-size="8.8" fill="#9a3412">Fast edge: ratio &gt;= 1.65 -&gt; 1-step trip</text>
+  <text x="490" y="294" text-anchor="middle" font-size="8.8" fill="#166534">Standard: ratio &gt;= 1.00 -&gt; 2-step latch</text>
+  <text x="490" y="314" text-anchor="middle" font-size="8.7" fill="#334155">Suppresses 0.06 Nm motor current noise</text>
+  <text x="490" y="330" text-anchor="middle" font-size="8.6" fill="#475569">0 false trips on aggressive free-space</text>
+  <text x="490" y="344" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Peak free-space ratio = 0.422 (&lt; 1.0)</text>
+
+  <!-- Right Panel: Admittance Retraction -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#14532d">3. Post-Impact Admittance</text>
+
+  <rect x="684" y="116" width="250" height="82" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Recoil Target Latch</text>
+  <text x="809" y="155" text-anchor="middle" font-size="8.9" fill="#166534">dir = r_filt / ||r_filt|| (away from wall)</text>
+  <text x="809" y="171" text-anchor="middle" font-size="8.8" fill="#334155">q_target = q_impact + 0.22 rad * dir</text>
+  <text x="809" y="187" text-anchor="middle" font-size="8.6" fill="#475569">Immediate switch off tracking trajectory</text>
+
+  <rect x="684" y="210" width="250" height="80" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="231" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Overdamped Reference Filter</text>
+  <text x="809" y="248" text-anchor="middle" font-size="8.8" fill="#14532d">omega_n = 18 rad/s | zeta = 1.25 (&gt; 1)</text>
+  <text x="809" y="264" text-anchor="middle" font-size="8.8" fill="#334155">M*qdd_ref + g + f_hat + PD tracking</text>
+  <text x="809" y="280" text-anchor="middle" font-size="8.6" fill="#475569">Clipped to tau_max = [38, 22] Nm</text>
+
+  <rect x="684" y="302" width="250" height="50" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#14532d">Retraction Guarantees</text>
+  <text x="809" y="339" text-anchor="middle" font-size="8.6" fill="#166534">7 ms / 19 ms clear | 0 re-impacts</text>
+
+  <!-- Signal Flow Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 809 352 L 809 384 L 171 384 L 171 354" fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="490" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">Measured torque tau_meas (cmd + noise) and encoder states (q, qd) feed 1 kHz closed-loop RK4 plant</text>
+
+  <!-- Bottom Benchmark Summary Strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="435" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#0f172a">Slow Rigid Collision Benchmark (K_env = 4,000 N/m | 1 kHz | 0 False Trips in Free Space)</text>
+
+  <rect x="46" y="447" width="214" height="55" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="153" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#991b1b">raw_current_threshold</text>
+  <text x="153" y="480" text-anchor="middle" font-size="8.6" fill="#7f1d1d">Detect: 74 ms | Peak: 11.81 N</text>
+  <text x="153" y="494" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Impulse: 1.494 N*s | Clear: 294 ms</text>
+
+  <rect x="272" y="447" width="214" height="55" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="379" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#92400e">uncomp_momentum_obs</text>
+  <text x="379" y="480" text-anchor="middle" font-size="8.6" fill="#78350f">Detect: 18 ms | Peak: 11.34 N</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.5" fill="#78350f">Impulse: 0.957 N*s | Clear: 305 ms</text>
+
+  <rect x="498" y="447" width="214" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="605" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#14532d">proposed (slow rigid)</text>
+  <text x="605" y="480" text-anchor="middle" font-size="8.6" fill="#166534">Detect: 6 ms | Peak: 7.17 N (-39%)</text>
+  <text x="605" y="494" text-anchor="middle" font-size="8.5" fill="#166534">Impulse: 0.062 N*s | Clear: 7 ms</text>
+
+  <rect x="724" y="447" width="210" height="55" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="829" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#1e3a8a">proposed (fast compliant)</text>
+  <text x="829" y="480" text-anchor="middle" font-size="8.6" fill="#1e3a8a">Detect: 4 ms | Peak: 14.69 N (-41%)</text>
+  <text x="829" y="494" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Impulse: 0.211 N*s | 0 re-impacts</text>
+</svg><figcaption>Sensorless Collision Detection and Admittance Retraction Controller</figcaption></figure>
+<p>The controller couples three closed-loop blocks executing sequentially inside each <code>1 ms</code> control tick:</p>
+<ol><li><strong>Stribeck-Compensated Generalized-Momentum Observer (<code>MomentumResidualObserver</code>):</strong> Using the Lagrangian mass matrix <code>M(q)</code>, Christoffel Coriolis matrix <code>C(q, qd)</code>, gravity vector <code>g(q)</code>, and parametric Stribeck friction estimate <code>f_hat(qd)</code> (intentionally mismatched at <code>0.92x</code> of the true plant friction), the observer computes the generalized momentum <code>p = M(q) qd</code> and avoids numerical differentiation of joint velocity. A trapezoidal integral update driven by gain <code>K_o = [55.0, 60.0] rad/s</code> keeps the residual estimate unconditionally stable across discrete step sizes, followed by a first-order low-pass filter (<code>filter_alpha = 0.35</code>) yielding <code>r_filt</code>. In aggressive free-space motion, Stribeck compensation drops the peak residual from <code>[3.898, 2.410] Nm</code> down to <code>[0.318, 0.218] Nm</code>.</li><li><strong>Friction-Aware Dual-Path Threshold (<code>FrictionAwareThreshold</code>):</strong> Because friction modeling error spikes near zero velocity (breakaway transition) and scales with viscous speed and desired inertial acceleration, the detector compares each joint residual against a time-varying envelope <code>theta_i(qd_i, qdd_ref_i)</code> combining constant base noise floor, Gaussian breakaway bump, viscous term, and acceleration term. To filter single-sample sensor spikes without delaying sharp impacts, <code>check()</code> requires <code>2</code> consecutive samples for moderate crossings (<code>ratio &gt;= 1.0</code>) but trips in <code>1</code> sample on fast high-energy edges (<code>ratio &gt;= 1.65</code>).</li><li><strong>Zero-Overshoot Admittance Retraction (<code>AdmittanceRetractionController</code>):</strong> Immediately upon collision latch, control disconnects from the nominal trajectory and sets a retracted target offset <code>q_target = q_impact + 0.22 * (r_filt / ||r_filt||)</code> directly along the estimated external recoil direction (away from the obstacle). An overdamped second-order reference filter (<code>omega_n = 18.0 rad/s</code>, <code>zeta = 1.25 &gt;= 1.0</code>) generates smooth, monotonic target kinematics <code>(q_cmd, qd_cmd, qdd_ref)</code>, tracked with gravity, Stribeck feedforward, and PD feedback clipped to joint torque limits <code>[38.0, 22.0] Nm</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Rigid-Body Dynamics and Trapezoidal Momentum Observer</h3>
+<p>For the vertical 2-DOF planar manipulator with link masses <code>m1, m2</code>, lengths <code>l1, l2</code>, CoM offsets <code>lc1, lc2</code>, and central inertias <code>I1 = m1*l1^2/12</code>, <code>I2 = m2*l2^2/12</code>, the Christoffel Coriolis parameterization guarantees exact skew-symmetry of <code>M_dot - 2C</code>:</p>
+<pre><code>a1 = I1 + m1*lc1^2 + I2 + m2*(l1^2 + lc2^2)
+a2 = m2*l1*lc2,   a3 = I2 + m2*lc2^2
+M(q)    = [[a1 + 2*a2*cos(q2),  a3 + a2*cos(q2)],
+           [a3 + a2*cos(q2),    a3             ]]
+h       = -a2*sin(q2)
+C(q,qd) = [[h*qd2,  h*(qd1 + qd2)],
+           [-h*qd1, 0            ]]
+
+f_hat(qd) = s_m * ((f_c + (f_s - f_c)*exp(-(qd/v_s)^2)) * tanh(qd/v_eps) + f_v*qd)
+u[k]      = tau_meas[k] + C(q,qd)^T * qd - g(q) - f_hat(qd)
+u_mid     = 0.5 * (u[k-1] + u[k])
+r_raw[k]  = K_o * ((p[k] - p0) - (I[k-1] + dt*u_mid + 0.5*dt*r_raw[k-1])) / (1 + 0.5*K_o*dt)
+I[k]      = I[k-1] + dt*u_mid + 0.5*dt*(r_raw[k-1] + r_raw[k])
+r_filt[k] = (1 - alpha) * r_filt[k-1] + alpha * r_raw[k]</code></pre>
+<h3>Friction-Aware Threshold and Overdamped Retraction Law</h3>
+<pre><code>theta_i(qd_i, qdd_ref_i) = base_i
+                         + c_brk_i * exp(-(qd_i / v_brk)^2)
+                         + c_visc_i * |qd_i|
+                         + c_acc_i  * |qdd_ref_i|
+
+ratio = max_i(|r_filt_i| / theta_i)
+trip  = (ratio &gt;= 1.65) or (consecutive_hits(ratio &gt;= 1.0) &gt;= 2)
+
+# On collision latch at q_impact:
+dir      = r_filt / max(||r_filt||, 1e-6)
+q_target = q_impact + retract_rad * dir
+qdd_ref  = omega_n^2 * (q_target - q_cmd) - 2*zeta*omega_n*qd_cmd   (zeta = 1.25)
+tau_cmd  = clip(M(q)*qdd_ref + g(q) + f_hat(qd) + kp*(q_cmd-q) + kd*(qd_cmd-qd), -tau_max, tau_max)</code></pre>
+<h3>Plant, Observer, and Controller Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Value</th><th>Role</th></tr></thead><tbody><tr><td><code>m1</code>, <code>m2</code> / <code>l1</code>, <code>l2</code></td><td><code>2.4, 1.6 kg</code> / <code>0.45, 0.38 m</code></td><td>2-DOF planar manipulator link properties</td></tr><tr><td><code>tau_max</code></td><td><code>(38.0, 22.0) Nm</code></td><td>Joint actuator saturation limits</td></tr><tr><td><code>f_c</code>, <code>f_s</code>, <code>f_v</code></td><td><code>(1.8, 1.1)</code>, <code>(2.8, 1.7) Nm</code>, <code>(1.2, 0.7) Nms/rad</code></td><td>True plant Stribeck friction</td></tr><tr><td><code>v_s</code>, <code>v_eps</code>, <code>friction_model_scale</code></td><td><code>0.08</code>, <code>0.02 rad/s</code>, <code>0.92</code></td><td>Stribeck shape and <code>8%</code> model mismatch</td></tr><tr><td><code>tau_noise_std</code>, <code>dt</code></td><td><code>0.06 Nm</code>, <code>0.001 s</code></td><td>Current-torque noise and <code>1 kHz</code> control rate</td></tr><tr><td><code>gain_ko</code>, <code>filter_alpha</code></td><td><code>(55.0, 60.0) rad/s</code>, <code>0.35</code></td><td>Observer bandwidth and LPF smoothing</td></tr><tr><td><code>base_nm</code>, <code>c_brk_nm</code>, <code>c_visc</code>, <code>c_acc</code></td><td><code>(0.55, 0.35)</code>, <code>(0.35, 0.22)</code>, <code>(0.14, 0.09)</code>, <code>(0.015, 0.01)</code></td><td>Dynamic threshold envelope</td></tr><tr><td><code>retract_rad</code>, <code>omega_n</code>, <code>zeta</code></td><td><code>0.22 rad</code>, <code>18.0 rad/s</code>, <code>1.25</code></td><td>Overdamped zero-overshoot recoil law</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>All three controllers run identical RK4 plant dynamics (<code>dt = 1 ms</code>), identical Stribeck mismatch (<code>0.92x</code>), and identical seeded torque noise across three scenarios. Both baseline thresholds (<code>raw_th = [8.25, 4.10] Nm</code>, <code>uncomp_th = [4.30, 2.65] Nm</code>) are calibrated tightly at roughly <code>10%</code> above their exact <code>aggressive_free_space</code> peaks (<code>[7.486, 3.693]</code> and <code>[3.898, 2.410] Nm</code>) so neither baseline carries artificial slack.</p>
+<p>Running <code>python -B disclosures/edge-hw-0009/code/benchmark.py</code> produced:</p>
+<h3>Scenario 1: <code>aggressive_free_space</code> (<code>2.0 s</code>, no obstacle, <code>seed = 20261226</code>)</h3>
+<table class="body"><thead><tr><th>Metric</th><th><code>raw_current_threshold</code></th><th><code>uncompensated_momentum_observer</code></th><th><code>friction_aware_momentum_admittance</code></th></tr></thead><tbody><tr><td>False Trips</td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td></tr><tr><td>Peak Threshold Ratio (<code>&lt; 1.0</code> safe)</td><td><code>0.907</code></td><td><code>0.909</code></td><td><code>0.422</code></td></tr><tr><td>Max Absolute Torque (<code>Nm</code>)</td><td><code>20.45</code></td><td><code>20.45</code></td><td><code>20.45</code></td></tr><tr><td>States Finite</td><td><code>True</code></td><td><code>True</code></td><td><code>True</code></td></tr></tbody></table>
+<h3>Scenario 2: <code>slow_rigid_collision</code> (<code>K_env = 4,000 N/m</code>, <code>C_env = 28 Ns/m</code>, <code>seed = 20261227</code>)</h3>
+<table class="body"><thead><tr><th>Metric</th><th><code>raw_current_threshold</code></th><th><code>uncompensated_momentum_observer</code></th><th><code>friction_aware_momentum_admittance</code></th></tr></thead><tbody><tr><td>Detection Latency (<code>ms</code>)</td><td><code>74.0</code></td><td><code>18.0</code></td><td><code>6.0</code></td></tr><tr><td>Peak Contact Force (<code>N</code>)</td><td><code>11.81</code></td><td><code>11.34</code></td><td><code>7.17</code></td></tr><tr><td>Peak Penetration (<code>mm</code>)</td><td><code>2.91</code></td><td><code>2.64</code></td><td><code>1.07</code></td></tr><tr><td>Contact Impulse (<code>N*s</code>)</td><td><code>1.494</code></td><td><code>0.957</code></td><td><code>0.062</code></td></tr><tr><td>Clearance Time (<code>ms</code>)</td><td><code>294.0</code></td><td><code>305.0</code></td><td><code>7.0</code></td></tr><tr><td>Post-Clearance Re-Impacts</td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td></tr><tr><td>Max Absolute Torque (<code>Nm</code>)</td><td><code>20.61</code></td><td><code>15.81</code></td><td><code>38.00</code></td></tr></tbody></table>
+<h3>Scenario 3: <code>fast_compliant_collision</code> (<code>K_env = 1,800 N/m</code>, <code>C_env = 20 Ns/m</code>, <code>seed = 20261228</code>)</h3>
+<table class="body"><thead><tr><th>Metric</th><th><code>raw_current_threshold</code></th><th><code>uncompensated_momentum_observer</code></th><th><code>friction_aware_momentum_admittance</code></th></tr></thead><tbody><tr><td>Detection Latency (<code>ms</code>)</td><td><code>19.0</code></td><td><code>7.0</code></td><td><code>4.0</code></td></tr><tr><td>Peak Contact Force (<code>N</code>)</td><td><code>25.09</code></td><td><code>19.62</code></td><td><code>14.69</code></td></tr><tr><td>Peak Penetration (<code>mm</code>)</td><td><code>12.59</code></td><td><code>9.88</code></td><td><code>4.60</code></td></tr><tr><td>Contact Impulse (<code>N*s</code>)</td><td><code>2.302</code></td><td><code>1.982</code></td><td><code>0.211</code></td></tr><tr><td>Clearance Time (<code>ms</code>)</td><td><code>549.0</code></td><td><code>572.0</code></td><td><code>19.0</code></td></tr><tr><td>Post-Clearance Re-Impacts</td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td></tr><tr><td>Max Absolute Torque (<code>Nm</code>)</td><td><code>18.06</code></td><td><code>16.31</code></td><td><code>38.00</code></td></tr></tbody></table>
+<p>The tables expose one real trade-off: rapid overdamped retraction saturates joint 1 briefly at its <code>38.0 Nm</code> actuator limit (<code>18.0 rad/s</code> bandwidth, <code>0.22 rad</code> recoil offset), whereas passive damped braking peaks at <code>15.81–20.61 Nm</code> while holding contact <code>16x</code> to <code>43x</code> longer (<code>294–572 ms</code> vs <code>7–19 ms</code>). Lowering <code>omega_n</code> or <code>retract_rad</code> trades slightly slower clearance for lower retraction torque peaks without disturbing detection latency.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Near-Zero Velocity Breakaway Spikes:</strong> Coulomb-Stribeck sign flips occur sharply near <code>qd = 0</code>. Smoothing <code>sign(qd)</code> with <code>tanh(qd / 0.02)</code> and adding the Gaussian breakaway term <code>c_brk * exp(-(qd / 0.14)^2)</code> stops low-speed reversal false trips while keeping steady-motion thresholds compact.</li><li><strong>Symmetric Positive-Definiteness and Skew-Symmetry:</strong> <code>test_dynamics_spd_and_skew_symmetry</code> verifies <code>M(q)</code> eigenvalues remain strictly positive and <code>|qd^T (M_dot - 2C) qd| &lt; 1e-6</code>, guarding against energy creation in the modeled dynamics.</li><li><strong>Near-Zero Residual Recoil Direction:</strong> If <code>||r_filt|| &lt;= 1e-6</code> at latch time, <code>engage()</code> falls back to <code>-sign(qd)</code> (or normalized <code>[-1, 1]</code> when stationary) to avoid division by zero and guarantee a well-defined backoff target.</li><li><strong>Actuator Saturation During Fast Retraction:</strong> <code>compute_torque()</code> clips commands strictly to <code>[-tau_max, tau_max]</code>, keeping states finite and bounded under violent impacts (<code>max_abs_torque_nm = 38.00 Nm</code>).</li><li><strong>Stationary Gravity-Hold Stability:</strong> Holding zero velocity for <code>100</code> ticks under pure gravity compensation keeps observer residuals well inside <code>theta</code> with zero nuisance trips.</li><li><strong>Input Validation Guards:</strong> Constructors and scenario entry points reject non-positive masses, lengths, <code>dt</code>, <code>v_s</code>, <code>v_eps</code>, <code>tau_max</code>, observer gains, zero-norm wall normals, underdamped retraction (<code>zeta &lt; 1.0</code>), and unknown controller modes with <code>ValueError</code>.</li></ol>
+<h2>Verification Summary</h2>
+<p>All tests and benchmarks ran locally on Python <code>3.14.3</code> with <code>numpy</code>:</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/edge-hw-0009/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 1.283s -- OK</code></strong>, verifying:</li><li><code>test_dynamics_spd_and_skew_symmetry</code> (<code>M(q)</code> SPD and <code>|qd^T (M_dot - 2C) qd| &lt; 1e-6</code>)</li><li><code>test_zero_false_trips_on_aggressive_free_space</code> (<code>0</code> false trips, <code>peak_threshold_ratio = 0.422 &lt; 1.0</code>)</li><li><code>test_slow_collision_faster_detection_and_lower_peak_force</code> (<code>6.0 ms</code> latency, <code>7.17 N</code> peak, <code>0.062 N*s</code> impulse)</li><li><code>test_zero_overshoot_admittance_retraction_clears_contact</code> (<code>7.0 ms</code> clearance, <code>0</code> re-impacts)</li><li><code>test_fast_collision_torque_bounds_and_force_reduction</code> (<code>tau &lt;= 38.0 Nm</code>, <code>14.69 N</code> peak, <code>0</code> re-impacts)</li><li><code>test_stationary_hold_and_parameter_validation</code> (<code>100</code>-tick zero-trip hold, <code>ValueError</code> guards)</li><li><code>python -B disclosures/edge-hw-0009/code/benchmark.py</code>: produced the exact figures tabulated above across all three scenarios and modes.</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): confirms isolated <code>unittest</code> execution, <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG integrity, safety/exclusion scans, multi-page PDF integrity, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 entries in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, numerical dynamics benchmark result, and cited reference URL was executed and verified locally against the committed bundle files before publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0009/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0009/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/edge-hw-0009/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/edge-hw-0009/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

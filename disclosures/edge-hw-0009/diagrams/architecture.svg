@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0f172a">Sensorless Collision Detection &amp; Admittance Retraction Controller</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.0" fill="#475569">Disclosure ID: edge-hw-0009 | Stribeck Momentum Observer, Overdamped Retraction | CPC: B25J 9/16, G05B 19/406, G01L 5/00</text>
+
+  <!-- Left Panel: Dynamics & Momentum Observer -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#1e3a8a">1. Momentum Residual Observer</text>
+
+  <rect x="46" y="116" width="250" height="80" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">2-DOF Rigid-Body Model</text>
+  <text x="171" y="154" text-anchor="middle" font-size="8.9" fill="#334155">p = M(q) * qd | Christoffel C(q, qd)</text>
+  <text x="171" y="170" text-anchor="middle" font-size="8.8" fill="#1d4ed8">u = tau_meas + C^T*qd - g(q) - f_hat(qd)</text>
+  <text x="171" y="186" text-anchor="middle" font-size="8.6" fill="#475569">No wrist or joint torque sensors</text>
+
+  <rect x="46" y="208" width="250" height="82" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="229" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Stribeck Friction Compensation</text>
+  <text x="171" y="246" text-anchor="middle" font-size="8.8" fill="#334155">f_hat = 0.92 * (fc + (fs-fc)*exp(-(qd/vs)^2))</text>
+  <text x="171" y="262" text-anchor="middle" font-size="8.8" fill="#1d4ed8">* tanh(qd / 0.02) + 0.92 * fv * qd</text>
+  <text x="171" y="278" text-anchor="middle" font-size="8.6" fill="#475569">8% plant mismatch modeled explicitly</text>
+
+  <rect x="46" y="302" width="250" height="50" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#1e3a8a">Trapezoidal Integral Update</text>
+  <text x="171" y="339" text-anchor="middle" font-size="8.6" fill="#1e293b">K_o = [55, 60] rad/s | LPF alpha = 0.35</text>
+
+  <!-- Center Panel: Friction-Aware Threshold -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#9a3412">2. Friction-Aware Threshold</text>
+
+  <rect x="364" y="116" width="252" height="90" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Dynamic Per-Joint Envelope</text>
+  <text x="490" y="155" text-anchor="middle" font-size="8.8" fill="#334155">theta(qd, qdd) = base + c_brk*exp(-(qd/vb)^2)</text>
+  <text x="490" y="171" text-anchor="middle" font-size="8.8" fill="#9a3412">+ c_visc * |qd| + c_acc * |qdd_ref|</text>
+  <text x="490" y="187" text-anchor="middle" font-size="8.6" fill="#475569">base = [0.55, 0.35] Nm | v_brk = 0.14 rad/s</text>
+  <text x="490" y="200" text-anchor="middle" font-size="8.5" fill="#166534">Free-space peak residual: 0.32 / 0.22 Nm</text>
+
+  <rect x="364" y="218" width="252" height="134" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="240" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#7c2d12">Dual-Path Impact Confirmation</text>
+  <text x="490" y="258" text-anchor="middle" font-size="8.8" fill="#1e293b">ratio = max_i(|r_filt_i| / theta_i)</text>
+  <text x="490" y="276" text-anchor="middle" font-size="8.8" fill="#9a3412">Fast edge: ratio &gt;= 1.65 -&gt; 1-step trip</text>
+  <text x="490" y="294" text-anchor="middle" font-size="8.8" fill="#166534">Standard: ratio &gt;= 1.00 -&gt; 2-step latch</text>
+  <text x="490" y="314" text-anchor="middle" font-size="8.7" fill="#334155">Suppresses 0.06 Nm motor current noise</text>
+  <text x="490" y="330" text-anchor="middle" font-size="8.6" fill="#475569">0 false trips on aggressive free-space</text>
+  <text x="490" y="344" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Peak free-space ratio = 0.422 (&lt; 1.0)</text>
+
+  <!-- Right Panel: Admittance Retraction -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#14532d">3. Post-Impact Admittance</text>
+
+  <rect x="684" y="116" width="250" height="82" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Recoil Target Latch</text>
+  <text x="809" y="155" text-anchor="middle" font-size="8.9" fill="#166534">dir = r_filt / ||r_filt|| (away from wall)</text>
+  <text x="809" y="171" text-anchor="middle" font-size="8.8" fill="#334155">q_target = q_impact + 0.22 rad * dir</text>
+  <text x="809" y="187" text-anchor="middle" font-size="8.6" fill="#475569">Immediate switch off tracking trajectory</text>
+
+  <rect x="684" y="210" width="250" height="80" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="231" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Overdamped Reference Filter</text>
+  <text x="809" y="248" text-anchor="middle" font-size="8.8" fill="#14532d">omega_n = 18 rad/s | zeta = 1.25 (&gt; 1)</text>
+  <text x="809" y="264" text-anchor="middle" font-size="8.8" fill="#334155">M*qdd_ref + g + f_hat + PD tracking</text>
+  <text x="809" y="280" text-anchor="middle" font-size="8.6" fill="#475569">Clipped to tau_max = [38, 22] Nm</text>
+
+  <rect x="684" y="302" width="250" height="50" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#14532d">Retraction Guarantees</text>
+  <text x="809" y="339" text-anchor="middle" font-size="8.6" fill="#166534">7 ms / 19 ms clear | 0 re-impacts</text>
+
+  <!-- Signal Flow Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 809 352 L 809 384 L 171 384 L 171 354" fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="490" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">Measured torque tau_meas (cmd + noise) and encoder states (q, qd) feed 1 kHz closed-loop RK4 plant</text>
+
+  <!-- Bottom Benchmark Summary Strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="435" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#0f172a">Slow Rigid Collision Benchmark (K_env = 4,000 N/m | 1 kHz | 0 False Trips in Free Space)</text>
+
+  <rect x="46" y="447" width="214" height="55" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="153" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#991b1b">raw_current_threshold</text>
+  <text x="153" y="480" text-anchor="middle" font-size="8.6" fill="#7f1d1d">Detect: 74 ms | Peak: 11.81 N</text>
+  <text x="153" y="494" text-anchor="middle" font-size="8.5" fill="#7f1d1d">Impulse: 1.494 N*s | Clear: 294 ms</text>
+
+  <rect x="272" y="447" width="214" height="55" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="379" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#92400e">uncomp_momentum_obs</text>
+  <text x="379" y="480" text-anchor="middle" font-size="8.6" fill="#78350f">Detect: 18 ms | Peak: 11.34 N</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.5" fill="#78350f">Impulse: 0.957 N*s | Clear: 305 ms</text>
+
+  <rect x="498" y="447" width="214" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="605" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#14532d">proposed (slow rigid)</text>
+  <text x="605" y="480" text-anchor="middle" font-size="8.6" fill="#166534">Detect: 6 ms | Peak: 7.17 N (-39%)</text>
+  <text x="605" y="494" text-anchor="middle" font-size="8.5" fill="#166534">Impulse: 0.062 N*s | Clear: 7 ms</text>
+
+  <rect x="724" y="447" width="210" height="55" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="829" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#1e3a8a">proposed (fast compliant)</text>
+  <text x="829" y="480" text-anchor="middle" font-size="8.6" fill="#1e3a8a">Detect: 4 ms | Peak: 14.69 N (-41%)</text>
+  <text x="829" y="494" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Impulse: 0.211 N*s | 0 re-impacts</text>
+</svg>
