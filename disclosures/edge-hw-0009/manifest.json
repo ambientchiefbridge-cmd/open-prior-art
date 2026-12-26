@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "edge-hw-0009",
+  "track": "edge-hw",
+  "cpc": [
+    "B25J 9/16",
+    "G05B 19/406",
+    "G01L 5/00"
+  ],
+  "title": "Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds",
+  "abstract": "Low-cost collaborative robotic arms without joint torque sensors rely on motor-current thresholds that either false-trip during fast accelerations or exert unsafe contact forces during slow collisions. Combining a generalized-momentum disturbance observer with velocity-dependent Stribeck friction compensation and an immediate zero-overshoot admittance retraction law detects external impacts cleanly across all joint speeds.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-26T08:25:25Z",
+  "published_at_ct": "2026-12-26T02:25:25-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "ccb357414e919a621954776576e4357e7bdb4e181b4f4b128c1e92d4e3546525",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-26T08:25:23Z",
+  "files": [
+    {
+      "path": "disclosures/edge-hw-0009/code/benchmark.py",
+      "bytes": 1351,
+      "sha256": "44501825e492a0a6354d2955c8da2cc21602cbf92c2c80dd615f4ad29e57ff78"
+    },
+    {
+      "path": "disclosures/edge-hw-0009/code/collision_admittance_controller.py",
+      "bytes": 20648,
+      "sha256": "fb4bc2cd0eb1af6fc0e75831460b9edcdaee0dbb334eb5b5e3f18d8ff2c36723"
+    },
+    {
+      "path": "disclosures/edge-hw-0009/code/test_collision_admittance.py",
+      "bytes": 4642,
+      "sha256": "cc02065e22fbc18e42fa2092f61a91c8325e6603b1c1b61a9908e3bd63863ffc"
+    },
+    {
+      "path": "disclosures/edge-hw-0009/diagrams/architecture.svg",
+      "bytes": 9717,
+      "sha256": "258201c64a99b3d2d4315409f127f82ff6469f8e067d462e6207a0511ba1f2a4"
+    },
+    {
+      "path": "disclosures/edge-hw-0009/disclosure.md",
+      "bytes": 16186,
+      "sha256": "b023d4352081eb5fcefeaaa35162d4bb23fe98507c905fe3cc671e62a6477f22"
+    },
+    {
+      "path": "disclosures/edge-hw-0009/disclosure.pdf",
+      "bytes": 398258,
+      "sha256": "f8e7bfe905e7d60efdac782d2f0a59ee4bfdb7292d3ea87cdcd36eb87df92f27"
+    },
+    {
+      "path": "disclosures/edge-hw-0009/prior_art_report.json",
+      "bytes": 4753,
+      "sha256": "2f259d45c35cf0ec31bcd111972c7ab976e4b3da5d30402cc9f7286c4adb92b7"
+    },
+    {
+      "path": "disclosures/edge-hw-0009/timestamp.tsr",
+      "bytes": 4661,
+      "sha256": "bd1af63355e43e8af327d09222d2853bcb572570bdaf41ee22fc03ebe9acbb43"
+    },
+    {
+      "path": "disclosures/edge-hw-0009/timestamp_proof.json",
+      "bytes": 1269,
+      "sha256": "fa0bd9ce3a53ef17c8f85e748e77dec4693007c98a9d4e509b6d880855ba3c0d"
+    },
+    {
+      "path": "docs/disclosures/edge-hw-0009/index.html",
+      "bytes": 37959,
+      "sha256": "205af4894940c70d01a5604c159bfa7dde00f5f173a784f197ff4397de0bb079"
+    }
+  ]
+}
