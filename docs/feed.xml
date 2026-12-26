@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-26T08:22:39Z</updated>
+  <updated>2026-12-26T08:26:41Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0009/</id>
+    <title>edge-hw-0009: Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0009/"/>
+    <updated>2026-12-26T08:25:25Z</updated>
+    <summary>Low-cost collaborative robotic arms without joint torque sensors rely on motor-current thresholds that either false-trip during fast accelerations or exert unsafe contact forces during slow collisions. Combining a generalized-momentum disturbance observer with velocity-dependent Stribeck friction compensation and an immediate zero-overshoot admittance retraction law detects external impacts cleanly across all joint speeds.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0009/</id>
     <title>dist-data-0009: Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers</title>

@@ -1,11 +1,12 @@
 # Open Prior Art Catalog
 
-Published machine-verified defensive disclosures: **44** | Open seed topics in backlog: **16**
+Published machine-verified defensive disclosures: **45** | Open seed topics in backlog: **15**
 
 ## Published Disclosures
 
 | ID | Track | CPC | Published (UTC) | Title | Links |
 | --- | --- | --- | --- | --- | --- |
+| `edge-hw-0009` | `edge-hw` | `B25J 9/16, G05B 19/406, G01L 5/00` | 2026-12-26 | Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0009/) / [PDF](disclosures/edge-hw-0009/disclosure.pdf) |
 | `dist-data-0009` | `dist-data` | `G06F 16/23, G06F 11/14, G06F 3/06` | 2026-12-26 | Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0009/) / [PDF](disclosures/dist-data-0009/disclosure.pdf) |
 | `crypto-verif-0009` | `crypto-verif` | `H04L 9/32, G06F 21/64, G06F 21/62` | 2026-12-25 | Deterministic Verifiable Audit-Log Retention Compactor with Cryptographic Erasure Tombstones and Epoch-Chained Merkle Inclusion Preservation | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/crypto-verif-0009/) / [PDF](disclosures/crypto-verif-0009/disclosure.pdf) |
 | `open-bio-0008` | `open-bio` | `G16B 25/10, G16B 40/10` | 2026-12-25 | Batch-Effect-Aware Non-Negative Matrix Factorization Alignment with Orthogonal Reference Anchoring for Open Single-Cell Expression Atlases | [Page](https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0008/) / [PDF](disclosures/open-bio-0008/disclosure.pdf) |
@@ -55,7 +56,6 @@ Published machine-verified defensive disclosures: **44** | Open seed topics in b
 
 | ID | Track | Score | CPC | Title |
 | --- | --- | --- | --- | --- |
-| `edge-hw-0009` | `edge-hw` | 88 | `B25J 9/16, G05B 19/406, G01L 5/00` | Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds |
 | `energy-ctrl-0009` | `energy-ctrl` | 88 | `H02J 3/14, G05B 13/04, Y02E 60/00` | Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds |
 | `open-bio-0009` | `open-bio` | 88 | `G16B 40/10, G01N 27/62, G06F 17/14` | Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation |
 | `ai-infra-0008` | `ai-infra` | 87 | `G06N 20/00, G06F 16/903` | Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs |
