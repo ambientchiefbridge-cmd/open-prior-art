@@ -1015,6 +1015,42 @@
         "temperature compensated oscillator skew model network clock servo"
       ],
       "score": 87
+    },
+    {
+      "id": "open-bio-0009",
+      "track": "open-bio",
+      "cpc": [
+        "G16B 40/10",
+        "G01N 27/62",
+        "G06F 17/14"
+      ],
+      "title": "Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation",
+      "problem_summary": "Open untargeted metabolomics and proteomics LC-MS pipelines misassign co-eluting features when column retention times drift nonlinearly across runs and overlapping isotopic envelopes merge into false chimeric peaks. Coupling piecewise-monotonic anchor-based retention-time warping with greedy monoisotopic envelope subtraction and an adduct-mass constraint graph resolves co-eluting synthetic feature mixtures deterministically.",
+      "required_proof": "Executable numpy/scipy synthetic LC-MS spectrum and retention-drift benchmark (purely synthetic peak tables, zero PHI) verifying lower mass/retention alignment RMSE, higher co-eluting feature F1, and lower chimeric false-discovery rate than fixed-tolerance nearest-neighbor peak alignment.",
+      "search_queries": [
+        "LC-MS isotope envelope peak deconvolution retention time drift warping",
+        "untargeted metabolomics adduct graph disambiguation co-eluting peak alignment",
+        "streaming mass spectrometry monoisotopic envelope subtraction alignment"
+      ],
+      "score": 88
+    },
+    {
+      "id": "open-bio-0010",
+      "track": "open-bio",
+      "cpc": [
+        "G16B 40/00",
+        "G01N 21/64",
+        "G06T 7/10"
+      ],
+      "title": "Illumination-Invariant Open Fluorescence Microscopy Tile Stitcher with Vignetting Field Estimation and Phase-Correlation Drift Locking",
+      "problem_summary": "Open-source automated fluorescence microscopes suffer visible grid seams and sub-pixel registration drift across multi-tile mosaics when uneven LED excitation profiles and stage backlash corrupt overlapping borders. Combining robust quantile flat-field shading estimation with masked phase-correlation shift estimation and global least-squares tile-graph relaxation eliminates seams while preserving quantitative intensity linearity.",
+      "required_proof": "Executable numpy/scipy synthetic multi-tile fluorescence mosaic benchmark (strictly synthetic bead and cell-phantom arrays, zero clinical imagery or PHI) verifying sub-pixel registration RMSE, reduced border seam discontinuity, and preserved quantitative intensity linearity versus naive linear blending.",
+      "search_queries": [
+        "fluorescence microscopy tile stitching vignetting flat field phase correlation",
+        "illumination invariant mosaic registration global least squares microscopy",
+        "quantitative fluorescence shading correction stage backlash seam removal"
+      ],
+      "score": 87
     }
   ]
 }
