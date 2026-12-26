@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dist-data-0009 - Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers</title>
+<meta name="citation_title" content="Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-26">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0009/disclosure.pdf">
+<meta name="citation_keywords" content="dist-data, defensive publication, prior art, G06F 16/23, G06F 11/14, G06F 3/06">
+<meta name="DC.identifier" content="dist-data-0009">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="High-concurrency storage engines suffer excessive fsync IOPS under tiny write batches or severe p99 latency spikes when fixed-timeout group committers stall during bursty arrivals and disk-flush jitter. Coupling an online fsync-latency EWMA estimator with dynamic batch-window sizing, in-flight byte ">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "dist-data-0009", "headline": "Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers", "description": "High-concurrency storage engines suffer excessive fsync IOPS under tiny write batches or severe p99 latency spikes when fixed-timeout group committers stall during bursty arrivals and disk-flush jitter. Coupling an online fsync-latency EWMA estimator with dynamic batch-window sizing, in-flight byte ceilings, and monotonic epoch-ordered durable commit barriers raises throughput while bounding p99 commit latency.", "datePublished": "2026-12-26", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "dist-data, defensive publication, prior art, G06F 16/23, G06F 11/14, G06F 3/06", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0009/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0009/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>dist-data-0009</code></td><th>Publication Date (UTC)</th><td>2026-12-26</td></tr>
+    <tr><th>Domain Track</th><td><code>dist-data</code></td><th>CPC Classifications</th><td>G06F 16/23, G06F 11/14, G06F 3/06</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>d751668e42311a52c07bfd2c19696949110c9551f62f810950e0957e75356343</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers</h1>
+<p><strong>Disclosure ID:</strong> <code>dist-data-0009</code> <strong>Domain Track:</strong> <code>dist-data</code> <strong>CPC Classifications:</strong> <code>G06F 16/23</code>, <code>G06F 11/14</code>, <code>G06F 3/06</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Write-ahead logs (WALs) in distributed storage engines must persist every committed mutation in strict log-sequence-number (LSN) order before acknowledging durability to callers. Two common commit strategies fail under mixed arrival bursts and intermittent storage flush jitter:</p>
+<ol><li><strong>Immediate Per-Record Fsync (<code>immediate_fsync</code>):</strong> Flushing each write separately minimizes waiting when arrivals are rare, yet exhausts device IOPS during bursts because each record pays the full base flush overhead (<code>0.75 ms</code>). On a <code>6,000</code>-write synthetic bursty workload (<code>seed = 20261226</code>), <code>immediate_fsync</code> issues <code>6,000</code> flushes, reaches <code>p99 = 195.915 ms</code>, and misses a <code>12.0 ms</code> latency SLA on <code>69.05%</code> of writes. Under sustained overload with clustered stalls (<code>seed = 20261227</code>), queues grow unchecked to <code>23,803,977 B</code> and <code>p99 = 5,531.454 ms</code>.</li><li><strong>Static Fixed-Window Group Commit (<code>fixed_window</code>):</strong> Waiting a constant timer (for example <code>6.0 ms</code>) amortizes flush overhead during bursts, dropping fsync counts by <code>85.75%</code> (<code>855</code> flushes). However, sparse writes still wait the full <code>6.0 ms</code> timer unnecessarily, and when disk-flush jitter spikes (<code>5–11 ms</code>), the fixed timer stacks dead wait time on top of slow device flushes. That pushes <code>p99</code> to <code>16.320 ms</code> (<code>7.13%</code> SLA violations) on bursty traffic and lets buffered in-flight memory climb to <code>1,020,819 B</code> during clustered stalls.</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, scanned <code>2026-12-26T08:19:43Z</code> / <code>2026-12-26 02:19:43 CT</code>) screened <code>9</code> unique indexed references (<code>source_status.arxiv = "ok"</code>, <code>source_status.europepmc = "ok"</code>, <code>source_status.openalex = "error:HTTPError"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>). It returned <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.049</code> against a duplicate threshold of <code>0.75</code>. None of the five closest retrieved references combines an asymmetric fsync-latency EWMA estimator, SLA-headroom batch-window contraction, soft/hard in-flight byte backpressure with admission pacing, and SHA-256 epoch-ordered release barriers:</p>
+<ul><li><em>Cyclone: High Availability for Persistent Key Value Stores</em> (arXiv, 2017, <a href="http://arxiv.org/abs/1711.06964v1">http://arxiv.org/abs/1711.06964v1</a>, overlap <code>0.049</code>) describes a replicated WAL plug-in for persistent key-value stores focused on high availability across flash servers rather than adaptive jitter-aware batch coalescing, byte-capped admission pacing, and hash-chained epoch barriers.</li><li><em>Ares II: Tracing the Flaws of a (Storage) God</em> (arXiv, 2024, <a href="http://arxiv.org/abs/2407.00881v1">http://arxiv.org/abs/2407.00881v1</a>, overlap <code>0.0336</code>) analyzes performance bottlenecks in reconfigurable distributed shared memory objects using versioning and data striping rather than write-ahead log fsync window control.</li><li><em>Dynamic Adaptation in Data Storage: Real-Time Machine Learning for Enhanced Prefetching</em> (arXiv, 2024, <a href="http://arxiv.org/abs/2501.14771v2">http://arxiv.org/abs/2501.14771v2</a>, overlap <code>0.0252</code>) applies streaming machine learning to read prefetching in tiered storage rather than deterministic durability barriers or write-path group commit.</li><li><em>BatchWeave: A Consistent Object-Store-Native Data Plane for Large Foundation Model Training</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2605.09994v2">http://arxiv.org/abs/2605.09994v2</a>, overlap <code>0.024</code>) designs batch-level data loaders over object stores for model training without fsync latency estimation, backpressure windows, or ordered WAL commit epochs.</li><li><em>PGT-I: Scaling Spatiotemporal GNNs with Memory-Efficient Distributed Training</em> (arXiv, 2025, <a href="http://arxiv.org/abs/2507.11683v3">http://arxiv.org/abs/2507.11683v3</a>, overlap <code>0.0165</code>) optimizes memory efficiency in distributed graph neural network training and does not address persistent storage durability protocols.</li></ul>
+<p>This disclosure specifies, implements, and benchmarks <code>wal_group_committer.py</code>, a pure Python standard-library WAL group-commit simulator using only SHA-256 and deterministic event scheduling. On the <code>bursty_jitter_mixed</code> benchmark (<code>6,000</code> writes, <code>seed = 20261226</code>), the adaptive committer cuts fsync calls by <code>77.70%</code> versus <code>immediate_fsync</code> (<code>1,338</code> vs <code>6,000</code>), cuts <code>p50</code> latency from <code>5.587 ms</code> to <code>3.878 ms</code> (<code>-30.6%</code>), cuts <code>p99</code> latency from <code>16.320 ms</code> to <code>13.912 ms</code> (<code>-14.8%</code> vs <code>fixed_window</code>, <code>-92.9%</code> vs <code>immediate_fsync</code>), and reduces SLA violation rate from <code>7.13%</code> to <code>2.67%</code> (<code>-62.6%</code> fewer missed deadlines). Under <code>sustained_stall_overload</code> (<code>seed = 20261227</code>), hard byte backpressure bounds peak buffered memory at <code>524,260 B</code> (<code>-48.6%</code> vs <code>fixed_window</code>, <code>-97.8%</code> vs <code>immediate_fsync</code>) with zero dropped writes and zero durability-order violations.</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0f172a">Adaptive Backpressure-Aware WAL Group Committer &amp; Epoch Barriers</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.0" fill="#475569">Disclosure ID: dist-data-0009 | Asymmetric Fsync EWMA, Byte-Capped Pacing | CPC: G06F 16/23, G06F 11/14, G06F 3/06</text>
+
+  <!-- Left Panel: Admission & Byte Backpressure -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#1e3a8a">1. Write Admission &amp; Backpressure</text>
+
+  <rect x="46" y="116" width="250" height="78" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Monotonic LSN Ingress Queue</text>
+  <text x="171" y="154" text-anchor="middle" font-size="8.9" fill="#334155">WriteRecord(lsn, arrival_ms, bytes)</text>
+  <text x="171" y="170" text-anchor="middle" font-size="8.8" fill="#1d4ed8">SHA-256 payload digest + tenant_id</text>
+  <text x="171" y="185" text-anchor="middle" font-size="8.6" fill="#475569">Tracks EWMA inter-arrival gap (iat_ewma)</text>
+
+  <rect x="46" y="206" width="250" height="84" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="227" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Soft / Hard In-Flight Byte Gate</text>
+  <text x="171" y="244" text-anchor="middle" font-size="8.9" fill="#334155">soft = 131,072 B | hard = 524,288 B</text>
+  <text x="171" y="260" text-anchor="middle" font-size="8.8" fill="#1d4ed8">Above soft: linear window contraction</text>
+  <text x="171" y="276" text-anchor="middle" font-size="8.7" fill="#475569">At hard: pause admission (0 drops)</text>
+
+  <rect x="46" y="302" width="250" height="50" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#1e3a8a">Honest End-to-End Accounting</text>
+  <text x="171" y="339" text-anchor="middle" font-size="8.6" fill="#1e293b">latency = durable_at_ms - arrival_ms</text>
+
+  <!-- Center Panel: Adaptive Window Control -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#9a3412">2. Tail-Latency Batch Coalescing</text>
+
+  <rect x="364" y="116" width="252" height="90" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Asymmetric FsyncEstimator</text>
+  <text x="490" y="155" text-anchor="middle" font-size="8.9" fill="#334155">alpha_up = 0.35 (fast stall response)</text>
+  <text x="490" y="171" text-anchor="middle" font-size="8.9" fill="#9a3412">alpha_down = 0.12 (gradual recovery)</text>
+  <text x="490" y="187" text-anchor="middle" font-size="8.8" fill="#475569">f_hi = mu_ms + 1.5 * dev_ms</text>
+  <text x="490" y="200" text-anchor="middle" font-size="8.5" fill="#166534">Observes real flush duration per epoch</text>
+
+  <rect x="364" y="218" width="252" height="134" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="240" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#7c2d12">AdaptiveWindowPolicy</text>
+  <text x="490" y="258" text-anchor="middle" font-size="8.8" fill="#1e293b">headroom = sla_p99 - 1.15 * f_hi</text>
+  <text x="490" y="274" text-anchor="middle" font-size="8.8" fill="#9a3412">win = min(4.0 ms, headroom) * (1 - util)</text>
+  <text x="490" y="294" text-anchor="middle" font-size="8.8" fill="#166534">Spike or hard cap -&gt; win = 0.0 ms</text>
+  <text x="490" y="310" text-anchor="middle" font-size="8.7" fill="#334155">Sparse gap (&gt; 3.0 ms) -&gt; win = 0.0 ms</text>
+  <text x="490" y="328" text-anchor="middle" font-size="8.6" fill="#475569">Max batch: 128 records or 262,144 B</text>
+  <text x="490" y="343" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Zero dead wait after slow device flush</text>
+
+  <!-- Right Panel: Monotonic Epoch Barriers -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#14532d">3. Epoch-Ordered Fsync Barriers</text>
+
+  <rect x="684" y="116" width="250" height="82" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Chained CommitEpochBarrier</text>
+  <text x="809" y="155" text-anchor="middle" font-size="8.9" fill="#166534">epoch_id, [start_lsn..end_lsn], bytes</text>
+  <text x="809" y="171" text-anchor="middle" font-size="8.8" fill="#334155">SHA-256(prev_hash || batch_digest)</text>
+  <text x="809" y="187" text-anchor="middle" font-size="8.6" fill="#475569">Independent chain verifier checks gaps</text>
+
+  <rect x="684" y="210" width="250" height="80" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="231" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Ordered Release Buffer</text>
+  <text x="809" y="248" text-anchor="middle" font-size="8.8" fill="#14532d">Holds epoch e+1 until e completes</text>
+  <text x="809" y="264" text-anchor="middle" font-size="8.8" fill="#334155">durable_ms = max(done_ms, floor_ms)</text>
+  <text x="809" y="280" text-anchor="middle" font-size="8.6" fill="#475569">Frees exact batch_bytes on release</text>
+
+  <rect x="684" y="302" width="250" height="50" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#14532d">Guaranteed Invariants</text>
+  <text x="809" y="339" text-anchor="middle" font-size="8.6" fill="#166534">0 order violations | chain valid = True</text>
+
+  <!-- Signal Flow Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 809 352 L 809 384 L 490 384 L 490 354" fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="650" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">Completed flush duration updates FsyncEstimator; released bytes unlock pending_admission</text>
+
+  <!-- Bottom Benchmark Summary Strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="435" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#0f172a">6,000-Write Synthetic WAL Benchmark (SLA p99 = 12.0 ms | base fsync = 0.75 ms + 250 MB/s)</text>
+
+  <rect x="46" y="447" width="214" height="55" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="153" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#991b1b">immediate_fsync (bursty)</text>
+  <text x="153" y="480" text-anchor="middle" font-size="8.6" fill="#7f1d1d">6,000 fsyncs | p99: 195.92 ms</text>
+  <text x="153" y="494" text-anchor="middle" font-size="8.5" fill="#7f1d1d">SLA viol: 69.05% | 860,538 B</text>
+
+  <rect x="272" y="447" width="214" height="55" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="379" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#92400e">fixed_window 6 ms (bursty)</text>
+  <text x="379" y="480" text-anchor="middle" font-size="8.6" fill="#78350f">855 fsyncs | p99: 16.32 ms</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.5" fill="#78350f">SLA viol: 7.13% | 451,323 B</text>
+
+  <rect x="498" y="447" width="214" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="605" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#14532d">adaptive (bursty jitter)</text>
+  <text x="605" y="480" text-anchor="middle" font-size="8.6" fill="#166534">1,338 fsyncs (-77.7%) | p99: 13.91 ms</text>
+  <text x="605" y="494" text-anchor="middle" font-size="8.5" fill="#166534">SLA viol: 2.67% | 387,372 B</text>
+
+  <rect x="724" y="447" width="210" height="55" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="829" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#1e3a8a">adaptive (stall overload)</text>
+  <text x="829" y="480" text-anchor="middle" font-size="8.6" fill="#1e3a8a">Peak: 524,260 B (-48.6% vs fix)</text>
+  <text x="829" y="494" text-anchor="middle" font-size="8.5" fill="#1e3a8a">262 fsyncs | 1,119 BP pauses</text>
+</svg><figcaption>Adaptive Backpressure-Aware WAL Group Committer Architecture</figcaption></figure>
+<p>The reference design coordinates three subsystems on a deterministic event clock with zero lookahead bias:</p>
+<ol><li><strong>Write Admission &amp; In-Flight Byte Backpressure (<code>pending_admission</code>, <code>admit_ready</code>):</strong> Incoming <code>WriteRecord</code> objects carry monotonic LSNs, arrival timestamps, payload sizes, tenant identifiers, and SHA-256 payload digests. When <code>adaptive_group_commit</code> runs, <code>admit_ready</code> tracks total <code>inflight_bytes</code> across both buffered unsent batches and active storage flushes. Writes wait in <code>pending_admission</code> whenever <code>inflight_bytes + payload_bytes &gt; max_inflight_bytes</code> (unless <code>inflight_bytes == 0</code>, preventing deadlock for an oversized single record). Latency measurements start at <code>rec.arrival_ms</code>, not <code>admitted_ms</code>, so admission pacing pauses are fully charged to end-to-end commit latency.</li><li><strong>Asymmetric Fsync Estimation &amp; Tail-Latency Window Sizing (<code>FsyncEstimator</code>, <code>AdaptiveWindowPolicy</code>):</strong> After each flush completes, <code>FsyncEstimator</code> updates a smoothed duration estimate <code>mu_ms</code> and absolute deviation <code>dev_ms</code> using an asymmetric learning rate: upward surprises (disk-flush stalls) update immediately at <code>alpha_up = 0.35</code>, while downward recoveries decay gradually at <code>alpha_down = 0.12</code>. Using the conservative upper bound <code>f_hi = mu_ms + k_sigma * dev_ms</code>, <code>AdaptiveWindowPolicy</code> calculates remaining SLA headroom (<code>sla_p99_ms - margin_factor * f_hi</code>), scales it down linearly as in-flight bytes cross from <code>soft_inflight_bytes</code> (<code>131,072 B</code>) toward <code>max_inflight_bytes</code> (<code>524,288 B</code>), and collapses the batch window directly to <code>0.0 ms</code> under either a stall spike, hard byte saturation, or sparse traffic (<code>iat_ewma_ms &gt; max_window_ms * sparse_iat_ratio</code>).</li><li><strong>Monotonic Epoch-Ordered Fsync Barriers (<code>EpochBarrierLedger</code>, <code>verify_epoch_chain</code>):</strong> Every dispatched batch receives a monotonic <code>epoch_id</code>, contiguous <code>[start_lsn, end_lsn]</code> span, ordered <code>batch_digest</code>, and domain-separated SHA-256 <code>epoch_hash</code> chained to <code>prev_epoch_hash</code> (genesis <code>"0" * 64</code>). When storage completions arrive out of order (for example, epoch <code>e + 1</code> finishes on device channel B before epoch <code>e</code> finishes on channel A), <code>EpochBarrierLedger.complete_epoch</code> buffers <code>e + 1</code> in <code>_completed</code> until epoch <code>e</code> finishes, then releases epochs in strict sequential order with non-decreasing <code>durable_at_ms = max(done_ms, release_floor_ms)</code> and frees exact <code>batch_bytes</code> from <code>inflight_bytes</code>.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Asymmetric EWMA and Window Contraction Equations</h3>
+<p>Every completed device flush of duration <code>d_ms = flush_end_ms - flush_start_ms</code> drives the following state update and window calculation:</p>
+<pre><code>err        = d_ms - mu_ms
+alpha      = alpha_up   if err &gt;= 0 else alpha_down
+mu_ms      = (1 - alpha) * mu_ms + alpha * d_ms
+
+abs_err    = |err|
+alpha_d    = alpha_up   if abs_err &gt; dev_ms else alpha_dev
+dev_ms     = (1 - alpha_d) * dev_ms + alpha_d * abs_err
+
+f_hi       = mu_ms + k_sigma * dev_ms
+headroom   = sla_p99_ms - margin_factor * f_hi
+
+if headroom &lt;= min_window_ms or inflight_bytes &gt;= max_inflight_bytes:
+    win_ms = 0.0
+else:
+    base   = min(max_window_ms, headroom)
+    if inflight_bytes &gt; soft_inflight_bytes:
+        util   = min(1.0, (inflight_bytes - soft_inflight_bytes) / (max_inflight_bytes - soft_inflight_bytes))
+        base   = base * (1.0 - util)
+    win_ms = 0.0 if iat_ewma_ms &gt; max_window_ms * sparse_iat_ratio else max(min_window_ms, base)</code></pre>
+<p>A batch dispatches immediately whenever any of four conditions holds: (1) <code>len(batch) &gt;= max_batch_records</code>, (2) <code>batch_bytes &gt;= max_batch_bytes</code>, (3) <code>win_ms &lt;= 0.0</code> (incrementing <code>window_collapses</code>), or (4) simulation clock <code>now &gt;= batch[0].admitted_ms + win_ms</code>.</p>
+<h3>Epoch Hash Chaining</h3>
+<pre><code>batch_digest = SHA256("wal-batch-v1:" || concat_r(f"{r.lsn}:{r.payload_bytes}:{r.payload_digest};"))
+epoch_hash   = SHA256("wal-epoch-v1:" || canonical_json({
+                   batch_bytes, batch_digest, end_lsn, epoch_id,
+                   prev_epoch_hash, record_count, start_lsn
+               }))</code></pre>
+<p><code>verify_epoch_chain(barriers, records_by_epoch)</code> checks five properties offline: sequential <code>epoch_id</code> starting at <code>1</code>, <code>prev_epoch_hash</code> continuity from <code>GENESIS_HASH</code>, exact record count and byte sum, contiguous LSN numbering without gaps or duplicates, and exact recomputed <code>epoch_hash</code>.</p>
+<h3>Default Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default</th><th>Role</th></tr></thead><tbody><tr><td><code>sla_p99_ms</code></td><td><code>12.0 ms</code></td><td>Target tail commit-latency budget</td></tr><tr><td><code>min_window_ms</code> / <code>max_window_ms</code></td><td><code>0.0</code> / <code>4.0 ms</code></td><td>Adaptive coalescing timer bounds</td></tr><tr><td><code>fixed_window_ms</code></td><td><code>6.0 ms</code></td><td>Static baseline coalescing window</td></tr><tr><td><code>max_batch_bytes</code> / <code>max_batch_records</code></td><td><code>262,144 B</code> / <code>128</code></td><td>Per-epoch batch size ceilings</td></tr><tr><td><code>soft_inflight_bytes</code> / <code>max_inflight_bytes</code></td><td><code>131,072</code> / <code>524,288 B</code></td><td>Backpressure ramp start and hard admission cap</td></tr><tr><td><code>alpha_up</code> / <code>alpha_down</code> / <code>alpha_dev</code></td><td><code>0.35</code> / <code>0.12</code> / <code>0.25</code></td><td>Asymmetric EWMA and deviation smoothing gains</td></tr><tr><td><code>k_sigma</code> / <code>margin_factor</code></td><td><code>1.5</code> / <code>1.15</code></td><td>Upper-bound deviation multiplier and SLA safety factor</td></tr><tr><td><code>sparse_iat_ratio</code></td><td><code>0.75</code></td><td>Collapses timer when <code>iat_ewma_ms &gt; 3.0 ms</code></td></tr><tr><td><code>base_fsync_ms</code> / <code>disk_bw_bytes_per_ms</code></td><td><code>0.75 ms</code> / <code>250,000 B/ms</code></td><td>Simulated device flush model (<code>250 MB/s</code>)</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p><code>generate_workload</code> produces two deterministic <code>6,000</code>-write synthetic traces. In <code>bursty_jitter_mixed</code> (<code>seed = 20261226</code>), traffic alternates every <code>300</code> writes between sparse arrivals (exponential mean <code>2.2 ms</code>) and dense bursts (mean <code>0.16 ms</code>), payload sizes span <code>[512, 6144]</code> bytes, and every <code>140</code>th write triggers a <code>5–11 ms</code> flush stall. In <code>sustained_stall_overload</code> (<code>seed = 20261227</code>), arrivals run heavily (<code>0.25 ms</code> / <code>0.11 ms</code> mean gaps), payloads span <code>[1024, 8192]</code> bytes, and every <code>250</code> writes includes an <code>8</code>-record cluster of <code>6–13 ms</code> stalls.</p>
+<p>Running <code>python -B disclosures/dist-data-0009/code/benchmark.py</code> produced:</p>
+<h3>Scenario 1: <code>bursty_jitter_mixed</code> (<code>6,000</code> writes, <code>seed = 20261226</code>)</h3>
+<table class="body"><thead><tr><th>Metric</th><th><code>immediate_fsync</code></th><th><code>fixed_window</code> (<code>6 ms</code>)</th><th><code>adaptive_group_commit</code></th></tr></thead><tbody><tr><td>Fsync Count / Avg Batch Size</td><td><code>6,000</code> / <code>1.00</code></td><td><code>855</code> / <code>7.02</code></td><td><code>1,338</code> / <code>4.48</code></td></tr><tr><td>Fsync Reduction vs Immediate</td><td><code>0.00%</code></td><td><code>85.75%</code></td><td><code>77.70%</code></td></tr><tr><td>Latency <code>p50</code> / <code>p95</code> (<code>ms</code>)</td><td><code>63.348</code> / <code>182.659</code></td><td><code>5.587</code> / <code>12.763</code></td><td><code>3.878</code> / <code>10.784</code></td></tr><tr><td>Latency <code>p99</code> / <code>max</code> (<code>ms</code>)</td><td><code>195.915</code> / <code>206.712</code></td><td><code>16.320</code> / <code>18.196</code></td><td><code>13.912</code> / <code>16.003</code></td></tr><tr><td>SLA Violation Rate (<code>&gt; 12.0 ms</code>)</td><td><code>69.05%</code></td><td><code>7.13%</code></td><td><code>2.67%</code></td></tr><tr><td>Peak In-Flight Bytes</td><td><code>860,538 B</code></td><td><code>451,323 B</code></td><td><code>387,372 B</code></td></tr><tr><td>Throughput (<code>ops/sec</code>)</td><td><code>851.3</code></td><td><code>875.0</code></td><td><code>875.3</code></td></tr><tr><td>Order Violations / Chain Valid</td><td><code>0</code> / <code>True</code></td><td><code>0</code> / <code>True</code></td><td><code>0</code> / <code>True</code></td></tr><tr><td>Window Collapses / BP Events</td><td><code>0</code> / <code>0</code></td><td><code>0</code> / <code>0</code></td><td><code>312</code> / <code>0</code></td></tr></tbody></table>
+<h3>Scenario 2: <code>sustained_stall_overload</code> (<code>6,000</code> writes, <code>seed = 20261227</code>)</h3>
+<table class="body"><thead><tr><th>Metric</th><th><code>immediate_fsync</code></th><th><code>fixed_window</code> (<code>6 ms</code>)</th><th><code>adaptive_group_commit</code></th></tr></thead><tbody><tr><td>Fsync Count / Avg Batch Size</td><td><code>6,000</code> / <code>1.00</code></td><td><code>113</code> / <code>53.10</code></td><td><code>262</code> / <code>22.90</code></td></tr><tr><td>Fsync Reduction vs Immediate</td><td><code>0.00%</code></td><td><code>98.12%</code></td><td><code>95.63%</code></td></tr><tr><td>Latency <code>p50</code> / <code>p95</code> (<code>ms</code>)</td><td><code>2,754.445</code> / <code>5,294.480</code></td><td><code>7.469</code> / <code>19.318</code></td><td><code>6.904</code> / <code>21.943</code></td></tr><tr><td>Latency <code>p99</code> / <code>max</code> (<code>ms</code>)</td><td><code>5,531.454</code> / <code>5,571.568</code></td><td><code>23.673</code> / <code>29.517</code></td><td><code>27.161</code> / <code>29.505</code></td></tr><tr><td>SLA Violation Rate (<code>&gt; 12.0 ms</code>)</td><td><code>99.62%</code></td><td><code>36.10%</code></td><td><code>34.53%</code></td></tr><tr><td>Peak In-Flight Bytes</td><td><code>23,803,977 B</code></td><td><code>1,020,819 B</code></td><td><code>524,260 B</code></td></tr><tr><td>Throughput (<code>ops/sec</code>)</td><td><code>928.5</code></td><td><code>6,716.8</code></td><td><code>6,672.0</code></td></tr><tr><td>Order Violations / Chain Valid</td><td><code>0</code> / <code>True</code></td><td><code>0</code> / <code>True</code></td><td><code>0</code> / <code>True</code></td></tr><tr><td>Window Collapses / BP Events</td><td><code>0</code> / <code>0</code></td><td><code>0</code> / <code>0</code></td><td><code>120</code> / <code>1,119</code></td></tr></tbody></table>
+<p>The second table highlights a real queueing trade-off rather than hiding it. During clustered <code>6–13 ms</code> stalls, <code>adaptive_group_commit</code> honors its strict <code>524,288 B</code> memory ceiling (<code>524,260 B</code> peak, <code>48.6%</code> below <code>fixed_window</code>'s <code>1,020,819 B</code> and <code>97.8%</code> below <code>immediate_fsync</code>'s <code>23,803,977 B</code>), while lowering <code>p50</code> (<code>6.904 ms</code> vs <code>7.469 ms</code>) and SLA violation rate (<code>34.53%</code> vs <code>36.10%</code>). Because the hard cap pauses <code>1,119</code> incoming writes and shrinks batches (<code>262</code> flushes vs <code>113</code>), <code>p99</code> rises by <code>3.49 ms</code> (<code>27.161 ms</code> vs <code>23.673 ms</code>) relative to unbounded <code>fixed_window</code>. Deployments willing to tolerate larger memory buffers can raise <code>max_inflight_bytes</code> directly without altering the epoch-ordering logic.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Out-of-Order Device Completions:</strong> On multi-queue NVMe or replicated quorum flushes, epoch <code>2</code> may become durable before epoch <code>1</code>. <code>EpochBarrierLedger</code> holds epoch <code>2</code> until epoch <code>1</code> finishes and clamps <code>durable_at_ms</code> monotonically, preventing premature acknowledgement of dependent LSNs.</li><li><strong>Oversized Single Write Deadlock Guard:</strong> If a single write's <code>payload_bytes</code> exceeds <code>max_inflight_bytes</code>, <code>admit_ready</code> admits it whenever <code>inflight_bytes == 0</code>, capping peak memory at <code>max_inflight_bytes + max_record_bytes</code> instead of stalling permanently.</li><li><strong>Asymmetric Stall Recovery:</strong> One <code>14.0 ms</code> flush stall drives <code>f_hi</code> above SLA headroom immediately and collapses the window to <code>0.0 ms</code>, yet <code>40</code> consecutive healthy <code>0.9 ms</code> flushes smoothly reopen batching above <code>1.0 ms</code> without oscillatory window flapping.</li><li><strong>Epoch Hash Tamper and Gap Rejection:</strong> Flipping any nibble in an epoch hash, omitting a record, or reordering two LSNs causes <code>verify_epoch_chain</code> to return <code>False</code>.</li><li><strong>Empty and Single-Write Workloads:</strong> Zero-write traces emit <code>fsync_count = 0</code> and <code>epoch_chain_valid = True</code>; single-write traces flush in <code>1</code> epoch without stalling or violating invariants.</li><li><strong>Configuration Guards:</strong> <code>CommitterConfig.__post_init__</code> raises <code>ValueError</code> for non-positive <code>sla_p99_ms</code>, inverted window or byte-budget bounds, invalid EWMA gain ordering (<code>alpha_down &gt; alpha_up</code>), or negative disk/margin parameters; <code>simulate_wal_policy</code> rejects unknown policy names.</li></ol>
+<h2>Verification Summary</h2>
+<p>All tests and benchmarks ran locally on Python <code>3.14.3</code> using strictly the Python standard library (zero external dependencies):</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/dist-data-0009/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 0.153s -- OK</code></strong>, verifying:</li><li><code>test_monotonic_epoch_barriers_and_hash_chain</code> (contiguous LSNs, valid SHA-256 chain, tamper rejection)</li><li><code>test_adaptive_reduces_fsyncs_and_bounds_p99_under_bursty_jitter</code> (<code>77.70%</code> fsync reduction, <code>p99</code> below both baselines, <code>0</code> order violations)</li><li><code>test_jitter_spike_collapses_batch_window</code> (immediate <code>0.0 ms</code> collapse on <code>14.0 ms</code> stall, gradual recovery)</li><li><code>test_inflight_byte_backpressure_bounds_peak_memory</code> (overload peak bounded under ceiling + 1 record, <code>backpressure_events &gt; 0</code>)</li><li><code>test_out_of_order_device_completion_respects_epoch_barrier</code> (epoch <code>2</code> buffered until epoch <code>1</code> finishes at <code>3.5 ms</code>)</li><li><code>test_empty_single_write_and_config_validation</code> (<code>0</code>-write, <code>1</code>-write, <code>ValueError</code> guards)</li><li><code>python -B disclosures/dist-data-0009/code/benchmark.py</code>: produced the exact figures tabulated above across both scenarios.</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): confirms isolated <code>unittest</code> execution, <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG integrity, safety/exclusion scans, multi-page PDF integrity, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 entries in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, discrete-event simulation benchmark figure, and cited reference URL was executed and verified locally against the committed bundle files before publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0009/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/dist-data-0009/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/dist-data-0009/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/dist-data-0009/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

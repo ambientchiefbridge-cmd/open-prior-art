@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "dist-data-0009",
+  "track": "dist-data",
+  "cpc": [
+    "G06F 16/23",
+    "G06F 11/14",
+    "G06F 3/06"
+  ],
+  "title": "Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers",
+  "abstract": "High-concurrency storage engines suffer excessive fsync IOPS under tiny write batches or severe p99 latency spikes when fixed-timeout group committers stall during bursty arrivals and disk-flush jitter. Coupling an online fsync-latency EWMA estimator with dynamic batch-window sizing, in-flight byte ceilings, and monotonic epoch-ordered durable commit barriers raises throughput while bounding p99 commit latency.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-26T08:21:42Z",
+  "published_at_ct": "2026-12-26T02:21:42-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "8f0e7857ca8cc40035ae695730ae6e19918b10c99bdd0fed5942e075ae879a69",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-26T08:21:41Z",
+  "files": [
+    {
+      "path": "disclosures/dist-data-0009/code/benchmark.py",
+      "bytes": 2042,
+      "sha256": "62abc7646dd2ad3c7445f7a152294ae22aedb6b67dbd09deaa8e6d1afc2ef7d2"
+    },
+    {
+      "path": "disclosures/dist-data-0009/code/test_wal_group_committer.py",
+      "bytes": 6920,
+      "sha256": "3d00469551c309fa9b11512b79890f5627ec6c8b7a003b91414e50d7de5ade58"
+    },
+    {
+      "path": "disclosures/dist-data-0009/code/wal_group_committer.py",
+      "bytes": 23253,
+      "sha256": "e0af27eee1acfa1449419914f3cd6497598b7cf70dadad74fef2098f3f685e65"
+    },
+    {
+      "path": "disclosures/dist-data-0009/diagrams/architecture.svg",
+      "bytes": 9646,
+      "sha256": "f243db50d9748462241b266520ca27628133fb45966f2252f085a858f177c546"
+    },
+    {
+      "path": "disclosures/dist-data-0009/disclosure.md",
+      "bytes": 17104,
+      "sha256": "59224a24a640f0d62692a51ab7dad6d98d2ca7d6174ff98d8b3fcbbb2d62c899"
+    },
+    {
+      "path": "disclosures/dist-data-0009/disclosure.pdf",
+      "bytes": 428278,
+      "sha256": "b366a6fb691409fb310544e9a61d1e61259f36649d4197eda8012e2d6c73274b"
+    },
+    {
+      "path": "disclosures/dist-data-0009/prior_art_report.json",
+      "bytes": 4477,
+      "sha256": "f9b93e264d73996494f9b076a8797c388ed7e092d65b3154627fd3bb639b3fb9"
+    },
+    {
+      "path": "disclosures/dist-data-0009/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "b09ca697173febb5d7ecfb37a9bf4e0546434c630a5f31c70d6491cd374a9c8e"
+    },
+    {
+      "path": "disclosures/dist-data-0009/timestamp_proof.json",
+      "bytes": 1257,
+      "sha256": "f97f638850f1d98da3ca521bfc0965ec2e26e559e7b9ba0f9eb32b9f83bbdbb0"
+    },
+    {
+      "path": "docs/disclosures/dist-data-0009/index.html",
+      "bytes": 39482,
+      "sha256": "6ab3398b481611bbb622665ef555163889c66cf7a798f9b2d61aeb13642074cb"
+    }
+  ]
+}

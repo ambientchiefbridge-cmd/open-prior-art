@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "dist-data-0009",
+  "track": "dist-data",
+  "candidate_title": "Adaptive Backpressure-Aware Distributed Write-Ahead Log Group Committer with Tail-Latency Batch Coalescing and Epoch-Ordered Fsync Barriers",
+  "scanned_at_utc": "2026-12-26T08:19:43Z",
+  "queries_run": [
+    "write ahead log adaptive group commit tail latency fsync batching",
+    "distributed storage dynamic batch window commit barrier disk jitter",
+    "group commit backpressure p99 latency durability epoch"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 9,
+  "max_overlap_score": 0.049,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "1711.06964v1",
+      "title": "Cyclone: High Availability for Persistent Key Value Stores",
+      "year": 2017,
+      "url": "http://arxiv.org/abs/1711.06964v1",
+      "snippet": "Persistent key value stores are an important component of many distributed data serving solutions with innovations targeted at taking advantage of growing flash speeds. Unfortunately their performance is hampered by the need to maintain and replicate a write ahead log to guarantee availability in the face of machine and storage failures. Cyclone is a replicated log plug-in for key value stores tha",
+      "overlap_score": 0.049
+    },
+    {
+      "source": "arxiv",
+      "id": "2407.00881v1",
+      "title": "Ares II: Tracing the Flaws of a (Storage) God",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2407.00881v1",
+      "snippet": "Ares is a modular framework, designed to implement dynamic, reconfigurable, fault-tolerant, read/write and strongly consistent distributed shared memory objects. Recent enhancements of the framework have realized the efficient implementation of large objects, by introducing versioning and data striping techniques. In this work, we identify performance bottlenecks of the Ares's variants by utilizin",
+      "overlap_score": 0.0336
+    },
+    {
+      "source": "arxiv",
+      "id": "2501.14771v2",
+      "title": "Dynamic Adaptation in Data Storage: Real-Time Machine Learning for Enhanced Prefetching",
+      "year": 2024,
+      "url": "http://arxiv.org/abs/2501.14771v2",
+      "snippet": "The exponential growth of data storage demands has necessitated the evolution of hierarchical storage management strategies [1]. This study explores the application of streaming machine learning [3] to revolutionize data prefetching within multi-tiered storage systems. Unlike traditional batch-trained models, streaming machine learning [5] offers adaptability, real-time insights, and computational",
+      "overlap_score": 0.0252
+    },
+    {
+      "source": "arxiv",
+      "id": "2605.09994v2",
+      "title": "BatchWeave: A Consistent Object-Store-Native Data Plane for Large Foundation Model Training",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2605.09994v2",
+      "snippet": "Modern Large Foundation Model (LFM) training has transformed the data pipeline from a static ingestion layer into a dynamic component that must co-evolve with the training process. Existing systems are ill-equipped: colocated dataloaders offer no failure isolation, while message queue-based disaggregated dataloaders operate on a record/offset abstraction that cannot express the batch-level semanti",
+      "overlap_score": 0.024
+    },
+    {
+      "source": "arxiv",
+      "id": "2507.11683v3",
+      "title": "PGT-I: Scaling Spatiotemporal GNNs with Memory-Efficient Distributed Training",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2507.11683v3",
+      "snippet": "Spatiotemporal graph neural networks (ST-GNNs) are powerful tools for modeling spatial and temporal data dependencies. However, their applications have been limited primarily to small-scale datasets because of memory constraints. While distributed training offers a solution, current frameworks lack support for spatiotemporal models and overlook the properties of spatiotemporal data. Informed by a ",
+      "overlap_score": 0.0165
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
