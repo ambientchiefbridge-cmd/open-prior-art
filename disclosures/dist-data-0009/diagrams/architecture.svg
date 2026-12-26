@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#0f172a">Adaptive Backpressure-Aware WAL Group Committer &amp; Epoch Barriers</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.0" fill="#475569">Disclosure ID: dist-data-0009 | Asymmetric Fsync EWMA, Byte-Capped Pacing | CPC: G06F 16/23, G06F 11/14, G06F 3/06</text>
+
+  <!-- Left Panel: Admission & Byte Backpressure -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#1e3a8a">1. Write Admission &amp; Backpressure</text>
+
+  <rect x="46" y="116" width="250" height="78" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Monotonic LSN Ingress Queue</text>
+  <text x="171" y="154" text-anchor="middle" font-size="8.9" fill="#334155">WriteRecord(lsn, arrival_ms, bytes)</text>
+  <text x="171" y="170" text-anchor="middle" font-size="8.8" fill="#1d4ed8">SHA-256 payload digest + tenant_id</text>
+  <text x="171" y="185" text-anchor="middle" font-size="8.6" fill="#475569">Tracks EWMA inter-arrival gap (iat_ewma)</text>
+
+  <rect x="46" y="206" width="250" height="84" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="227" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Soft / Hard In-Flight Byte Gate</text>
+  <text x="171" y="244" text-anchor="middle" font-size="8.9" fill="#334155">soft = 131,072 B | hard = 524,288 B</text>
+  <text x="171" y="260" text-anchor="middle" font-size="8.8" fill="#1d4ed8">Above soft: linear window contraction</text>
+  <text x="171" y="276" text-anchor="middle" font-size="8.7" fill="#475569">At hard: pause admission (0 drops)</text>
+
+  <rect x="46" y="302" width="250" height="50" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#1e3a8a">Honest End-to-End Accounting</text>
+  <text x="171" y="339" text-anchor="middle" font-size="8.6" fill="#1e293b">latency = durable_at_ms - arrival_ms</text>
+
+  <!-- Center Panel: Adaptive Window Control -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#9a3412">2. Tail-Latency Batch Coalescing</text>
+
+  <rect x="364" y="116" width="252" height="90" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Asymmetric FsyncEstimator</text>
+  <text x="490" y="155" text-anchor="middle" font-size="8.9" fill="#334155">alpha_up = 0.35 (fast stall response)</text>
+  <text x="490" y="171" text-anchor="middle" font-size="8.9" fill="#9a3412">alpha_down = 0.12 (gradual recovery)</text>
+  <text x="490" y="187" text-anchor="middle" font-size="8.8" fill="#475569">f_hi = mu_ms + 1.5 * dev_ms</text>
+  <text x="490" y="200" text-anchor="middle" font-size="8.5" fill="#166534">Observes real flush duration per epoch</text>
+
+  <rect x="364" y="218" width="252" height="134" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="240" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#7c2d12">AdaptiveWindowPolicy</text>
+  <text x="490" y="258" text-anchor="middle" font-size="8.8" fill="#1e293b">headroom = sla_p99 - 1.15 * f_hi</text>
+  <text x="490" y="274" text-anchor="middle" font-size="8.8" fill="#9a3412">win = min(4.0 ms, headroom) * (1 - util)</text>
+  <text x="490" y="294" text-anchor="middle" font-size="8.8" fill="#166534">Spike or hard cap -&gt; win = 0.0 ms</text>
+  <text x="490" y="310" text-anchor="middle" font-size="8.7" fill="#334155">Sparse gap (&gt; 3.0 ms) -&gt; win = 0.0 ms</text>
+  <text x="490" y="328" text-anchor="middle" font-size="8.6" fill="#475569">Max batch: 128 records or 262,144 B</text>
+  <text x="490" y="343" text-anchor="middle" font-size="8.5" fill="#1e3a8a">Zero dead wait after slow device flush</text>
+
+  <!-- Right Panel: Monotonic Epoch Barriers -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#14532d">3. Epoch-Ordered Fsync Barriers</text>
+
+  <rect x="684" y="116" width="250" height="82" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Chained CommitEpochBarrier</text>
+  <text x="809" y="155" text-anchor="middle" font-size="8.9" fill="#166534">epoch_id, [start_lsn..end_lsn], bytes</text>
+  <text x="809" y="171" text-anchor="middle" font-size="8.8" fill="#334155">SHA-256(prev_hash || batch_digest)</text>
+  <text x="809" y="187" text-anchor="middle" font-size="8.6" fill="#475569">Independent chain verifier checks gaps</text>
+
+  <rect x="684" y="210" width="250" height="80" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="231" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Ordered Release Buffer</text>
+  <text x="809" y="248" text-anchor="middle" font-size="8.8" fill="#14532d">Holds epoch e+1 until e completes</text>
+  <text x="809" y="264" text-anchor="middle" font-size="8.8" fill="#334155">durable_ms = max(done_ms, floor_ms)</text>
+  <text x="809" y="280" text-anchor="middle" font-size="8.6" fill="#475569">Frees exact batch_bytes on release</text>
+
+  <rect x="684" y="302" width="250" height="50" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="323" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#14532d">Guaranteed Invariants</text>
+  <text x="809" y="339" text-anchor="middle" font-size="8.6" fill="#166534">0 order violations | chain valid = True</text>
+
+  <!-- Signal Flow Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 809 352 L 809 384 L 490 384 L 490 354" fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="650" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">Completed flush duration updates FsyncEstimator; released bytes unlock pending_admission</text>
+
+  <!-- Bottom Benchmark Summary Strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="435" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#0f172a">6,000-Write Synthetic WAL Benchmark (SLA p99 = 12.0 ms | base fsync = 0.75 ms + 250 MB/s)</text>
+
+  <rect x="46" y="447" width="214" height="55" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="153" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#991b1b">immediate_fsync (bursty)</text>
+  <text x="153" y="480" text-anchor="middle" font-size="8.6" fill="#7f1d1d">6,000 fsyncs | p99: 195.92 ms</text>
+  <text x="153" y="494" text-anchor="middle" font-size="8.5" fill="#7f1d1d">SLA viol: 69.05% | 860,538 B</text>
+
+  <rect x="272" y="447" width="214" height="55" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="379" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#92400e">fixed_window 6 ms (bursty)</text>
+  <text x="379" y="480" text-anchor="middle" font-size="8.6" fill="#78350f">855 fsyncs | p99: 16.32 ms</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.5" fill="#78350f">SLA viol: 7.13% | 451,323 B</text>
+
+  <rect x="498" y="447" width="214" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="605" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#14532d">adaptive (bursty jitter)</text>
+  <text x="605" y="480" text-anchor="middle" font-size="8.6" fill="#166534">1,338 fsyncs (-77.7%) | p99: 13.91 ms</text>
+  <text x="605" y="494" text-anchor="middle" font-size="8.5" fill="#166534">SLA viol: 2.67% | 387,372 B</text>
+
+  <rect x="724" y="447" width="210" height="55" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+  <text x="829" y="465" text-anchor="middle" font-size="9.4" font-weight="bold" fill="#1e3a8a">adaptive (stall overload)</text>
+  <text x="829" y="480" text-anchor="middle" font-size="8.6" fill="#1e3a8a">Peak: 524,260 B (-48.6% vs fix)</text>
+  <text x="829" y="494" text-anchor="middle" font-size="8.5" fill="#1e3a8a">262 fsyncs | 1,119 BP pauses</text>
+</svg>
