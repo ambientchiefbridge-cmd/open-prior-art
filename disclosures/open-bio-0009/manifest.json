@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "open-bio-0009",
+  "track": "open-bio",
+  "cpc": [
+    "G16B 40/10",
+    "G01N 27/62",
+    "G06F 17/14"
+  ],
+  "title": "Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation",
+  "abstract": "Open untargeted metabolomics and proteomics LC-MS pipelines misassign co-eluting features when column retention times drift nonlinearly across runs and overlapping isotopic envelopes merge into false chimeric peaks. Coupling piecewise-monotonic anchor-based retention-time warping with greedy monoisotopic envelope subtraction and an adduct-mass constraint graph resolves co-eluting synthetic feature mixtures deterministically.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-27T08:30:19Z",
+  "published_at_ct": "2026-12-27T02:30:19-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "9679bf26145ba7b0f2025314659bc79fd71cf73e73d43a1b5ac85d96fdb9d6d6",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-27T08:30:15Z",
+  "files": [
+    {
+      "path": "disclosures/open-bio-0009/code/benchmark.py",
+      "bytes": 2754,
+      "sha256": "60322b78b65e2064dfe89e467688162b0fc2e3645e3733c1bee1feabde0d632b"
+    },
+    {
+      "path": "disclosures/open-bio-0009/code/lcms_deconvolver.py",
+      "bytes": 42887,
+      "sha256": "721720e76a0b7fd024fdf2ecfe44943897ee619f255912a6f61fe96286c6902a"
+    },
+    {
+      "path": "disclosures/open-bio-0009/code/test_lcms_deconvolver.py",
+      "bytes": 7874,
+      "sha256": "9b9c6b9fd7a67e47152b2ea1ae90348d6d2918979a87a41f6492d74d86db6804"
+    },
+    {
+      "path": "disclosures/open-bio-0009/diagrams/architecture.svg",
+      "bytes": 9650,
+      "sha256": "44807e6ea994ab9596b5104a04d5a1f978b7c772dbbdfe0e4b508056bf229cd8"
+    },
+    {
+      "path": "disclosures/open-bio-0009/disclosure.md",
+      "bytes": 19430,
+      "sha256": "a035adcc86262b6e72776c4d36ede06dec0040d2e39f8920dc73f141faf76453"
+    },
+    {
+      "path": "disclosures/open-bio-0009/disclosure.pdf",
+      "bytes": 425618,
+      "sha256": "781760a8980f7dcfbbf98c66dcba09087b98b9f80a2ec1b132f5fe0e0e993113"
+    },
+    {
+      "path": "disclosures/open-bio-0009/prior_art_report.json",
+      "bytes": 3721,
+      "sha256": "77c990cc254de211744ccd2e34c1b0a592b7de9bdf929cc630ffd35979624e66"
+    },
+    {
+      "path": "disclosures/open-bio-0009/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "67efe50c010fc4c2fd0c09077b23b9cb830092acd357b794e32374e36061c915"
+    },
+    {
+      "path": "disclosures/open-bio-0009/timestamp_proof.json",
+      "bytes": 1251,
+      "sha256": "75b9a537feca779812b144d4c5ab23e972bd0ba1f85f24be45a25d74868aa7ad"
+    },
+    {
+      "path": "docs/disclosures/open-bio-0009/index.html",
+      "bytes": 41453,
+      "sha256": "9130413fe9a4c5e7d486a10ebd4a0731fa90b9942b82338b4cfadcd78a029ec1"
+    }
+  ]
+}

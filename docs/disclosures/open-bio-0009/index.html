@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>open-bio-0009 - Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation</title>
+<meta name="citation_title" content="Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-27">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0009/disclosure.pdf">
+<meta name="citation_keywords" content="open-bio, defensive publication, prior art, G16B 40/10, G01N 27/62, G06F 17/14">
+<meta name="DC.identifier" content="open-bio-0009">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Open untargeted metabolomics and proteomics LC-MS pipelines misassign co-eluting features when column retention times drift nonlinearly across runs and overlapping isotopic envelopes merge into false chimeric peaks. Coupling piecewise-monotonic anchor-based retention-time warping with greedy monoiso">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "open-bio-0009", "headline": "Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation", "description": "Open untargeted metabolomics and proteomics LC-MS pipelines misassign co-eluting features when column retention times drift nonlinearly across runs and overlapping isotopic envelopes merge into false chimeric peaks. Coupling piecewise-monotonic anchor-based retention-time warping with greedy monoisotopic envelope subtraction and an adduct-mass constraint graph resolves co-eluting synthetic feature mixtures deterministically.", "datePublished": "2026-12-27", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "open-bio, defensive publication, prior art, G16B 40/10, G01N 27/62, G06F 17/14", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0009/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0009/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>open-bio-0009</code></td><th>Publication Date (UTC)</th><td>2026-12-27</td></tr>
+    <tr><th>Domain Track</th><td><code>open-bio</code></td><th>CPC Classifications</th><td>G16B 40/10, G01N 27/62, G06F 17/14</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>fd06faf29a9257b6b1899c78681956691c0ed1194af1c7133f94c0b4e452edb4</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation</h1>
+<p><strong>Disclosure ID:</strong> <code>open-bio-0009</code> <strong>Domain Track:</strong> <code>open-bio</code> <strong>CPC Classifications:</strong> <code>G16B 40/10</code>, <code>G01N 27/62</code>, <code>G06F 17/14</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Untargeted liquid chromatography-mass spectrometry (LC-MS) feature extraction pipelines fail silently when three coupled chromatographic artifacts occur together: nonlinear column retention-time (RT) drift across sequential injections, overlapping <code>13C</code> isotopic envelopes where a co-eluting species' monoisotopic peak sits within a few ppm of a heavier neighbor's <code>M+1</code> or <code>M+2</code> peak, and redundant adduct ionization families (<code>[M+H]+</code>, <code>[M+NH4]+</code>, <code>[M+Na]+</code>, <code>[M+2H]2+</code>) masquerading as distinct molecules. Standard heuristics break down in opposite ways:</p>
+<ol><li><strong>Fixed-Tolerance Nearest-Neighbor Alignment (<code>fixed_nn_alignment</code>):</strong> Treating every extracted ion chromatogram (EIC) as an independent <code>[M+H]+</code> molecule without isotope stripping, nonlinear RT warping, or adduct collapsing floods downstream tables with isotopic satellites and adduct duplicates. On our primary synthetic 4-run benchmark (<code>45</code> neutral species, <code>12</code> co-eluting isotopic-collision pairs, <code>±14.0 s</code> nonlinear sinusoidal-plus-linear RT drift, <code>seed = 20261227</code>), <code>fixed_nn_alignment</code> emits <code>352</code> features for <code>45</code> true species (<code>chimeric_fdr = 0.8722</code>, <code>overall_feature_f1 = 0.2267</code>, <code>coeluting_feature_f1 = 0.2267</code>, <code>rt_alignment_rmse_s = 1.520 s</code>) in <code>1,822.40 ms</code>.</li><li><strong>Binary Isotope Deletion with Global Shift (<code>binary_iso_linear_rt</code>):</strong> Greedily removing an entire matched <code>M+k</code> peak eliminates isotopic satellites yet erases genuine co-eluting monoisotopic ions whose <code>m/z</code> merges into <code>M+k</code> inside centroid scans, while a single global median RT shift fails across nonlinear column drift. On the same primary benchmark, <code>binary_iso_linear_rt</code> loses <code>10</code> true compounds (<code>35/45</code> TP), dropping <code>coeluting_feature_f1</code> to <code>0.4459</code> (<code>overall_feature_f1 = 0.4930</code>, <code>chimeric_fdr = 0.6392</code>, <code>rt_alignment_rmse_s = 1.922 s</code>). Under the high-collision stress benchmark (<code>54</code> species, <code>16</code> collision pairs, <code>±18.0 s</code> drift, <code>seed = 20261228</code>), it loses <code>17</code> true species (<code>37/54</code> TP, <code>coeluting_feature_f1 = 0.3634</code>).</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, scanned <code>2026-12-27T08:27:31Z</code>) screened <code>7</code> unique indexed references across arXiv and Europe PMC (<code>source_status.arxiv = "ok"</code>, <code>source_status.europepmc = "ok"</code>, <code>source_status.openalex = "error:HTTPError"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>). It returned <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.0292</code> (duplicate threshold <code>0.75</code>). None of the five closest retrieved references specifies the combined streaming EIC extraction, partial-residual Poisson <code>13C</code> envelope subtraction without upper ratio rejection, MAD-filtered Pool-Adjacent-Violators (PAVA) piecewise-monotonic RT warping, charge-aware adduct-mass constraint graph decoding, and bipartite Hungarian consensus alignment implemented here:</p>
+<ul><li><em>Neural Spectral Prediction for Structure Elucidation with Tandem Mass Spectrometry</em> (Europe PMC, 2025, <a href="https://doi.org/10.1101/2025.05.28.656653">https://doi.org/10.1101/2025.05.28.656653</a>, overlap <code>0.0292</code>) trains neural predictors on tandem MS/MS fragmentation spectra for molecular structure elucidation rather than deterministic MS1 isotopic residual deconvolution, monotonic RT warping, or adduct-graph alignment.</li><li><em>Accurate mass measurements in proteomics</em> (Europe PMC, 2007, <a href="https://doi.org/10.1021/cr068288j">https://doi.org/10.1021/cr068288j</a>, overlap <code>0.0269</code>) reviews mass-accuracy instrumentation and calibration fundamentals in analytical mass spectrometry without disclosing a streaming partial-residual isotope-splitting and PAVA-warped adduct-graph algorithm.</li><li><em>New software tools, databases, and resources in metabolomics: updates from 2020</em> (Europe PMC, 2021, <a href="https://doi.org/10.1007/s11306-021-01796-1">https://doi.org/10.1007/s11306-021-01796-1</a>, overlap <code>0.0191</code>) catalogs metabolomics databases and community software packages broadly rather than specifying the deterministic three-stage deconvolution and warping pipeline verified here.</li><li><em>Image analysis tools and emerging algorithms for expression proteomics</em> (Europe PMC, 2010, <a href="https://doi.org/10.1002/pmic.200900635">https://doi.org/10.1002/pmic.200900635</a>, overlap <code>0.0098</code>) covers 2-D gel image analysis and general signal-processing workflows rather than centroid MS1 partial-residual <code>13C</code> splitting, isotonic PAVA alignment, and bipartite neutral-mass consensus matching.</li><li><em>ISEV2025 Abstract Book</em> (Europe PMC, 2025, <a href="https://doi.org/10.1002/jev2.70157">https://doi.org/10.1002/jev2.70157</a>, overlap <code>0.0000</code>) is a conference abstract collection containing no streaming LC-MS deconvolution, retention-drift warping, or adduct-disambiguation algorithm.</li></ul>
+<p>This disclosure specifies, implements, and verifies <code>lcms_deconvolver.py</code>, a deterministic <code>numpy</code>, <code>scipy</code>, and Python standard-library pipeline validated strictly on synthetic chemical-mixture LC-MS peak tables (zero personal or non-public data). On the primary benchmark, <code>isowarp_adduct_deconvolver</code> recovers <code>45/45</code> true compounds (<code>overall_feature_f1 = 0.9375</code>, <code>coeluting_feature_f1 = 0.9375</code>), cuts <code>chimeric_fdr</code> by <code>86.52%</code> versus <code>fixed_nn_alignment</code> (<code>0.1176</code> vs <code>0.8722</code>), lowers RT alignment RMSE by <code>95.59%</code> (<code>0.067 s</code> vs <code>1.520 s</code>), lowers <code>m/z</code> RMSE to <code>0.691 ppm</code>, and runs <code>15.8x</code> faster (<code>115.36 ms</code> vs <code>1,822.40 ms</code>). On the high-collision stress benchmark, it recovers <code>54/54</code> true species (<code>overall_feature_f1 = 0.9076</code>, <code>rt_alignment_rmse_s = 0.142 s</code>, <code>115.26 ms</code> vs <code>2,900.25 ms</code>).</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="15.4" font-weight="bold" fill="#0f172a">Isotope-Envelope-Aware Streaming LC-MS Deconvolver &amp; PAVA RT Warper</text>
+  <text x="490" y="52" text-anchor="middle" font-size="10.8" fill="#475569">Disclosure ID: open-bio-0009 | Partial-Residual Isotopes, Monotonic PAVA Warp, Adduct Graph | G16B 40/10, G01N 27/62, G06F 17/14</text>
+
+  <!-- Left Panel: Streaming EIC + Partial-Residual Isotope Subtraction -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#1e3a8a">1. Streaming EIC &amp; Isotopes</text>
+
+  <rect x="46" y="116" width="250" height="78" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Sequential MS1 Scan Assembler</text>
+  <text x="171" y="154" text-anchor="middle" font-size="8.8" fill="#334155">dt_scan = 0.5 s | 600 s chromatograms</text>
+  <text x="171" y="170" text-anchor="middle" font-size="8.8" fill="#1d4ed8">mz_tol = 10 ppm | max_gap = 2 scans</text>
+  <text x="171" y="185" text-anchor="middle" font-size="8.5" fill="#475569">Area &gt;= 180, len &gt;= 3 scans, sparse vectors</text>
+
+  <rect x="46" y="206" width="250" height="74" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="227" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Averagine C13 Poisson Model</text>
+  <text x="171" y="244" text-anchor="middle" font-size="8.8" fill="#334155">Scan ascending m/z; test z in {1, 2}</text>
+  <text x="171" y="260" text-anchor="middle" font-size="8.8" fill="#475569">Delta 1.003355 Da / z | cosine &gt;= 0.72</text>
+  <text x="171" y="274" text-anchor="middle" font-size="8.5" fill="#475569">No upper ratio cap (catches overlaps)</text>
+
+  <rect x="46" y="292" width="250" height="60" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="313" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#1e3a8a">Partial-Residual Split</text>
+  <text x="171" y="329" text-anchor="middle" font-size="8.8" fill="#1e293b">Subtract only r_k * v_M0 (clamped &gt;= 0)</text>
+  <text x="171" y="344" text-anchor="middle" font-size="8.7" fill="#1e3a8a">Keep excess &gt;= max(180, 0.25 * I_pred)</text>
+
+  <!-- Center Panel: PAVA Piecewise-Monotonic RT Warping -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#9a3412">2. PAVA RT Drift Warping</text>
+
+  <rect x="364" y="116" width="252" height="106" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Reciprocal Unique Anchor Pairs</text>
+  <text x="490" y="155" text-anchor="middle" font-size="8.8" fill="#334155">1-to-1 m/z match inside 10 ppm</text>
+  <text x="490" y="171" text-anchor="middle" font-size="8.8" fill="#9a3412">Coarse window: +/- 28.0 s drift span</text>
+  <text x="490" y="187" text-anchor="middle" font-size="8.7" fill="#475569">Weights: log(1 + min(area_ref, area_qry))</text>
+  <text x="490" y="203" text-anchor="middle" font-size="8.6" fill="#475569">MAD filter: 3.0 * max(1.4826 * MAD, 3 s)</text>
+  <text x="490" y="216" text-anchor="middle" font-size="8.5" fill="#166534">Rejects isobaric &amp; stray shift outliers</text>
+
+  <rect x="364" y="236" width="252" height="116" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="258" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#7c2d12">Isotonic Regression (PAVA)</text>
+  <text x="490" y="276" text-anchor="middle" font-size="8.8" fill="#1e293b">Pool-Adjacent-Violators on (t_qry, t_ref)</text>
+  <text x="490" y="292" text-anchor="middle" font-size="8.8" fill="#7c2d12">Guarantees non-decreasing warp curve</text>
+  <text x="490" y="308" text-anchor="middle" font-size="8.8" fill="#334155">Piecewise-linear interior interpolation</text>
+  <text x="490" y="324" text-anchor="middle" font-size="8.8" fill="#166534">Constant-offset boundary extrapolation</text>
+  <text x="490" y="340" text-anchor="middle" font-size="8.5" fill="#475569">RT RMSE: 0.067 s (vs 1.520 s fixed NN)</text>
+
+  <!-- Right Panel: Adduct Graph & Bipartite Alignment -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#14532d">3. Adduct Graph &amp; Alignment</text>
+
+  <rect x="684" y="116" width="250" height="78" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Adduct Constraint Graph</text>
+  <text x="809" y="154" text-anchor="middle" font-size="8.8" fill="#166534">[M+H]+, [M+NH4]+, [M+Na]+, [M+2H]2+</text>
+  <text x="809" y="170" text-anchor="middle" font-size="8.8" fill="#334155">Link if |dt| &lt;= 1.4 s, cos &gt;= 0.78</text>
+  <text x="809" y="185" text-anchor="middle" font-size="8.7" fill="#b45309">Neutral masses match within 10 ppm</text>
+
+  <rect x="684" y="206" width="250" height="74" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="227" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Max-Support Component Decode</text>
+  <text x="809" y="244" text-anchor="middle" font-size="8.8" fill="#14532d">Rank: (nodes, iso_sum, [M+H]+, area)</text>
+  <text x="809" y="260" text-anchor="middle" font-size="8.7" fill="#334155">Emit residual nodes (no isomer drop)</text>
+  <text x="809" y="274" text-anchor="middle" font-size="8.6" fill="#166534">Bipartite Hungarian match (support &gt;= 2)</text>
+
+  <rect x="684" y="292" width="250" height="60" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="313" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#14532d">Verified Outcomes (4 Runs)</text>
+  <text x="809" y="329" text-anchor="middle" font-size="8.8" fill="#166534">45/45 TP (primary) | 54/54 TP (stress)</text>
+  <text x="809" y="344" text-anchor="middle" font-size="8.7" fill="#14532d">15.8x-25.2x faster than fixed NN</text>
+
+  <!-- Signal Flow Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 809 352 L 809 384 L 171 384 L 171 354" fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="490" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">Deterministic NumPy/SciPy pipeline: MS1 runs -&gt; monoisotopic residuals -&gt; warped consensus neutral features (strictly synthetic data)</text>
+
+  <!-- Bottom Benchmark Summary Strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="435" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#0f172a">Primary Synthetic LC-MS Benchmark (4 runs, 45 species, 12 collision pairs, +/-14 s drift, seed = 20261227)</text>
+
+  <rect x="46" y="447" width="290" height="55" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="191" y="465" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#991b1b">fixed_nn_alignment</text>
+  <text x="191" y="480" text-anchor="middle" font-size="8.7" fill="#7f1d1d">F1: 0.2267 | CoF1: 0.2267 | FDR: 0.8722</text>
+  <text x="191" y="494" text-anchor="middle" font-size="8.6" fill="#7f1d1d">RT: 1.520 s | m/z: 0.919 ppm | 1,822.4 ms</text>
+
+  <rect x="352" y="447" width="286" height="55" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="495" y="465" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#92400e">binary_iso_linear_rt</text>
+  <text x="495" y="480" text-anchor="middle" font-size="8.7" fill="#78350f">F1: 0.4930 | CoF1: 0.4459 | FDR: 0.6392</text>
+  <text x="495" y="494" text-anchor="middle" font-size="8.6" fill="#78350f">RT: 1.922 s | TP: 35/45 | 351.7 ms</text>
+
+  <rect x="654" y="447" width="280" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="794" y="465" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#14532d">isowarp_adduct_deconvolver</text>
+  <text x="794" y="480" text-anchor="middle" font-size="8.7" fill="#14532d">F1: 0.9375 | CoF1: 0.9375 | FDR: 0.1176</text>
+  <text x="794" y="494" text-anchor="middle" font-size="8.6" fill="#166534">RT: 0.067 s | TP: 45/45 | 115.4 ms</text>
+</svg><figcaption>Isotope-Envelope-Aware Streaming LC-MS Deconvolver and PAVA RT Warper Architecture</figcaption></figure>
+<p><code>IsoWarpDeconvolver.align_runs</code> processes chronologically ordered synthetic MS1 centroid scans across four deterministic stages while preserving sparse scan-indexed elution vectors throughout:</p>
+<ol><li><strong>Sequential Streaming EIC Extraction (<code>extract_eics</code>):</strong> Scans arrive at <code>dt_scan_s = 0.5 s</code> as sorted <code>(mzs, intensities)</code> arrays. Active tracks associate incoming centroids within <code>mz_tol_ppm = 10.0 ppm</code> (maintaining intensity-weighted running <code>m/z</code> means) and close once unobserved for more than <code>eic_max_gap_scans = 2</code> scans. Tracks satisfying <code>len &gt;= min_eic_scans = 3</code> and total area <code>&gt;= min_peak_area = 180.0</code> are finalized as sorted <code>EICPeak</code> records storing exact <code>(scan_indices, intensities)</code> arrays for exact sparse cosine similarity without dense zero-padding.</li><li><strong>Partial-Residual Monoisotopic Envelope Subtraction (<code>deconvolve_isotopes</code>):</strong> Iterating in strictly ascending <code>mz_apex</code> order ensures lighter monoisotopic ions (<code>M0</code>) are decoded before heavier isotopologues (<code>M+k</code>). For each surviving residual ion, the deconvolver scores charge hypotheses <code>z in {1, 2}</code> using averagine-scaled Poisson <code>13C</code> expectations (<code>lambda = max(5.0, (z * mz - z * 1.007276) / 16.5) * 0.0107</code>, mass step <code>1.0033548378 / z</code>). Crucially, candidate matches apply a lower intensity bound <code>(1 - iso_ratio_tol) * pred_area</code> and sparse profile cosine gate <code>&gt;= 0.72</code> with <strong>no upper intensity rejection cap</strong>, allowing composite centroid peaks formed by colliding <code>A(M+k) + B(M0)</code> signals to match. Rather than zeroing the target EIC, <code>_subtract_profile_inplace</code> subtracts only <code>r_k * v_M0</code> scan-by-scan (clamped at zero). Whenever residual area stays <code>&gt;= max(min_peak_area, residual_split_fraction * pred_area)</code>, the remaining profile stays active as an independent monoisotopic candidate whose intensity-weighted apex RT snaps back toward species <code>B</code>'s true elution time.</li><li><strong>MAD-Filtered PAVA Piecewise-Monotonic RT Warping (<code>fit_rt_warp</code>, <code>apply_rt_warp</code>):</strong> Between reference run <code>0</code> and each query run <code>r &gt; 0</code>, the warper extracts strictly reciprocal, unique <code>1-to-1</code> <code>m/z</code> anchor pairs inside <code>mz_tol_ppm = 10.0 ppm</code> and coarse drift window <code>±28.0 s</code>, weighting each pair by <code>log(1 + min(area_ref, area_qry))</code>. Median absolute deviation (MAD) filtering rejects shift outliers outside <code>3.0 * max(1.4826 * MAD, 3.0 s)</code>. Deterministic Pool-Adjacent-Violators isotonic regression (<code>_pava_isotonic</code>) then produces guaranteed non-decreasing reference knots across query RT, interpolating linearly inside knot bounds and extrapolating constant endpoint offsets outside them.</li><li><strong>Charge-Aware Adduct-Mass Constraint Graph &amp; Bipartite Alignment (<code>disambiguate_adducts</code>, <code>_align_bipartite</code>):</strong> Each deconvolved ion admits only adducts consistent with its detected isotope charge (<code>[M+H]+</code>, <code>[M+NH4]+</code>, <code>[M+Na]+</code> for <code>z = 1</code>; <code>[M+2H]2+</code> for <code>z = 2</code>; all four adducts when <code>charge is None</code>). Undirected graph edges connect co-eluting pairs (<code>|warped_dt| &lt;= 1.4 s</code>, cosine <code>&gt;= 0.78</code>) whose implied neutral masses agree within <code>10.0 ppm</code> across distinct adduct types. Inside each connected component, hypotheses are ranked deterministically by <code>(distinct_node_support, sum_iso_count, prefers_[M+H]+, total_area)</code>. Assigned ions emit a weighted-average <code>NeutralFeature</code>, while inconsistent residual nodes re-enter extraction so co-eluting isomers are never dropped silently. Cross-run consensus alignment solves optimal one-to-one bipartite assignment via <code>scipy.optimize.linear_sum_assignment</code> on normalized <code>(ppm_err, rt_err)</code> cost, keeping features observed in at least <code>min_run_support = 2</code> runs (<code>1</code> for single-run input).</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Partial-Residual Subtraction, PAVA Warping, and Adduct-Graph Scoring</h3>
+<pre><code># 1. Partial-residual isotopic envelope stripping (ascending mz_apex)
+for i in range(len(eics)):
+    if res_area[i] &lt; min_peak_area: continue
+    for z in (1, 2):
+        r_k = (lambda_C(mz_i, z) ** k) / k!   for k = 1..3
+        match EIC j &gt; i within +/- mz_tol_ppm of (mz_i + k * 1.0033548 / z)
+        require res_area[j] &gt;= max(40.0, (1 - iso_ratio_tol) * r_k * res_area[i])
+        require sparse_cosine(res_vec[i], res_vec[j]) &gt;= min_eic_cosine
+    select z maximizing (match_count, cosine_sum, z == 1)
+    for each matched (j, r_k, pred_area):
+        new_v = max(0.0, res_vec[j] - r_k * res_vec[i])  # aligned by scan_idx
+        if sum(new_v) &gt;= max(min_peak_area, residual_split_fraction * pred_area):
+            res_vec[j], res_area[j], was_split[j] = new_v, sum(new_v), True
+        else:
+            res_vec[j], res_area[j] = 0, 0
+
+# 2. PAVA monotonic warp curve
+anchors = reciprocal unique m/z pairs within (mz_tol_ppm, +/- anchor_coarse_rt_s)
+keep anchors where |dt - median(dt)| &lt;= max(4.0, anchor_mad_scale * max(1.4826 * MAD, 3.0))
+collapse duplicate query RTs with log-area weights; run PAVA non-decreasing regression
+
+# 3. Adduct-mass constraint graph peeling per connected component
+link (u, v) if |warp(t_u) - warp(t_v)| &lt;= adduct_rt_tol_s and cos(u, v) &gt;= adduct_min_cosine
+             and exists distinct admissible (a_u, a_v) with ppm(M(u,a_u), M(v,a_v)) &lt;= mz_tol_ppm
+while component remaining != empty:
+    choose (u, a_u) maximizing (unique_nodes, iso_count_sum, has_[M+H]+, total_area)
+    emit NeutralFeature(weighted_mean(M), weighted_mean(warped_rt), assigned_adducts)
+    remove assigned nodes from remaining</code></pre>
+<p>Note that leaving <code>was_split[j] = True</code> active in step 1 does not bias <code>m/z</code> extraction because centroid mass stays anchored near <code>eics[j].mz_apex</code>, while the subtracted intensity profile restores the uncontaminated elution apex of the overlapping monoisotopic species <code>B</code>.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default Value</th><th>Unit / Constraint</th><th>Role</th></tr></thead><tbody><tr><td><code>mz_tol_ppm</code> / <code>align_mz_tol_ppm</code></td><td><code>10.0</code> / <code>12.0</code></td><td><code>ppm</code> (<code>&gt; 0</code>)</td><td>Streaming EIC, isotope/adduct, and alignment mass gates</td></tr><tr><td><code>eic_max_gap_scans</code> / <code>min_eic_scans</code></td><td><code>2</code> / <code>3</code></td><td>scans</td><td>Allowed dropout gap and minimum track length</td></tr><tr><td><code>min_peak_area</code></td><td><code>180.0</code></td><td>intensity sum</td><td>Minimum integrated area for valid EIC or residual</td></tr><tr><td><code>min_eic_cosine</code> / <code>adduct_min_cosine</code></td><td><code>0.72</code> / <code>0.78</code></td><td><code>(0, 1]</code></td><td>Sparse elution-profile similarity gates</td></tr><tr><td><code>iso_ratio_tol</code></td><td><code>0.45</code></td><td><code>[0.05, 0.95]</code></td><td>Lower-bound tolerance on Poisson <code>13C</code> ratio</td></tr><tr><td><code>residual_split_fraction</code></td><td><code>0.25</code></td><td><code>[0, 1]</code></td><td>Minimum excess fraction to preserve overlapped <code>M0</code></td></tr><tr><td><code>anchor_coarse_rt_s</code> / <code>anchor_mad_scale</code></td><td><code>28.0</code> / <code>3.0</code></td><td><code>s</code>, scale</td><td>Reciprocal warp anchor window and MAD outlier cap</td></tr><tr><td><code>adduct_rt_tol_s</code> / <code>align_rt_tol_s</code></td><td><code>1.4</code> / <code>2.8</code></td><td><code>s</code> (<code>&gt; 0</code>)</td><td>Co-elution adduct link window and warped match gate</td></tr><tr><td><code>min_run_support</code></td><td><code>2</code></td><td>runs (<code>&gt;= 1</code>)</td><td>Minimum runs required for consensus emission</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>Running <code>python -B disclosures/open-bio-0009/code/benchmark.py</code> constructs two strictly synthetic 4-run MS1 centroid datasets (<code>600 s</code> chromatographic gradient, <code>dt_scan_s = 0.5 s</code>, <code>1,200</code> scans per run, <code>1.6 ppm</code> per-run mass drift plus <code>0.6 ppm</code> per-scan jitter, <code>±12%</code> run-level intensity CV, <code>32</code> sparse background chemical-noise spikes per run, and explicit <code>M+1</code>/<code>M+2</code> co-eluting collisions spaced <code>0.6–2.0 s</code> apart within <code>1.0–3.8 ppm</code>). Results measured verbatim:</p>
+<h3>Primary Nonlinear Drift (<code>seed = 20261227</code>, <code>45</code> species, <code>12</code> collision pairs, <code>±14.0 s</code> drift)</h3>
+<table class="body"><thead><tr><th>Method</th><th>Emitted</th><th>TP</th><th>Overall F1</th><th>Co-eluting F1</th><th>Chimeric FDR</th><th>RT RMSE (s)</th><th>m/z RMSE (ppm)</th><th>Runtime (ms)</th></tr></thead><tbody><tr><td><code>fixed_nn_alignment</code></td><td><code>352</code></td><td><code>45</code></td><td><code>0.2267</code></td><td><code>0.2267</code></td><td><code>0.8722</code></td><td><code>1.520</code></td><td><code>0.919</code></td><td><code>1,822.40</code></td></tr><tr><td><code>binary_iso_linear_rt</code></td><td><code>97</code></td><td><code>35</code></td><td><code>0.4930</code></td><td><code>0.4459</code></td><td><code>0.6392</code></td><td><code>1.922</code></td><td><code>0.975</code></td><td><code>351.74</code></td></tr><tr><td><code>isowarp_adduct_deconvolver</code></td><td><code>51</code></td><td><code>45</code></td><td><code>0.9375</code></td><td><code>0.9375</code></td><td><code>0.1176</code></td><td><code>0.067</code></td><td><code>0.691</code></td><td><code>115.36</code></td></tr></tbody></table>
+<h3>High-Collision Stress (<code>seed = 20261228</code>, <code>54</code> species, <code>16</code> collision pairs, <code>±18.0 s</code> drift)</h3>
+<table class="body"><thead><tr><th>Method</th><th>Emitted</th><th>TP</th><th>Overall F1</th><th>Co-eluting F1</th><th>Chimeric FDR</th><th>RT RMSE (s)</th><th>m/z RMSE (ppm)</th><th>Runtime (ms)</th></tr></thead><tbody><tr><td><code>fixed_nn_alignment</code></td><td><code>389</code></td><td><code>50</code></td><td><code>0.2257</code></td><td><code>0.2261</code></td><td><code>0.8715</code></td><td><code>1.500</code></td><td><code>1.180</code></td><td><code>2,900.25</code></td></tr><tr><td><code>binary_iso_linear_rt</code></td><td><code>134</code></td><td><code>37</code></td><td><code>0.3936</code></td><td><code>0.3634</code></td><td><code>0.7239</code></td><td><code>1.540</code></td><td><code>0.992</code></td><td><code>497.09</code></td></tr><tr><td><code>isowarp_adduct_deconvolver</code></td><td><code>65</code></td><td><code>54</code></td><td><code>0.9076</code></td><td><code>0.9076</code></td><td><code>0.1692</code></td><td><code>0.142</code></td><td><code>0.800</code></td><td><code>115.26</code></td></tr></tbody></table>
+<p>Three quantitative outcomes follow directly. First, <code>isowarp_adduct_deconvolver</code> achieves <code>100%</code> true-compound recall in both regimes (<code>45/45</code> and <code>54/54</code>), whereas <code>binary_iso_linear_rt</code> deletes <code>10</code> and <code>17</code> genuine overlapping species respectively. Second, PAVA piecewise-monotonic warping cuts RT alignment RMSE from <code>1.520–1.922 s</code> down to <code>0.067 s</code> (<code>primary</code>) and <code>0.142 s</code> (<code>stress</code>), while also cutting <code>m/z</code> RMSE by <code>24.8%–32.2%</code> relative to <code>fixed_nn_alignment</code>. Third, collapsing isotopic envelopes and adduct families early shrinks the cross-run alignment problem, delivering a <code>15.8x</code> runtime speedup on the primary benchmark (<code>115.36 ms</code> vs <code>1,822.40 ms</code>) and <code>25.2x</code> on the stress benchmark (<code>115.26 ms</code> vs <code>2,900.25 ms</code>).</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Residual Chimeric False Positives (<code>0.1176</code> primary, <code>0.1692</code> stress):</strong> The <code>6</code> extra emitted features in the primary run (<code>51</code> vs <code>45</code>) and <code>11</code> extra in the stress run (<code>65</code> vs <code>54</code>) arise from occasional uncollapsed minor adducts (<code>[M+NH4]+</code> or <code>[M+2H]2+</code> whose intensity-jittered profiles fall slightly below <code>adduct_min_cosine = 0.78</code>) and rare split-residual <code>M+2</code> artifacts where Poisson averagine approximation deviates from the exact synthetic composition. Raising <code>min_run_support</code> or widening <code>adduct_min_cosine</code> only modestly reduces false positives at the risk of merging distinct isomers.</li><li><strong>Exact Centroid Coalescence of Overlapping Isotopologues:</strong> When species <code>B</code>'s <code>[M+H]+</code> sits within <code>5.5 ppm</code> of species <code>A</code>'s <code>M+1</code> peak inside a single scan, centroiding merges both into one EIC. Partial-residual subtraction splits them back into <code>2</code> monoisotopic ions with <code>was_residual_split = True</code> on species <code>B</code>, whereas binary deletion destroys <code>B</code> (leaving <code>1</code> ion).</li><li><strong>Non-Monotonic Outlier Anchors and Sparse Anchor Runs:</strong> If fewer than <code>3</code> reciprocal unique anchors survive coarse windowing, <code>fit_rt_warp</code> degrades cleanly to a single median shift (<code>0</code> shift if no anchors exist) rather than overfitting or inverting RT order.</li><li><strong>Empty Runs, Single-Run Inputs, and Parameter Validation:</strong> Passing <code>[]</code> returns <code>([], [])</code>. Passing a single run adapts effective support to <code>1</code> and returns resolved neutral features cleanly. Invalid <code>DeconvolverConfig</code> bounds (non-positive tolerances, out-of-range cosines, <code>iso_ratio_tol</code> outside <code>[0.05, 0.95]</code>, or <code>min_run_support &lt; 1</code>) raise <code>ValueError</code>.</li><li><strong>Averagine Approximation Limitation:</strong> The Poisson <code>13C</code> ratio estimator assumes organic elemental ratios approximated by <code>neutral_mass / 16.5</code> carbons. Halogenated compounds (<code>Cl</code>, <code>Br</code>) or sulfur-rich species exhibit elevated <code>M+2</code> peaks requiring element-aware isotopic templates before subtracting <code>M+2</code> residuals.</li></ol>
+<h2>Verification Summary</h2>
+<p>All tests and benchmarks ran locally using <code>numpy</code>, <code>scipy</code>, and the Python <code>3.12+</code> standard library (tested on Python <code>3.14.3</code>, strictly synthetic peak tables, zero external mass-spectrometry libraries):</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/open-bio-0009/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 3.013s -- OK</code></strong>, covering:</li><li><code>test_determinism_and_reproducibility</code> (exact equality of aligned features and PAVA knot arrays across repeated runs)</li><li><code>test_outperforms_fixed_nn_and_binary_baseline_on_all_metrics</code> (strictly higher <code>overall_feature_f1</code> and <code>coeluting_feature_f1</code>, strictly lower <code>chimeric_fdr</code> and <code>rt_alignment_rmse_s</code> vs both baselines)</li><li><code>test_partial_residual_subtraction_resolves_overlapping_isotopologues</code> (centroid-merged <code>A(M+1)+B(M0)</code> yields <code>2</code> ions with <code>was_residual_split = True</code> under partial residual vs <code>1</code> ion under binary deletion)</li><li><code>test_pava_monotonic_warping_corrects_nonlinear_rt_drift</code> (non-decreasing <code>ref_knots</code> and <code>&lt; 0.25x</code> raw nonlinear drift RMSE)</li><li><code>test_adduct_graph_disambiguates_multi_adduct_families</code> (<code>[M+H]+</code>, <code>[M+Na]+</code>, <code>[M+NH4]+</code> collapsed to <code>1</code> exact neutral mass <code>420.2500 Da</code>)</li><li><code>test_parameter_validation_and_empty_or_single_run_handling</code> (<code>ValueError</code> guards, empty input, and single-run fallback)</li><li><code>python -B disclosures/open-bio-0009/code/benchmark.py</code>: verified exact metrics tabulated above across both <code>primary_nonlinear_drift</code> (<code>seed = 20261227</code>) and <code>high_collision_stress</code> (<code>seed = 20261228</code>).</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): confirms isolated <code>unittest</code> execution, <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG integrity, safety/exclusion scans, multi-page PDF integrity, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 entries in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent license grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, synthetic benchmark measurement, and cited reference URL was executed and verified locally against the committed bundle files before publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0009/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0009/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/open-bio-0009/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/open-bio-0009/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
