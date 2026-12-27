@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-26T08:26:41Z</updated>
+  <updated>2026-12-27T08:25:46Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0009/</id>
+    <title>energy-ctrl-0009: Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0009/"/>
+    <updated>2026-12-27T08:24:30Z</updated>
+    <summary>Direct-coupled green-hydrogen electrolyzer banks suffer rapid stack membrane degradation when fluctuating wind and solar power forces frequent cold restarts, steep thermal ramps, or unsafe hydrogen-in-oxygen crossover below minimum turndown load. Coordinating modular stack staging with an explicit thermal-ramp barrier, pressurized buffer tank inventory bounds, and small auxiliary battery smoothing eliminates crossover trips while maximizing renewable capture.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/edge-hw-0009/</id>
     <title>edge-hw-0009: Sensorless Collision-Detection and Post-Impact Admittance Retraction Controller for Collaborative Robot Joints Using Momentum-Observer Residual Filtering and Friction-Aware Thresholds</title>
