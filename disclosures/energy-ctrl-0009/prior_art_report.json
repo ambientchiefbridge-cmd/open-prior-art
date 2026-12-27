@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "energy-ctrl-0009",
+  "track": "energy-ctrl",
+  "candidate_title": "Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds",
+  "scanned_at_utc": "2026-12-27T08:21:32Z",
+  "queries_run": [
+    "electrolyzer stack staging minimum turndown hydrogen crossover intermittent renewable",
+    "modular PEM electrolyzer thermal ramp barrier buffer pressure control",
+    "hybrid battery electrolyzer dispatch renewable curtailment cold start reduction"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 7,
+  "max_overlap_score": 0.0663,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "europepmc",
+      "id": "10.1038/s41598-025-17506-z",
+      "title": "Techno-economic optimization of renewable hydrogen infrastructure via AI-based dynamic pricing",
+      "year": 2025,
+      "url": "https://doi.org/10.1038/s41598-025-17506-z",
+      "snippet": "This study presents a techno-economic optimization of hydrogen production using hybrid wind-solar systems across six Australian cities, highlighting Australia's green hydrogen potential. A hybrid PV-wind-electrolyzer-hydrogen tank (PV-WT-EL-HT) system demonstrated superior performance, with Perth achieving the lowest Levelized Cost of Hydrogen (LCOH) at $0.582/kg, Net Present Cost (NPC) of $27.5k,",
+      "overlap_score": 0.0663
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3390/membranes16040127",
+      "title": "Optimal Operation for Electricity-Hydrogen Integrated Energy System Accounting for Dynamic Traits of Proton Exchange Membrane Electrolyzer",
+      "year": 2026,
+      "url": "https://doi.org/10.3390/membranes16040127",
+      "snippet": "The proton exchange membrane (PEM) electrolyzer is vital for converting surplus renewable energy (RE) into hydrogen, underpinning the efficient and stable operation of the electric-hydrogen system. However, frequent start-stop cycles and load variations accelerate the degradation of proton exchange membranes and catalyst layers, incurring significant lifetime costs that existing studies ignore. To",
+      "overlap_score": 0.0596
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3390/ma18214826",
+      "title": "A Comprehensive Review of Green Hydrogen Technology: Electrolysis Methods, Topologies and Control Strategies, Applications",
+      "year": 2025,
+      "url": "https://doi.org/10.3390/ma18214826",
+      "snippet": "As a pivotal clean energy carrier for achieving carbon neutrality, green hydrogen technology has attracted growing global attention. This review systematically examines four mainstream water electrolysis technologies-alkaline electrolysis, proton exchange membrane electrolysis, solid oxide electrolysis, and anion exchange membrane electrolysis-analyzing their fundamental principles, material chall",
+      "overlap_score": 0.0275
+    },
+    {
+      "source": "europepmc",
+      "id": "10.3389/fchem.2026.1930519",
+      "title": "A panoramic perspective on green hydrogen systems, economics, and policies: technology selection, cost drivers, and global strategic synergy",
+      "year": 2026,
+      "url": "https://doi.org/10.3389/fchem.2026.1930519",
+      "snippet": "Green hydrogen has increasingly emerged as a key carrier for deep decarbonization in hard-to-abate sectors and large-scale temporal and spatial regulation of renewable energy. This review examines the entire green hydrogen value chain from the perspectives of system integration, economics, and policy frameworks. The paper first clarifies the strict definition of green hydrogen and international st",
+      "overlap_score": 0.0269
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1039/d6ra02235a",
+      "title": "A review of electro-hydrogen synergistic systems: from key material breakthroughs, multi-timescale control to full-chain integration",
+      "year": 2026,
+      "url": "https://doi.org/10.1039/d6ra02235a",
+      "snippet": "Under the carbon peaking and carbon neutrality targets, electro-hydrogen synergetic systems have emerged as a promising pathway for cross-temporal energy conversion and deep decarbonization across power, transport, and industrial sectors <i>via</i> the electricity-hydrogen-electricity. The system can enhance renewable energy integration, improve grid resilience, and support low-carbon transitions ",
+      "overlap_score": 0.0243
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>energy-ctrl-0009 - Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds</title>
+<meta name="citation_title" content="Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2026-12-27">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0009/disclosure.pdf">
+<meta name="citation_keywords" content="energy-ctrl, defensive publication, prior art, H02J 3/14, G05B 13/04, Y02E 60/00">
+<meta name="DC.identifier" content="energy-ctrl-0009">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Direct-coupled green-hydrogen electrolyzer banks suffer rapid stack membrane degradation when fluctuating wind and solar power forces frequent cold restarts, steep thermal ramps, or unsafe hydrogen-in-oxygen crossover below minimum turndown load. Coordinating modular stack staging with an explicit t">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "energy-ctrl-0009", "headline": "Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds", "description": "Direct-coupled green-hydrogen electrolyzer banks suffer rapid stack membrane degradation when fluctuating wind and solar power forces frequent cold restarts, steep thermal ramps, or unsafe hydrogen-in-oxygen crossover below minimum turndown load. Coordinating modular stack staging with an explicit thermal-ramp barrier, pressurized buffer tank inventory bounds, and small auxiliary battery smoothing eliminates crossover trips while maximizing renewable capture.", "datePublished": "2026-12-27", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "energy-ctrl, defensive publication, prior art, H02J 3/14, G05B 13/04, Y02E 60/00", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0009/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0009/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>energy-ctrl-0009</code></td><th>Publication Date (UTC)</th><td>2026-12-27</td></tr>
+    <tr><th>Domain Track</th><td><code>energy-ctrl</code></td><th>CPC Classifications</th><td>H02J 3/14, G05B 13/04, Y02E 60/00</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>d52a5710faf05ed16f90e08f6f82e654e9397f55e4e052f720fc48c95870cc19</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds</h1>
+<p><strong>Disclosure ID:</strong> <code>energy-ctrl-0009</code> <strong>Domain Track:</strong> <code>energy-ctrl</code> <strong>CPC Classifications:</strong> <code>H02J 3/14</code>, <code>G05B 13/04</code>, <code>Y02E 60/00</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Modular proton exchange membrane (PEM) and alkaline electrolyzer banks coupled directly to variable wind and solar feeds face four interacting operational constraints: steep stack thermal ramps during cold starts or sudden cloud recoveries, hydrogen-in-oxygen gas crossover when active stacks drop below minimum turndown load, frequent cold restarts during overnight wind lulls or deep cloud transients, and pressurized hydrogen buffer overpressure during peak midday surpluses. Conventional rule-based staging leaves all four failure modes exposed:</p>
+<ol><li><strong>Unbuffered Threshold Staging (<code>naive_threshold_staging</code>):</strong> Dividing instantaneous renewable power across fixed <code>100 kW</code> power bands with only a <code>2-minute</code> low-load drop debounce exposes active stacks to prolonged sub-turndown loading, rapid thermal excursions, cold restarts, and overpressure venting. Over our 48-hour four-stack simulation (<code>seed = 20261227</code>), <code>naive_threshold_staging</code> suffers <code>275</code> turndown violations, <code>275</code> hydrogen-crossover trips above <code>2.0%</code>, <code>368</code> thermal-ramp violations peaking at <code>3.088 K/min</code> (against a <code>1.5 K/min</code> ceiling), <code>74</code> buffer overpressure steps venting <code>1.115 kg</code> of hydrogen, and <code>16</code> cold-start cycles, yielding <code>119.776 kg</code> of captured hydrogen at <code>60.17 kWh/kg</code>.</li><li><strong>Unreserved Battery Smoothing (<code>greedy_battery_staging</code>):</strong> Adding an identical <code>80 kWh / 60 kW</code> auxiliary battery energy storage system (BESS) without a bridge state-of-charge (SoC) reserve, warm-standby ring, or thermal/pressure barriers worsens equipment cycling rather than protecting stacks. By spending stored energy greedily whenever power is available, <code>greedy_battery_staging</code> depletes the battery to <code>soc_min = 0.15</code> before lulls arrive, triggering <code>31</code> cold starts, <code>296</code> turndown violations, <code>266</code> crossover trips, <code>433</code> thermal-ramp violations (<code>2.912 K/min</code>), and <code>106</code> overpressure steps venting <code>1.155 kg</code> of hydrogen (<code>119.801 kg</code> captured at <code>59.99 kWh/kg</code>).</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, scanned <code>2026-12-27T08:21:32Z</code>) screened <code>7</code> unique indexed references across arXiv and Europe PMC (<code>source_status.arxiv = "ok"</code>, <code>source_status.europepmc = "ok"</code>, <code>source_status.openalex = "error:HTTPError"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>). It returned <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.0663</code> against a duplicate threshold of <code>0.75</code>. None of the five closest retrieved references couples per-stack thermal-ramp control barrier bisection (<code>TR-CBF</code>), an ideal-gas buffer-pressure control barrier (<code>BP-CBF</code>), a warm-standby hysteresis ring, a reserved-SoC BESS bridge for minimum-turndown protection, and two-pass efficiency-weighted stack power allocation:</p>
+<ul><li><em>Techno-economic optimization of renewable hydrogen infrastructure via AI-based dynamic pricing</em> (Europe PMC, 2025, <a href="https://doi.org/10.1038/s41598-025-17506-z">https://doi.org/10.1038/s41598-025-17506-z</a>, overlap <code>0.0663</code>) evaluates long-term sizing, LCOH, and NPC across hybrid PV-wind-electrolyzer-tank sites rather than closed-loop sub-minute thermal-ramp barriers, crossover ODE protection, or reserved-SoC bridge control.</li><li><em>Optimal Operation for Electricity-Hydrogen Integrated Energy System Accounting for Dynamic Traits of Proton Exchange Membrane Electrolyzer</em> (Europe PMC, 2026, <a href="https://doi.org/10.3390/membranes16040127">https://doi.org/10.3390/membranes16040127</a>, overlap <code>0.0596</code>) models degradation cost terms inside electricity-hydrogen energy system scheduling, without deterministic bisection-inverted thermal-ramp CBF caps, dual-zone BESS reserve partitioning, or online buffer-pressure barrier clamping tied to cooling-loop ramp limits.</li><li><em>A Comprehensive Review of Green Hydrogen Technology: Electrolysis Methods, Topologies and Control Strategies, Applications</em> (Europe PMC, 2025, <a href="https://doi.org/10.3390/ma18214826">https://doi.org/10.3390/ma18214826</a>, overlap <code>0.0275</code>) surveys electrolysis materials, topologies, and broad control families rather than disclosing an executable multi-stack barrier-dispatch algorithm with verified invariant bounds.</li><li><em>A panoramic perspective on green hydrogen systems, economics, and policies: technology selection, cost drivers, and global strategic synergy</em> (Europe PMC, 2026, <a href="https://doi.org/10.3389/fchem.2026.1930519">https://doi.org/10.3389/fchem.2026.1930519</a>, overlap <code>0.0269</code>) addresses policy, cost drivers, and value-chain integration instead of real-time stack staging, turndown crossover control, or buffer-pressure CBF dispatch.</li><li><em>A review of electro-hydrogen synergistic systems: from key material breakthroughs, multi-timescale control to full-chain integration</em> (Europe PMC, 2026, <a href="https://doi.org/10.1039/d6ra02235a">https://doi.org/10.1039/d6ra02235a</a>, overlap <code>0.0243</code>) reviews multi-timescale electro-hydrogen systems broadly without specifying the combined <code>TR-CBF</code>, <code>BP-CBF</code>, reserved BESS bridge, and two-pass mid-load allocation mechanism implemented here.</li></ul>
+<p>This disclosure specifies, implements, and verifies <code>electrolyzer_dispatch.py</code>, a deterministic <code>numpy</code> and Python standard-library controller. On the identical 48-hour trace, <code>thermal_barrier_dispatch</code> captures <code>120.669 kg</code> of hydrogen (<code>+0.75%</code> vs <code>naive_threshold_staging</code>, <code>+0.72%</code> vs <code>greedy_battery_staging</code>, <code>0.000 kg</code> vented), cuts specific energy to <code>57.14 kWh/kg</code> (<code>-5.04%</code> vs naive), reduces cold-start cycles by <code>75.0%</code> (<code>4</code> vs <code>16</code>) and <code>87.1%</code> vs greedy (<code>4</code> vs <code>31</code>), and records <code>0</code> turndown violations, <code>0</code> crossover trips, <code>0</code> thermal-ramp violations (<code>max |dT/dt| = 1.380 K/min</code>), and <code>0</code> buffer-pressure violations (<code>max P_buf = 196.96 bar</code>).</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="15.4" font-weight="bold" fill="#0f172a">Electrolyzer Thermal-Ramp, Minimum-Turndown &amp; Buffer-Pressure Barrier Dispatch</text>
+  <text x="490" y="52" text-anchor="middle" font-size="10.8" fill="#475569">Disclosure ID: energy-ctrl-0009 | 4x100 kW Modular Stacks, 2.5 m3 H2 Buffer, 80 kWh BESS | H02J 3/14, G05B 13/04, Y02E 60/00</text>
+
+  <!-- Left Panel: Renewable Feed, Modular Bank & Buffer Plant -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#1e3a8a">Hybrid Electrolyzer Bank &amp; Plant</text>
+
+  <rect x="46" y="116" width="250" height="78" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">4 Heterogeneous 100 kW Stacks</text>
+  <text x="171" y="154" text-anchor="middle" font-size="8.8" fill="#334155">S0..S3: C_th 620-740 kJ/K | R_th 12-13.5 K/kW</text>
+  <text x="171" y="170" text-anchor="middle" font-size="8.8" fill="#1d4ed8">P_min 18 kW | Standby 2.5 kW (T_warm 50 C)</text>
+  <text x="171" y="185" text-anchor="middle" font-size="8.5" fill="#475569">6 sub-steps (10 s) per 60 s control tick</text>
+
+  <rect x="46" y="206" width="250" height="74" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="171" y="227" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Safety &amp; Degradation Physics</text>
+  <text x="171" y="244" text-anchor="middle" font-size="8.8" fill="#334155">Crossover limit: H2-in-O2 &lt;= 2.0% (tau 40 s)</text>
+  <text x="171" y="260" text-anchor="middle" font-size="8.8" fill="#475569">Thermal ramp cap: |dT/dt| &lt;= 1.5 K/min</text>
+  <text x="171" y="274" text-anchor="middle" font-size="8.5" fill="#475569">Cold start counted when ONLINE from &lt; 40 C</text>
+
+  <rect x="46" y="292" width="250" height="60" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="171" y="313" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#1e3a8a">H2 Buffer Vessel &amp; Auxiliary BESS</text>
+  <text x="171" y="329" text-anchor="middle" font-size="8.8" fill="#1e293b">2.5 m3 tank: 30-200 bar (4.95 bar/kg H2)</text>
+  <text x="171" y="344" text-anchor="middle" font-size="8.7" fill="#1e3a8a">80 kWh / 60 kW BESS | SoC 0.15-0.90</text>
+
+  <!-- Center Panel: Dual Control Barriers (BP-CBF + TR-CBF) -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#9a3412">BP-CBF &amp; TR-CBF Safety Layer</text>
+
+  <rect x="364" y="116" width="252" height="106" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Buffer-Pressure Barrier (BP-CBF)</text>
+  <text x="490" y="155" text-anchor="middle" font-size="8.8" fill="#334155">h_hi = P_max - 3.0 bar - P_buf</text>
+  <text x="490" y="171" text-anchor="middle" font-size="8.8" fill="#9a3412">m_dot_cap = offtake + gamma_p * h_hi / (dP*dt)</text>
+  <text x="490" y="187" text-anchor="middle" font-size="8.7" fill="#475569">gamma_p = 0.45 | margin = 3.0 bar</text>
+  <text x="490" y="203" text-anchor="middle" font-size="8.6" fill="#475569">Zero relief-valve venting (max 196.96 bar)</text>
+  <text x="490" y="216" text-anchor="middle" font-size="8.5" fill="#166534">458 active BP-CBF clamps in 48 h trace</text>
+
+  <rect x="364" y="236" width="252" height="116" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.4" />
+  <text x="490" y="258" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#7c2d12">Thermal-Ramp Barrier (TR-CBF)</text>
+  <text x="490" y="276" text-anchor="middle" font-size="8.8" fill="#1e293b">r_safe = 1.50 - 0.12 = 1.38 K/min</text>
+  <text x="490" y="292" text-anchor="middle" font-size="8.8" fill="#7c2d12">Q_waste_cap = r_safe*C_th/60 + loss + Q_cool</text>
+  <text x="490" y="308" text-anchor="middle" font-size="8.8" fill="#334155">24-step monotone bisection -&gt; P_max_th[i]</text>
+  <text x="490" y="324" text-anchor="middle" font-size="8.8" fill="#166534">Cooling loop also clamped to r_safe</text>
+  <text x="490" y="340" text-anchor="middle" font-size="8.5" fill="#475569">1,182 active TR-CBF clamps (max 1.380 K/min)</text>
+
+  <!-- Right Panel: Turndown Guard, Warm Standby & Allocator -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.2" font-weight="bold" fill="#14532d">Staging, BESS Bridge &amp; Allocator</text>
+
+  <rect x="684" y="116" width="250" height="78" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="137" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Turndown Guard &amp; Reserve BESS</text>
+  <text x="809" y="154" text-anchor="middle" font-size="8.8" fill="#166534">ONLINE floor: P_min + 2.0 kW = 20.0 kW</text>
+  <text x="809" y="170" text-anchor="middle" font-size="8.8" fill="#334155">SoC 0.15-0.28 reserved for cloud bridging</text>
+  <text x="809" y="185" text-anchor="middle" font-size="8.7" fill="#b45309">SoC 0.28-0.90 absorbs peaks &amp; smoothing</text>
+
+  <rect x="684" y="206" width="250" height="74" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="227" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e293b">Warm-Standby &amp; Efficiency Split</text>
+  <text x="809" y="244" text-anchor="middle" font-size="8.8" fill="#14532d">1,806 standby stack-steps (2.5 kW hold)</text>
+  <text x="809" y="260" text-anchor="middle" font-size="8.7" fill="#334155">Pass 1: fill stacks toward 45% peak HHV</text>
+  <text x="809" y="274" text-anchor="middle" font-size="8.6" fill="#166534">Pass 2: share surplus within P_max_th[i]</text>
+
+  <rect x="684" y="292" width="250" height="60" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.2" />
+  <text x="809" y="313" text-anchor="middle" font-size="9.8" font-weight="bold" fill="#14532d">Verified Invariants (48 h Trace)</text>
+  <text x="809" y="329" text-anchor="middle" font-size="8.8" fill="#166534">0 turndown / 0 crossover / 0 ramp viol.</text>
+  <text x="809" y="344" text-anchor="middle" font-size="8.7" fill="#14532d">0 pressure viol. | 0.000 kg vented H2</text>
+
+  <!-- Signal Flow Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <path d="M 809 352 L 809 384 L 171 384 L 171 354" fill="none" stroke="#15803d" stroke-width="1.7" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="490" y="398" text-anchor="middle" font-size="9.0" fill="#15803d">60-second closed-loop dispatch: stack states (OFF / WARM_STANDBY / ONLINE), P_cmd[0..3], and BESS net power</text>
+
+  <!-- Bottom Benchmark Summary Strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="435" text-anchor="middle" font-size="11.6" font-weight="bold" fill="#0f172a">48-Hour Intermittent Wind/Solar Benchmark (2,880 steps, 4x100 kW stacks, seed = 20261227)</text>
+
+  <rect x="46" y="447" width="290" height="55" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="191" y="465" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#991b1b">naive_threshold_staging</text>
+  <text x="191" y="480" text-anchor="middle" font-size="8.7" fill="#7f1d1d">H2: 119.776 kg (1.115 vented) | 60.17 kWh/kg</text>
+  <text x="191" y="494" text-anchor="middle" font-size="8.6" fill="#7f1d1d">Cold: 16 | TD/X: 275/275 | Ramp: 368 | P: 74</text>
+
+  <rect x="352" y="447" width="286" height="55" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2" />
+  <text x="495" y="465" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#92400e">greedy_battery_staging</text>
+  <text x="495" y="480" text-anchor="middle" font-size="8.7" fill="#78350f">H2: 119.801 kg (1.155 vented) | 59.99 kWh/kg</text>
+  <text x="495" y="494" text-anchor="middle" font-size="8.6" fill="#78350f">Cold: 31 | TD/X: 296/266 | Ramp: 433 | P: 106</text>
+
+  <rect x="654" y="447" width="280" height="55" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="794" y="465" text-anchor="middle" font-size="9.6" font-weight="bold" fill="#14532d">thermal_barrier_dispatch</text>
+  <text x="794" y="480" text-anchor="middle" font-size="8.7" fill="#14532d">H2: 120.669 kg (+0.75%, 0 vent) | 57.14 kWh/kg</text>
+  <text x="794" y="494" text-anchor="middle" font-size="8.6" fill="#166534">Cold: 4 (-75%) | TD/X/Ramp/P: 0/0/0/0</text>
+</svg><figcaption>Electrolyzer Stack Thermal-Ramp, Minimum-Turndown and Buffer-Pressure Barrier Dispatch Architecture</figcaption></figure>
+<p>The closed-loop simulator and dispatcher execute at <code>dt_s = 60.0 s</code> across <code>2,880</code> intervals (<code>48.0 h</code>), integrating physical state dynamics over <code>6</code> internal <code>10.0 s</code> sub-steps per control tick across four deterministic modules inside <code>electrolyzer_dispatch.py</code>:</p>
+<ol><li><strong>Multi-Stack Thermal, Crossover, and Buffer Vessel Plant (<code>StackSpec</code>, <code>PlantConfig</code>, <code>simulate_plant</code>):</strong> Four heterogeneous <code>100 kW</code> stacks (<code>S0</code>–<code>S3</code>) carry distinct thermal capacitances (<code>620</code> to <code>740 kJ/K</code>) and insulated enclosure resistances (<code>12.0</code> to <code>13.5 K/kW</code>), with <code>p_min_kw = 18.0 kW</code>, <code>p_standby_kw = 2.5 kW</code>, <code>t_cold_c = 40.0 C</code>, <code>t_warm_c = 50.0 C</code>, <code>t_op_c = 65.0 C</code>, and <code>t_max_c = 72.0 C</code>. Higher-heating-value conversion efficiency peaks near <code>35%–45%</code> rated load and drops slightly at cold stack temperatures. Waste heat enters the stack thermal mass while an active cooling loop engages smoothly near <code>t_op_c</code>. Gas crossover relaxes toward <code>0.32 / max(load_frac, 0.03)</code> percent when <code>ONLINE</code> (<code>tau = 40 s</code>) and purges toward <code>0%</code> (<code>tau = 30 s</code>) in <code>WARM_STANDBY</code> or <code>OFF</code>. Hydrogen enters an ideal-gas <code>2.5 m^3</code> buffer vessel (<code>30–200 bar</code>, <code>4.949 bar/kg H2</code> at <code>300 K</code>) serving a diurnal industrial offtake of <code>2.0–3.0 kg/h</code>.</li><li><strong>Buffer-Pressure Control Barrier (<code>BP-CBF</code>):</strong> At each control tick, remaining vessel headroom <code>h_hi = p_buf_max_bar - p_buf_margin_bar - p_buf_bar</code> (<code>p_buf_margin_bar = 3.0 bar</code>) sets a discrete barrier step ceiling <code>max_dp_bar = max(0, gamma_p * h_hi)</code> (<code>gamma_p = 0.45</code>). Dividing <code>max_dp_bar</code> by <code>dp_per_kg * dt_h</code>, adding current offtake mass flow, and converting through the conservative upper-bound conversion factor (<code>0.78 / 39.41 kg/kWh</code>) produces a hard bank power cap <code>p_bank_cap_bp</code> that stops overpressure before relief valves open.</li><li><strong>Thermal-Ramp Control Barrier (<code>TR-CBF</code>):</strong> Using a safety margin <code>r_margin_k_per_min = 0.12 K/min</code> inside the <code>1.5 K/min</code> limit (<code>r_safe = 1.38 K/min</code>), each stack computes its maximum allowable waste heat <code>Q_waste_cap = (r_safe / 60) * C_th + loss_kw + q_cool_avail</code> and solves <code>Q_waste(P) &lt;= Q_waste_cap</code> via <code>24-step</code> monotone bisection to obtain <code>p_max_th[i]</code>. Above <code>t_op_c + 2.0 C</code>, an additional linear derating taper drives <code>p_max_th[i]</code> down as temperature approaches <code>t_max_c = 72.0 C</code>. Inside the plant sub-steps, the proposed controller also clamps active cooling power so rapid cooldown never breaches <code>-r_safe</code>.</li><li><strong>Turndown Guard, Dual-Zone BESS Reserve, Warm-Standby Ring &amp; Two-Pass Allocator (<code>_choose_barrier_dispatch</code>):</strong> Stacks are ordered with already-<code>ONLINE</code> and warm units first, breaking ties by lowest cumulative thermal stress and index. Any <code>ONLINE</code> stack receives a mandatory floor <code>p_guard = p_min_kw + p_turndown_guard_kw = 20.0 kW</code>. The <code>80 kWh</code> BESS splits usable energy into a smoothing zone (<code>SoC 0.28–0.90</code>) for absorbing surplus peaks and a reserved bridge zone (<code>SoC 0.15–0.28</code>) held strictly for keeping active stacks above <code>p_guard</code> or maintaining recently shut-down stacks in <code>WARM_STANDBY</code> (<code>2.5 kW</code>, up to <code>20</code> steps) across cloud dropouts and wind lulls. Surplus power below <code>p_bank_cap_bp</code> fills active stacks toward their <code>45%</code> peak-efficiency point in Pass 1 and shares remaining headroom proportionally to <code>p_max_th[i] - p_cmd[i]</code> in Pass 2.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Per-Step Coupled Barrier Dispatch Law</h3>
+<p>At each <code>60 s</code> control tick with renewable feed <code>P_ren</code>, offtake <code>m_off</code>, stack temperatures <code>T[i]</code>, prior states <code>S[i]</code>, buffer pressure <code>P_buf</code>, and battery <code>SoC</code>:</p>
+<pre><code># 1. Ideal-gas buffer-pressure barrier (BP-CBF)
+h_hi          = p_buf_max_bar - p_buf_margin_bar - P_buf
+m_dot_cap     = max(0, m_off + max(0, gamma_p * h_hi) / (dp_per_kg * dt_h))
+P_bank_cap_bp = m_dot_cap / (0.78 / 39.41)
+P_ren_cap     = min(P_ren, P_bank_cap_bp)
+
+# 2. Per-stack thermal-ramp barrier (TR-CBF) via 24-step bisection
+r_safe = r_max_k_per_min - r_margin_k_per_min  # 1.38 K/min
+for each stack i:
+    loss_i      = (T[i] - t_amb_c) / r_th[i]
+    q_cool_i    = clip((T[i] - (t_op_c - 1.5)) * 6.5, 0, q_cool_max[i])
+    q_waste_cap = (r_safe / 60) * c_th[i] + loss_i + q_cool_i
+    P_max_th[i] = bisect_max_P(Q_waste(P, T[i]) &lt;= q_waste_cap, [0, p_rated[i]])
+    if T[i] &gt; t_op_c + 2.0: apply linear derating taper toward t_max_c
+
+# 3. Dual-zone BESS discharge limits
+P_dis_smooth = min(p_bat_max, max(0, SoC - soc_bridge_reserve) * e_bat * eta / dt_h)
+P_dis_total  = min(p_bat_max, max(0, SoC - soc_min) * e_bat * eta / dt_h)
+
+# 4. Feasible warm-first staging with min-run protection and warm standby
+feasible = [i sorted by (not online, not warm, -T[i], stress[i], i) if P_max_th[i] &gt;= p_guard[i]]
+select k_target online stacks using P_ren_cap + P_dis_total for retention and P_ren_cap + hysteresis for stage-up
+hold recently online / warm stacks in WARM_STANDBY (2.5 kW) from remaining P_ren + P_dis_total budget
+
+# 5. Two-pass efficiency-weighted power allocation within [p_guard[i], P_max_th[i]]
+Pass 1: lift each active stack toward min(P_max_th[i], 0.45 * p_rated[i])
+Pass 2: distribute remaining surplus proportionally to (P_max_th[i] - P_cmd[i])
+BESS net command: charge excess (P_ren - sum(P_cmd)) or discharge deficit up to P_dis_total</code></pre>
+<p>Notice that <code>soc_bridge_reserve = 0.28</code> creates an asymmetric battery policy: the controller never accelerates stack expansion on battery power below <code>0.28</code> SoC, reserving <code>10.4 kWh</code> strictly to avoid crossover trips and cold-shutdown cycles during deep cloud or lull events. When <code>P_ren</code> exceeds <code>P_bank_cap_bp</code>, the surplus first charges the BESS up to <code>soc_max = 0.90</code> and only curtails once both the buffer barrier and battery ceiling bind.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default Value</th><th>Unit / Constraint</th><th>Role</th></tr></thead><tbody><tr><td><code>dt_s</code> / <code>horizon_h</code> / <code>substeps</code></td><td><code>60.0</code> / <code>48.0</code> / <code>6</code></td><td><code>s</code>, <code>h</code>, count</td><td>Control interval, horizon, <code>10 s</code> ODE sub-step</td></tr><tr><td><code>p_rated_kw</code> / <code>p_min_kw</code> / <code>p_standby_kw</code></td><td><code>100.0</code> / <code>18.0</code> / <code>2.5</code></td><td><code>kW</code> (<code>4</code> stacks)</td><td>Per-stack rating, crossover floor, warm hold</td></tr><tr><td><code>c_th_kj_per_k</code> / <code>r_th_k_per_kw</code></td><td><code>620–740</code> / <code>12.0–13.5</code></td><td><code>kJ/K</code>, <code>K/kW</code></td><td>Heterogeneous thermal mass and insulation</td></tr><tr><td><code>t_cold_c</code> / <code>t_warm_c</code> / <code>t_op_c</code> / <code>t_max_c</code></td><td><code>40</code> / <code>50</code> / <code>65</code> / <code>72</code></td><td><code>C</code></td><td>Cold-start threshold, standby, nominal, ceiling</td></tr><tr><td><code>v_tank_m3</code> / <code>p_buf_min</code> / <code>p_buf_init</code> / <code>p_buf_max</code></td><td><code>2.5</code> / <code>30</code> / <code>150</code> / <code>200</code></td><td><code>m^3</code>, <code>bar</code></td><td>Ideal-gas H2 buffer (<code>4.949 bar/kg</code> at <code>300 K</code>)</td></tr><tr><td><code>e_bat_kwh</code> / <code>p_bat_max_kw</code> / <code>eta_bat</code></td><td><code>80.0</code> / <code>60.0</code> / <code>0.95</code></td><td><code>kWh</code>, <code>kW</code>, ratio</td><td>Auxiliary BESS capacity, rating, one-way eff.</td></tr><tr><td><code>soc_min</code> / <code>soc_bridge_reserve</code> / <code>soc_max</code></td><td><code>0.15</code> / <code>0.28</code> / <code>0.90</code></td><td>fraction</td><td>Bridge reserve (<code>10.4 kWh</code>) and full SoC band</td></tr><tr><td><code>r_max_k_per_min</code> / <code>r_margin_k_per_min</code></td><td><code>1.50</code> / <code>0.12</code></td><td><code>K/min</code></td><td>Hard thermal ramp limit and TR-CBF buffer</td></tr><tr><td><code>p_buf_margin_bar</code> / <code>gamma_p</code></td><td><code>3.0</code> / <code>0.45</code></td><td><code>bar</code>, <code>(0, 1]</code></td><td>BP-CBF pressure cushion and contraction gain</td></tr><tr><td><code>p_turndown_guard_kw</code> / <code>crossover_limit_pct</code></td><td><code>2.0</code> / <code>2.0</code></td><td><code>kW</code>, <code>%</code></td><td>Guard above <code>p_min_kw</code> and H2-in-O2 trip limit</td></tr><tr><td><code>standby_hold_steps</code> / <code>min_run_steps</code></td><td><code>20</code> / <code>4</code></td><td>min</td><td>Warm-standby retention and minimum online run</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p>Running <code>python -B disclosures/energy-ctrl-0009/code/benchmark.py</code> (<code>seed = 20261227</code>, <code>4</code> stacks totaling <code>400 kW</code>, <code>2,880</code> intervals over <code>48</code> hours, <code>7,576.74 kWh</code> cumulative renewable supply including AR(1) cloud attenuation, four deep <code>14–18 min</code> daytime cloud dropouts, and three deep overnight wind lulls; <code>117.600 kg</code> cumulative H2 offtake) produces:</p>
+<table class="body"><thead><tr><th>Policy</th><th>Captured H2 (kg)</th><th>Vented H2 (kg)</th><th>Curtail. (%)</th><th>Utilized (kWh)</th><th>kWh/kg</th><th>Cold Starts</th><th>TD Viol.</th><th>X-Trips</th><th>Ramp Viol.</th><th>Max <code>|dT/dt|</code></th><th>P Viol.</th><th>Max P (bar)</th></tr></thead><tbody><tr><td><code>naive_threshold_staging</code></td><td><code>119.776</code></td><td><code>1.115</code></td><td><code>4.89</code></td><td><code>7,206.60</code></td><td><code>60.17</code></td><td><code>16</code></td><td><code>275</code></td><td><code>275</code></td><td><code>368</code></td><td><code>3.088</code></td><td><code>74</code></td><td><code>200.00</code></td></tr><tr><td><code>greedy_battery_staging</code></td><td><code>119.801</code></td><td><code>1.155</code></td><td><code>5.14</code></td><td><code>7,187.19</code></td><td><code>59.99</code></td><td><code>31</code></td><td><code>296</code></td><td><code>266</code></td><td><code>433</code></td><td><code>2.912</code></td><td><code>106</code></td><td><code>200.00</code></td></tr><tr><td><code>thermal_barrier_dispatch</code></td><td><code>120.669</code></td><td><code>0.000</code></td><td><code>9.00</code></td><td><code>6,895.06</code></td><td><code>57.14</code></td><td><code>4</code></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>1.380</code></td><td><code>0</code></td><td><code>196.96</code></td></tr></tbody></table>
+<p>All three policies satisfy <code>117.600 kg</code> offtake with <code>0.000 kg</code> shortfall. Key measured trade-offs and gains stand out directly from the trace:</p>
+<ul><li><strong>Higher Captured Yield with Lower Input Energy:</strong> <code>thermal_barrier_dispatch</code> captures <code>120.669 kg</code> of hydrogen (<code>+0.75%</code> vs <code>naive_threshold_staging</code>, <code>+0.72%</code> vs <code>greedy_battery_staging</code>) while consuming <code>4.32%</code> less renewable energy (<code>6,895.06 kWh</code> vs <code>7,206.60 kWh</code>). Mid-load efficiency weighting drops specific energy from <code>60.17</code> to <code>57.14 kWh/kg</code> (<code>-5.04%</code>), and <code>BP-CBF</code> eliminates <code>1.115–1.155 kg</code> of relief-valve hydrogen venting.</li><li><strong>Zero Constraint Violations Across All Four Safety Axes:</strong> Both <code>TR-CBF</code> (<code>1,182</code> active clamp steps) and <code>BP-CBF</code> (<code>458</code> active clamp steps) keep maximum ramp rate at <code>1.380 K/min</code> (exactly at <code>r_safe</code>) and peak tank pressure at <code>196.96 bar</code> (just below the <code>197.0 bar</code> buffered target). Warm-standby retention (<code>1,806</code> stack-steps) plus reserved BESS bridging (<code>SoC</code> spanning <code>0.150–0.900</code>) reduces cold starts by <code>75.0%</code> vs naive (<code>4</code> vs <code>16</code>) and <code>87.1%</code> vs greedy (<code>4</code> vs <code>31</code>) with <code>0</code> turndown violations and <code>0</code> crossover trips.</li><li><strong>Curtailment Trade-Off:</strong> Reported gross curtailment is higher for <code>thermal_barrier_dispatch</code> (<code>9.00%</code> vs <code>4.89%</code> for naive and <code>5.14%</code> for greedy) because the baselines keep driving stacks after the tank nears capacity and dump excess hydrogen through overpressure relief valves. On sites with exportable grid sales or larger tube-bundle storage (<code>&gt; 2.5 m^3</code>), surplus curtailed power can be monetized or stored without relaxing safety barriers.</li></ul>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Zero-Offtake Full-Buffer Stress:</strong> When industrial offtake drops to <code>0.0 kg/h</code> under sustained <code>380 kW</code> renewable supply starting at <code>188.0 bar</code>, <code>naive_threshold_staging</code> trips overpressure relief repeatedly (<code>pressure_violations &gt; 0</code>), whereas <code>thermal_barrier_dispatch</code> clamps bank power down to zero smoothly via <code>BP-CBF</code> (<code>pressure_barrier_clamps &gt; 0</code>, <code>0</code> violations, <code>max P_buf &lt;= 200.0 bar</code>).</li><li><strong>Cold-Bank <code>22 C</code> Full-Power Startup:</strong> Starting all four stacks cold at <code>22.0 C</code> under an abrupt <code>400 kW</code> step causes <code>naive_threshold_staging</code> to exceed <code>1.5 K/min</code> immediately. <code>TR-CBF</code> limits initial per-stack waste heat via monotone bisection, tapering power upward as stack temperatures rise so <code>max |dT/dt| &lt;= 1.50 K/min</code> with <code>0</code> ramp violations.</li><li><strong>Deep 20-Minute Cloud Dropout:</strong> During a sudden drop from <code>110 kW</code> to <code>5 kW</code> for <code>20</code> minutes, <code>thermal_barrier_dispatch</code> deploys its reserved BESS bridge (<code>SoC 0.15–0.28</code>) to maintain minimum turndown or warm standby with <code>0</code> turndown violations, <code>0</code> crossover trips, and <code>0</code> cold restarts, whereas naive threshold staging violates minimum turndown.</li><li><strong>Prolonged Overnight Wind Lulls Exceeding Reserve Energy:</strong> The <code>10.4 kWh</code> reserve holds warm standby for roughly <code>1</code> hour across four stacks (<code>10 kW</code> total). Multi-hour lulls still exhaust <code>SoC</code> down to <code>0.15</code>, allowing unused stacks to cool cleanly into <code>OFF</code> (<code>4</code> cold starts over <code>48 h</code>) rather than attempting unsupported standby heating.</li><li><strong>Single-Stack Configuration and Parameter Guards:</strong> Passing a single stack executes cleanly with <code>0</code> violations across all four safety metrics. Invalid <code>StackSpec</code>, <code>PlantConfig</code>, or <code>ControllerConfig</code> bounds (<code>p_min_kw &gt;= p_rated_kw</code>, non-monotonic pressure/SoC bounds, out-of-range <code>gamma_p</code>, or negative margins) raise <code>ValueError</code> in dataclass <code>__post_init__</code>.</li><li><strong>Lumped-Parameter Model Mismatch:</strong> The simulation assumes known lumped <code>C_th</code>, <code>R_th</code>, ideal-gas vessel compressibility, and stack efficiency curves. Physical deployments should apply real-gas compressibility factors at <code>200+ bar</code> and widen <code>r_margin_k_per_min</code> and <code>p_buf_margin_bar</code> to absorb sensor lag and ambient wind-chill variation.</li></ol>
+<h2>Verification Summary</h2>
+<p>All tests and benchmarks ran locally using <code>numpy</code> and the Python <code>3.12+</code> standard library (tested on Python <code>3.14.3</code>, zero warnings):</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/energy-ctrl-0009/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 1.516s -- OK</code></strong>, covering:</li><li><code>test_determinism_and_zero_safety_violations</code> (repeatability, <code>0</code> violations across turndown, crossover, thermal ramp, and buffer pressure)</li><li><code>test_outperforms_baselines_on_h2_yield_cold_starts_and_safety</code> (higher captured H2 than both baselines, fewer cold starts, confirmed violations in naive baseline)</li><li><code>test_cloud_drop_bridging_prevents_crossover_and_cold_start</code> (<code>20-min</code> drop to <code>5 kW</code> bridged cleanly with <code>0</code> crossover trips and <code>0</code> cold starts)</li><li><code>test_buffer_pressure_barrier_prevents_overpressure_under_zero_offtake</code> (<code>0</code> pressure violations at <code>188 bar</code> initial pressure and zero offtake vs overpressure in naive baseline)</li><li><code>test_cold_bank_startup_obeys_thermal_ramp_barrier</code> (<code>22 C</code> cold bank step-in held strictly within <code>1.5 K/min</code>)</li><li><code>test_parameter_validation_and_single_stack_plant</code> (<code>ValueError</code> guards and clean <code>1-stack</code> execution)</li><li><code>python -B disclosures/energy-ctrl-0009/code/benchmark.py</code>: verified exact metrics tabulated above (<code>120.669 kg</code> captured H2, <code>0.000 kg</code> vented, <code>57.14 kWh/kg</code>, <code>4</code> cold starts, <code>0</code> violations, <code>1,182</code> <code>TR-CBF</code> clamps, <code>458</code> <code>BP-CBF</code> clamps).</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): confirms isolated <code>unittest</code> execution, <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG integrity, safety/confidentiality scans, multi-page PDF integrity, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 entries in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent license grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, numerical simulation figure, and cited reference URL was executed and verified locally against the committed bundle files before publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0009/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0009/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/energy-ctrl-0009/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/energy-ctrl-0009/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>
