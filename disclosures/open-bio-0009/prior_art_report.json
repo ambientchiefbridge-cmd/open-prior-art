@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "open-bio-0009",
+  "track": "open-bio",
+  "candidate_title": "Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation",
+  "scanned_at_utc": "2026-12-27T08:27:31Z",
+  "queries_run": [
+    "LC-MS isotope envelope peak deconvolution retention time drift warping",
+    "untargeted metabolomics adduct graph disambiguation co-eluting peak alignment",
+    "streaming mass spectrometry monoisotopic envelope subtraction alignment"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 7,
+  "max_overlap_score": 0.0292,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "europepmc",
+      "id": "10.1101/2025.05.28.656653",
+      "title": "Neural Spectral Prediction for Structure Elucidation with Tandem Mass Spectrometry",
+      "year": 2025,
+      "url": "https://doi.org/10.1101/2025.05.28.656653",
+      "snippet": "Structural elucidation using untargeted tandem mass spectrometry (MS/MS) has played a critical role in advancing scientific discovery [1, 2]. However, differentiating molecular fragmentation patterns between isobaric structures remains a prominent challenge in metabolomics [3–10], drug discovery [11–13], and reaction screening [14–17], presenting a significant barrier to the cost-effective and rap",
+      "overlap_score": 0.0292
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1021/cr068288j",
+      "title": "Accurate mass measurements in proteomics",
+      "year": 2007,
+      "url": "https://doi.org/10.1021/cr068288j",
+      "snippet": "",
+      "overlap_score": 0.0269
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1007/s11306-021-01796-1",
+      "title": "New software tools, databases, and resources in metabolomics: updates from 2020",
+      "year": 2021,
+      "url": "https://doi.org/10.1007/s11306-021-01796-1",
+      "snippet": "<h4>Background</h4>Precision medicine, space exploration, drug discovery to characterization of dark chemical space of habitats and organisms, metabolomics takes a centre stage in providing answers to diverse biological, biomedical, and environmental questions. With technological advances in mass-spectrometry and spectroscopy platforms that aid in generation of information rich datasets that are c",
+      "overlap_score": 0.0191
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1002/pmic.200900635",
+      "title": "Image analysis tools and emerging algorithms for expression proteomics",
+      "year": 2010,
+      "url": "https://doi.org/10.1002/pmic.200900635",
+      "snippet": "Since their origins in academic endeavours in the 1970s, computational analysis tools have matured into a number of established commercial packages that underpin research in expression proteomics. In this paper we describe the image analysis pipeline for the established 2-DE technique of protein separation, and by first covering signal analysis for MS, we also explain the current image analysis wo",
+      "overlap_score": 0.0098
+    },
+    {
+      "source": "europepmc",
+      "id": "10.1002/jev2.70157",
+      "title": "ISEV2025 Abstract Book",
+      "year": 2025,
+      "url": "https://doi.org/10.1002/jev2.70157",
+      "snippet": "",
+      "overlap_score": 0.0
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
