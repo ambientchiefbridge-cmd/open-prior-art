@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "energy-ctrl-0009",
+  "track": "energy-ctrl",
+  "cpc": [
+    "H02J 3/14",
+    "G05B 13/04",
+    "Y02E 60/00"
+  ],
+  "title": "Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds",
+  "abstract": "Direct-coupled green-hydrogen electrolyzer banks suffer rapid stack membrane degradation when fluctuating wind and solar power forces frequent cold restarts, steep thermal ramps, or unsafe hydrogen-in-oxygen crossover below minimum turndown load. Coordinating modular stack staging with an explicit thermal-ramp barrier, pressurized buffer tank inventory bounds, and small auxiliary battery smoothing eliminates crossover trips while maximizing renewable capture.",
+  "topic_score": 88,
+  "published_at_utc": "2026-12-27T08:24:30Z",
+  "published_at_ct": "2026-12-27T02:24:30-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "bca55d148492c610016b60751de6644ae3154e93101dcfd85673625d2272de13",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2026-12-27T08:24:27Z",
+  "files": [
+    {
+      "path": "disclosures/energy-ctrl-0009/code/benchmark.py",
+      "bytes": 2671,
+      "sha256": "03f64a7976c72f57eabeda4780eeb422b9e6739a94892a20960b161dacdce731"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0009/code/electrolyzer_dispatch.py",
+      "bytes": 33724,
+      "sha256": "6f453042164d6448e07ac514c190b336d236e2e63d2c1098c4472c4803c4c366"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0009/code/test_electrolyzer_dispatch.py",
+      "bytes": 5104,
+      "sha256": "16b6b45baf74e92db418019f2208ce3aaae07813cd530faf088bf999b26bd2be"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0009/diagrams/architecture.svg",
+      "bytes": 9760,
+      "sha256": "038606ea6f41e736a6e66181cb321f6046cf8093fd5b5a7255eebbc359c58bee"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0009/disclosure.md",
+      "bytes": 20422,
+      "sha256": "d943275222a1839d83801425b1c45e9e255849b31cb9b9397d801f3598b8b256"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0009/disclosure.pdf",
+      "bytes": 449706,
+      "sha256": "f3425f79336354e9fce80bc99aad7e448815bb0fe132f603d555904a7f359f40"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0009/prior_art_report.json",
+      "bytes": 4905,
+      "sha256": "a0d504a0bd9e113abf4f1f6473c2668d88052e24b572abe607352626d4d0a826"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0009/timestamp.tsr",
+      "bytes": 4660,
+      "sha256": "1dcc96e8ddd9586f356d1a2fee53990e012565e49cc9953176231555b658ec61"
+    },
+    {
+      "path": "disclosures/energy-ctrl-0009/timestamp_proof.json",
+      "bytes": 1259,
+      "sha256": "8d9642b9eb5b92ac94514b89d855ab4263a15f124e09cc1c401eff3d41f75981"
+    },
+    {
+      "path": "docs/disclosures/energy-ctrl-0009/index.html",
+      "bytes": 43257,
+      "sha256": "e1cac0094c4c1975f2237ab000ea4fdd9aa85b26095cd2d3199c19c16e6e3d46"
+    }
+  ]
+}
