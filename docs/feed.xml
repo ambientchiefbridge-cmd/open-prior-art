@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2026-12-27T08:25:46Z</updated>
+  <updated>2026-12-27T08:31:48Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0009/</id>
+    <title>open-bio-0009: Isotope-Envelope-Aware Streaming LC-MS Peak Deconvolver with Retention-Time Drift Warping and Adduct Graph Disambiguation</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/open-bio-0009/"/>
+    <updated>2026-12-27T08:30:19Z</updated>
+    <summary>Open untargeted metabolomics and proteomics LC-MS pipelines misassign co-eluting features when column retention times drift nonlinearly across runs and overlapping isotopic envelopes merge into false chimeric peaks. Coupling piecewise-monotonic anchor-based retention-time warping with greedy monoisotopic envelope subtraction and an adduct-mass constraint graph resolves co-eluting synthetic feature mixtures deterministically.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/energy-ctrl-0009/</id>
     <title>energy-ctrl-0009: Electrolyzer Stack Thermal-Ramp and Minimum-Turndown Dispatch Controller with Hydrogen Buffer Pressure Barriers for Intermittent Renewable Feeds</title>
