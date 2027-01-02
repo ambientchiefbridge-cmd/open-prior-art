@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ai-infra-0008 - Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs</title>
+<meta name="citation_title" content="Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs">
+<meta name="citation_author" content="Open Prior Art Archive (ambientchiefbridge-cmd)">
+<meta name="citation_publication_date" content="2027-01-02">
+<meta name="citation_pdf_url" content="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0008/disclosure.pdf">
+<meta name="citation_keywords" content="ai-infra, defensive publication, prior art, G06N 20/00, G06F 16/903">
+<meta name="DC.identifier" content="ai-infra-0008">
+<meta name="DC.rights" content="CC0-1.0 (disclosure text and diagrams); Apache-2.0 (reference code)">
+<meta name="description" content="Recomputing dense embeddings across repeated or near-duplicate retrieval queries wastes accelerator capacity while naive LSH caches serve stale vectors after model upgrades. Combining canonical text normalization, deterministic SimHash locality buckets, and monotonic model-version epoch prefixes red">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "identifier": "ai-infra-0008", "headline": "Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs", "description": "Recomputing dense embeddings across repeated or near-duplicate retrieval queries wastes accelerator capacity while naive LSH caches serve stale vectors after model upgrades. Combining canonical text normalization, deterministic SimHash locality buckets, and monotonic model-version epoch prefixes reduces compute with bounded cosine distortion and immediate version invalidation.", "datePublished": "2027-01-02", "author": {"@type": "Organization", "name": "Open Prior Art Archive (ambientchiefbridge-cmd)"}, "license": "https://creativecommons.org/publicdomain/zero/1.0/", "keywords": "ai-infra, defensive publication, prior art, G06N 20/00, G06F 16/903", "url": "https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0008/", "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0008/disclosure.pdf"}}</script>
+<style>
+@page { size: Letter; margin: 0.75in 0.75in; }
+body { font: 10.5pt/1.48 Georgia, 'Times New Roman', serif; color: #111; max-width: 820px; margin: 0 auto; padding: 12px 16px; }
+header.cover { border: 1pt solid #222; background: #f8f9fa; padding: 12pt 14pt; margin-bottom: 14pt; }
+header.cover h1 { font-size: 16pt; margin: 0 0 8pt; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.25; }
+table.meta { border-collapse: collapse; width: 100%; font-size: 9pt; font-family: 'Segoe UI', Arial, sans-serif; }
+table.meta th, table.meta td { border: 0.5pt solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+table.meta th { background: #eceff1; width: 22%; }
+h1, h2, h3, h4 { font-family: 'Segoe UI', Arial, Helvetica, sans-serif; line-height: 1.25; break-after: avoid; }
+h2 { font-size: 13pt; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.6pt solid #777; }
+h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; }
+a { color: #0b4a8f; text-decoration: none; overflow-wrap: anywhere; }
+blockquote { margin: 8pt 0 8pt 4pt; padding-left: 10pt; border-left: 2pt solid #888; color: #333; }
+code { font: 9pt Consolas, 'Courier New', monospace; background: #f3f3f3; padding: 0 2pt; }
+pre { background: #f5f5f5; border: 0.5pt solid #ddd; padding: 7pt 9pt; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+pre code { padding: 0; background: none; }
+table.body { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; }
+table.body th, table.body td { border: 0.5pt solid #999; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+table.body th { background: #eee; }
+figure.diagram { margin: 12pt 0; padding: 8pt; border: 0.5pt solid #ccc; text-align: center; break-inside: avoid; }
+figure.diagram svg { max-width: 100%; height: auto; }
+figure.diagram figcaption { font: 9pt/1.3 'Segoe UI', Arial, sans-serif; color: #444; margin-top: 6pt; }
+footer.doc-footer { margin-top: 18pt; padding-top: 8pt; border-top: 0.5pt solid #999; font: 8.5pt/1.4 'Segoe UI', Arial, sans-serif; color: #444; }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs</h1>
+  <table class="meta">
+    <tr><th>Disclosure ID</th><td><code>ai-infra-0008</code></td><th>Publication Date (UTC)</th><td>2027-01-02</td></tr>
+    <tr><th>Domain Track</th><td><code>ai-infra</code></td><th>CPC Classifications</th><td>G06N 20/00, G06F 16/903</td></tr>
+    <tr><th>Disclosure License</th><td>CC0-1.0 (Public Domain Dedication)</td><th>Reference Code License</th><td>Apache-2.0 (with Patent Grant)</td></tr>
+    <tr><th>Code Tree SHA-256</th><td colspan="3"><code>9a4da6e185f6bd717c0af48c57e0a4dcf06a04ea430925202265656285fb95d0</code></td></tr>
+    <tr><th>Attribution &amp; AI Note</th><td colspan="3">Published by <code>ambientchiefbridge-cmd</code> (Open Prior Art Archive), drafted and machine-verified with Gemini 4. All code and tests executed locally prior to publication.</td></tr>
+  </table>
+</header>
+
+<main>
+<h1>Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs</h1>
+<p><strong>Disclosure ID:</strong> <code>ai-infra-0008</code> <strong>Domain Track:</strong> <code>ai-infra</code> <strong>CPC Classifications:</strong> <code>G06N 20/00</code>, <code>G06F 16/903</code></p>
+<h2>Problem Statement &amp; Closest Prior Art</h2>
+<p>Multi-tenant retrieval-augmented generation (RAG) services repeatedly compute dense query embeddings for exact repeats, formatting variants (case, whitespace, Unicode punctuation, zero-width artifacts), and minor morphological paraphrases. Naive caching strategies fail under production conditions in three distinct ways:</p>
+<ol><li><strong>Missed Reuse Under Strict Exact-String Scoping:</strong> Tenant- and epoch-isolated raw-string LRU caching (<code>scoped_exact_lru</code>) preserves correctness (<code>0</code> stale hits, <code>0</code> cross-tenant leaks), yet misses every formatting variant and minor paraphrase. On our 4,000-query multi-tenant trace, <code>scoped_exact_lru</code> achieves only a <code>51.82%</code> hit rate (<code>1,927</code> encoder calls, <code>2.061x</code> speedup over uncached execution).</li><li><strong>Cross-Tenant Leakage and Rollover Staleness in Shared Caches:</strong> Un-prefixed shared caches (<code>global_exact_lru</code> and <code>naive_lsh_cache</code>) achieve high nominal hit rates (<code>71.17%</code> and <code>97.70%</code>) only by violating isolation and version boundaries. Following an embedding-model rollover from <code>embed-v1</code> (epoch <code>1</code>) to <code>embed-v2</code> (epoch <code>2</code>), <code>global_exact_lru</code> serves <code>1,673</code> stale vectors and <code>2,083</code> cross-tenant hits with <code>1.1344</code> maximum cosine error (<code>1 - cos</code>). Unverified <code>naive_lsh_cache</code> serves <code>1,956</code> stale vectors and <code>2,389</code> cross-tenant hits with <code>1.1677</code> maximum cosine error, returning near-orthogonal or inverted vectors that corrupt downstream vector retrieval.</li><li><strong>Noisy-Neighbor Eviction and Uncalibrated LSH Collisions:</strong> Even inside a single tenant and epoch, raw SimHash bucket matching admits distinct-intent confuser queries that share vocabulary prefixes, while a single tenant emitting a burst of unique queries flushes hot entries belonging to low-volume sibling tenants from a shared FIFO/LRU table. (Fair-share eviction protects non-bursting peers without sacrificing bounded capacity.)</li></ol>
+<p>The automated multi-source prior-art scan (<code>prior_art_report.json</code>, <code>2027-01-02T08:20:17Z</code>) screened <code>15</code> unique indexed references (<code>source_status.arxiv = "ok"</code>, <code>source_status.europepmc = "ok"</code>, <code>source_status.openalex = "error:HTTPError"</code>, <code>source_status.uspto_patentsview = "skipped_no_api_key"</code>), returning <code>novelty_verdict = "NOVEL_DELTA_CONFIRMED"</code> with <code>max_overlap_score = 0.0675</code> (duplicate threshold <code>0.75</code>). None of the five closest retrieved references integrates deterministic NFKC canonicalization, banded 64-bit BLAKE2b SimHash indexing, cryptographic per-tenant/model/epoch namespace prefixing with optional bounded grace windows, per-namespace online Lipschitz cosine-error gating, and largest-tenant-first LRU quota eviction:</p>
+<ul><li><em>Cost-Governed RAG: Unified Per-Tenant Cost Attribution Across Retrieval and Generation in Multi-Tenant LLM Systems</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2607.12188v1">http://arxiv.org/abs/2607.12188v1</a>, overlap <code>0.0675</code>) meters per-tenant retrieval and embedding API costs without specifying a deterministic SimHash locality cache, monotonic model-version epoch namespace prefixing, or an online Lipschitz feature-cosine admission gate.</li><li><em>Synthetic-to-Real Text-Based Person Anomaly Search via Multi-Model Retrieval Fusion and Cross-Encoder Reranking</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2610.31930v1">http://arxiv.org/abs/2610.31930v1</a>, overlap <code>0.0578</code>) targets image-text anomaly retrieval fusion and cross-encoder reranking rather than low-latency multi-tenant query-embedding caching with epoch-bounded invalidation.</li><li><em>Which Eviction Policy Should an LLM Cache Use? A Systematic Study Across Workloads, Capacities, and Encoders</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2608.20280v3">http://arxiv.org/abs/2608.20280v3</a>, overlap <code>0.0449</code>) compares seven cache eviction policies (FIFO, LRU, LFU, ARC, GDSF, SISO, semantic redundancy) on response caches without combining canonical SimHash locality buckets, cryptographic tenant/epoch key isolation, rolling grace windows, or per-namespace Lipschitz error calibration.</li><li><em>AdaGReS: Adaptive Greedy Context Selection via Redundancy-Aware Scoring for Token-Budgeted RAG</em> (arXiv, 2025, <a href="http://arxiv.org/abs/2512.25052v1">http://arxiv.org/abs/2512.25052v1</a>, overlap <code>0.0404</code>) selects retrieved document chunks under token budgets rather than caching dense query vectors under bounded cosine distortion across model-version upgrades.</li><li><em>CertEx: Exact Visual Retrieval at Scale by Certified Exclusion</em> (arXiv, 2026, <a href="http://arxiv.org/abs/2610.21325v3">http://arxiv.org/abs/2610.21325v3</a>, overlap <code>0.0398</code>) accelerates exact k-nearest-neighbor vector search via geometric exclusion bounds rather than caching incoming text queries using sparse-feature SimHash bucketing, epoch-prefixed namespaces, and tenant-isolated eviction quotas.</li></ul>
+<p>This disclosure specifies, implements, and benchmarks a pure Python standard-library cache (<code>embedding_cache.py</code>) that reduces encoder invocations by <code>25.5%</code> relative to <code>scoped_exact_lru</code> (<code>1,435</code> vs <code>1,927</code> calls), increases effective hit rate from <code>51.82%</code> to <code>64.42%</code>, lifts simulated speedup from <code>2.061x</code> to <code>2.771x</code>, enforces <code>0</code> stale-epoch hits and <code>0</code> cross-tenant leaks across rollover, sweeps <code>525</code> obsolete entries at epoch transition, and holds observed maximum cosine error to <code>0.1344</code> (strictly below the <code>0.1400</code> configured ceiling; mean <code>0.0059</code>, p99 <code>0.0692</code>).</p>
+<h2>Detailed Technical Architecture</h2>
+<figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="16.4" font-weight="bold" fill="#0f172a">Deterministic Multi-Tenant Embedding Cache with Model-Version Epochs</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.4" fill="#475569">Disclosure ID: ai-infra-0008 | Canonical Banded SimHash, Namespace Isolation &amp; Lipschitz Cosine Gate | G06N 20/00, G06F 16/903</text>
+
+  <!-- Left Panel: Canonicalization & SimHash -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#9a3412">Canonicalizer &amp; SimHash</text>
+
+  <rect x="46" y="116" width="250" height="72" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Text Canonicalization</text>
+  <text x="171" y="156" text-anchor="middle" font-size="9.2" fill="#475569">NFKC normalize, strip Cf/Cc chars</text>
+  <text x="171" y="172" text-anchor="middle" font-size="9.1" fill="#9a3412">Fold quotes/dashes, case &amp; spaces</text>
+
+  <rect x="46" y="202" width="250" height="76" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="224" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Sparse Feature Vector</text>
+  <text x="171" y="242" text-anchor="middle" font-size="9.2" fill="#334155">Unigrams (1.0), bigrams (1.25)</text>
+  <text x="171" y="258" text-anchor="middle" font-size="9.1" fill="#475569">4-char token shingles (0.45)</text>
+  <text x="171" y="272" text-anchor="middle" font-size="8.9" fill="#b45309">Unit L2-normalized sparse map</text>
+
+  <rect x="46" y="292" width="250" height="60" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.2" />
+  <text x="171" y="314" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#7c2d12">64-Bit BLAKE2b SimHash</text>
+  <text x="171" y="331" text-anchor="middle" font-size="9.1" fill="#475569">person="opa-simh" -&gt; 8 x 8-bit bands</text>
+  <text x="171" y="344" text-anchor="middle" font-size="8.9" fill="#7c2d12">Deterministic across runtimes</text>
+
+  <!-- Center Panel: Tenant/Epoch Namespace & Verified Gate -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#1e3a8a">Namespace &amp; Verified Gate</text>
+
+  <rect x="364" y="116" width="252" height="66" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Epoch Registry &amp; Prefix</text>
+  <text x="490" y="154" text-anchor="middle" font-size="9.1" fill="#334155">ns = SHA-256(tenant\0model\0epoch)[:16]</text>
+  <text x="490" y="170" text-anchor="middle" font-size="8.9" fill="#1d4ed8">Monotonic epoch + grace_window_s</text>
+
+  <rect x="364" y="196" width="252" height="58" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4" />
+  <text x="490" y="218" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e3a8a">Tier-1 Exact Canonical Index</text>
+  <text x="490" y="235" text-anchor="middle" font-size="9.1" fill="#1e293b">O(1) key: (ns_tag, SHA-256(canonical))</text>
+  <text x="490" y="248" text-anchor="middle" font-size="8.8" fill="#1d4ed8">2,330 exact hits in 4,000-query trace</text>
+
+  <rect x="364" y="268" width="252" height="84" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4" />
+  <text x="490" y="289" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e3a8a">Tier-2 Banded Bucket + Gate</text>
+  <text x="490" y="306" text-anchor="middle" font-size="9.0" fill="#1e293b">1. Lookup (ns_tag, band_idx, band_val)</text>
+  <text x="490" y="321" text-anchor="middle" font-size="9.0" fill="#1e293b">2. Require Hamming &lt;= 10</text>
+  <text x="490" y="336" text-anchor="middle" font-size="9.0" fill="#1d4ed8">3. Require cos_feat &gt;= max(0.72, 1 - eps/L^2)</text>
+
+  <!-- Right Panel: Isolation, Calibration & Sweep -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#14532d">Quotas, Calibration &amp; Sweep</text>
+
+  <rect x="684" y="116" width="250" height="72" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Per-Tenant LRU Quota Pool</text>
+  <text x="809" y="156" text-anchor="middle" font-size="9.2" fill="#166534">Cap: 256 / tenant, 768 global</text>
+  <text x="809" y="172" text-anchor="middle" font-size="9.0" fill="#475569">Evict largest tenant first on spill</text>
+
+  <rect x="684" y="202" width="250" height="76" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="224" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Online Lipschitz Calibrator</text>
+  <text x="809" y="242" text-anchor="middle" font-size="9.1" fill="#334155">Per-ns_tag L_hat (no cross-leak)</text>
+  <text x="809" y="258" text-anchor="middle" font-size="9.0" fill="#15803d">5% audit + miss near-neighbors</text>
+  <text x="809" y="272" text-anchor="middle" font-size="8.9" fill="#475569">Max err 0.1344 &lt;= 0.1400 bound</text>
+
+  <rect x="684" y="292" width="250" height="60" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.3" />
+  <text x="809" y="314" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#14532d">Stale-Epoch Sweeper</text>
+  <text x="809" y="331" text-anchor="middle" font-size="9.1" fill="#166534">Purge expired epoch keys &amp; buckets</text>
+  <text x="809" y="344" text-anchor="middle" font-size="8.9" fill="#14532d">525 stale entries swept at rollover</text>
+
+  <!-- Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <path d="M 809 352 L 809 384 L 490 384 L 490 354" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="650" y="398" text-anchor="middle" font-size="9.1" fill="#15803d">Feedback per namespace: tightened L_hat raises tau_feat without touching sibling tenants</text>
+
+  <!-- Bottom benchmark strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="436" text-anchor="middle" font-size="12.0" font-weight="bold" fill="#0f172a">4,000-Query Multi-Tenant Rollover Benchmark (seed = 20270102, dim = 256, eps = 0.14)</text>
+
+  <rect x="46" y="448" width="210" height="54" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="151" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#1e293b">scoped_exact_lru</text>
+  <text x="151" y="481" text-anchor="middle" font-size="8.9" fill="#334155">Hit 51.82% | 2.061x | 1,927 enc.</text>
+  <text x="151" y="494" text-anchor="middle" font-size="8.7" fill="#475569">0 stale | 0 leaks | 0.0000 err</text>
+
+  <rect x="274" y="448" width="210" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="379" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#991b1b">global_exact_lru</text>
+  <text x="379" y="481" text-anchor="middle" font-size="8.9" fill="#7f1d1d">Hit 71.17% | MaxErr 1.1344</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.7" fill="#7f1d1d">1,673 stale | 2,083 cross-tenant leaks</text>
+
+  <rect x="502" y="448" width="210" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="607" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#991b1b">naive_lsh_cache</text>
+  <text x="607" y="481" text-anchor="middle" font-size="8.9" fill="#7f1d1d">Hit 97.70% | MaxErr 1.1677</text>
+  <text x="607" y="494" text-anchor="middle" font-size="8.7" fill="#7f1d1d">1,956 stale | 2,389 cross-tenant leaks</text>
+
+  <rect x="730" y="448" width="204" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="832" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#14532d">epoch_simhash_cache</text>
+  <text x="832" y="481" text-anchor="middle" font-size="8.9" fill="#14532d">Hit 64.42% | 2.771x | 1,435 enc.</text>
+  <text x="832" y="494" text-anchor="middle" font-size="8.7" fill="#166534">0 stale | 0 leaks | MaxErr 0.1344</text>
+</svg><figcaption>Deterministic Multi-Tenant Embedding Cache Architecture</figcaption></figure>
+<p>Every lookup passes through four coupled stages inside <code>EpochSimHashEmbeddingCache</code>:</p>
+<ol><li><strong>Deterministic Canonicalization and Sparse Feature Extraction (<code>canonicalize_text</code>, <code>extract_feature_vector</code>):</strong> Incoming text undergoes Unicode NFKC normalization, removal of format/zero-width codepoints (<code>Cf</code>), whitespace folding of control characters (<code>Cc</code>), smart-quote and dash folding, lowercase normalization, punctuation stripping outside word apostrophes, and whitespace collapsing. The canonical string maps to a deterministic L2-normalized sparse vector combining word unigrams (<code>1.0</code>), word bigrams (<code>1.25</code>), and 4-character token-padded shingles (<code>0.45</code>).</li><li><strong>Domain-Separated Tenant and Epoch Namespace (<code>EpochRegistry</code>, <code>namespace_digest</code>):</strong> Each tenant holds a monotonic <code>EpochState</code> recording <code>active_epoch</code>, <code>model_id</code>, <code>activated_at_s</code>, <code>grace_window_s</code>, and optional <code>prev_epoch</code>/<code>prev_model_id</code>. Every index key is prefixed with <code>ns_tag = SHA-256(tenant_id || "\0" || model_id || "\0" || model_epoch)[:16]</code>. Default lookups resolve strictly to <code>active_epoch</code>; rolling migrations may pass <code>requested_epoch</code>, which resolves to <code>prev_epoch</code> strictly while <code>grace_window_s &gt; 0</code> and <code>now_s &lt; activated_at_s + grace_window_s</code>. Once expired, callers fall back to <code>active_epoch</code> automatically, guaranteeing zero stale serving even before background garbage collection runs.</li><li><strong>Two-Tier Lookup with Verified Cosine Gate (<code>query</code>):</strong> Tier 1 checks <code>_exact_index[(ns_tag, SHA-256(canonical)[:32])]</code> in <code>O(1)</code>. On a Tier-1 miss, Tier 2 computes a deterministic 64-bit weighted SimHash (<code>blake2b</code> with personalization <code>b"opa-simh"</code>), splits the signature into <code>8</code> disjoint 8-bit bands, and gathers candidate keys strictly from <code>(ns_tag, band_idx, band_val)</code>. Candidates must satisfy both <code>hamming_distance(sig, cand.simhash) &lt;= 10</code> and <code>sparse_cosine(feats, cand.features) &gt;= tau_feat(ns_tag)</code>, choosing the highest-cosine candidate (ties broken by smaller Hamming distance, then deterministic key order).</li><li><strong>Fair-Share Eviction, Per-Namespace Lipschitz Calibration, and Stale Sweeping:</strong> Per-tenant <code>OrderedDict</code> pools enforce <code>max_entries_per_tenant</code> (<code>256</code>). When global occupancy reaches <code>max_total_entries</code> (<code>768</code>), <code>_evict_for_insert</code> evicts the LRU entry from whichever tenant holds the largest pool (ties broken by oldest <code>last_access_s</code>, then tenant ID), preventing bursty tenants from displacing smaller peers. Sampled shadow audits (<code>audit_rate = 0.05</code>) and cache-miss near-bucket candidates feed dense-versus-sparse distortion pairs into <code>_update_lipschitz</code>, updating <code>L_hat[ns_tag]</code> exclusively inside that namespace so no tenant leaks calibration state to another. <code>sweep_stale_epochs(now_s)</code> removes expired epoch entries and empty band buckets in a single linear pass.</li></ol>
+<h2>Algorithms, Data Structures &amp; Operating Parameters</h2>
+<h3>Verified Feature-Cosine Bound and Online Lipschitz Calibration</h3>
+<p>Let <code>f(q)</code> denote the unit-L2 sparse feature vector of canonicalized query <code>q</code>, and let <code>e(q)</code> denote the unit-L2 dense embedding produced under <code>(model_id, model_epoch)</code>. For cosine distortion <code>d_cos(u, v) = 1 - dot(u, v)</code>, assume a local namespace bound <code>d_cos(e(q), e(c)) &lt;= L^2 * d_cos(f(q), f(c))</code> with Lipschitz factor <code>L &gt; 0</code>. To hold semantic-hit distortion within configured ceiling <code>eps = max_cosine_error</code>, the admission gate sets:</p>
+<pre><code>tau_feat(ns_tag) = min(1.0, max(min_feature_cosine, 1.0 - eps / (L_hat[ns_tag] ** 2)))</code></pre>
+<p>Whenever the cache obtains an authoritative dense vector <code>e_true</code> for query <code>q</code> alongside a candidate <code>c</code> within the Hamming gate (either on a cache miss where <code>c</code> was a rejected near-neighbor, or during a sampled shadow audit on a semantic hit), and <code>feat_gap = 1.0 - sparse_cosine(f(q), f(c)) &gt;= 0.01</code>, the calibrator computes:</p>
+<pre><code>actual_err = max(0.0, 1.0 - dense_cosine(e_true, c.embedding))
+L_obs      = sqrt(actual_err / feat_gap) * safety_margin
+L_hat[ns]  = min(4.0, max(L_hat[ns], L_obs))</code></pre>
+<p>Because <code>L_hat[ns]</code> is monotonically non-decreasing inside a single <code>(tenant_id, model_id, model_epoch)</code> namespace and capped at <code>4.0</code>, sudden domain drift tightens <code>tau_feat</code> immediately while preserving zero cross-tenant information flow. During a shadow audit, if <code>actual_err &gt; eps</code>, the query is reclassified as a <code>miss</code> and the authoritative vector <code>e_true</code> is returned and inserted.</p>
+<h3>Operating Parameters</h3>
+<table class="body"><thead><tr><th>Parameter</th><th>Default Value</th><th>Bound / Role</th></tr></thead><tbody><tr><td><code>dim</code></td><td><code>256</code> (<code>&gt;= 16</code>)</td><td>Dense unit-L2 embedding dimension</td></tr><tr><td><code>num_bands</code></td><td><code>8</code> (<code>{2, 4, 8, 16}</code>)</td><td>Disjoint slices partitioning 64-bit SimHash</td></tr><tr><td><code>max_hamming_dist</code></td><td><code>10</code> (<code>[0, 64]</code>)</td><td>Candidate Hamming pre-filter ceiling</td></tr><tr><td><code>max_cosine_error</code></td><td><code>0.14</code> (<code>(0, 1)</code>)</td><td>Target upper bound on <code>1 - dense_cosine</code></td></tr><tr><td><code>min_feature_cosine</code></td><td><code>0.72</code> (<code>(0, 1]</code>)</td><td>Floor on verified sparse feature cosine</td></tr><tr><td><code>max_entries_per_tenant</code></td><td><code>256</code> (<code>&gt;= 1</code>)</td><td>Per-tenant LRU entry quota</td></tr><tr><td><code>max_total_entries</code></td><td><code>768</code> (<code>&gt;= per_tenant</code>)</td><td>Global cache entry ceiling</td></tr><tr><td><code>lipschitz_init</code></td><td><code>1.05</code> (<code>&gt; 0</code>)</td><td>Initial per-namespace distortion multiplier</td></tr><tr><td><code>safety_margin</code></td><td><code>1.12</code> (<code>&gt;= 1.0</code>)</td><td>Multiplicative headroom on observed <code>L_obs</code></td></tr><tr><td><code>audit_rate</code></td><td><code>0.05</code> (<code>[0, 1]</code>)</td><td>Probability of shadow ground-truth re-encode on semantic hit</td></tr><tr><td><code>encode_latency_ms</code></td><td><code>12.0</code> (<code>&gt; 0</code>)</td><td>Simulated dense encoder forward-pass latency</td></tr><tr><td><code>exact_hit_latency_ms</code></td><td><code>0.08</code></td><td>Simulated Tier-1 exact canonical lookup latency</td></tr><tr><td><code>semantic_hit_latency_ms</code></td><td><code>0.25</code></td><td>Simulated Tier-2 banded SimHash + cosine check latency</td></tr></tbody></table>
+<h2>Worked Example &amp; Reproducible Benchmarks</h2>
+<p><code>build_workload</code> (<code>benchmark.py</code>, <code>seed = 20270102</code>, <code>num_queries = 4,000</code>) generates a deterministic four-tenant stream (<code>tenant-a</code>, <code>tenant-b</code>, <code>tenant-c</code>, <code>tenant-d</code>) drawing from <code>12</code> technical query templates across five traffic classes: exact repeats (<code>30%</code>), Unicode/case/whitespace/dash/zero-width formatting variants (<code>28%</code>), mild morphological near-duplicates with occasional leading <code>"guide"</code> insertion (<code>22%</code>), distinct-intent confusers sharing a four-word prefix with unrelated tails (<code>12%</code>), and unique ad-hoc queries (<code>8%</code>). Between indices <code>900</code> and <code>1,899</code>, <code>tenant-d</code> injects a <code>72%</code>-probability noisy-neighbor burst of unique ephemeral job queries. At index <code>2,000</code>, all four tenants roll over from <code>embed-v1</code> (epoch <code>1</code>) to <code>embed-v2</code> (epoch <code>2</code>) with <code>grace_window_s = 0.0</code>, rotating the deterministic projection basis orthogonally inside <code>SyntheticDenseEncoder</code>.</p>
+<p>Running <code>python -B disclosures/ai-infra-0008/code/benchmark.py</code> produced:</p>
+<table class="body"><thead><tr><th>Policy</th><th>Hit Rate (%)</th><th>Exact Hits</th><th>Semantic Hits</th><th>Encoder Calls</th><th>Mean Err</th><th>P99 Err</th><th>Max Err</th><th>Stale Hits</th><th>Cross-Tenant Leaks</th><th>Latency (ms)</th><th>Speedup</th><th>Swept</th></tr></thead><tbody><tr><td><code>no_cache</code></td><td><code>0.00%</code></td><td><code>0</code></td><td><code>0</code></td><td><code>4,000</code></td><td><code>0.0000</code></td><td><code>0.0000</code></td><td><code>0.0000</code></td><td><code>0</code></td><td><code>0</code></td><td><code>48,000.0</code></td><td><code>1.000x</code></td><td><code>0</code></td></tr><tr><td><code>scoped_exact_lru</code></td><td><code>51.82%</code></td><td><code>2,073</code></td><td><code>0</code></td><td><code>1,927</code></td><td><code>0.0000</code></td><td><code>0.0000</code></td><td><code>0.0000</code></td><td><code>0</code></td><td><code>0</code></td><td><code>23,289.8</code></td><td><code>2.061x</code></td><td><code>0</code></td></tr><tr><td><code>global_exact_lru</code></td><td><code>71.17%</code></td><td><code>2,847</code></td><td><code>0</code></td><td><code>1,153</code></td><td><code>0.5929</code></td><td><code>1.1344</code></td><td><code>1.1344</code></td><td><code>1,673</code></td><td><code>2,083</code></td><td><code>14,063.8</code></td><td><code>3.413x</code></td><td><code>0</code></td></tr><tr><td><code>naive_lsh_cache</code></td><td><code>97.70%</code></td><td><code>0</code></td><td><code>3,908</code></td><td><code>92</code></td><td><code>0.5874</code></td><td><code>1.1383</code></td><td><code>1.1677</code></td><td><code>1,956</code></td><td><code>2,389</code></td><td><code>2,081.0</code></td><td><code>23.066x</code></td><td><code>0</code></td></tr><tr><td><code>epoch_simhash_cache</code></td><td><code>64.42%</code></td><td><code>2,330</code></td><td><code>247</code></td><td><code>1,435</code></td><td><code>0.0059</code></td><td><code>0.0692</code></td><td><code>0.1344</code></td><td><code>0</code></td><td><code>0</code></td><td><code>17,324.2</code></td><td><code>2.771x</code></td><td><code>525</code></td></tr></tbody></table>
+<p>On the <code>epoch_simhash_cache</code> run, the cache executed <code>12</code> shadow audit checks and <code>30</code> online Lipschitz calibration updates (<code>encoder_calls = 1,435</code>, which equals <code>1,423</code> misses plus <code>12</code> shadow audits). Compared with the only safe baseline (<code>scoped_exact_lru</code>), <code>epoch_simhash_cache</code> increases hit rate by <code>+12.60</code> percentage points (<code>64.42%</code> vs <code>51.82%</code>), eliminates <code>492</code> encoder calls (<code>25.5%</code> reduction), and increases throughput speedup by <code>+34.4%</code> (<code>2.771x</code> vs <code>2.061x</code>) while retaining <code>0</code> stale hits and <code>0</code> cross-tenant leaks. Meanwhile, <code>global_exact_lru</code> and <code>naive_lsh_cache</code> achieve lower simulated latency solely by serving wrong-epoch or wrong-tenant vectors on more than half of all lookups (<code>1.1344</code> and <code>1.1677</code> max cosine error, roughly <code>8.4x</code> and <code>8.7x</code> above the <code>0.1400</code> bound).</p>
+<p>A concrete worked trace from the unit test demonstrates the gate behavior: <code>"postgresql partial index vacuum bloat mitigation strategy"</code> caches in <code>tenant-a</code> epoch <code>1</code>; the pluralized near-duplicate <code>"postgresql partial index vacuum bloat mitigation strategies"</code> collides within the Hamming ceiling, clears <code>tau_feat</code>, and returns a <code>semantic</code> hit with <code>1 - dense_cosine &lt;= 0.14</code>; the four-word shared-prefix confuser <code>"postgresql partial index vacuum billing invoice export"</code> fails the sparse cosine gate and triggers an exact <code>miss</code>.</p>
+<h2>Edge Cases &amp; Failure Modes</h2>
+<ol><li><strong>Empty or Punctuation-Only Queries:</strong> <code>canonicalize_text</code> strips control characters, zero-width marks, and punctuation, returning <code>""</code>. <code>extract_feature_vector("")</code> maps this deterministically to <code>{"u:__empty__": 1.0}</code> rather than dividing by zero or raising on empty token lists.</li><li><strong>Grace-Window Boundary Condition:</strong> <code>EpochRegistry.valid_epochs</code> and <code>resolve_target</code> check the strict inequality <code>now_s &lt; activated_at_s + grace_window_s</code>. When <code>grace_window_s = 0.0</code> (immediate cutover) or once <code>now_s</code> reaches the exact expiration timestamp, <code>prev_epoch</code> is immediately ineligible and swept on the next <code>sweep_stale_epochs(now_s)</code> call.</li><li><strong>Cross-Tenant Namespace Collision Resistance:</strong> <code>namespace_digest</code> encodes <code>tenant_id</code>, <code>model_id</code>, and <code>model_epoch</code> separated by NUL bytes (<code>\0</code>) before taking SHA-256 truncated to <code>16</code> hex characters (<code>64</code> bits). Note that deployments hosting millions of concurrent tenant-epoch pairs should widen truncation from <code>16</code> to <code>32</code> hex characters (<code>128</code> bits) or retain the full tuple key to maintain negligible birthday-collision probability.</li><li><strong>Sudden Embedding-Manifold Drift Below First Audit:</strong> Between sparse shadow audits (<code>audit_rate = 0.05</code>), an un-audited semantic hit whose true dense distance suddenly jumped above <code>max_cosine_error</code> could slip through until either a miss near-neighbor or a sampled audit updates <code>L_hat[ns_tag]</code>. High-sensitivity tenants can set <code>audit_rate</code> higher or invoke <code>observe_calibration</code> from an asynchronous evaluation worker.</li><li><strong>Band False Negatives Under High Hamming Distance:</strong> By the pigeonhole principle, partitioning 64 bits into <code>8</code> bands guarantees a candidate bucket collision whenever <code>hamming_distance &lt;= 7</code>, whereas pairs at Hamming distance <code>8..10</code> may miss every band and degrade gracefully to a safe cache <code>miss</code> (never a false-positive hit).</li><li><strong>Invalid Configuration Bounds:</strong> <code>CacheConfig.__post_init__</code> rejects <code>dim &lt; 16</code>, <code>num_bands</code> outside <code>(2, 4, 8, 16)</code>, <code>max_hamming_dist</code> outside <code>[0, 64]</code>, <code>max_cosine_error</code> outside <code>(0, 1)</code>, <code>min_feature_cosine</code> outside <code>(0, 1]</code>, <code>max_total_entries &lt; max_entries_per_tenant</code>, <code>lipschitz_init &lt;= 0</code>, <code>safety_margin &lt; 1.0</code>, <code>audit_rate</code> outside <code>[0, 1]</code>, and non-positive <code>encode_latency_ms</code>.</li></ol>
+<h2>Verification Summary</h2>
+<p>All unit tests and benchmarks executed locally on Python <code>3.14.3</code> using only the Python standard library (zero third-party dependencies):</p>
+<ul><li><code>python -B -m unittest discover -s disclosures/ai-infra-0008/code -p "test_*.py" -v</code>: <strong><code>Ran 6 tests in 2.952s — OK</code></strong>, covering:</li><li><code>test_canonical_normalization_and_exact_hits</code> (4 NFKC/punctuation/zero-width variants collapse to 1 canonical form, 1 encoder call)</li><li><code>test_simhash_bucketing_and_verified_cosine_error_bound</code> (near-duplicate admitted within <code>0.14</code>, shared-prefix confuser rejected)</li><li><code>test_epoch_rollover_immediate_and_grace_window_invalidation</code> (immediate cutover, rolling grace window hit, strict expiry rejection, and exact sweep counts)</li><li><code>test_strict_multi_tenant_isolation_and_noisy_neighbor_quota</code> (60-query burst by <code>tenant-c</code> cannot evict <code>tenant-a</code>'s 5 hot entries)</li><li><code>test_online_lipschitz_calibration_tightens_admission_threshold</code> (orthogonal drift sample increases <code>L_hat</code>, blocking previously borderline hit)</li><li><code>test_benchmark_comparison_and_config_validation</code> (1,000-query regression assertions across all 5 policies plus <code>CacheConfig</code> negative checks)</li><li><code>python -B disclosures/ai-infra-0008/code/benchmark.py</code> (<code>4,000</code> queries, <code>seed = 20270102</code>, <code>dim = 256</code>): verified <code>epoch_simhash_cache</code> hits <code>64.42%</code> (<code>2.771x</code> speedup vs <code>2.061x</code> for <code>scoped_exact_lru</code>), <code>max_cosine_error = 0.1344 &lt;= 0.1400</code>, <code>stale_epoch_hits = 0</code>, <code>cross_tenant_leaks = 0</code>, and <code>stale_entries_swept = 525</code>.</li><li><code>tools/verify_disclosure.py</code> (<code>Gate A</code>, <code>Gate B</code>, <code>Gate C</code>): executes isolated unittest checks, validates <code>prior_art_report.json</code> (<code>NOVEL_DELTA_CONFIRMED</code>), SVG sanitization, safety/confidentiality exclusion scans, multi-page PDF structure, RFC 3161 <code>.tsr</code> digest binding, and exact SHA-256 entries in <code>manifest.json</code>.</li></ul>
+<h2>License &amp; AI-Assistance Disclosure</h2>
+<ul><li><strong>Technical Specification and Diagram (<code>disclosure.md</code>, <code>diagrams/architecture.svg</code>):</strong> Dedicated to the public domain under <strong>CC0 1.0 Universal (<code>CC0-1.0</code>)</strong>.</li><li><strong>Reference Implementation, Benchmark, and Unit Tests (<code>code/*.py</code>):</strong> Licensed under the <strong>Apache License, Version 2.0 (<code>Apache-2.0</code>)</strong>, including its express patent grant.</li><li><strong>AI-Assistance Disclosure:</strong> Drafted, implemented, and verified with assistance from <strong>Gemini 4</strong> (<code>gemini-4-neon</code>). Every unit test, synthetic benchmark measurement, and cited reference URL was executed and verified locally against the committed bundle files prior to publication.</li></ul>
+</main>
+
+<footer class="doc-footer">
+  <p>Canonical archive page: <a href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0008/">https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0008/</a> |
+  PDF: <a href="https://raw.githubusercontent.com/ambientchiefbridge-cmd/open-prior-art/main/disclosures/ai-infra-0008/disclosure.pdf">disclosure.pdf</a> |
+  Reference code: <a href="https://github.com/ambientchiefbridge-cmd/open-prior-art/blob/main/disclosures/ai-infra-0008/code">code/</a></p>
+  <p>Dedicated to the public domain as defensive prior art (CC0-1.0 for text/diagrams; Apache-2.0 for code).</p>
+</footer>
+
+</body>
+</html>

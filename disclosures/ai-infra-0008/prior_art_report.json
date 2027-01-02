@@ -1,0 +1,70 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "ai-infra-0008",
+  "track": "ai-infra",
+  "candidate_title": "Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs",
+  "scanned_at_utc": "2027-01-02T08:20:17Z",
+  "queries_run": [
+    "semantic embedding cache SimHash locality bucket invalidation",
+    "deterministic multi tenant vector cache model version epoch",
+    "near duplicate query embedding reuse bounded cosine error"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "europepmc": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 15,
+  "max_overlap_score": 0.0675,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2607.12188v1",
+      "title": "Cost-Governed RAG: Unified Per-Tenant Cost Attribution Across Retrieval and Generation in Multi-Tenant LLM Systems",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2607.12188v1",
+      "snippet": "Enterprise Retrieval-Augmented Generation (RAG) deployments face a critical governance gap: while LLM generation cost is metered per token, the retrieval layer - vector memory, similarity compute, and embedding API calls - remains an unattributed shared cost, enabling invisible cross-subsidization among tenants. We present Cost-Governed RAG, an architecture that integrates a codebook-oblivious vec",
+      "overlap_score": 0.0675
+    },
+    {
+      "source": "arxiv",
+      "id": "2610.31930v1",
+      "title": "Synthetic-to-Real Text-Based Person Anomaly Search via Multi-Model Retrieval Fusion and Cross-Encoder Reranking",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2610.31930v1",
+      "snippet": "Text-based person anomaly search requires a model to retrieve individuals from a large image gallery using natural-language descriptions of both appearance and behavior. This task is challenging because model training relies on synthetic image-text pairs, whereas evaluation is performed on real surveillance images containing domain differences, near-duplicate frames, and many visually similar dist",
+      "overlap_score": 0.0578
+    },
+    {
+      "source": "arxiv",
+      "id": "2608.20280v3",
+      "title": "Which Eviction Policy Should an LLM Cache Use? A Systematic Study Across Workloads, Capacities, and Encoders",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2608.20280v3",
+      "snippet": "Semantic caches answer an incoming query with the response stored for a nearby embedding. We compare seven eviction policies for such caches under one protocol: FIFO, LRU, LFU, ARC, GDSF, a streaming adaptation of SISO, and a semantic-redundancy policy, across three ordered, deduplicated query corpora, three cache capacities, and two encoders. No policy improves on LFU by more than 0.041 percentag",
+      "overlap_score": 0.0449
+    },
+    {
+      "source": "arxiv",
+      "id": "2512.25052v1",
+      "title": "AdaGReS:Adaptive Greedy Context Selection via Redundancy-Aware Scoring for Token-Budgeted RAG",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2512.25052v1",
+      "snippet": "Retrieval-augmented generation (RAG) is highly sensitive to the quality of selected context, yet standard top-k retrieval often returns redundant or near-duplicate chunks that waste token budget and degrade downstream generation. We present AdaGReS, a redundancy-aware context selection framework for token-budgeted RAG that optimizes a set-level objective combining query-chunk relevance and intra-s",
+      "overlap_score": 0.0404
+    },
+    {
+      "source": "arxiv",
+      "id": "2610.21325v3",
+      "title": "CertEx: Exact Visual Retrieval at Scale by Certified Exclusion",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2610.21325v3",
+      "snippet": "Exact $k$-nearest-neighbor (kNN) search over image descriptors and embeddings underlies visual retrieval, near-duplicate detection, the evaluation of learned representations, and increasingly the memory of LLM agents. However, exhaustive search computes every distance at full precision, whereas approximate indexes return recall below one. We observe that exact search only needs a proof that each e",
+      "overlap_score": 0.0398
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
