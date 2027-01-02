@@ -1,0 +1,74 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "ai-infra-0008",
+  "track": "ai-infra",
+  "cpc": [
+    "G06N 20/00",
+    "G06F 16/903"
+  ],
+  "title": "Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs",
+  "abstract": "Recomputing dense embeddings across repeated or near-duplicate retrieval queries wastes accelerator capacity while naive LSH caches serve stale vectors after model upgrades. Combining canonical text normalization, deterministic SimHash locality buckets, and monotonic model-version epoch prefixes reduces compute with bounded cosine distortion and immediate version invalidation.",
+  "topic_score": 87,
+  "published_at_utc": "2027-01-02T08:22:48Z",
+  "published_at_ct": "2027-01-02T02:22:48-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "232f75c4aea39887a4bef35b31f2b54dce76dc280afa0da0cd14b4777d845864",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2027-01-02T08:22:44Z",
+  "files": [
+    {
+      "path": "disclosures/ai-infra-0008/code/benchmark.py",
+      "bytes": 10838,
+      "sha256": "e8886cec40e9fd4d4b8cf638625a62c5252ef55080f99094337b6275e8c06fee"
+    },
+    {
+      "path": "disclosures/ai-infra-0008/code/embedding_cache.py",
+      "bytes": 28795,
+      "sha256": "17c4912e8cd201aabb749ba223eab624b70e628e85a3eb4d97e1a763fe9b2fe7"
+    },
+    {
+      "path": "disclosures/ai-infra-0008/code/test_embedding_cache.py",
+      "bytes": 9329,
+      "sha256": "1fda7a86ac19737ae028345d07541de88e468053a72acea8bb73188b3d6cba66"
+    },
+    {
+      "path": "disclosures/ai-infra-0008/diagrams/architecture.svg",
+      "bytes": 9661,
+      "sha256": "c6424af0f4d5c411ba280d6d90caf450689d58f1464462ad20f5bdde441e0673"
+    },
+    {
+      "path": "disclosures/ai-infra-0008/disclosure.md",
+      "bytes": 19068,
+      "sha256": "8ad44aaeff3b6c9366519a7a8f3ac922e8cff74205097f1419ca277abf8683ef"
+    },
+    {
+      "path": "disclosures/ai-infra-0008/disclosure.pdf",
+      "bytes": 426131,
+      "sha256": "4329fc45982ff3ffec4e730aea22703018ee1cf2d93d2dcd892abfeaec162521"
+    },
+    {
+      "path": "disclosures/ai-infra-0008/prior_art_report.json",
+      "bytes": 4579,
+      "sha256": "96cd586fe59e99c4fb123701d0ffefe9d32106b627f4c5d83b9f5d74426cc1f3"
+    },
+    {
+      "path": "disclosures/ai-infra-0008/timestamp.tsr",
+      "bytes": 4661,
+      "sha256": "7334be65b80665c5b33757ec303d00d0de1b4f739b795a031f70156d2d6f6887"
+    },
+    {
+      "path": "disclosures/ai-infra-0008/timestamp_proof.json",
+      "bytes": 1249,
+      "sha256": "f5c14b39d6efa68647dcb7d268795f639d221e7eb448448fd0f93c84771d08f6"
+    },
+    {
+      "path": "docs/disclosures/ai-infra-0008/index.html",
+      "bytes": 41146,
+      "sha256": "ca47a29cff68dbcedee50df1c0e8a0b2e1b814ac82469717c661839bf53feb03"
+    }
+  ]
+}

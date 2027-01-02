@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="16.4" font-weight="bold" fill="#0f172a">Deterministic Multi-Tenant Embedding Cache with Model-Version Epochs</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.4" fill="#475569">Disclosure ID: ai-infra-0008 | Canonical Banded SimHash, Namespace Isolation &amp; Lipschitz Cosine Gate | G06N 20/00, G06F 16/903</text>
+
+  <!-- Left Panel: Canonicalization & SimHash -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#9a3412">Canonicalizer &amp; SimHash</text>
+
+  <rect x="46" y="116" width="250" height="72" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Text Canonicalization</text>
+  <text x="171" y="156" text-anchor="middle" font-size="9.2" fill="#475569">NFKC normalize, strip Cf/Cc chars</text>
+  <text x="171" y="172" text-anchor="middle" font-size="9.1" fill="#9a3412">Fold quotes/dashes, case &amp; spaces</text>
+
+  <rect x="46" y="202" width="250" height="76" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="224" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Sparse Feature Vector</text>
+  <text x="171" y="242" text-anchor="middle" font-size="9.2" fill="#334155">Unigrams (1.0), bigrams (1.25)</text>
+  <text x="171" y="258" text-anchor="middle" font-size="9.1" fill="#475569">4-char token shingles (0.45)</text>
+  <text x="171" y="272" text-anchor="middle" font-size="8.9" fill="#b45309">Unit L2-normalized sparse map</text>
+
+  <rect x="46" y="292" width="250" height="60" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.2" />
+  <text x="171" y="314" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#7c2d12">64-Bit BLAKE2b SimHash</text>
+  <text x="171" y="331" text-anchor="middle" font-size="9.1" fill="#475569">person="opa-simh" -&gt; 8 x 8-bit bands</text>
+  <text x="171" y="344" text-anchor="middle" font-size="8.9" fill="#7c2d12">Deterministic across runtimes</text>
+
+  <!-- Center Panel: Tenant/Epoch Namespace & Verified Gate -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#1e3a8a">Namespace &amp; Verified Gate</text>
+
+  <rect x="364" y="116" width="252" height="66" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="490" y="137" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e293b">Epoch Registry &amp; Prefix</text>
+  <text x="490" y="154" text-anchor="middle" font-size="9.1" fill="#334155">ns = SHA-256(tenant\0model\0epoch)[:16]</text>
+  <text x="490" y="170" text-anchor="middle" font-size="8.9" fill="#1d4ed8">Monotonic epoch + grace_window_s</text>
+
+  <rect x="364" y="196" width="252" height="58" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4" />
+  <text x="490" y="218" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e3a8a">Tier-1 Exact Canonical Index</text>
+  <text x="490" y="235" text-anchor="middle" font-size="9.1" fill="#1e293b">O(1) key: (ns_tag, SHA-256(canonical))</text>
+  <text x="490" y="248" text-anchor="middle" font-size="8.8" fill="#1d4ed8">2,330 exact hits in 4,000-query trace</text>
+
+  <rect x="364" y="268" width="252" height="84" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="1.4" />
+  <text x="490" y="289" text-anchor="middle" font-size="10.2" font-weight="bold" fill="#1e3a8a">Tier-2 Banded Bucket + Gate</text>
+  <text x="490" y="306" text-anchor="middle" font-size="9.0" fill="#1e293b">1. Lookup (ns_tag, band_idx, band_val)</text>
+  <text x="490" y="321" text-anchor="middle" font-size="9.0" fill="#1e293b">2. Require Hamming &lt;= 10</text>
+  <text x="490" y="336" text-anchor="middle" font-size="9.0" fill="#1d4ed8">3. Require cos_feat &gt;= max(0.72, 1 - eps/L^2)</text>
+
+  <!-- Right Panel: Isolation, Calibration & Sweep -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#14532d">Quotas, Calibration &amp; Sweep</text>
+
+  <rect x="684" y="116" width="250" height="72" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Per-Tenant LRU Quota Pool</text>
+  <text x="809" y="156" text-anchor="middle" font-size="9.2" fill="#166534">Cap: 256 / tenant, 768 global</text>
+  <text x="809" y="172" text-anchor="middle" font-size="9.0" fill="#475569">Evict largest tenant first on spill</text>
+
+  <rect x="684" y="202" width="250" height="76" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="224" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Online Lipschitz Calibrator</text>
+  <text x="809" y="242" text-anchor="middle" font-size="9.1" fill="#334155">Per-ns_tag L_hat (no cross-leak)</text>
+  <text x="809" y="258" text-anchor="middle" font-size="9.0" fill="#15803d">5% audit + miss near-neighbors</text>
+  <text x="809" y="272" text-anchor="middle" font-size="8.9" fill="#475569">Max err 0.1344 &lt;= 0.1400 bound</text>
+
+  <rect x="684" y="292" width="250" height="60" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.3" />
+  <text x="809" y="314" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#14532d">Stale-Epoch Sweeper</text>
+  <text x="809" y="331" text-anchor="middle" font-size="9.1" fill="#166534">Purge expired epoch keys &amp; buckets</text>
+  <text x="809" y="344" text-anchor="middle" font-size="8.9" fill="#14532d">525 stale entries swept at rollover</text>
+
+  <!-- Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <path d="M 809 352 L 809 384 L 490 384 L 490 354" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="650" y="398" text-anchor="middle" font-size="9.1" fill="#15803d">Feedback per namespace: tightened L_hat raises tau_feat without touching sibling tenants</text>
+
+  <!-- Bottom benchmark strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="436" text-anchor="middle" font-size="12.0" font-weight="bold" fill="#0f172a">4,000-Query Multi-Tenant Rollover Benchmark (seed = 20270102, dim = 256, eps = 0.14)</text>
+
+  <rect x="46" y="448" width="210" height="54" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="151" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#1e293b">scoped_exact_lru</text>
+  <text x="151" y="481" text-anchor="middle" font-size="8.9" fill="#334155">Hit 51.82% | 2.061x | 1,927 enc.</text>
+  <text x="151" y="494" text-anchor="middle" font-size="8.7" fill="#475569">0 stale | 0 leaks | 0.0000 err</text>
+
+  <rect x="274" y="448" width="210" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="379" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#991b1b">global_exact_lru</text>
+  <text x="379" y="481" text-anchor="middle" font-size="8.9" fill="#7f1d1d">Hit 71.17% | MaxErr 1.1344</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.7" fill="#7f1d1d">1,673 stale | 2,083 cross-tenant leaks</text>
+
+  <rect x="502" y="448" width="210" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="607" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#991b1b">naive_lsh_cache</text>
+  <text x="607" y="481" text-anchor="middle" font-size="8.9" fill="#7f1d1d">Hit 97.70% | MaxErr 1.1677</text>
+  <text x="607" y="494" text-anchor="middle" font-size="8.7" fill="#7f1d1d">1,956 stale | 2,389 cross-tenant leaks</text>
+
+  <rect x="730" y="448" width="204" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="832" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#14532d">epoch_simhash_cache</text>
+  <text x="832" y="481" text-anchor="middle" font-size="8.9" fill="#14532d">Hit 64.42% | 2.771x | 1,435 enc.</text>
+  <text x="832" y="494" text-anchor="middle" font-size="8.7" fill="#166534">0 stale | 0 leaks | MaxErr 0.1344</text>
+</svg>
