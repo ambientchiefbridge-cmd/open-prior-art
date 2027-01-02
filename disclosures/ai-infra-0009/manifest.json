@@ -1,0 +1,75 @@
+{
+  "schema": "open-prior-art-manifest.v1",
+  "disclosure_id": "ai-infra-0009",
+  "track": "ai-infra",
+  "cpc": [
+    "G06N 3/045",
+    "G06F 9/48",
+    "G06F 9/50"
+  ],
+  "title": "Continuous-Batching Prefill-Decode Disaggregation Scheduler with TTFT-Slack Priority Preemption and KV-Fragmentation Compaction",
+  "abstract": "Mixed long-prompt prefill bursts and latency-sensitive decode streams in LLM serving clusters cause head-of-line blocking and fragmented paged KV pools that trigger premature request eviction. Partitioning chunked prefill tokens under dynamic TTFT-slack deadlines while triggering bounded live KV-block defragmentation keeps both time-to-first-token and inter-token latency within service ceilings.",
+  "topic_score": 87,
+  "published_at_utc": "2027-01-02T08:32:29Z",
+  "published_at_ct": "2027-01-02T02:32:29-06:00",
+  "publisher": "ambientchiefbridge-cmd",
+  "model": "Gemini 4",
+  "disclosure_license": "CC0-1.0",
+  "code_license": "Apache-2.0",
+  "tests_ran": 6,
+  "payload_sha256": "2a7cd3d08c6cccd8e7a8376522f3038ae7f8de7d2acf912b95391fb2495ac952",
+  "timestamp_tsa_url": "https://freetsa.org/tsr",
+  "timestamp_requested_at_utc": "2027-01-02T08:32:26Z",
+  "files": [
+    {
+      "path": "disclosures/ai-infra-0009/code/benchmark.py",
+      "bytes": 4155,
+      "sha256": "a0457bf1ca39e0816077379fb794900b594bcdab0725f3a2ab2544be537dc168"
+    },
+    {
+      "path": "disclosures/ai-infra-0009/code/prefill_decode_scheduler.py",
+      "bytes": 32803,
+      "sha256": "f7c96605959b209755533b21aedc1b4923c8e2b22b2c8c20ce32b217d9eb777a"
+    },
+    {
+      "path": "disclosures/ai-infra-0009/code/test_prefill_decode_scheduler.py",
+      "bytes": 7085,
+      "sha256": "491e66d03a18107070dcd1a50d8d38c45234d61344c50989ba7d4438a5c3a51c"
+    },
+    {
+      "path": "disclosures/ai-infra-0009/diagrams/architecture.svg",
+      "bytes": 9641,
+      "sha256": "807c631c3239ae5c22ef016ddf60eba3abd7e14be5fac796761c73316e68f844"
+    },
+    {
+      "path": "disclosures/ai-infra-0009/disclosure.md",
+      "bytes": 19494,
+      "sha256": "2874f23ae64cbf070fabfdb44c1b1b8526da9f5c381525054ec3c253f54d0913"
+    },
+    {
+      "path": "disclosures/ai-infra-0009/disclosure.pdf",
+      "bytes": 436896,
+      "sha256": "ba66fa2149a0c75b5a3036785c6910f34515cf4306d700f8cce17d02b93f3528"
+    },
+    {
+      "path": "disclosures/ai-infra-0009/prior_art_report.json",
+      "bytes": 4504,
+      "sha256": "32852fb925671a3415e030c055c1488d225f02e148c0b742bc304daaaf3d448d"
+    },
+    {
+      "path": "disclosures/ai-infra-0009/timestamp.tsr",
+      "bytes": 4662,
+      "sha256": "b7a2f2026fd4f55ff73fb8ab5d448b2bae9ed7e0729651bc50ce206da874b3ee"
+    },
+    {
+      "path": "disclosures/ai-infra-0009/timestamp_proof.json",
+      "bytes": 1267,
+      "sha256": "c0be7bb478d50863ff381c9fafb12335d0d1dd3e0d33944b01541e543aab6852"
+    },
+    {
+      "path": "docs/disclosures/ai-infra-0009/index.html",
+      "bytes": 41954,
+      "sha256": "a02963dc1c8e1cdf8c44727eae6371410a313a101aed00510a36c39986514dec"
+    }
+  ]
+}

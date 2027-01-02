@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309" />
+    </marker>
+  </defs>
+
+  <rect width="980" height="540" fill="#f8fafc" />
+  <text x="490" y="32" text-anchor="middle" font-size="16.0" font-weight="bold" fill="#0f172a">Continuous-Batching Prefill-Decode Scheduler &amp; Live KV Compactor</text>
+  <text x="490" y="52" text-anchor="middle" font-size="11.2" fill="#475569">Disclosure ID: ai-infra-0009 | TTFT-Slack Preemption, Decode Reserve &amp; Bounded Defragmentation | G06N 3/045, G06F 9/48, G06F 9/50</text>
+
+  <!-- Left Panel: Arrival Queue & Slack Scorer -->
+  <rect x="28" y="76" width="286" height="292" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.7" />
+  <text x="171" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#9a3412">Queue &amp; TTFT-Slack Scorer</text>
+
+  <rect x="46" y="116" width="250" height="72" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Mixed Arrival Stream</text>
+  <text x="171" y="156" text-anchor="middle" font-size="9.2" fill="#475569">Long RAG bursts (640-1,280 tok)</text>
+  <text x="171" y="172" text-anchor="middle" font-size="9.1" fill="#9a3412">Interactive shorts (48-176 tok)</text>
+
+  <rect x="46" y="202" width="250" height="76" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.4" />
+  <text x="171" y="224" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Dynamic TTFT-Slack Ranker</text>
+  <text x="171" y="242" text-anchor="middle" font-size="9.0" fill="#334155">slack = deadline - now - est_rem_ms</text>
+  <text x="171" y="258" text-anchor="middle" font-size="9.0" fill="#475569">Urgent prompts preempt long prefills</text>
+  <text x="171" y="272" text-anchor="middle" font-size="8.9" fill="#b45309">157 preemptions retain KV prefix</text>
+
+  <rect x="46" y="292" width="250" height="60" rx="6" fill="#ffedd5" stroke="#fb923c" stroke-width="1.2" />
+  <text x="171" y="314" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#7c2d12">Admission Concurrency Cap</text>
+  <text x="171" y="331" text-anchor="middle" font-size="9.1" fill="#475569">max_active_prefills = 3 (+1 short)</text>
+  <text x="171" y="344" text-anchor="middle" font-size="8.9" fill="#7c2d12">Prevents paused-pool exhaustion</text>
+
+  <!-- Center Panel: Adaptive Dispatcher -->
+  <rect x="346" y="76" width="288" height="292" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7" />
+  <text x="490" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#1e3a8a">Chunked Token Dispatcher</text>
+
+  <rect x="364" y="116" width="252" height="72" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4" />
+  <text x="490" y="138" text-anchor="middle" font-size="10.4" font-weight="bold" fill="#1e3a8a">Decode-First Slot Allocation</text>
+  <text x="490" y="156" text-anchor="middle" font-size="9.1" fill="#1e293b">1 token/step per active decode req</text>
+  <text x="490" y="172" text-anchor="middle" font-size="9.0" fill="#1d4ed8">p99 TPOT 16.1 ms vs 53.8 ms (FCFS)</text>
+
+  <rect x="364" y="202" width="252" height="76" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4" />
+  <text x="490" y="224" text-anchor="middle" font-size="10.3" font-weight="bold" fill="#1e293b">Adaptive Prefill Chunk Cap</text>
+  <text x="490" y="242" text-anchor="middle" font-size="9.0" fill="#334155">cap = max(48, 384 - 6 * n_decode)</text>
+  <text x="490" y="258" text-anchor="middle" font-size="9.0" fill="#475569">Paused prompts resume at offset</text>
+  <text x="490" y="272" text-anchor="middle" font-size="8.9" fill="#1d4ed8">Zero recompute on slack yield</text>
+
+  <rect x="364" y="292" width="252" height="60" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" />
+  <text x="490" y="314" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#1e3a8a">Decode-Reserve Deadlock Guard</text>
+  <text x="490" y="331" text-anchor="middle" font-size="9.1" fill="#1e293b">Reserve 14 blocks before new prefill</text>
+  <text x="490" y="344" text-anchor="middle" font-size="8.9" fill="#1e3a8a">Stall evicts lowest-progress req (0 DL)</text>
+
+  <!-- Right Panel: KV Arena & Bounded Compactor -->
+  <rect x="666" y="76" width="286" height="292" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.7" />
+  <text x="809" y="100" text-anchor="middle" font-size="12.6" font-weight="bold" fill="#14532d">KV Arena &amp; Live Compactor</text>
+
+  <rect x="684" y="116" width="250" height="72" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="138" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Paged Physical KV Pool</text>
+  <text x="809" y="156" text-anchor="middle" font-size="9.2" fill="#166534">224 blocks x 16 tokens/block</text>
+  <text x="809" y="172" text-anchor="middle" font-size="9.0" fill="#475569">max_sg_runs_per_req = 4 (RDMA SG)</text>
+
+  <rect x="684" y="202" width="250" height="76" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.4" />
+  <text x="809" y="224" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#1e293b">Bounded Defragmenter</text>
+  <text x="809" y="242" text-anchor="middle" font-size="9.1" fill="#334155">1. Swap-coalesce SG-limited req</text>
+  <text x="809" y="258" text-anchor="middle" font-size="9.0" fill="#15803d">2. Tail-to-head pack (frag &gt;= 0.55)</text>
+  <text x="809" y="272" text-anchor="middle" font-size="8.9" fill="#475569">Budget cap: &lt;= 12 migrations / step</text>
+
+  <rect x="684" y="292" width="250" height="60" rx="6" fill="#dcfce7" stroke="#4ade80" stroke-width="1.3" />
+  <text x="809" y="314" text-anchor="middle" font-size="10.0" font-weight="bold" fill="#14532d">BLAKE2b Block Integrity Audit</text>
+  <text x="809" y="331" text-anchor="middle" font-size="9.1" fill="#166534">person="opa-kv09" per (req, logical)</text>
+  <text x="809" y="344" text-anchor="middle" font-size="8.9" fill="#14532d">0 integrity errs | 0 leaked blocks</text>
+
+  <!-- Arrows -->
+  <line x1="314" y1="220" x2="344" y2="220" stroke="#b45309" stroke-width="2" marker-end="url(#arrow-amber)" />
+  <line x1="634" y1="220" x2="664" y2="220" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <path d="M 809 352 L 809 384 L 490 384 L 490 354" fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrow-green)" />
+  <text x="650" y="398" text-anchor="middle" font-size="9.1" fill="#15803d">Feedback: compacted free run + reduced SG descriptors unblock chunked prefill &amp; decode</text>
+
+  <!-- Bottom benchmark strip -->
+  <rect x="28" y="414" width="924" height="100" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" />
+  <text x="490" y="436" text-anchor="middle" font-size="12.0" font-weight="bold" fill="#0f172a">240-Request Bursty Mixed Long/Short Benchmark (seed = 20270102, 224 KV blocks, max_sg_runs = 4)</text>
+
+  <rect x="46" y="448" width="210" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="151" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#991b1b">fcfs_no_chunk</text>
+  <text x="151" y="481" text-anchor="middle" font-size="8.9" fill="#7f1d1d">SLO 7.1% | 1.43 rps | TPOT 53.8 ms</text>
+  <text x="151" y="494" text-anchor="middle" font-size="8.7" fill="#7f1d1d">Short p99 TTFT 4,700.6 ms</text>
+
+  <rect x="274" y="448" width="210" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" />
+  <text x="379" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#991b1b">static_chunked</text>
+  <text x="379" y="481" text-anchor="middle" font-size="8.9" fill="#7f1d1d">SLO 4.2% | 0.53 rps | 99 evict</text>
+  <text x="379" y="494" text-anchor="middle" font-size="8.7" fill="#7f1d1d">3,345 SG misses | Short p99 9,602.3</text>
+
+  <rect x="502" y="448" width="210" height="54" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2" />
+  <text x="607" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#1e293b">slack_no_compact</text>
+  <text x="607" y="481" text-anchor="middle" font-size="8.9" fill="#334155">SLO 22.1% | 3.63 rps | 2,039 SG</text>
+  <text x="607" y="494" text-anchor="middle" font-size="8.7" fill="#475569">p99 TTFT 7,576.1 | Short 5,486.6</text>
+
+  <rect x="730" y="448" width="204" height="54" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.6" />
+  <text x="832" y="466" text-anchor="middle" font-size="9.7" font-weight="bold" fill="#14532d">slack_preempt_compact</text>
+  <text x="832" y="481" text-anchor="middle" font-size="8.9" fill="#14532d">SLO 19.2% | 3.52 rps | 852 SG</text>
+  <text x="832" y="494" text-anchor="middle" font-size="8.7" fill="#166534">p99 5,958.5 | Short 4,264.6 | 0 DL</text>
+</svg>

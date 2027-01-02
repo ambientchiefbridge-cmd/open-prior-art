@@ -1,0 +1,69 @@
+{
+  "schema": "open-prior-art-scan.v1",
+  "disclosure_id": "ai-infra-0009",
+  "track": "ai-infra",
+  "candidate_title": "Continuous-Batching Prefill-Decode Disaggregation Scheduler with TTFT-Slack Priority Preemption and KV-Fragmentation Compaction",
+  "scanned_at_utc": "2027-01-02T08:24:50Z",
+  "queries_run": [
+    "continuous batching chunked prefill decode scheduling TTFT slack preemption",
+    "paged KV cache fragmentation compaction LLM inference serving",
+    "disaggregated prefill decode latency SLA scheduler token budget"
+  ],
+  "source_status": {
+    "openalex": "error:HTTPError",
+    "arxiv": "ok",
+    "uspto_patentsview": "skipped_no_api_key"
+  },
+  "total_unique_references_screened": 17,
+  "max_overlap_score": 0.1319,
+  "duplicate_threshold": 0.75,
+  "novelty_verdict": "NOVEL_DELTA_CONFIRMED",
+  "closest_references": [
+    {
+      "source": "arxiv",
+      "id": "2609.07883v1",
+      "title": "Deadline-Aware Adaptive Prefill Chunking for Efficient Large Language Model Serving",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2609.07883v1",
+      "snippet": "Continuous batching improves large language model (LLM) serving throughput, but long prompt prefills can delay decode iterations and violate inter-token latency objectives. Chunked prefill mitigates this interference, yet its chunk size is normally fixed: small chunks protect decode latency but repeatedly pay launch overhead, while large chunks improve prefill efficiency but create latency spikes.",
+      "overlap_score": 0.1319
+    },
+    {
+      "source": "arxiv",
+      "id": "2610.17795v2",
+      "title": "Quota-Based Aging for Prediction-Guided Scheduling in LLM Serving",
+      "year": 2026,
+      "url": "http://arxiv.org/abs/2610.17795v2",
+      "snippet": "Large language model (LLM) serving systems use token-level continuous batching to improve resource utilization, but heterogeneous response lengths complicate request scheduling. Prediction-guided short-first scheduling reduces average latency but can severely delay long requests, while unrestricted aging may over-promote delayed long requests under congestion. We propose Quota-Based Aging (QBA), a",
+      "overlap_score": 0.1034
+    },
+    {
+      "source": "arxiv",
+      "id": "2508.01989v1",
+      "title": "Prefill-Decode Aggregation or Disaggregation? Unifying Both for Goodput-Optimized LLM Serving",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2508.01989v1",
+      "snippet": "An ongoing debate considers whether prefill-decode (PD) aggregation or disaggregation is superior for serving large language models (LLMs). This has driven optimizations for both approaches, each showing distinct advantages. This paper compares PD aggregation and disaggregation, showing that each excels under different service-level objectives (SLOs): aggregation is optimal for tight time-to-first",
+      "overlap_score": 0.1001
+    },
+    {
+      "source": "arxiv",
+      "id": "2512.02281v1",
+      "title": "Trinity: Disaggregating Vector Search from Prefill-Decode Disaggregation in LLM Serving",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2512.02281v1",
+      "snippet": "Prefill and decode (PD) disaggregation separates prompt prefill and token-by-token decode stages into distinct GPU pools and has become the dominant architecture for large-scale LLM serving in industry. Also, retrieval tasks via vector search remains entangled with the model inference process, like heterogeneous RAG requests and prompt answer caches, inflating tail latency. We are motivated to inv",
+      "overlap_score": 0.0935
+    },
+    {
+      "source": "arxiv",
+      "id": "2507.06608v5",
+      "title": "Nexus:Proactive Intra-GPU Disaggregation of Prefill and Decode in LLM Serving",
+      "year": 2025,
+      "url": "http://arxiv.org/abs/2507.06608v5",
+      "snippet": "Monolithic serving with chunked prefill improves GPU utilization by batching prefill and decode together, but suffers from fine-grained phase interference. Engine-level prefill-decode (PD) disaggregation avoids interference but incurs higher hardware and coordination overhead. Prior intra-GPU disaggregation approaches multiplex prefill and decode within a single GPU, using SLO-based tuning guided ",
+      "overlap_score": 0.0903
+    }
+  ],
+  "note": "Pending unpublished patent applications remain confidential for 18 months after earliest priority; this report screens public indexed literature and open patent records to confirm a concrete technical delta."
+}
