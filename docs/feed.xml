@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml</id>
   <title>Open Prior Art Archive</title>
-  <updated>2027-01-02T08:24:04Z</updated>
+  <updated>2027-01-02T08:33:26Z</updated>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/feed.xml" rel="self"/>
   <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/"/>
+  <entry>
+    <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0009/</id>
+    <title>ai-infra-0009: Continuous-Batching Prefill-Decode Disaggregation Scheduler with TTFT-Slack Priority Preemption and KV-Fragmentation Compaction</title>
+    <link href="https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0009/"/>
+    <updated>2027-01-02T08:32:29Z</updated>
+    <summary>Mixed long-prompt prefill bursts and latency-sensitive decode streams in LLM serving clusters cause head-of-line blocking and fragmented paged KV pools that trigger premature request eviction. Partitioning chunked prefill tokens under dynamic TTFT-slack deadlines while triggering bounded live KV-block defragmentation keeps both time-to-first-token and inter-token latency within service ceilings.</summary>
+  </entry>
   <entry>
     <id>https://ambientchiefbridge-cmd.github.io/open-prior-art/disclosures/ai-infra-0008/</id>
     <title>ai-infra-0008: Deterministic Multi-Tenant Embedding Cache with Semantic Locality Bucketing and Staleness-Bounded Model-Version Epochs</title>
